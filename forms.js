@@ -45,6 +45,16 @@
     return true;
   }
 
+  function sendSheet(form, data) {
+    if (!cfg.sheetUrl) return false;
+    var body = new URLSearchParams();
+    body.append('type', form.dataset.kind);
+    Object.keys(data).forEach(function (k) { body.append(label(form, k), data[k]); });
+    Object.keys(data).forEach(function (k) { body.append('_' + k, data[k]); });
+    fetch(cfg.sheetUrl, { method: 'POST', body: body, mode: 'no-cors' });
+    return true;
+  }
+
   function sendEmail(form, data) {
     var lines = ['New ' + form.dataset.kind + ' from the website', ''];
     Object.keys(data).forEach(function (k) {
@@ -68,7 +78,9 @@
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
       if (!data.newsletter) data.newsletter = 'no';
-      if (!sendMailerLite(form, data)) sendEmail(form, data);
+      var saved = sendSheet(form, data);
+      var listed = sendMailerLite(form, data);
+      if (!saved && !listed) sendEmail(form, data);
       form.classList.add('sent');
       form.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
