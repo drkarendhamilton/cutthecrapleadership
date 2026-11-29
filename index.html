@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cut the Crap Leadership | Dr. Karen Hamilton</title>
-<meta name="description" content="Cut the Crap Leadership by Dr. Karen Hamilton. Cut complacency, red tape, assumptions, and politics, then lead with clarity. Coming December 2026.">
+<meta name="description" content="Cut the Crap Leadership by Dr. Karen Hamilton. Most leadership books tell you what to add. This one shows you what to eliminate: complacency, red tape, assumptions, and politics. Coming December 2026.">
 <link rel="icon" href="favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ead9c4">
 <meta property="og:type" content="book">
 <meta property="og:title" content="Cut the Crap Leadership by Dr. Karen Hamilton">
-<meta property="og:description" content="Cut complacency, red tape, assumptions, and politics. Then lead with clarity. Coming December 2026.">
+<meta property="og:description" content="Most leadership books tell you what to add. This one shows you what to eliminate. Coming December 2026.">
 <meta property="og:image" content="https://drkarendhamilton.github.io/cutthecrapleadership/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -84,7 +84,7 @@
   .book .front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 4%, rgba(0,0,0,0.25) 5.5%, rgba(255,255,255,0.06) 7%, rgba(255,255,255,0) 30%, rgba(255,255,255,0.05) 70%, rgba(0,0,0,0.10) 100%); pointer-events: none; }
   .book .pages { width: var(--d); height: calc(var(--h) - 8px); top: 4px; left: calc(var(--w) - var(--d) / 2 - 3px); transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #fbf8f2 0px, #fbf8f2 2px, #e8e1d4 3px, #fbf8f2 4px); box-shadow: inset 0 0 8px rgba(0,0,0,0.12); }
   .book .spine { width: var(--d); height: var(--h); left: calc(var(--d) / -2); transform: rotateY(-90deg); background: linear-gradient(90deg, #0d0e11, #1b1c21 50%, #0d0e11); }
-  .book .back { width: var(--w); height: var(--h); transform: translateZ(calc(var(--d) / -2)) rotateY(180deg); background: #141519 url('back-cover-final.jpg') center/cover no-repeat; box-shadow: -30px 30px 60px rgba(74,48,26,0.35); }
+  .book .back { width: var(--w); height: var(--h); transform: translateZ(calc(var(--d) / -2)) rotateY(180deg); background: #141519 url('back-cover-v3.jpg') center/cover no-repeat; box-shadow: -30px 30px 60px rgba(74,48,26,0.35); }
   .book .top { width: var(--w); height: var(--d); top: calc(var(--d) / -2); transform: rotateX(90deg); background: #f4efe6; }
   .book.flipped, .book.flipped:hover { transform: rotateY(152deg) rotateX(4deg); }
   .flip-btn { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); background: none; border: 0; border-bottom: 1px solid var(--camel); color: var(--camel); font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; padding: 4px 2px; cursor: pointer; }
@@ -582,20 +582,35 @@
   .buy .format .stores { margin-top: 0; }
   .buy .store .soon { white-space: nowrap; margin-left: 10px; }
   .isbn { margin-top: 18px; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+
+  /* what's inside */
+  .inside { background: var(--ivory); }
+  .inside h2 em { color: var(--camel); }
+  .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .part { background: #fff; border-top: 2px solid var(--camel); padding: 36px 32px; }
+  .part .pn { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--gold); }
+  .part h3 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 30px; line-height: 1.15; color: var(--espresso); margin: 4px 0 14px; }
+  .part ul { list-style: none; }
+  .part li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 16px; color: var(--text); }
+  .part li:last-child { border-bottom: 0; }
+  .four-q { margin-top: 48px; padding: 40px; background: linear-gradient(160deg, var(--champagne), var(--satin)); }
+  .four-q ol { margin: 16px 0 0 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 40px; font-family: 'Cormorant Garamond', serif; font-size: 25px; color: var(--espresso); }
+  .four-q li::marker { color: var(--camel); font-family: 'Jost', sans-serif; font-size: 15px; }
+  @media (max-width: 900px) { .parts, .four-q ol { grid-template-columns: 1fr; } .four-q { padding: 28px 24px; } }
 </style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Book",
  "name": "Cut the Crap Leadership",
- "alternateName": "Cut the CRAP Leadership: Then Lead With Clarity",
+ "alternateName": "Cut the Crap Leadership: Cut Complacency, Red Tape, Assumptions & Politics, Then Lead with Clarity",
  "author": {
   "@type": "Person",
   "name": "Dr. Karen Hamilton",
   "honorificSuffix": "DSL"
  },
  "description": "Most leadership books tell you what to add. This one shows you what to eliminate: Complacency, Red Tape, Assumptions, and Politics.",
- "image": "https://drkarendhamilton.github.io/cutthecrapleadership/cover-final.jpg",
+ "image": "https://drkarendhamilton.github.io/cutthecrapleadership/cover-v3.jpg",
  "url": "https://drkarendhamilton.github.io/cutthecrapleadership/",
  "inLanguage": "en",
  "workExample": [
@@ -638,7 +653,7 @@
     <div class="hero-copy">
       <h1 class="display">Cut the<br><em class="big-crap hcut" aria-label="Crap"><span class="ghost">Crap</span><span class="pc bot" aria-hidden="true"><span class="ext">Crap</span><span class="face">Crap</span></span><svg class="hline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hcutg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c49a5e" stop-opacity="0"/><stop offset=".12" stop-color="#c49a5e"/><stop offset=".7" stop-color="#b47a3c"/><stop offset="1" stop-color="#8a5a31"/></linearGradient></defs><line x1="-14" y1="56.56" x2="100" y2="52" pathLength="100" vector-effect="non-scaling-stroke"/></svg><span class="pc top" aria-hidden="true"><span class="ext">Crap</span><span class="face">Crap</span></span><span class="hsc" aria-hidden="true"><svg class="sc" viewBox="0 0 200 100" aria-hidden="true"><defs><linearGradient id="SCs1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6df"/><stop offset=".5" stop-color="#e3c38a"/><stop offset="1" stop-color="#a8743c"/></linearGradient><linearGradient id="SCr1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d9a3"/><stop offset=".55" stop-color="#c49a5e"/><stop offset="1" stop-color="#8a5a31"/></linearGradient></defs><g class="jaw up"><path d="M58 65 L92 51" stroke="url(#SCr1)" stroke-width="9" stroke-linecap="round"/><ellipse cx="36" cy="74" rx="25" ry="16" transform="rotate(-20 36 74)" fill="none" stroke="url(#SCr1)" stroke-width="9"/><ellipse cx="35" cy="72.5" rx="20.5" ry="11.5" transform="rotate(-20 35 72.5)" fill="none" stroke="#fff3d6" stroke-width="1.4" opacity=".5"/><path d="M86 50.5 L196 24.2 Q200.5 23.6 197.6 26.6 L102 56.5 Z" fill="url(#SCs1)" stroke="#8a5a31" stroke-width=".7" stroke-linejoin="round"/><path d="M104 48.6 L194 26" stroke="#ffffff" stroke-width="1.1" opacity=".85"/></g><g class="jaw dn"><g transform="translate(0 100) scale(1 -1)"><path d="M58 65 L92 51" stroke="url(#SCr1)" stroke-width="9" stroke-linecap="round"/><ellipse cx="36" cy="74" rx="25" ry="16" transform="rotate(-20 36 74)" fill="none" stroke="url(#SCr1)" stroke-width="9"/><ellipse cx="35" cy="72.5" rx="20.5" ry="11.5" transform="rotate(-20 35 72.5)" fill="none" stroke="#fff3d6" stroke-width="1.4" opacity=".5"/><path d="M86 50.5 L196 24.2 Q200.5 23.6 197.6 26.6 L102 56.5 Z" fill="url(#SCs1)" stroke="#8a5a31" stroke-width=".7" stroke-linejoin="round"/><path d="M104 48.6 L194 26" stroke="#ffffff" stroke-width="1.1" opacity=".85"/></g></g><circle cx="95" cy="50" r="5.2" fill="url(#SCs1)" stroke="#8a5a31" stroke-width="1.1"/><circle cx="95" cy="50" r="1.5" fill="#8a5a31"/></svg></span></em><br>Leadership<sup class="tm-mark">&trade;</sup></h1>
       <div class="tag">Then lead with clarity</div>
-      <p class="lede">Most leadership books hand you something to add. This one is about what to take away.</p>
+      <p class="lede">Most leadership books tell you what to add. This one shows you what to eliminate.</p>
       <div class="ctas">
         <a href="early-readers.html" class="btn">Join the Early Readers</a>
         <a href="speaking.html" class="btn ghost">Book Karen to Speak</a>
@@ -652,7 +667,7 @@
         <div class="spine"></div>
         <div class="top"></div>
         <div class="pages"></div>
-        <div class="front"><img src="cover-final.jpg" alt="Cut the Crap Leadership book cover by Dr. Karen Hamilton"></div>
+        <div class="front"><img src="cover-v3.jpg" alt="Cut the Crap Leadership book cover by Dr. Karen Hamilton"></div>
       </div>
       <button class="flip-btn" type="button" onclick="var b=document.querySelector('.book');b.classList.toggle('flipped');this.textContent=b.classList.contains('flipped')?'See the front':'Flip the book';">Flip the book</button>
     </div>
@@ -677,7 +692,7 @@
         <cite>&mdash; Dr. Philip A. Foster, <span>Author of <em>The Open Organization</em></span></cite>
       </blockquote>
       <blockquote class="testimonial">
-        <p>&ldquo;<em>Cut the CRAP Leadership</em> is a practical approach to building and maintaining a principled leadership style. By eliminating political noise, complacency and untested assumptions, this book serves as a clear framework for making ethical decisions that positively impacts your leadership effectiveness and corporate culture. <em>CRAP Leadership</em> by Dr. Karen Hamilton, DSL is essential reading for all leaders who wish to focus on real-world integrity over ideology.&rdquo;</p>
+        <p>&ldquo;<em>Cut the CRAP Leadership</em> is a practical approach to building and maintaining a principled leadership style. By eliminating political noise, complacency and untested assumptions, this book serves as a clear framework for making ethical decisions that positively impacts your leadership effectiveness and corporate culture. <em>Cut the CRAP Leadership</em> by Dr. Karen Hamilton, DSL is essential reading for all leaders who wish to focus on real-world integrity over ideology.&rdquo;</p>
         <cite>&mdash; Audrey P. Langenhop, <span>M.Ed, CEPC</span></cite>
       </blockquote>
     </div>
@@ -693,31 +708,49 @@
       <div class="rule"></div>
       <div class="eyebrow"><span class="sec-num">01</span><span class="sec-line"></span>The Book</div>
       <h2 class="display" style="margin-top:12px;">Four things stand between every leader and their results.</h2>
-      <p>Crap is everything that sits between a leader and the results they are responsible for: the busywork nobody can justify, the meeting that should have been a sentence, the politics you pretend not to see.</p>
+      <p>More meetings. More policies. More strategies. But what if the problem isn&rsquo;t what&rsquo;s missing&mdash;it&rsquo;s what leaders keep tolerating? Leadership is not always an addition problem. Sometimes the responsible move is subtraction.</p>
     </div>
     <div class="crap stagger">
       <div class="crap-item">
         <div class="letter" aria-label="C"><span class="h t">C</span><span class="h b" aria-hidden="true">C</span></div>
         <h3>Complacency</h3>
-        <p>Eats your results long before the decline shows up on a report.</p>
+        <p>Stop protecting yesterday&rsquo;s success.</p>
       </div>
       <div class="crap-item">
         <div class="letter" aria-label="R"><span class="h t">R</span><span class="h b" aria-hidden="true">R</span></div>
         <h3>Red Tape</h3>
-        <p>Teaches your best people that looking busy matters more than getting anything done.</p>
+        <p>Remove barriers without losing accountability.</p>
       </div>
       <div class="crap-item">
         <div class="letter" aria-label="A"><span class="h t">A</span><span class="h b" aria-hidden="true">A</span></div>
         <h3>Assumptions</h3>
-        <p>Cost you good decisions and good people at the same time.</p>
+        <p>Question biases and lead with facts.</p>
       </div>
       <div class="crap-item">
         <div class="letter" aria-label="P"><span class="h t">P</span><span class="h b" aria-hidden="true">P</span></div>
         <h3>Politics</h3>
-        <p>Rewards whoever manages the room and drives out whoever tells the truth.</p>
+        <p>Confront favoritism and personal agendas.</p>
       </div>
     </div>
-    <p class="clarity reveal">Cut those four and what&rsquo;s left is <strong>clarity</strong>. Every chapter gives you one real story, one thing to cut, and one thing to do this week.</p>
+    <p class="clarity reveal">Cut those four and you create room for <strong>clarity</strong>. Every chapter ends with three practical features: <strong>Cut This.</strong> <strong>Do This.</strong> <strong>The Tool.</strong></p>
+  </div>
+</section>
+
+<section id="inside" class="inside">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="sec-num">02</span><span class="sec-line"></span>What&rsquo;s Inside</div>
+      <h2 class="display" style="margin-top:12px;">A book you can <em>use</em> on Monday morning.</h2>
+    </div>
+    <div class="parts stagger">
+      <div class="part"><div class="pn">Part One</div><h3>Cut the CRAP</h3><ul><li>Cut Complacency</li><li>Cut Red Tape</li><li>Cut Assumptions</li><li>Cut Politics</li></ul></div>
+      <div class="part"><div class="pn">Part Two</div><h3>Lead with Clarity</h3><ul><li>Say the Real Thing</li><li>Ask, Then Let Them Teach You</li><li>Guard the Standard</li><li>Stop Carrying What Isn&rsquo;t Yours</li></ul></div>
+      <div class="part"><div class="pn">Part Three</div><h3>Put the Framework to Work</h3><ul><li>The CRAP Audit team assessment</li><li>The 30-Day Cut the Crap Leadership Challenge</li><li>The Difficult Conversation Field Guide</li><li>Team worksheets &amp; a 90-day field guide</li></ul></div>
+    </div>
+    <div class="four-q reveal">
+      <div class="eyebrow">The four questions every leader should ask</div>
+      <ol><li>What are we tolerating?</li><li>What is it costing the people we serve?</li><li>What must we stop, repair, or protect?</li><li>Who will own the change and report back?</li></ol>
+    </div>
   </div>
 </section>
 
@@ -725,16 +758,16 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="rule"></div>
-      <div class="eyebrow"><span class="sec-num">02</span><span class="sec-line"></span>The Covers</div>
+      <div class="eyebrow"><span class="sec-num">03</span><span class="sec-line"></span>The Covers</div>
       <h2 class="display" style="margin-top:12px;">Front &amp; back</h2>
     </div>
     <div class="cover-pair reveal">
       <figure>
-        <a href="front-cover-final.jpg" target="_blank" rel="noopener"><img src="front-cover-final.jpg" alt="Front cover of Cut the Crap Leadership" loading="lazy"></a>
+        <a href="front-cover-v3.jpg" target="_blank" rel="noopener"><img src="front-cover-v3.jpg" alt="Front cover of Cut the Crap Leadership" loading="lazy"></a>
         <figcaption>Front Cover</figcaption>
       </figure>
       <figure>
-        <a href="back-cover-final.jpg" target="_blank" rel="noopener"><img src="back-cover-final.jpg" alt="Back cover of Cut the Crap Leadership with endorsement, the CRAP framework, and author bio" loading="lazy"></a>
+        <a href="back-cover-v3.jpg" target="_blank" rel="noopener"><img src="back-cover-v3.jpg" alt="Back cover of Cut the Crap Leadership with endorsement, the CRAP framework, and author bio" loading="lazy"></a>
         <figcaption>Back Cover</figcaption>
       </figure>
     </div>
@@ -744,7 +777,7 @@
 <section class="pull" aria-label="From the book">
   <div class="wrap">
     <blockquote class="reveal">
-      <p>&ldquo;The meeting that should have been <em>a sentence.</em>&rdquo;</p>
+      <p>&ldquo;You can be firm without being cruel and compassionate <em>without being vague.</em>&rdquo;</p>
       <cite>From Cut the Crap Leadership</cite>
     </blockquote>
   </div>
@@ -754,11 +787,11 @@
   <div class="wrap">
     <div class="photo reveal"><img src="karen.jpg" alt="Dr. Karen Hamilton" loading="lazy"></div>
     <div class="reveal">
-      <div class="eyebrow"><span class="sec-num">03</span><span class="sec-line"></span>About the Author</div>
+      <div class="eyebrow"><span class="sec-num">04</span><span class="sec-line"></span>About the Author</div>
       <h2 class="display" style="margin-top:12px;">Dr. Karen Hamilton, DSL</h2>
       <div class="cred">Doctor of Global Strategic Leadership</div>
       <p>She led her first team at fifteen, before she had the title. Since then she has turned failing programs around, served as Vice President of Academic Affairs and Dean of Business and Online Programs across many institutions, built a university from zero students, and led more than 100 doctoral students to the finish line.</p>
-      <p>Today she serves as founding Chancellor of Glory Christian University. She is an award-winning educator, the author of <em>The Christian Millennial</em>, and a mentor through nonprofit and workforce training programs. She has been underestimated, out-politicked, and buried in red tape, and has been the leader deciding whether to cut it. Long before this book, &ldquo;cut the crap&rdquo; was how she led.</p>
+      <p>Today she serves as founding Chancellor of Glory Christian University. She is an award-winning educator, the author of <em>The Christian Millennial</em>, and a mentor through nonprofit and workforce training programs. She has seen leadership from every seat in the room: the seat where the crap gets done to you, and the seat where you decide whether to keep doing it to someone else. She challenges leaders to be direct without being cruel and accountable without being prideful.</p>
       <div class="stats stagger">
         <div class="stat"><div class="n foil" data-count="15" data-suffix="+">15+</div><div class="l">Years of executive leadership</div></div>
         <div class="stat"><div class="n foil" data-count="100" data-suffix="+">100+</div><div class="l">Doctoral candidates led to defense</div></div>
@@ -813,7 +846,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="rule"></div>
-      <div class="eyebrow"><span class="sec-num">04</span><span class="sec-line"></span>Get Your Copy</div>
+      <div class="eyebrow"><span class="sec-num">05</span><span class="sec-line"></span>Get Your Copy</div>
       <h2 class="display" style="margin-top:12px;">Available December 2026</h2>
       <p>E-book everywhere you read. Paperback on Amazon, or signed and shipped directly from Karen.</p>
     </div>
@@ -852,7 +885,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="rule"></div>
-      <div class="eyebrow"><span class="sec-num">05</span><span class="sec-line"></span>Work With Karen</div>
+      <div class="eyebrow"><span class="sec-num">06</span><span class="sec-line"></span>Work With Karen</div>
       <h2 class="display" style="margin-top:12px;">Bring Cut the Crap to your team</h2>
       <p>Take the ideas off the page and into your organization.</p>
     </div>
@@ -889,7 +922,7 @@
 <footer class="grand-footer">
   <div class="wrap">
     <div class="gf-top">
-      <p class="gf-line">Cut the noise.<br><em>Lead with clarity.</em></p>
+      <p class="gf-line">Cut the crap. Keep the care.<br><em>Do the work.</em></p>
       <a href="early-readers.html" class="btn">Join the Early Readers</a>
     </div>
     <div class="gf-mid">

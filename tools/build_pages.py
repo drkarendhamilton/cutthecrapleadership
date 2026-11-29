@@ -195,10 +195,10 @@ speaking = f'''
       <h2 class="display" style="margin-top:12px;">Every talk is tailored to your audience.</h2></div>
     <div class="cards stagger">
       <div class="card-x"><div class="k">Signature keynote</div><h3>Cut the Crap: Then Lead With Clarity</h3><p>The four things that stand between every leader and their results, and how to cut them without cutting corners.</p></div>
-      <div class="card-x"><div class="k">C &middot; Complacency</div><h3>Complacency Is a Choice</h3><p>How to spot quiet decline long before it shows up on a report, and how to restart momentum.</p></div>
-      <div class="card-x"><div class="k">R &middot; Red Tape</div><h3>Busy Isn&rsquo;t Better</h3><p>Removing the busywork and meetings that teach your best people that looking busy matters more than results.</p></div>
-      <div class="card-x"><div class="k">A &middot; Assumptions</div><h3>Assumptions Cost You People</h3><p>Testing what &ldquo;everyone knows&rdquo; before it costs you good decisions and good people.</p></div>
-      <div class="card-x"><div class="k">P &middot; Politics</div><h3>Integrity Over Politics</h3><p>Leading with principle when the room rewards whoever manages it best.</p></div>
+      <div class="card-x"><div class="k">C &middot; Complacency</div><h3>Complacency Is a Choice</h3><p>Stop protecting yesterday&rsquo;s success, and restart momentum before decline shows up in the results.</p></div>
+      <div class="card-x"><div class="k">R &middot; Red Tape</div><h3>Busy Isn&rsquo;t Better</h3><p>Remove barriers without losing accountability: the delay that protects no one, and the approval nobody needs.</p></div>
+      <div class="card-x"><div class="k">A &middot; Assumptions</div><h3>Assumptions Cost You People</h3><p>Question biases and lead with facts, before the story you&rsquo;ve mistaken for evidence costs you good people.</p></div>
+      <div class="card-x"><div class="k">P &middot; Politics</div><h3>Integrity Over Politics</h3><p>Confront favoritism and personal agendas, and lead with principle when it isn&rsquo;t the easy path.</p></div>
       <div class="card-x"><div class="k">For educators</div><h3>Leading Change in Higher Education</h3><p>Lessons from building programs, raising retention, and leading academic teams through change.</p></div>
     </div>
   </div>
@@ -255,9 +255,9 @@ workshops = f'''
     <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">01</span><span class="sec-line"></span>Workshop Formats</div>
       <h2 class="display" style="margin-top:12px;">Built around your team.</h2></div>
     <div class="cards stagger">
-      <div class="card-x"><div class="k">Focused</div><h3>The CRAP Audit</h3><p>A working session where your team names its complacency, red tape, assumptions, and politics, and decides what to cut first.</p></div>
+      <div class="card-x"><div class="k">Focused</div><h3>The CRAP Audit</h3><p>Built on the team assessment in the book: your team names its complacency, red tape, assumptions, and politics, then decides what to cut first.</p></div>
       <div class="card-x"><div class="k">Deep dive</div><h3>Leadership Team Retreat</h3><p>An in-depth session for senior teams to reset priorities, decision-making, and how they work together.</p></div>
-      <div class="card-x"><div class="k">Ongoing</div><h3>Multi-Session Series</h3><p>One letter at a time over several sessions, with practice and accountability between each.</p></div>
+      <div class="card-x"><div class="k">Ongoing</div><h3>The 30-Day Challenge</h3><p>Guided sessions through the book&rsquo;s 30-Day Cut the Crap Leadership Challenge, with accountability between each.</p></div>
     </div>
     <div class="reveal" style="margin-top:44px"><div class="eyebrow" style="margin-bottom:14px">Great for</div>
       <div class="chips"><span>Executive teams</span><span>Department heads</span><span>Faculty &amp; academic leaders</span><span>Church &amp; ministry staff</span><span>Nonprofit boards</span><span>New managers</span></div></div>
@@ -281,7 +281,7 @@ workshops = f'''
     {form('form-workshops', 'Workshop Inquiry', 'Plan a workshop',
       '<div class="eyebrow">Plan a Workshop</div><h2 class="display">Let&rsquo;s design your session.</h2><p>Tell us about your team and we&rsquo;ll follow up within two business days.</p>',
       EMAIL_FIELDS + [('ROW', [('organization', 'Organization', 'text', {}), ('team_size', 'Team size', 'number', {'ph': 'e.g. 25'})]),
-                      ('ROW', [('format', 'Format', 'select', {'options': ['The CRAP Audit', 'Leadership team retreat', 'Multi-session series', 'Not sure yet']}),
+                      ('ROW', [('format', 'Format', 'select', {'options': ['The CRAP Audit', 'Leadership team retreat', '30-Day Challenge series', 'Not sure yet']}),
                                ('delivery', 'Delivery', 'select', {'options': ['In person', 'Virtual', 'Either']})]),
                       ('message', 'What would you like to change?', 'textarea', {'ph': 'Challenges, goals, timing…'})],
       'Send Workshop Request', 'Thank you. Karen&rsquo;s team will follow up within two business days.', 'Workshop Inquiries')}
@@ -370,8 +370,8 @@ bookclubs = f'''
 <section class="block">
   <div class="wrap">
     <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">01</span><span class="sec-line"></span>Why Read It Together</div>
-      <h2 class="display" style="margin-top:12px;">Every chapter: one story, one cut, one action.</h2>
-      <p>The structure makes it easy to meet weekly: read a chapter, talk about the story, name what your group needs to cut, and commit to one action before you meet again.</p></div>
+      <h2 class="display" style="margin-top:12px;">Every chapter: Cut This. Do This. The Tool.</h2>
+      <p>Every chapter ends with <strong>Cut This</strong>, <strong>Do This</strong>, and <strong>The Tool</strong>, so it&rsquo;s easy to meet weekly: read a chapter, talk about the story, name what your group needs to cut, and commit to one action before you meet again.</p></div>
     <div class="cards stagger">
       <div class="card-x"><div class="k">Workplace</div><h3>Leadership Teams</h3><p>Use it to build a shared language and actually remove what&rsquo;s slowing the team down.</p></div>
       <div class="card-x"><div class="k">Faith</div><h3>Church &amp; Ministry Groups</h3><p>Principled leadership for pastors, staff, volunteers, and boards.</p></div>
