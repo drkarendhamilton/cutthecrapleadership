@@ -475,3 +475,77 @@ page('coaching.html', 'Leadership Coaching', 'One-on-one and small-group leaders
 page('book-clubs.html', 'Book Clubs', 'Register your book club for Cut the Crap Leadership.', 'book-clubs.html', bookclubs)
 page('early-readers.html', 'Early Readers', 'Join the Early Readers list for Cut the Crap Leadership.', 'early-readers.html', early)
 page('book-now.html', 'Book Now', 'Schedule a call or send a request to Dr. Karen Hamilton.', 'book-now.html', booknow)
+
+# ---------------------------------------------------------------- MEDIA KIT
+def dl(fname, label):
+    return (f'<figure class="mk-shot reveal"><a href="media/{fname}" download><img src="media/thumb-{fname}" alt="{label}" loading="lazy"></a>'
+            f'<figcaption>{label}<a href="media/{fname}" download>Download</a></figcaption></figure>')
+media = f'''
+<style>
+.mk-grid {{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }}
+.mk-shot {{ margin:0; background:#fff; padding:12px 12px 16px; border:1px solid var(--line); }}
+.mk-shot img {{ width:100%; height:340px; object-fit:cover; object-position:50% 15%; display:block; }}
+.mk-shot figcaption {{ display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--text); }}
+.mk-shot figcaption a {{ color:var(--camel); text-decoration:none; font-size:12px; letter-spacing:.2em; }}
+.bio {{ background:#fff; border-top:2px solid var(--camel); padding:30px 34px; margin-bottom:26px; }}
+.bio h3 {{ margin:0 0 6px; }} .bio .k {{ font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--camel); margin-bottom:14px; }}
+.bio p {{ margin:0 0 12px; }}
+@media (max-width:860px) {{ .mk-grid {{ grid-template-columns:1fr 1fr; }} .mk-shot img {{ height:240px; }} }}
+@media (max-width:520px) {{ .mk-grid {{ grid-template-columns:1fr; }} }}
+</style>
+<header class="page-hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Media Kit</div>
+      <h1 class="display">For hosts, media <em>&amp; event planners.</em></h1>
+      <p class="lede">Bios, headshots, book images, and an introduction script for introducing Dr. Karen Hamilton. Free to use for promoting her appearances and <em>Cut the Crap Leadership</em>.</p>
+      <div class="ctas"><a href="#photos" class="btn">Headshots &amp; Images</a><a href="book-now.html" class="btn ghost">Media Request</a></div>
+    </div>
+    <aside class="side reveal">
+      <h3>Quick facts</h3>
+      <ul>
+        <li><strong>Name:</strong> Dr. Karen Hamilton, DSL</li>
+        <li><strong>Book:</strong> <em>Cut the Crap Leadership: Cut Complacency, Red Tape, Assumptions &amp; Politics, Then Lead with Clarity</em></li>
+        <li><strong>ISBN:</strong> 9798145453454 (paperback)</li>
+        <li><strong>Topics:</strong> leadership, accountability, team culture, clear communication</li>
+        <li><strong>Contact:</strong> (615) 914-0086 &middot; drkarendhamilton@gmail.com</li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">01</span><span class="sec-line"></span>Bios</div>
+      <h2 class="display" style="margin-top:12px;">Choose the length that fits.</h2></div>
+    <div class="bio reveal"><div class="k">Short bio &middot; 50 words</div>
+      <p>Dr. Karen Hamilton, DSL, is an executive leader, author, educator, and leadership consultant. She has served as Vice President of Academic Affairs and Dean of Business and Online Programs across many institutions. Her new book, <em>Cut the Crap Leadership</em>, shows leaders what to eliminate so they can lead with clarity.</p></div>
+    <div class="bio reveal"><div class="k">Full bio &middot; 150 words</div>
+      <p>Dr. Karen Hamilton, DSL, is a higher education and organizational leader, author, consultant, and entrepreneur whose work spans academic leadership, government, nonprofit service, and workforce development. She led her first team at fifteen and went on to serve as Vice President of Academic Affairs and Dean of Business and Online Programs across many institutions.</p>
+      <p>Her career includes developing programs and pathways for learners, leading organizational change, guiding more than 100 doctoral candidates to defense, and helping teams replace obstacles with meaningful action. She holds a Doctor of Strategic Leadership (DSL) and is also the author of <em>The Christian Millennial</em>.</p>
+      <p>In <em>Cut the Crap Leadership</em>, she challenges leaders to be direct without being cruel, accountable without being prideful, and courageous enough to speak the truth in love: eliminate complacency, red tape, assumptions, and politics, then lead with clarity.</p></div>
+    <div class="bio reveal"><div class="k">Introduction script &middot; read aloud</div>
+      <p>&ldquo;Our next speaker has led teams since she was fifteen years old. She has served as a vice president of academic affairs, a dean, and a mentor to more than one hundred doctoral candidates. And she has a message most leadership books won&rsquo;t give you: the problem usually isn&rsquo;t what you&rsquo;re missing. It&rsquo;s what you&rsquo;re tolerating. She is the author of <em>Cut the Crap Leadership</em>. Please welcome Dr. Karen Hamilton.&rdquo;</p></div>
+  </div>
+</section>
+
+<section class="block alt" id="photos">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">02</span><span class="sec-line"></span>Headshots &amp; Images</div>
+      <h2 class="display" style="margin-top:12px;">High-resolution downloads.</h2>
+      <p>Click any image to download the full-size file.</p></div>
+    <div class="mk-grid stagger">
+      {dl('Karen-Hamilton-Headshot-Classic.jpg','Headshot &middot; Classic')}
+      {dl('Karen-Hamilton-Headshot-Film.jpg','Headshot &middot; Film')}
+      {dl('Karen-Hamilton-Headshot-BlackWhite.jpg','Headshot &middot; B&amp;W')}
+      {dl('Karen-Hamilton-Headshot-Square.jpg','Square &middot; Color')}
+      {dl('Karen-Hamilton-Headshot-Square-BlackWhite.jpg','Square &middot; B&amp;W')}
+      {dl('Karen-Hamilton-Full-Length.jpg','Full length')}
+      {dl('Karen-Hamilton-Speaker-Card.jpg','Speaker card')}
+      {dl('Karen-Hamilton-Author-and-Book-Feature.jpg','Author &amp; book')}
+      {dl('Cut-the-Crap-Leadership-Front-Cover.jpg','Front cover')}
+    </div>
+  </div>
+</section>
+'''
+page('media-kit.html', 'Media Kit', 'Bios, headshots, and book images for Dr. Karen Hamilton and Cut the Crap Leadership.', 'media-kit.html', media)
