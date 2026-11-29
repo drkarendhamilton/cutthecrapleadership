@@ -508,7 +508,7 @@ media = f'''
         <li><strong>Book:</strong> <em>Cut the Crap Leadership: Cut Complacency, Red Tape, Assumptions &amp; Politics, Then Lead with Clarity</em></li>
         <li><strong>ISBN:</strong> 9798145453454 (paperback)</li>
         <li><strong>Topics:</strong> leadership, accountability, team culture, clear communication</li>
-        <li><strong>Contact:</strong> (615) 914-0086 &middot; drkarendhamilton@gmail.com</li>
+        <li><strong>Contact:</strong> (615) 914-0086 &middot; info@cutthecrapleadership.com</li>
       </ul>
     </aside>
   </div>

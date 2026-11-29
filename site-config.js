@@ -5,7 +5,7 @@
 window.SITE_CONFIG = {
   // Where form submissions go until MailerLite is connected
   // (opens a pre-filled email to this address).
-  contactEmail: 'drkarendhamilton@gmail.com',
+  contactEmail: 'info@cutthecrapleadership.com',
 
   // Google Calendar booking page (opens in a new tab)
   bookingUrl: 'https://calendar.app.google/11XNmBU3vB7Axv6A8',
