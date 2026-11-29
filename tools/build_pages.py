@@ -353,12 +353,12 @@ bookclubs = f'''
       <div class="eyebrow">Book Clubs</div>
       <h1 class="display">Read it together. <em>Cut it together.</em></h1>
       <p class="lede"><em>Cut the Crap Leadership</em> was made for discussion: leadership teams, church groups, cohorts, and classrooms.</p>
-      <div class="ctas"><a href="#register" class="btn">Register Your Book Club</a></div>
+      <div class="ctas"><a href="CutTheCrap-Discussion-Guide.pdf" class="btn" download>Free Discussion Guide</a><a href="#register" class="btn ghost">Register Your Club</a></div>
     </div>
     <aside class="side reveal">
       <h3>Registered clubs receive</h3>
       <ul>
-        <li><strong>Discussion guide</strong> with questions for every chapter</li>
+        <li><strong>The discussion guide:</strong> ten sessions with questions and a group activity for every chapter</li>
         <li><strong>Bulk-copy options</strong> for your group</li>
         <li><strong>A chance to meet Karen</strong> at a virtual session, as her schedule allows</li>
         <li><strong>Launch news</strong> and book club updates</li>
@@ -383,13 +383,13 @@ bookclubs = f'''
 <section class="block alt" id="register">
   <div class="wrap">
     {form('form-bookclub', 'Book Club Registration', 'Register your club',
-      '<div class="eyebrow">Register</div><h2 class="display">Register your book club.</h2><p>Tell us about your group and we&rsquo;ll send the discussion guide and launch updates as soon as they&rsquo;re available.</p><p>Need copies for your group? Choose &ldquo;Yes&rdquo; below and we&rsquo;ll follow up about bulk orders.</p>',
+      '<div class="eyebrow">Register</div><h2 class="display">Register your book club.</h2><p>Tell us about your group and we&rsquo;ll send launch updates and book club news. The discussion guide is free to download above.</p><p>Need copies for your group? Choose &ldquo;Yes&rdquo; below and we&rsquo;ll follow up about bulk orders.</p>',
       EMAIL_FIELDS + [('ROW', [('club_name', 'Book club / group name', 'text', {}), ('group_size', 'Number of readers', 'number', {'ph': 'e.g. 12'})]),
                       ('ROW', [('group_type', 'Type of group', 'select', {'options': ['Leadership team', 'Church / ministry', 'Class or cohort', 'Community book club', 'Other']}),
                                ('bulk', 'Need bulk copies?', 'select', {'options': ['Yes', 'No', 'Maybe']})]),
                       ('ROW', [('start_date', 'Planned start', 'date', {}), ('karen_visit', 'Interested in a visit from Karen?', 'select', {'options': ['Yes, virtual', 'Yes, in person', 'No']})]),
                       ('message', 'Anything else?', 'textarea', {})],
-      'Register Book Club', 'Your book club is registered. Watch your inbox for the discussion guide and launch updates.', 'Book Clubs')}
+      'Register Book Club', 'Your book club is registered. Watch your inbox for launch updates.', 'Book Clubs')}
   </div>
 </section>'''
 
