@@ -104,6 +104,12 @@
   .book-shadow { position: absolute; inset: 0; box-shadow: 30px 40px 60px rgba(74,48,26,0.38); transform: translateZ(calc(var(--d) / -2)); }
 
   /* Quote */
+  .watch { background: var(--espresso, #2a211b); padding: 84px 0; text-align: center; }
+  .watch .eyebrow { color: var(--gold); }
+  .watch h2 { color: #fbf7f1; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 46px); margin: 14px 0 34px; }
+  .watch h2 em { color: var(--gold); }
+  .watch-frame { max-width: 960px; margin: 0 auto; border: 1px solid rgba(196,154,94,.45); padding: 10px; background: rgba(255,255,255,.03); box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+  .watch video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #000; }
   .quote { background: var(--ivory); padding: 88px 0; border-bottom: 1px solid var(--line); }
   .quote blockquote { max-width: 860px; margin: 0 auto; text-align: center; }
   .quote blockquote::before { content: '\201C'; display: block; font-family: 'Cormorant Garamond', serif; font-size: 96px; line-height: 0.6; color: var(--gold); margin-bottom: 16px; }
@@ -673,6 +679,19 @@
     </div>
   </div>
 </header>
+
+<section id="watch" class="watch" aria-label="Watch the book commercial">
+  <div class="wrap">
+    <div class="eyebrow">Watch the Commercial</div>
+    <h2>Cut the crap. Keep the care. <em>Do the work.</em></h2>
+    <div class="watch-frame reveal">
+      <video controls playsinline preload="none" poster="media/video/commercial-poster.jpg">
+        <source src="media/video/cut-the-crap-commercial.mp4" type="video/mp4">
+        Your browser does not support video. <a href="media/video/cut-the-crap-commercial.mp4">Download the commercial</a>.
+      </video>
+    </div>
+  </div>
+</section>
 
 
 <section id="praise" class="quote">
