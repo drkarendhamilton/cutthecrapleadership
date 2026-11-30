@@ -543,7 +543,7 @@ media = f'''
       {dl('Karen-Hamilton-Full-Length.jpg','Full length')}
       {dl('Karen-Hamilton-Speaker-Card.jpg','Speaker card')}
       {dl('Karen-Hamilton-Author-and-Book-Feature.jpg','Author &amp; book')}
-      {dl('Cut-the-Crap-Leadership-Front-Cover.jpg','Front cover')}
+      {dl('Cut-the-Crap-Leadership-Front-Cover.jpg','Book cover')}
     </div>
   </div>
 </section>
