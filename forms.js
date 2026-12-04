@@ -55,6 +55,25 @@
     return true;
   }
 
+  // Saves the form in the Business Portal and emails Karen an alert.
+  function sendAcademy(form, data) {
+    var a = window.ACADEMY_CONFIG || {};
+    if (!a.supabaseUrl || !a.supabaseAnonKey || !window.crypto || !crypto.randomUUID) return false;
+    var id = crypto.randomUUID(), details = {};
+    Object.keys(data).forEach(function (k) {
+      if (['name', 'first_name', 'email', 'organization', 'newsletter'].indexOf(k) < 0 && data[k]) details[label(form, k)] = data[k];
+    });
+    var row = { id: id, kind: form.dataset.kind || 'Website form', name: data.name || data.first_name || null,
+      email: data.email, organization: data.organization || null, newsletter: data.newsletter === 'yes', details: details };
+    var h = { apikey: a.supabaseAnonKey, 'Content-Type': 'application/json' };
+    return fetch(a.supabaseUrl + '/rest/v1/leads', { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, h), body: JSON.stringify(row) })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        fetch(a.supabaseUrl + '/functions/v1/email', { method: 'POST', headers: h, body: JSON.stringify({ action: 'notify', type: 'lead', id: id }) });
+        return true;
+      });
+  }
+
   function sendEmail(form, data) {
     var lines = ['New ' + form.dataset.kind + ' from the website', ''];
     Object.keys(data).forEach(function (k) {
@@ -78,11 +97,15 @@
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
       if (!data.newsletter) data.newsletter = 'no';
-      var saved = sendSheet(form, data);
-      var listed = sendMailerLite(form, data);
-      if (!saved && !listed) sendEmail(form, data);
-      form.classList.add('sent');
-      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var done = function () { form.classList.add('sent'); form.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      var fallback = function () {
+        var saved = sendSheet(form, data);
+        var listed = sendMailerLite(form, data);
+        if (!saved && !listed) sendEmail(form, data);
+        done();
+      };
+      var p = sendAcademy(form, data);
+      if (p) p.then(done, fallback); else fallback();
     });
   });
 })();

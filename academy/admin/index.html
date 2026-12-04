@@ -26,6 +26,8 @@
     <button class="navlink" data-tab="products"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4z M4 7l8 4 8-4 M12 11v10"/></svg><span class="txt">Products &amp; Pricing</span></button>
     <button class="navlink" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span class="txt">Orders</span></button>
     <button class="navlink" data-tab="bulk"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3z M16 10h4l1 3v4h-5 M6 19a2 2 0 100-4 2 2 0 000 4z M18 19a2 2 0 100-4 2 2 0 000 4z"/></svg><span class="txt">Bulk Book Orders</span><span class="badge" id="bulkNew" hidden style="margin-left:auto"></span></button>
+    <button class="navlink" data-tab="leads"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg><span class="txt">Website Leads</span><span class="badge" id="leadsNew" hidden style="margin-left:auto"></span></button>
+    <button class="navlink" data-tab="email"><svg viewBox="0 0 24 24"><path d="M22 3L11 13 M22 3l-7 19-4-9-9-4z"/></svg><span class="txt">Email Marketing</span></button>
     <button class="navlink" data-tab="people"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6 M17 11a3 3 0 100-6 M22 21c0-3-2-5-5-5"/></svg><span class="txt">Students &amp; Customers</span></button>
     <button class="navlink" data-tab="discounts"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h9v9l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="txt">Discount Codes</span></button>
     <button class="navlink" data-tab="finance"><svg viewBox="0 0 24 24"><path d="M12 2v20 M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span class="txt">Profit &amp; Expenses</span></button>
@@ -78,6 +80,45 @@
           <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;margin-top:14px"><input type="checkbox" id="bpTaxShip" style="width:auto"> Charge sales tax on shipping too</label>
           <button class="btn" style="margin-top:18px" id="bpSave">Save Bulk Pricing</button>
         </div>
+      </section>
+
+      <section class="panel" id="leads" hidden>
+        <h1>Website leads</h1><div class="rule"></div>
+        <p class="muted">Every form on your website (speaking, workshops, coaching, book clubs, early readers, booking requests). You also get an email for each one.</p>
+        <div class="row" style="margin:14px 0"><div style="flex:0 1 220px"><label for="leadFilter">Show</label><select id="leadFilter"><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option><option value="all">All</option></select></div></div>
+        <div id="leadTable"></div>
+      </section>
+
+      <section class="panel" id="email" hidden>
+        <div class="row" style="justify-content:space-between"><h1>Email marketing</h1><button class="btn" id="newCampaign">New Newsletter</button></div><div class="rule"></div>
+        <div id="emailStatus"></div>
+        <div class="grid k4" id="emailKpis" style="margin-top:14px"></div>
+        <h3 style="margin-top:30px">Newsletters</h3>
+        <div id="campTable" style="margin-top:10px"></div>
+        <h3 style="margin-top:34px">Subscribers</h3>
+        <div class="row" style="margin:10px 0">
+          <div style="flex:1 1 260px"><input id="subQ" type="search" placeholder="Search subscribers" aria-label="Search subscribers"></div>
+          <form id="subAdd" class="row" style="flex:2 1 420px;margin:0"><div><input id="subEmail" type="email" placeholder="email@example.com" required aria-label="New subscriber email"></div><div><input id="subName" placeholder="Name (optional)" aria-label="New subscriber name"></div><div style="flex:0 0 auto"><button class="btn ghost">Add</button></div></form>
+          <div style="flex:0 0 auto"><button class="btn ghost" id="subExport">Export CSV</button></div>
+        </div>
+        <p class="muted" style="font-size:13px">Only add people who asked to hear from you. That is the law (CAN-SPAM) and Amazon's rule.</p>
+        <div id="subTable"></div>
+        <div class="card" style="margin-top:30px;max-width:640px">
+          <h3>Sender settings</h3>
+          <div class="row">
+            <div><label for="esName">From name</label><input id="esName"></div>
+            <div><label for="esFrom">From address</label><input id="esFrom" type="email"></div>
+          </div>
+          <div class="row">
+            <div><label for="esReply">Replies go to</label><input id="esReply" type="email"></div>
+            <div><label for="esAlert">Send form alerts to</label><input id="esAlert" type="email"></div>
+          </div>
+          <label for="esAddr">Mailing address (required by law at the bottom of newsletters; a P.O. box is fine)</label><input id="esAddr" placeholder="Cut the CRAP Leadership, P.O. Box ___, Nashville, TN 372__">
+          <label for="esRate">Sending speed (emails per second; Amazon sets your limit)</label><input id="esRate" type="number" min="1" max="50">
+          <button class="btn" style="margin-top:18px" id="esSave">Save Sender Settings</button>
+        </div>
+        <h3 style="margin-top:30px">Recent sends</h3>
+        <div id="logTable" style="margin-top:10px"></div>
       </section>
 
       <section class="panel" id="people" hidden>
@@ -141,6 +182,28 @@
     <div><label for="pSort">Display order</label><input id="pSort" type="number"></div>
   </div>
   <div class="row" style="margin-top:24px;justify-content:flex-end"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" id="pSave" value="save">Save</button></div>
+</form></dialog>
+
+<dialog id="cd" style="width:min(1100px,96vw)"><form id="cForm" method="dialog">
+  <h2>Newsletter</h2><div class="rule"></div>
+  <input type="hidden" id="cId">
+  <div class="row" style="align-items:start">
+    <div style="flex:1 1 420px">
+      <label for="cSubject">Subject line</label><input id="cSubject" required maxlength="140">
+      <label for="cPre">Preview text (shows next to the subject in the inbox)</label><input id="cPre" maxlength="160">
+      <label for="cBody">Message</label>
+      <textarea id="cBody" rows="16" style="font-family:inherit"></textarea>
+      <p class="muted" style="font-size:12px;line-height:1.6;margin-top:8px"># Big heading &nbsp;·&nbsp; ## Small heading &nbsp;·&nbsp; **bold** &nbsp;·&nbsp; *italic* &nbsp;·&nbsp; [link text](https://...)<br>
+      - list item &nbsp;·&nbsp; --- divider &nbsp;·&nbsp; [[Button Text|https://...]] gold button &nbsp;·&nbsp; leave a blank line between paragraphs</p>
+    </div>
+    <div style="flex:1 1 420px"><label>Preview</label><iframe id="cPrev" title="Email preview" style="width:100%;height:560px;border:1px solid var(--line);background:#F4ECE0"></iframe></div>
+  </div>
+  <div class="row" style="margin-top:20px;justify-content:flex-end">
+    <button class="btn ghost" value="cancel" formnovalidate>Close</button>
+    <button class="btn ghost" type="button" id="cSave">Save Draft</button>
+    <button class="btn ghost" type="button" id="cTest">Send Me a Test</button>
+    <button class="btn" type="button" id="cSend">Send to List…</button>
+  </div>
 </form></dialog>
 
 <script type="module">
@@ -283,6 +346,118 @@ $('#bpSave').onclick = async () => { if (!connected) return;
   const { error } = await sb.from('settings').upsert({ key: 'bulk_pricing', value });
   error ? flash(error.message, 'error') : flash('Bulk pricing saved. The public page uses it right away.'); };
 if (me) { sb.from('bulk_requests').select('id', { count: 'exact', head: true }).eq('status', 'new').then(({ count }) => { if (count) { $('#bulkNew').hidden = false; $('#bulkNew').textContent = count + ' new'; } }); }
+
+// ---------- Leads & email ----------
+const callEmail = async (body) => {
+  const { data: { session } } = await sb.auth.getSession();
+  const r = await fetch(window.ACADEMY_CONFIG.supabaseUrl + '/functions/v1/email', { method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: window.ACADEMY_CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + session.access_token },
+    body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({})); if (!r.ok || j.error) throw new Error(j.error || ('Email service error ' + r.status)); return j;
+};
+loaders.leads = async () => {
+  const f = $('#leadFilter').value; let q = sb.from('leads').select('*').order('created_at', { ascending: false }).limit(300);
+  if (f !== 'all') q = q.eq('status', f);
+  const { data } = await q;
+  $('#leadTable').innerHTML = data?.length ? `<table><thead><tr><th>Received</th><th>Type</th><th>From</th><th>Details</th><th>Status</th></tr></thead><tbody>${data.map(l => `<tr>
+    <td>${date(l.created_at)}</td><td>${esc(l.kind)}</td>
+    <td><strong>${esc(l.name || '—')}</strong>${l.organization ? '<br>' + esc(l.organization) : ''}<br><a href="mailto:${esc(l.email)}">${esc(l.email)}</a>${l.newsletter ? '<br><span class="badge">on list</span>' : ''}</td>
+    <td style="font-size:13px">${Object.entries(l.details || {}).map(([k, v]) => `<strong>${esc(k)}:</strong> ${esc(v)}`).join('<br>')}</td>
+    <td><select data-lead="${l.id}" aria-label="Lead status">${['new', 'contacted', 'closed'].map(s => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nothing here yet.</p>';
+  $('#leadTable').onchange = async (e) => { const id = e.target.dataset.lead; if (!id) return;
+    const { error } = await sb.from('leads').update({ status: e.target.value }).eq('id', id); error ? flash(error.message, 'error') : flash('Updated.'); };
+};
+$('#leadFilter').onchange = () => loaders.leads();
+
+let subs = [];
+loaders.email = async () => {
+  const [{ data: camps }, { data: sdata }, { data: log }, { data: es }] = await Promise.all([
+    sb.from('campaigns').select('*').order('created_at', { ascending: false }),
+    sb.from('subscribers').select('*').order('created_at', { ascending: false }).limit(10000),
+    sb.from('email_log').select('*').order('created_at', { ascending: false }).limit(40),
+    sb.from('settings').select('value').eq('key', 'email').maybeSingle()]);
+  subs = sdata || [];
+  const active = subs.filter(s => s.status === 'subscribed').length;
+  $('#emailKpis').innerHTML = [['Subscribers', active], ['Unsubscribed', subs.filter(s => s.status === 'unsubscribed').length],
+    ['Newsletters sent', (camps || []).filter(c => c.status === 'sent').length], ['Emails sent (recent)', (log || []).filter(l => l.status === 'sent').length]]
+    .map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('');
+  callEmail({ action: 'status' }).then(j => $('#emailStatus').innerHTML = j.connected ? '' :
+    '<div class="notice">Email sending is not connected yet. Drafts and your list work now; sending starts once the Amazon SES login is added.</div>').catch(() => {});
+  $('#campTable').innerHTML = camps?.length ? `<table><thead><tr><th>Subject</th><th>Status</th><th>Sent to</th><th>Date</th><th></th></tr></thead><tbody>${camps.map(c => `<tr>
+    <td><strong>${esc(c.subject)}</strong></td><td><span class="badge ${c.status === 'sent' ? 'live' : 'draft'}">${esc(c.status)}</span></td>
+    <td>${c.sent_count || '—'}</td><td>${date(c.sent_at || c.updated_at)}</td><td><button class="btn small ghost" data-camp="${c.id}">${c.status === 'sent' ? 'View' : 'Open'}</button></td></tr>`).join('')}</tbody></table>`
+    : '<p class="muted">No newsletters yet. Use “New Newsletter” to write your first one.</p>';
+  $('#campTable').onclick = (e) => { const id = e.target.dataset.camp; if (id) openCampaign(camps.find(c => c.id === id)); };
+  drawSubs();
+  const v = es?.value || {};
+  $('#esName').value = v.from_name || ''; $('#esFrom').value = v.from_email || ''; $('#esReply').value = v.reply_to || '';
+  $('#esAlert').value = v.alert_to || ''; $('#esAddr').value = v.address || ''; $('#esRate').value = v.rate_per_sec || 1;
+  $('#logTable').innerHTML = log?.length ? `<table><thead><tr><th>When</th><th>To</th><th>Subject</th><th>Type</th><th>Result</th></tr></thead><tbody>${log.map(l => `<tr>
+    <td>${new Date(l.created_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td><td>${esc(l.to_email)}</td><td>${esc(l.subject)}</td><td>${esc(l.kind)}</td>
+    <td>${l.status === 'sent' ? '<span class="badge live">sent</span>' : `<span class="badge" title="${esc(l.error || '')}">${esc(l.status)}</span>`}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nothing sent yet.</p>';
+};
+function drawSubs() {
+  const q = $('#subQ').value.toLowerCase(); const rows = subs.filter(s => !q || (s.email + ' ' + (s.name || '')).toLowerCase().includes(q)).slice(0, 300);
+  $('#subTable').innerHTML = rows.length ? `<table><thead><tr><th>Email</th><th>Name</th><th>Joined from</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>${rows.map(s => `<tr>
+    <td>${esc(s.email)}</td><td>${esc(s.name || '')}</td><td>${esc(s.source || '')}</td><td><span class="badge ${s.status === 'subscribed' ? 'live' : ''}">${esc(s.status)}</span></td><td>${date(s.created_at)}</td>
+    <td>${s.status === 'subscribed' ? `<button class="btn small ghost" data-unsub="${s.id}">Unsubscribe</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No subscribers yet. People join when they tick “send me Karen’s notes” on any website form.</p>';
+}
+$('#subQ').oninput = drawSubs;
+$('#subTable').onclick = async (e) => { const id = e.target.dataset.unsub; if (!id || !confirm('Take this person off the list?')) return;
+  await sb.from('subscribers').update({ status: 'unsubscribed', unsubscribed_at: new Date().toISOString() }).eq('id', id); loaders.email(); };
+$('#subAdd').onsubmit = async (e) => { e.preventDefault();
+  const { error } = await sb.from('subscribers').insert({ email: $('#subEmail').value.trim().toLowerCase(), name: $('#subName').value.trim() || null, source: 'Added by Karen' });
+  error ? flash(error.code === '23505' ? 'That email is already on the list.' : error.message, 'error') : (e.target.reset(), flash('Subscriber added.'), loaders.email()); };
+$('#subExport').onclick = () => {
+  const csv = ['email,name,source,status,joined'].concat(subs.map(s => [s.email, s.name || '', s.source || '', s.status, s.created_at.slice(0, 10)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'subscribers.csv'; a.click(); };
+$('#esSave').onclick = async () => {
+  const value = { from_name: $('#esName').value.trim(), from_email: $('#esFrom').value.trim(), reply_to: $('#esReply').value.trim(),
+    alert_to: $('#esAlert').value.trim(), address: $('#esAddr').value.trim(), rate_per_sec: Math.max(1, parseInt($('#esRate').value, 10) || 1) };
+  if (!/@cutthecrapleadership\.com$/i.test(value.from_email)) return flash('The From address must end in @cutthecrapleadership.com (the domain Amazon verified).', 'error');
+  const { error } = await sb.from('settings').upsert({ key: 'email', value }); error ? flash(error.message, 'error') : flash('Sender settings saved.'); };
+
+let prevTimer;
+const preview = () => { clearTimeout(prevTimer); prevTimer = setTimeout(async () => {
+  try { const { html } = await callEmail({ action: 'preview', subject: $('#cSubject').value, preheader: $('#cPre').value, body: $('#cBody').value }); $('#cPrev').srcdoc = html; }
+  catch (e) { $('#cPrev').srcdoc = `<p style="font-family:sans-serif;padding:20px">${esc(e.message)}</p>`; } }, 500); };
+function openCampaign(c = {}) {
+  $('#cId').value = c.id || ''; $('#cSubject').value = c.subject || ''; $('#cPre').value = c.preheader || '';
+  $('#cBody').value = c.body ?? `# A headline that names the problem\n\nHi friend,\n\nStart with one real leadership moment from this week.\n\n## The tool\n\nWhat to do about it, in plain words.\n\n[[Read More|https://cutthecrapleadership.com]]\n\nKeep cutting the crap,\nKaren`;
+  const locked = c.status === 'sent' || c.status === 'sending';
+  ['#cSubject', '#cPre', '#cBody'].forEach(id => $(id).disabled = c.status === 'sent');
+  $('#cSave').hidden = $('#cSend').hidden = c.status === 'sent'; $('#cSend').textContent = c.status === 'sending' ? 'Resume Sending…' : 'Send to List…';
+  $('#cd').showModal(); preview();
+}
+['#cSubject', '#cPre', '#cBody'].forEach(id => $(id).oninput = preview);
+$('#newCampaign').onclick = () => openCampaign();
+const saveCampaign = async () => {
+  const row = { subject: $('#cSubject').value.trim(), preheader: $('#cPre').value.trim() || null, body: $('#cBody').value, updated_at: new Date().toISOString() };
+  if (!row.subject) { flash('Add a subject line first.', 'error'); return null; }
+  const id = $('#cId').value;
+  const { data, error } = id ? await sb.from('campaigns').update(row).eq('id', id).select('id').single() : await sb.from('campaigns').insert(row).select('id').single();
+  if (error) { flash(error.message, 'error'); return null; }
+  $('#cId').value = data.id; return data.id;
+};
+$('#cSave').onclick = async () => { if (await saveCampaign()) { flash('Draft saved.'); loaders.email(); } };
+$('#cTest').onclick = async () => { const id = $('#cSave').hidden ? $('#cId').value : await saveCampaign(); if (!id) return;
+  $('#cTest').disabled = true;
+  try { const j = await callEmail({ action: 'test', campaign_id: id }); flash('Test sent to ' + esc(j.to) + '. Check your inbox.'); }
+  catch (e) { flash(esc(e.message), 'error'); } finally { $('#cTest').disabled = false; } };
+$('#cSend').onclick = async () => {
+  const id = await saveCampaign(); if (!id) return;
+  const n = subs.filter(s => s.status === 'subscribed').length;
+  if (!n) return flash('There is no one on your list yet.', 'error');
+  if (!confirm(`Send “${$('#cSubject').value}” to ${n} subscriber${n === 1 ? '' : 's'} now?\n\nThis can’t be undone. Did you send yourself a test first?`)) return;
+  $('#cSend').disabled = true; let total = 0;
+  try { for (;;) { const j = await callEmail({ action: 'send', campaign_id: id }); total += j.sent;
+      $('#cSend').textContent = `Sending… ${total} sent`; if (j.done) break; }
+    flash(`Newsletter sent to ${total} subscriber${total === 1 ? '' : 's'}.`); $('#cd').close(); loaders.email(); }
+  catch (e) { flash(esc(e.message) + ' You can reopen the newsletter and click Resume Sending; no one gets it twice.', 'error'); }
+  finally { $('#cSend').disabled = false; $('#cSend').textContent = 'Send to List…'; } };
+if (me) { sb.from('leads').select('id', { count: 'exact', head: true }).eq('status', 'new').then(({ count }) => { if (count) { $('#leadsNew').hidden = false; $('#leadsNew').textContent = count + ' new'; } }); }
+if (location.hash === '#email') document.querySelector('[data-tab="email"]').click();
+if (location.hash === '#leads') document.querySelector('[data-tab="leads"]').click();
 if (location.hash === '#bulk') document.querySelector('[data-tab="bulk"]').click();
 if (me) loaders.overview();
 </script>

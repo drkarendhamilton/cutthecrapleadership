@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsubscribe | Cut the CRAP Leadership™</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="academy/assets/brand.css">
+<script src="academy/config.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+  .box { max-width: 520px; text-align: center; }
+  .box img { width: 240px; max-width: 70%; margin: 0 auto 26px; display: block; }
+</style>
+</head>
+<body>
+<main class="card box">
+  <a href="index.html"><img src="logo-flat.png" alt="Cut the CRAP Leadership"></a>
+  <h1 id="h">Unsubscribe</h1><div class="rule" style="margin:14px auto"></div>
+  <p id="msg" class="muted">Click below and you won't receive Karen's leadership notes anymore. Receipts and course emails for anything you've purchased still arrive.</p>
+  <button class="btn" id="go">Unsubscribe Me</button>
+  <p style="margin-top:22px"><a href="index.html">Back to the website</a></p>
+</main>
+<script>
+  var t = new URLSearchParams(location.search).get('t'), a = window.ACADEMY_CONFIG || {};
+  var go = document.getElementById('go'), msg = document.getElementById('msg');
+  if (!t) { go.hidden = true; msg.textContent = 'Please use the Unsubscribe link at the bottom of one of Karen’s emails, or email info@cutthecrapleadership.com and we’ll take you off the list.'; }
+  go.onclick = function () {
+    go.disabled = true; go.textContent = 'One moment…';
+    fetch(a.supabaseUrl + '/functions/v1/email', { method: 'POST',
+      headers: { apikey: a.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'unsubscribe', token: t }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw 0;
+        document.getElementById('h').textContent = 'You’re unsubscribed';
+        msg.textContent = 'You won’t receive any more newsletters. Thank you for reading, and keep cutting the crap.'; go.hidden = true;
+      })
+      .catch(function () { go.disabled = false; go.textContent = 'Try Again';
+        msg.textContent = 'That didn’t go through. Please try again, or email info@cutthecrapleadership.com.'; });
+  };
+</script>
+</body>
+</html>

@@ -855,13 +855,17 @@
       el.style.borderColor = ok ? '' : '#b23224'; if (!ok && !bad) bad = el; });
     if (bad) { bad.focus(); $('b-err').textContent = 'Please check the highlighted fields (minimum ' + P.min_qty + ' copies).'; return; }
     var d = {}; new FormData(form).forEach(function(v,k){ d[k] = String(v).trim(); });
+    var rid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null;
     var row = { name:d.name, email:d.email, phone:d.phone||null, organization:d.organization||null, quantity:parseInt(d.quantity,10),
       ship_name:d.ship_name, ship_line1:d.ship_line1, ship_line2:d.ship_line2||null, ship_city:d.ship_city, ship_state:d.ship_state.toUpperCase(),
       ship_zip:d.ship_zip, needed_by:d.needed_by||null, tax_exempt:d.tax_exempt==='yes', notes:d.notes||null };
+    if (rid) row.id = rid;
     var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
     fetch(cfg.supabaseUrl + '/rest/v1/bulk_requests', { method:'POST',
       headers:{ apikey:cfg.supabaseAnonKey, 'Content-Type':'application/json', Prefer:'return=minimal' }, body: JSON.stringify(row) })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); form.classList.add('sent'); form.querySelector('.fields').style.display='none'; form.querySelector('.form-done').style.display='block'; })
+      .then(function(r){ if (!r.ok) throw new Error(r.status);
+        if (rid) fetch(cfg.supabaseUrl + '/functions/v1/email', { method:'POST', headers:{ apikey:cfg.supabaseAnonKey, 'Content-Type':'application/json' }, body: JSON.stringify({ action:'notify', type:'bulk', id: rid }) });
+        form.classList.add('sent'); form.querySelector('.fields').style.display='none'; form.querySelector('.form-done').style.display='block'; })
       .catch(function(){ btn.disabled = false; btn.textContent = 'Request My Quote';
         $('b-err').innerHTML = 'Sorry, that didn&rsquo;t go through. Please call or text (615) 914-0086, or email info@cutthecrapleadership.com.'; });
   });

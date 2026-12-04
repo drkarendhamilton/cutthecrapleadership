@@ -70,6 +70,11 @@ Deno.serve(async (req) => {
         if (dc) await db.from("discount_codes").update({ times_used: dc.times_used + 1 }).eq("id", dc.id);
       }
       await db.from("audit_log").insert({ action: "order.paid", detail: { order_id: order.id, email, livemode: event.livemode } });
+      // Branded "your access is ready" email (never blocks the order if email is down).
+      const key = (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_SECRET_KEY"))!;
+      await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/email`, { method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "order", order_id: order.id }) }).catch((e) => console.error("order email", e));
     }
 
     if (event.type === "charge.refunded") {
