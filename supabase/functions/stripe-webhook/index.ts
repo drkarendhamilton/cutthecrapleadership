@@ -23,7 +23,11 @@ async function grantAll(userId: string, productIds: string[], orderId: string, s
   const { data: grants } = await db.from("product_grants").select("granted_product_id").in("product_id", productIds);
   const all = new Set([...productIds, ...(grants ?? []).map((g) => g.granted_product_id)]);
   const rows = [...all].map((product_id) => ({ user_id: userId, product_id, source, order_id: orderId, active: true }));
-  const { error } = await db.from("entitlements").upsert(rows, { onConflict: "user_id,product_id" });
+  // A membership must never take over something the customer bought outright:
+  // if they already own an item, the membership leaves that row alone, so
+  // cancelling the membership can't remove a purchase.
+  const { error } = await db.from("entitlements").upsert(rows,
+    { onConflict: "user_id,product_id", ignoreDuplicates: source === "membership" });
   if (error) throw error;
 }
 
