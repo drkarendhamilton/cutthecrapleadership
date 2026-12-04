@@ -2,7 +2,7 @@
 scenarios, activities and the quiz answer key. Run: python3 tools/course/export_docs.py OUTDIR"""
 import sys, pathlib, html
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build import load
+from build import load, load_course
 
 NAMES = {1: "Cut Complacency", 2: "Cut Red Tape", 3: "Cut Assumptions", 4: "Cut Politics",
          5: "Say the Real Thing", 6: "Ask, Then Let Them Teach You", 7: "Guard the Standard",
@@ -48,14 +48,22 @@ def lesson_html(l):
                 f'</ol><p class="meta">Explanation: {e(q["explain"])}</p>')
     return "".join(out)
 
-def module_doc(n):
-    m = load(n); mins = sum(l["minutes"] for l in m.LESSONS)
-    head = (f'<h1>Module {n}: {e(NAMES[n])}</h1><p class="meta">Cut the CRAP Leadership™: The Art of Leading with Clarity · '
+def module_doc(n, d=None, names=None, ctitle="Cut the CRAP Leadership™: The Art of Leading with Clarity"):
+    names = names or NAMES
+    m = load(n, d); mins = sum(l["minutes"] for l in m.LESSONS)
+    head = (f'<h1>Module {n}: {e(names[n])}</h1><p class="meta">{e(ctitle)} · '
             f'{len(m.LESSONS)} lessons · about {mins} minutes</p><p class="label">Learning objectives</p><ol>' +
             "".join(f"<li>{e(o)}</li>" for o in m.OBJECTIVES) + "</ol>"
             '<p class="label">Lessons in this module</p><ol>' + "".join(f'<li>{e(l["title"])} ({KIND.get(l["kind"])}, {l["minutes"]} min)</li>' for l in m.LESSONS) + "</ol>")
     return f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{head}{"".join(lesson_html(l) for l in m.LESSONS)}</body></html>', mins, len(m.LESSONS)
 
+def export_course(dirname, out):
+    d = pathlib.Path(__file__).parent / dirname; c = load_course(d); out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
+    for n in c.MODULES:
+        doc, mins, cnt = module_doc(n, d, c.MODULES, c.TITLE); (out / f"{dirname}-module-{n}.html").write_text(doc); print(n, cnt, mins)
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[1] == "--course":
+    export_course(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "/home/claude/coursedocs"); sys.exit()
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/coursedocs"); out.mkdir(parents=True, exist_ok=True)
     rows = []
