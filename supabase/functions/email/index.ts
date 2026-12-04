@@ -95,12 +95,12 @@ function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?:
     c.address ? esc(c.address) : "",
     o.unsubscribeUrl ? `<a href="${esc(o.unsubscribeUrl)}" style="color:${C.muted};text-decoration:underline">Unsubscribe</a>` : "",
   ].filter(Boolean).join("<br>");
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title></title></head>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title></title></head>
 <body style="margin:0;padding:0;background:${C.satin}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(o.preheader ?? "")}&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.satin}"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${C.ivory};border:1px solid ${C.line}">
-<tr><td align="center" style="padding:30px 36px 18px;border-bottom:1px solid ${C.line}"><a href="${SITE}"><img src="${SITE}/logo-flat.png" width="230" alt="Cut the CRAP Leadership" style="display:block;width:230px;max-width:70%;height:auto;border:0"></a></td></tr>
+<tr><td align="center" style="padding:30px 36px 18px;border-bottom:1px solid ${C.line}"><a href="${SITE}"><img src="${SITE}/email-logo.png" width="260" alt="Cut the CRAP Leadership" style="display:block;width:260px;max-width:80%;height:auto;border:0;background:#FBF7F1"></a></td></tr>
 <tr><td style="padding:34px 40px 18px">${inner}</td></tr>
 <tr><td style="padding:0 40px 30px"><p style="margin:0;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care.</p>
 <p style="margin:4px 0 0;font-family:${SANS};font-size:14px;color:${C.muted}">Dr. Karen Hamilton</p></td></tr>
