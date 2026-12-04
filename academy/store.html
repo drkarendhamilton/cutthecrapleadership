@@ -43,7 +43,7 @@ const card = (p) => {
     ${p.outline?.length ? `<details style="margin-bottom:14px"><summary style="cursor:pointer;color:var(--accent-strong);font-size:14px">What&rsquo;s inside</summary><ul style="margin:10px 0 0 18px;font-size:14px;line-height:1.6">${p.outline.map(o => `<li style="margin-bottom:6px">${esc(o)}</li>`).join('')}</ul></details>` : ''}
     <p class="display" style="font-size:30px;margin-top:auto">${p.price_cents ? money(p.price_cents, p.currency) : 'Free'}${p.billing === 'monthly' ? '<span class="muted" style="font-size:15px"> / month</span>' : ''}</p>
     ${soon ? `<a class="btn ghost" style="margin-top:16px;width:100%" href="../early-readers.html">Notify Me</a>`
-           : `<button class="btn" style="margin-top:16px;width:100%" data-slug="${esc(p.slug)}">${p.price_cents ? 'Enroll' : 'Get it free'}</button>`}
+           : `<button class="btn" style="margin-top:16px;width:100%" data-slug="${esc(p.slug)}">${p.slug === 'three-course-bundle' ? 'Choose Your Three' : p.billing === 'monthly' ? 'Join' : p.price_cents ? 'Enroll' : 'Get it free'}</button>`}
   </article>`; };
 function render() {
   const q = $('#q').value.toLowerCase(), k = $('#kind').value;
@@ -62,17 +62,37 @@ if (!connected) notConnected($('#list')); else {
   const { data } = await sb.from('products').select('*').in('status', ['published', 'coming_soon']).order('sort_order');
   all = data || []; render();
   $('#q').oninput = render; $('#kind').onchange = render;
-  $('#list').onclick = async (e) => {
-    const b = e.target.closest('button[data-slug]'); if (!b) return;
-    b.disabled = true; b.textContent = 'Opening secure checkout…';
+  const checkout = async (b, slugs, extra = {}) => {
+    b.disabled = true; const label = b.textContent; b.textContent = 'Opening secure checkout…';
     const { data: { session } } = await sb.auth.getSession();
     const r = await fetch(fnUrl('create-checkout'), { method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: window.ACADEMY_CONFIG.supabaseAnonKey, ...(session ? { Authorization: 'Bearer ' + session.access_token } : {}) },
-      body: JSON.stringify({ slugs: [b.dataset.slug], discountCode: $('#code').value.trim() || undefined, referral: ref || undefined }) });
+      body: JSON.stringify({ slugs, discountCode: $('#code').value.trim() || undefined, referral: ref || undefined, ...extra }) });
     const j = await r.json().catch(() => ({}));
     if (j.url) location.href = j.url;
     else if (j.signIn) location.href = 'login.html?next=' + encodeURIComponent(location.pathname);
-    else { $('#msg').innerHTML = `<div class="notice error">${esc(j.error || 'Checkout is unavailable right now.')}</div>`; b.disabled = false; b.textContent = 'Enroll'; }
+    else { $('#msg').innerHTML = `<div class="notice error">${esc(j.error || 'Checkout is unavailable right now.')}</div>`; $('#msg').scrollIntoView({ behavior: 'smooth' }); b.disabled = false; b.textContent = label; }
+  };
+  $('#list').onclick = async (e) => {
+    const pick = e.target.closest('input[data-pick]');
+    if (pick) { const box = pick.closest('.bundle-pick'); const n = box.querySelectorAll('input[data-pick]:checked').length;
+      box.querySelectorAll('input[data-pick]:not(:checked)').forEach(i => i.disabled = n >= 3);
+      box.querySelector('.go').disabled = n !== 3; box.querySelector('.count').textContent = `${n} of 3 chosen`; return; }
+    const go = e.target.closest('button.go');
+    if (go) { const picks = [...go.closest('.bundle-pick').querySelectorAll('input[data-pick]:checked')].map(i => i.dataset.pick);
+      return checkout(go, ['three-course-bundle'], { bundleChoices: picks }); }
+    const b = e.target.closest('button[data-slug]'); if (!b) return;
+    if (b.dataset.slug === 'three-course-bundle') {
+      const card = b.closest('article'); if (card.querySelector('.bundle-pick')) return;
+      const courses = all.filter(p => p.kind === 'course' && p.status === 'published');
+      b.insertAdjacentHTML('beforebegin', `<div class="bundle-pick" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+        <p style="font-weight:500;margin-bottom:8px">Choose your three courses</p>
+        ${courses.map(c => `<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px;cursor:pointer"><input type="checkbox" data-pick="${esc(c.slug)}" style="width:auto;margin-top:3px"> <span>${esc(c.title)} <span class="muted">(${money(c.price_cents, c.currency)} value)</span></span></label>`).join('')}
+        <p class="muted count" style="font-size:13px;margin:8px 0">0 of 3 chosen</p>
+        <button class="btn go" style="width:100%" disabled>Continue to Checkout</button></div>`);
+      b.remove(); return;
+    }
+    return checkout(b, [b.dataset.slug]);
   };
 }
 </script>

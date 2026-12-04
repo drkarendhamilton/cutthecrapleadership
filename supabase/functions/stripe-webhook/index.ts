@@ -64,6 +64,9 @@ Deno.serve(async (req) => {
         title: li.description ?? "Item", unit_cents: li.price?.unit_amount ?? 0, quantity: li.quantity ?? 1,
       })));
       await grantAll(userId, productIds, order.id, s.mode === "subscription" ? "membership" : "purchase");
+      // Three-Course Bundle: unlock the three courses the buyer picked.
+      const bundle = (s.metadata?.bundle_choices ?? "").split(",").filter(Boolean);
+      if (bundle.length) await grantAll(userId, bundle, order.id, "bundle");
 
       if (s.metadata?.discount_code) {
         const { data: dc } = await db.from("discount_codes").select("id, times_used").ilike("code", s.metadata.discount_code).maybeSingle();

@@ -29,7 +29,17 @@ Deno.serve(async (req) => {
     if (data.user) { userId = data.user.id; email = data.user.email ?? undefined; }
   }
 
-  const { slugs, discountCode, referral } = await req.json().catch(() => ({}));
+  const body = await req.json().catch(() => ({}));
+  const { slugs, discountCode, referral, bundleChoices } = body;
+
+  // Members manage or cancel their subscription in Stripe's customer portal.
+  if (body.action === "portal") {
+    if (!email) return json({ error: "Please sign in first.", signIn: true }, 401);
+    const found = await stripe.customers.list({ email, limit: 1 });
+    if (!found.data.length) return json({ error: "We couldn't find a membership for this account." }, 404);
+    const portal = await stripe.billingPortal.sessions.create({ customer: found.data[0].id, return_url: `${SITE}/academy/dashboard.html` });
+    return json({ url: portal.url });
+  }
   if (!Array.isArray(slugs) || slugs.length === 0 || slugs.length > 10) return json({ error: "Choose 1 to 10 products." }, 400);
 
   const { data: open } = await admin.from("settings").select("value").eq("key", "store_open").single();
@@ -38,6 +48,16 @@ Deno.serve(async (req) => {
   const { data: products, error } = await admin.from("products")
     .select("id, slug, title, price_cents, currency, billing").in("slug", slugs).eq("status", "published");
   if (error || !products?.length || products.length !== new Set(slugs).size) return json({ error: "Product not available." }, 400);
+
+  // Three-Course Bundle: the buyer picks exactly three published courses.
+  let bundleIds: string[] = [];
+  if (products.some((p) => p.slug === "three-course-bundle")) {
+    const picks = [...new Set(Array.isArray(bundleChoices) ? bundleChoices.map(String) : [])];
+    if (picks.length !== 3) return json({ error: "Please choose exactly three courses for your bundle." }, 400);
+    const { data: chosen } = await admin.from("products").select("id, slug").in("slug", picks).eq("kind", "course").eq("status", "published");
+    if (!chosen || chosen.length !== 3) return json({ error: "One of those courses isn't available. Please choose again." }, 400);
+    bundleIds = chosen.map((c) => c.id);
+  }
 
   // Free items: no payment needed, just a signed-in account.
   if (products.every((p) => p.price_cents === 0)) {
@@ -80,6 +100,7 @@ Deno.serve(async (req) => {
     metadata: {
       user_id: userId ?? "",
       product_ids: products.map((p) => p.id).join(","),
+      bundle_choices: bundleIds.join(","),
       discount_code: discountCode ?? "",
       referral: String(referral ?? "").slice(0, 120),
     },
