@@ -34,6 +34,15 @@ try { if (ref) sessionStorage.setItem('ctc-ref', ref); } catch {}
 if (new URLSearchParams(location.search).get('cancelled')) $('#msg').innerHTML = '<div class="notice">Checkout was cancelled. Nothing was charged.</div>';
 let all = [];
 function render() {
+  if (!all.length) {
+    $('#list').innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:48px 32px">
+      <p class="eyebrow">Opening soon</p>
+      <h2 style="margin-top:10px">The first Cut the CRAP Leadership™ courses are on their way</h2>
+      <p class="muted" style="max-width:560px;margin:14px auto 24px">Join the Early Readers list to hear first when enrollment opens, or create your free Academy account now.</p>
+      <a class="btn" href="../early-readers.html">Join the Early Readers</a> <a class="btn ghost" href="login.html">Create an Account</a></div>`;
+    [$('#q').parentElement, $('#code').parentElement].forEach(el => el.style.display = 'none');
+    return;
+  }
   const q = $('#q').value.toLowerCase(), k = $('#kind').value;
   const rows = all.filter(p => (!k || p.kind === k) && (!q || (p.title + ' ' + (p.subtitle || '')).toLowerCase().includes(q)));
   $('#list').innerHTML = rows.length ? rows.map(p => `<article class="card lift">
