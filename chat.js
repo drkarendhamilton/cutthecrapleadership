@@ -108,8 +108,30 @@
       a: '<p>Sign in at ' + a('academy/login.html', 'the Academy sign-in page') + ' with the email you used at checkout.</p><p>Forgot your password? Choose <strong>Forgot password</strong> on that page and we&rsquo;ll email you a reset link. Check your spam folder if it doesn&rsquo;t arrive within a few minutes.</p><p>Still stuck? Type <strong>talk to a person</strong>.</p>' },
     { id: 'mystuff', k: ['my downloads', 'where is my', 'find my', 'purchased', 'bought', 'my order', 'cant find', "can't find", 'missing'],
       a: '<p>Everything you&rsquo;ve bought is in your ' + a('academy/dashboard.html', 'Academy dashboard') + ': your courses, <strong>My downloads</strong>, your certificates and your transcript.</p><p>Your receipt was emailed when you checked out. Can&rsquo;t find something? Type <strong>talk to a person</strong>.</p>' },
-    { id: 'refund', k: ['refund', 'refunds', 'money back', 'return', 'double charged', 'charged twice', 'payment problem'],
-      a: '<p>Dr. K reviews every billing and refund request personally. Type <strong>talk to a person</strong>, leave your email and the order details, and you&rsquo;ll hear back within two business days.</p>' },
+    { id: 'access', label: 'Course access', k: ['lifetime', 'how long do i have', 'how long do i keep', 'keep access', 'access expire', 'expire', 'expires', 'forever', 'lose access', 'access last'],
+      a: '<p>Courses, programs and downloads you buy come with <strong>lifetime access</strong>. They&rsquo;re yours for as long as the Academy exists, including any updates to that course.</p><p>The <strong>Executive Membership</strong> works differently: you have every course while your membership is active.</p>' },
+    { id: 'refundpolicy', label: 'Refund policy', topic: 'Billing support', k: ['refund', 'refunds', 'refund policy', 'money back', 'guarantee', 'return', 'returns'],
+      a: '<p>Our refund policy:</p><ul>' +
+        '<li><strong>Courses and programs:</strong> a full refund within <strong>14 days</strong> of purchase if you&rsquo;ve completed less than 25% of the course.</li>' +
+        '<li><strong>Digital downloads:</strong> final once downloaded.</li>' +
+        '<li><strong>Executive Membership:</strong> cancel anytime from <strong>My membership</strong> in your dashboard. Access continues to the end of the period you&rsquo;ve paid for; partial months aren&rsquo;t refunded.</li></ul>' +
+        '<p>To request a refund, or if you were charged twice, tap <strong>Talk to a person</strong>. Dr. K reviews every request personally.</p>' },
+    { id: 'team', label: 'Team purchase', topic: 'Team purchase', k: ['team purchase', 'buy for my team', 'for my team', 'for my staff', 'for our staff', 'employees', 'group purchase', 'group pricing', 'licenses', 'license', 'seats', 'enroll my team', 'whole team', 'company account', 'organization account', 'purchase order', 'po'],
+      a: '<p>Yes. Organizations can buy Academy courses for a team. For <strong>5 or more people</strong>, we prepare a quote. Once you approve it, you pay by secure invoice and Dr. K&rsquo;s team sets up each person&rsquo;s access.</p><p>Tap <strong>Talk to a person</strong>, choose <strong>Team purchase</strong>, and tell us which course and how many people. For copies of the book, ask about <strong>bulk orders</strong>.</p>' },
+    { id: 'discount', label: 'Discounts', topic: 'Discount request', k: ['discount', 'discounts', 'coupon', 'promo', 'promo code', 'code', 'nonprofit', 'non-profit', 'church', 'ministry', 'school', 'educator', 'teacher', 'university', 'college', 'special pricing', 'cheaper'],
+      a: '<p><strong>Churches and ministries, nonprofits, and schools and educators</strong> receive <strong>5% off</strong> Academy courses, programs and team purchases. Tap <strong>Talk to a person</strong>, choose <strong>Discount request</strong>, and tell us your organization and what you&rsquo;re interested in. Dr. K&rsquo;s team will send your discount.</p><p>Have a discount code? Enter it at checkout. The <strong>Three-Course Bundle</strong> also saves money.</p>' },
+    { id: 'ceu', label: 'CEUs', k: ['ceu', 'ceus', 'continuing education', 'credit', 'credits', 'pdc', 'pdcs', 'shrm', 'hrci', 'cpe', 'pdu', 'pdus', 'professional development hours', 'recertification', 'license renewal', 'accredited'],
+      a: '<p>Academy courses don&rsquo;t award formal CEUs or recertification credits at this time.</p><p>Every course ends with a verified <strong>certificate of completion</strong> that shows the course name and its hours. Many employers accept it for professional development hours. If you need credit for a license or certification, check with your employer or licensing board first.</p>' },
+    { id: 'faith', label: 'Faith', k: ['christian', 'faith', 'religious', 'religion', 'god', 'bible', 'biblical', 'spiritual', 'jesus', 'secular'],
+      a: '<p>Cut the Crap Leadership is built on principled leadership and written for every workplace: businesses, schools, government, nonprofits and ministries. It&rsquo;s faith-friendly without being preachy.</p><p>Churches and ministry teams use it often, and Dr. K speaks to faith audiences as well as corporate and education groups.</p>' },
+    { id: 'audio', label: 'Audiobook', k: ['audiobook', 'audio book', 'audible', 'audio version', 'listen'],
+      a: '<p>Yes, an <strong>audiobook is on the way</strong>. ' + a('early-readers.html', 'Join the Early Readers list') + ' and you&rsquo;ll hear the day it&rsquo;s available.</p>' },
+    { id: 'privacy', label: 'Privacy', k: ['privacy', 'private', 'my data', 'my information', 'my email', 'sell my', 'spam me', 'data', 'gdpr', 'delete my'],
+      a: '<p>We use your email only to send what you asked for: your downloads, receipts and, if you choose, Dr. K&rsquo;s monthly leadership notes. We never sell your information, and every email has an unsubscribe link.</p><p>Card payments are handled by Stripe, so your card details never touch our site. Read the full ' + a('privacy.html', 'Privacy Policy') + ', or tap <strong>Talk to a person</strong> to ask for your information to be updated or deleted.</p>' },
+    { id: 'gift', label: 'Gifts', k: ['gift', 'gifts', 'present', 'for someone else', 'for a friend', 'for my boss', 'for my husband', 'for my wife', 'buy for someone'],
+      a: '<p>What a thoughtful gift.</p><ul><li><strong>The book:</strong> order it from your favorite store and ship it to them, or ask about <strong>bulk orders</strong> for 10 or more.</li><li><strong>A course or program:</strong> tap <strong>Talk to a person</strong> with the course name and the recipient&rsquo;s email, and Dr. K&rsquo;s team will set it up and send you a secure invoice.</li></ul>' },
+    { id: 'hours', label: 'Reply times', k: ['hours', 'business hours', 'how long to hear', 'when will i hear', 'reply time', 'response time', 'time zone', 'timezone', 'weekend'],
+      a: '<p>Dr. K&rsquo;s team replies within <strong>two business days</strong> (Monday to Friday, Central Time). Messages sent on weekends or holidays are answered the next business day.</p><p>Call or text ' + PHONE + ' or email <a href="mailto:' + MAIL + '">' + MAIL + '</a>.</p>' },
     { id: 'acadhelp', chip: 'Academy help', topic: 'Academy support', k: ['academy help', 'how does the academy', 'how do courses work', 'how it works', 'how do i start', 'get started', 'after i buy', 'after purchase', 'quiz', 'quizzes', 'pass', 'retake', 'certificate', 'certificates', 'transcript', 'lesson', 'lessons', 'module', 'modules', 'activity', 'activities', 'worksheet answers', 'self-paced', 'self paced', 'at my own pace', 'how long', 'dashboard', 'my courses', 'student'],
       a: '<p>How the Academy works:</p><ul>' +
         '<li><strong>After you buy:</strong> your course appears in ' + a('academy/dashboard.html', 'your dashboard') + ' within a minute. Checked out as a guest? Look for an email to set your password.</li>' +
@@ -154,7 +176,7 @@
     { id: 'news', k: ['newsletter', 'email list', 'mailing list', 'updates', 'unsubscribe', 'leadership notes'],
       a: '<p>Dr. K sends short, no-fluff monthly leadership notes. You can join when you get the free ' + a('self-assessment.html', 'Self-Assessment') + ' or ' + a('early-readers.html', 'join the Early Readers list') + '. Every email has an unsubscribe link.</p>' },
     { id: 'contact', chip: 'Talk to a person', k: ['contact', 'talk to a person', 'human', 'real person', 'call you', 'phone number', 'email address', 'reach', 'schedule', 'appointment', 'book a call', 'discovery call'],
-      a: function () { askMode(); return '<p>Happy to get you to a person. Call or text <strong>' + PHONE + '</strong>, email <a href="mailto:' + MAIL + '">' + MAIL + '</a>, or ' + a('book-now.html', 'send a request') + '.</p><p>Or type your question below and add your email, and Dr. K&rsquo;s team will reply within two business days.</p>'; } }
+      a: function () { askMode(); return '<p>Happy to get you to a person. Call or text <strong>' + PHONE + '</strong>, email <a href="mailto:' + MAIL + '">' + MAIL + '</a>, or ' + a('book-now.html', 'send a request') + '.</p><p>Or type your question below and add your email, and Dr. K&rsquo;s team will reply within two business days (Monday to Friday, Central Time).</p>'; } }
   ];
 
   var STOP = 'a an the i me my we our you your is are am be do does did can could would will to of for in on at it this that and or with how what when where who why there any about please hi hello hey thanks thank'.split(' ');
@@ -199,7 +221,7 @@
   box.innerHTML = '<header><div><strong>Clara</strong><small>Cut the Crap Leadership helper</small></div><button type="button" aria-label="Close">&times;</button></header>' +
     '<div id="ctc-log" aria-live="polite"></div><div id="ctc-chips"></div>' +
     '<form id="ctc-form" autocomplete="off"><input id="ctc-in" type="text" maxlength="400" placeholder="Type your question…" aria-label="Your question"><button type="submit">Ask</button></form>' +
-    '<div id="ctc-ask"><select id="ctc-topic" aria-label="Topic"><option value="Chat question">General question</option><option value="Billing support">Billing</option><option value="Tech support">Tech problem</option><option value="Academy support">Academy / courses</option></select><input id="ctc-name" type="text" placeholder="First name (optional)" maxlength="80"><input id="ctc-email" type="email" placeholder="Your email *" maxlength="160"><textarea id="ctc-q" placeholder="Your question *" maxlength="1500"></textarea><div class="row"><button type="button" id="ctc-send">Send to Dr. K</button><button type="button" class="ghost" id="ctc-cancel">Cancel</button></div></div>' +
+    '<div id="ctc-ask"><select id="ctc-topic" aria-label="Topic"><option value="Chat question">General question</option><option value="Billing support">Billing</option><option value="Tech support">Tech problem</option><option value="Academy support">Academy / courses</option><option value="Team purchase">Team purchase</option><option value="Discount request">Discount request</option></select><input id="ctc-name" type="text" placeholder="First name (optional)" maxlength="80"><input id="ctc-email" type="email" placeholder="Your email *" maxlength="160"><textarea id="ctc-q" placeholder="Your question *" maxlength="1500"></textarea><div class="row"><button type="button" id="ctc-send">Send to Dr. K</button><button type="button" class="ghost" id="ctc-cancel">Cancel</button></div></div>' +
     '<div class="ctc-note">Clara is an automated helper. For anything personal, ask for a person.</div>';
   document.body.appendChild(btn); document.body.appendChild(box);
 
@@ -210,6 +232,14 @@
     var d = document.createElement('div'); d.className = 'ctc-m ' + (who === 'me' ? 'ctc-me' : 'ctc-bot');
     if (who === 'me') d.textContent = html; else d.innerHTML = html;
     log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  var sid = Math.random().toString(36).slice(2, 12);
+  function logQ(q, f) {
+    cfgP().then(function (c) {
+      if (!c || !c.supabaseUrl) return;
+      fetch(c.supabaseUrl + '/rest/v1/chat_log', { method: 'POST', headers: { apikey: c.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ question: q.slice(0, 500), topic: f ? (f.chip || f.label || f.id) : null, answered: !!f, page: location.pathname.slice(0, 200), session: sid }) });
+    }).catch(function () {});
   }
   function answer(f) {
     if (f.topic) lastTopic = f.topic; else if (f.id !== 'contact') lastTopic = '';
@@ -236,7 +266,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault(); var q = inp.value.trim(); if (!q) return; inp.value = ''; lastQ = q; say(q, 'me');
-    var f = match(q);
+    var f = match(q); logQ(q, f);
     if (f) answer(f);
     else { say('<p>I don&rsquo;t have a ready answer for that one. Leave your email and I&rsquo;ll pass your question to Dr. K&rsquo;s team. You&rsquo;ll hear back within two business days.</p>'); askMode(q); }
   });

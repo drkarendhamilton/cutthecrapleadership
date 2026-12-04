@@ -88,6 +88,11 @@
         <p class="muted">Every form on your website (speaking, workshops, coaching, book clubs, early readers, booking requests). You also get an email for each one.</p>
         <div class="row" style="margin:14px 0"><div style="flex:0 1 220px"><label for="leadFilter">Show</label><select id="leadFilter"><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option><option value="all">All</option></select></div></div>
         <div id="leadTable"></div>
+        <h2 style="margin-top:40px">Clara&rsquo;s questions</h2>
+        <p class="muted">Everything visitors ask Clara, the website helper. Unanswered questions also arrive above as leads when the visitor leaves an email. Use the most-asked topics for newsletter and social post ideas.</p>
+        <div class="row" style="margin:14px 0;gap:12px;align-items:end"><div style="flex:0 1 200px"><label for="claraDays">Period</label><select id="claraDays"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div><div style="flex:0 1 220px"><label for="claraShow">Show</label><select id="claraShow"><option value="all">All questions</option><option value="no">Only ones she couldn&rsquo;t answer</option></select></div><button class="btn small ghost" id="claraCsv" type="button">Download CSV</button></div>
+        <div id="claraSummary" class="grid k4"></div>
+        <div id="claraTable" style="margin-top:16px"></div>
       </section>
 
       <section class="panel" id="email" hidden>
@@ -685,6 +690,27 @@ document.addEventListener('click', (e) => {
   const kit = row.querySelector(`select[data-kitfor="${id}"]`).value;
   if (confirm(`Email the ${kitCfg.kits[kit].name} kit to ${email}?`)) sendKitTo(kit, email, name === '—' ? '' : name, e.target);
 });
+// ---------- Clara's questions ----------
+let claraRows = [];
+async function loadClara() {
+  const days = +$('#claraDays').value, only = $('#claraShow').value;
+  let q = sb.from('chat_log').select('created_at,question,topic,answered,page').gte('created_at', new Date(Date.now() - days * 864e5).toISOString()).order('created_at', { ascending: false }).limit(1000);
+  const { data, error } = await q; if (error) { $('#claraTable').innerHTML = `<p class="muted">${esc(error.message)}</p>`; return; }
+  claraRows = data || [];
+  const total = claraRows.length, missed = claraRows.filter(r => !r.answered).length;
+  const tally = {}; claraRows.filter(r => r.answered && r.topic).forEach(r => tally[r.topic] = (tally[r.topic] || 0) + 1);
+  const top = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t, n]) => `${esc(t)} (${n})`).join('<br>') || '—';
+  $('#claraSummary').innerHTML = [['Questions', total], ['Answered', total - missed], ['Couldn&rsquo;t answer', missed]].map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('') + `<div class="card kpi"><div class="value" style="font-size:18px;line-height:1.4">${top}</div><div class="label">Top topics</div></div>`;
+  const rows = only === 'no' ? claraRows.filter(r => !r.answered) : claraRows;
+  $('#claraTable').innerHTML = rows.length ? `<table><thead><tr><th>When</th><th>Question</th><th>Clara answered with</th><th>Page</th></tr></thead><tbody>${rows.slice(0, 300).map(r => `<tr><td>${date(r.created_at)}</td><td>${esc(r.question)}</td><td>${r.answered ? esc(r.topic || '') : '<span class="badge">couldn&rsquo;t answer</span>'}</td><td style="font-size:13px">${esc(r.page || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No questions yet in this period.</p>';
+}
+$('#claraDays').onchange = loadClara; $('#claraShow').onchange = loadClara;
+$('#claraCsv').onclick = () => {
+  const cell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = ['When,Question,Answered,Topic,Page'].concat(claraRows.map(r => [r.created_at, r.question, r.answered ? 'yes' : 'no', r.topic, r.page].map(cell).join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'clara-questions.csv'; a.click();
+};
+const _leadsLoaderClara = loaders.leads; loaders.leads = async () => { await _leadsLoaderClara(); loadClara(); };
 if (me) { sb.from('leads').select('id', { count: 'exact', head: true }).eq('status', 'new').then(({ count }) => { if (count) { $('#leadsNew').hidden = false; $('#leadsNew').textContent = count + ' new'; } }); }
 if (location.hash === '#learning') document.querySelector('[data-tab="learning"]').click();
 if (location.hash === '#email') document.querySelector('[data-tab="email"]').click();
