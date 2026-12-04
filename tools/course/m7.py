@@ -128,7 +128,7 @@ LESSONS.append(dict(title="Module 7 Quiz", kind="quiz", minutes=10, body=dict(
              explain="The first exception seems small enough to excuse. Then another follows."),
         dict(q="When different situations really do justify different responses, what should a leader do?", options=["Keep the reasons private", "Document the distinctions and the reasons", "Treat everyone exactly the same regardless", "Let the most senior person decide"], answer=1,
              explain="If circumstances differ, document why. If they don't, correct the inconsistency."),
-        dict(q="What did Karen do about her own leadership to apply the standard to herself?", options=["Nothing; leaders don't need checks", "Put checks and balances around her work and admitted mistakes openly", "Hired a public relations firm", "Avoided feedback"], answer=1,
+        dict(q="What did Dr. K do about her own leadership to apply the standard to herself?", options=["Nothing; leaders don't need checks", "Put checks and balances around her work and admitted mistakes openly", "Hired a public relations firm", "Avoided feedback"], answer=1,
              explain="Board accountability, quarterly reviews, one-on-ones and trusted challengers, plus admitting when she was wrong."),
         dict(q="A serious concern reaches you. Which question belongs on the escalation card?", options=["Who is the most popular person involved?", "Is anyone facing an immediate safety or retaliation risk?", "Can we keep this quiet?", "Who should we blame?"], answer=1,
              explain="Check for immediate risk, the applicable policy, who has authority, and what records to preserve."),

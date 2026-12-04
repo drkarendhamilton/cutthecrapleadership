@@ -40,7 +40,7 @@ LESSONS = [
             dict(id="next", label="The next cut, and the next 90-day review date")])),
  evaluation("the 90-Day Transformation Program"),
  dict(title="Program Complete", kind="video", minutes=3, body=dict(
-    summary="Karen's closing words, and your certificate.",
+    summary="Dr. K's closing words, and your certificate.",
     transcript=P(
         "You've finished the 90-Day Transformation Program. Well done.",
         "You set a real baseline, went first, made a responsible cut, checked whether it held, and told your team the truth about the results. That's what leadership looks like on Monday morning.",

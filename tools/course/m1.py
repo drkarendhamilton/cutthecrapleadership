@@ -51,7 +51,7 @@ lessons.append(dict(title="Lesson 1.1: What Complacency Really Looks Like", kind
 )))
 
 lessons.append(dict(title="Lesson 1.2: When Yesterday's Reputation Meets Today's Results", kind="video", minutes=5, body=dict(
-    summary="How to honor what people built and still ask what it delivers today, plus the time Karen waited too long.",
+    summary="How to honor what people built and still ask what it delivers today, plus the time Dr. K waited too long.",
     transcript=P(
         "A hard question is not a personal insult. It only becomes personal when we confuse the work with our worth.",
         "Here's a meeting you may recognize. A long-running program still fills the agenda with stories about who it served years ago. A manager asks for more funding. Someone asks about current demand, and the room goes quiet.",
@@ -145,7 +145,7 @@ lessons.append(dict(title="Module 1 Quiz", kind="quiz", minutes=10, body=dict(
              explain="Asking for current evidence is the cure, not a sign."),
         dict(q="A long-time manager asks for more funding based on the program's history. What should the leader do?", options=["Approve it to protect morale", "Deny it without discussion", "Honor the history and ask for current evidence and a plan", "Ask the team to vote"], answer=2,
              explain="Honor the history, then ask what is working now, what is not, and what they recommend."),
-        dict(q="In Karen's story about the accomplished colleague, what was her mistake?", options=["She confronted the person too harshly", "She let past achievements keep her from addressing the present performance problem", "She promoted the person too quickly", "She shared confidential information"], answer=1,
+        dict(q="In Dr. K's story about the accomplished colleague, what was her mistake?", options=["She confronted the person too harshly", "She let past achievements keep her from addressing the present performance problem", "She promoted the person too quickly", "She shared confidential information"], answer=1,
              explain="She respected the person's history and waited too long, while others carried work they shouldn't have."),
         dict(q="On a priority board, what is the “What people are carrying” column for?", options=["Ranking employees by workload", "A performance measure", "A reminder that pressure lands on human beings", "Listing tasks to delegate"], answer=2,
              explain="It isn't a metric. It reminds leaders that performance without care undermines itself."),
@@ -180,7 +180,7 @@ lessons.insert([i for i, L in enumerate(lessons) if L["kind"] == "scenario"][0],
     summary="A short reading from Chapter 1 of Cut the Crap Leadership (pages 12 to 21).",
     html=P("One of the easiest traps for an accomplished leader is using an old win to answer a new problem. The organization may have earned its reputation honestly. The founder may have built something extraordinary. None of that answers the question in front of us: <strong>are we still serving people as well as we should today?</strong>",
            "A leader can appreciate the past without letting it become a shield against the present. Gratitude for someone's contribution and accountability for today's responsibilities are not opposites. They belong in the same conversation.",
-           "During the COVID-19 pandemic, Karen was serving as acting vice president of academic affairs. She could have treated the word <em>acting</em> as permission to wait for someone else to make the hard calls. She didn't. \u201cThe assignment was temporary; the obligation to lead was not.\u201d",
+           "During the COVID-19 pandemic, Dr. K was serving as acting vice president of academic affairs. She could have treated the word <em>acting</em> as permission to wait for someone else to make the hard calls. She didn't. \u201cThe assignment was temporary; the obligation to lead was not.\u201d",
            "That season taught her a decision rule she still uses: <strong>name what must be protected, identify who can act, assign a deadline, and return to the people affected with an honest result.</strong>",
            "Your team should be able to answer three questions without asking you to interpret your last speech: What matters most this week? What belongs to me? Where do I go when something changes? If those answers are unclear, your leadership has work to do.")
          + "<h3>A five-minute reality check</h3><ul><li>What are we proud of that we haven't measured in a year?</li><li>Which result would a newcomer question first?</li><li>What would we stop if we were starting today?</li></ul><p class=\"muted\">Go deeper: Chapter 1, \u201cCut Complacency,\u201d in <em>Cut the Crap Leadership</em>.</p>",

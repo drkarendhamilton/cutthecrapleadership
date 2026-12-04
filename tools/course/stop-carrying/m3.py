@@ -84,7 +84,7 @@ LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=6, body=dict(
     questions=[
         dict(q="“A depleted leader is not noble; they're just ______.”", options=["tired", "unavailable in slow motion", "dedicated", "busy"], answer=1,
              explain="Protect your capacity like a team resource."),
-        dict(q="Why didn't anyone notice when Karen hit bottom?", options=["She told no one on purpose", "A competent fixer looks fine right up until they aren't", "No one cared", "She was on vacation"], answer=1,
+        dict(q="Why didn't anyone notice when Dr. K hit bottom?", options=["She told no one on purpose", "A competent fixer looks fine right up until they aren't", "No one cared", "She was on vacation"], answer=1,
              explain="People drawing from the well rarely notice the level dropping."),
         dict(q="Rest, family, faith and reflection are:", options=["Signs a leader has stopped caring", "Part of what makes thoughtful leadership possible", "Optional extras", "Only for retirement"], answer=1,
              explain="You can be generous without promising unlimited access."),

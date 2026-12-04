@@ -13,7 +13,7 @@ LESSONS += [
     assessment="final", fields=assessment_fields())),
  evaluation("the 30-Day Challenge"),
  dict(title="Challenge Complete: What Happens Next", kind="video", minutes=3, body=dict(
-    summary="Karen's closing words, the 90-day follow-through, and your certificate.",
+    summary="Dr. K's closing words, the 90-day follow-through, and your certificate.",
     transcript=P(
         "You did it. Thirty days. Well done.",
         "You chose one obstruction, looked at it honestly, made a responsible cut, and checked whether it worked. That's more than most leadership training ever produces.",

@@ -38,7 +38,7 @@ LESSONS.append(dict(title="Lesson 3.2: Conflicts of Interest and Entrusted Money
 )))
 
 LESSONS.append(dict(title="Lesson 3.3: When the Seat at the Table Costs Too Much", kind="video", minutes=5, body=dict(
-    summary="Stay and challenge, or step away? Karen's story, and the questions to ask first.",
+    summary="Stay and challenge, or step away? Dr. K's story, and the questions to ask first.",
     transcript=P(
         "I served as co-chair of a local political party because I believed civic leadership mattered. I wanted committee members to use their own judgment and do the work they'd been trusted with.",
         "Over time, I saw and heard things that troubled me. In my opinion, some elected officials appeared to be trying to influence the committee and its members. I heard about promises and arrangements that raised ethical concerns for me. I'm describing my own observations and concerns, not claiming anything was independently proved.",
@@ -102,7 +102,7 @@ LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=6, body=dict(
              explain="Consensual relationships can still create conflicts that must be managed."),
         dict(q="A financial discrepancy involves a respected person. What should you avoid?", options=["Preserving records", "Independent review", "Ignoring it because of who they are", "Following reporting procedures"], answer=2,
              explain="And don't announce fraud just because a discrepancy exists."),
-        dict(q="Why did Karen step down as co-chair?", options=["She was asked to leave", "She couldn't serve with the independence she believed the role required", "She was too busy", "She lost an election"], answer=1,
+        dict(q="Why did Dr. K step down as co-chair?", options=["She was asked to leave", "She couldn't serve with the independence she believed the role required", "She was too busy", "She lost an election"], answer=1,
              explain="A seat at the table isn't worth selling your judgment."),
         dict(q="Before stepping away from a role, what should you check?", options=["Whether anyone will notice", "Whether you've used the right channels, kept an accurate record, and fulfilled duties you still owe", "Whether it will hurt your reputation", "Nothing"], answer=1,
              explain="Stepping away doesn't erase duties. It clarifies which remain."),

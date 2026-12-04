@@ -91,7 +91,7 @@ LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=6, body=dict(
     questions=[
         dict(q="What happens the tenth time a leader hands someone the answer?", options=["They become an expert", "They become more dependent, and the leader becomes the bottleneck", "They get promoted", "Nothing changes"], answer=1,
              explain="Rescuing feels generous but builds dependence."),
-        dict(q="What did Karen do with the doctoral candidate who was stuck?", options=["Gave her the answer", "Asked what she'd tried and what she thought was going on", "Assigned more reading", "Moved her to another advisor"], answer=1,
+        dict(q="What did Dr. K do with the doctoral candidate who was stuck?", options=["Gave her the answer", "Asked what she'd tried and what she thought was going on", "Assigned more reading", "Moved her to another advisor"], answer=1,
              explain="She talked herself to an answer she now owned."),
         dict(q="Which question transfers responsibility for thinking?", options=["“Why didn't you ask sooner?”", "“What options have you considered, and what might each cost?”", "“Do you want me to do it?”", "“Who told you to do that?”"], answer=1,
              explain="Good questions build judgment and show you how it's developing."),

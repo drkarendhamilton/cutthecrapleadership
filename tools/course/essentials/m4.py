@@ -96,7 +96,7 @@ LESSONS.append(dict(title="Module 4 Quiz", kind="quiz", minutes=6, body=dict(
 )))
 
 LESSONS.append(dict(title="Course Evaluation", kind="activity", minutes=3, body=dict(
-    summary="Two minutes of honest feedback helps Karen make the course better.",
+    summary="Two minutes of honest feedback helps Dr. K make the course better.",
     intro=P("Your answers go to Dr. Karen Hamilton. Be candid; she can take it."),
     evaluation=True,
     fields=[
@@ -105,14 +105,14 @@ LESSONS.append(dict(title="Course Evaluation", kind="activity", minutes=3, body=
         dict(id="improve", label="What would make the course better?"),
         dict(id="recommend", label="Would you recommend this course to another leader?", choices=["Yes, definitely", "Probably", "Not sure", "Probably not"]),
         dict(id="next", label="Interested in going deeper?", choices=["Yes, tell me about the full course", "Yes, tell me about workshops for my team", "Not right now"]),
-        dict(id="quote", label="A sentence Karen may quote (optional)"),
+        dict(id="quote", label="A sentence Dr. K may quote (optional)"),
         dict(id="permission", label="May we share your words?", choices=["Yes, with my name and title", "Yes, without my name", "No, please don't quote me"]),
         dict(id="name_title", label="Your name and title, if you'd like to be credited"),
     ],
 )))
 
 LESSONS.append(dict(title="Course Close: One Cut This Week", kind="video", minutes=3, body=dict(
-    summary="Karen's closing words, what's next, and how to claim your certificate.",
+    summary="Dr. K's closing words, what's next, and how to claim your certificate.",
     transcript=P(
         "You've finished <em>Cut the CRAP Essentials</em>. Well done.",
         "You've learned that leadership is often a subtraction problem. You can name the four obstructions: complacency, red tape, assumptions and politics. You know how to run the CRAP Audit with your team. And you have a plan for your first cut.",

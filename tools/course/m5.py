@@ -127,7 +127,7 @@ LESSONS.append(dict(title="Your Turn: Plan Your Truth-to-Action Conversation", k
 LESSONS.append(dict(title="Module 5 Quiz", kind="quiz", minutes=10, body=dict(
     summary="Eight questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What did Karen learn from softening feedback too much?", options=["It preserved dignity", "It preserved confusion, and the work stayed undone", "It always works with high performers", "It's the best way to keep people"], answer=1,
+        dict(q="What did Dr. K learn from softening feedback too much?", options=["It preserved dignity", "It preserved confusion, and the work stayed undone", "It always works with high performers", "It's the best way to keep people"], answer=1,
              explain="Softened feedback left the person believing everything was fine. She'd confused being liked with being trusted."),
         dict(q="Why isn't “brutal honesty” courage?", options=["It's too slow", "It damages dignity and calls it transparency", "It's against the law", "It's too formal"], answer=1,
              explain="If you have to destroy someone's dignity to prove you're telling the truth, you've missed the point."),

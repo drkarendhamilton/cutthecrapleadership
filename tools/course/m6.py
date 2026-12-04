@@ -125,7 +125,7 @@ LESSONS.append(dict(title="Module 6 Quiz", kind="quiz", minutes=10, body=dict(
              explain="Rescuing feels generous but builds dependence. Coaching scales."),
         dict(q="When should you teach or direct instead of coach?", options=["Never", "When the person lacks training, or there's urgent safety or legal risk", "Whenever you're busy", "Only with new hires"], answer=1,
              explain="Coaching isn't withholding help. Teach first when skills are missing; direct when risk demands it."),
-        dict(q="What did Karen's young staff member teach her?", options=["That experience doesn't matter", "That being current isn't the same as being experienced", "How to use social media", "How to write a strategy"], answer=1,
+        dict(q="What did Dr. K's young staff member teach her?", options=["That experience doesn't matter", "That being current isn't the same as being experienced", "How to use social media", "How to write a strategy"], answer=1,
              explain="She was more current, not more experienced, and in that moment those weren't the same thing."),
         dict(q="How should reverse mentoring pairs be chosen?", options=["By age", "By seniority", "By the learning need and a real problem", "Randomly"], answer=2,
              explain="Don't build it on stereotypes. Let the learning need set the partnership."),

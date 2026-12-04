@@ -43,7 +43,7 @@ $cron$);
 
 insert into public.welcome_emails (position, delay_days, subject, preheader, body) values (1, 0, $q$Welcome. Here's what to expect.$q$, $q$Thank you for joining. One quick, practical note every month or so.$q$, $q$# Welcome. I'm glad you're here.
 
-I'm Dr. Karen Hamilton. I've led teams since I was fifteen, served as a vice president of academic affairs and a dean, and walked more than a hundred doctoral candidates across the finish line. Along the way I've learned that the problem usually isn't what a team is missing. It's what it's tolerating.
+I'm Dr. Karen Hamilton, though most people just call me Dr. K. I've led teams since I was fifteen, served as a vice president of academic affairs and a dean, and walked more than a hundred doctoral candidates across the finish line. Along the way I've learned that the problem usually isn't what a team is missing. It's what it's tolerating.
 
 That's what Cut the CRAP Leadership is about. Four things quietly slow good people down:
 
@@ -60,11 +60,7 @@ Take the free CRAP Leadership Self-Assessment. Twelve honest statements, about t
 
 [[Get the Free Self-Assessment|https://cutthecrapleadership.com/self-assessment.html]]
 
-You'll hear from me about once a month with something you can use that week. If you ever have a question, just reply. I read every message.
-
-Cut the crap. Keep the care. Do the work.
-
-Dr. Karen Hamilton$q$) on conflict (position) do nothing;
+You'll hear from me about once a month with something you can use that week. If you ever have a question, just reply. I read every message.$q$) on conflict (position) do nothing;
 insert into public.welcome_emails (position, delay_days, subject, preheader, body) values (2, 3, $q$Leadership is often a subtraction problem$q$, $q$What are you tolerating that you'd never design on purpose?$q$, $q$# The job is subtraction.
 
 When something isn't working, most of us reach for something new: another meeting, another approval, another initiative. Some of those help. But adding more to a system that's already clogged often makes the real problem harder to see.
@@ -80,9 +76,7 @@ Try these four questions with one situation on your team:
 
 Then pick **one** thing. Not five. One cut you can actually make this week, and one safeguard you'll keep while you make it.
 
-The answer to question four should include you. The leader goes first.
-
-Dr. Karen Hamilton$q$) on conflict (position) do nothing;
+The answer to question four should include you. The leader goes first.$q$) on conflict (position) do nothing;
 insert into public.welcome_emails (position, delay_days, subject, preheader, body) values (3, 7, $q$The leader goes first$q$, $q$The sentence that changes what your team is willing to tell you.$q$, $q$# The leader goes first.
 
 Here's a sentence I've seen change a room:
@@ -97,9 +91,7 @@ You can't ask a team to be honest about what's slowing them down while protectin
 
 Cut the CRAP Essentials is a short online course (about two and a half hours) that walks you through the four obstructions, how to run the CRAP Audit with your team safely, and how to choose your first cut and prove it worked.
 
-[[See the Academy|https://cutthecrapleadership.com/academy/store.html]]
-
-Dr. Karen Hamilton$q$) on conflict (position) do nothing;
+[[See the Academy|https://cutthecrapleadership.com/academy/store.html]]$q$) on conflict (position) do nothing;
 insert into public.welcome_emails (position, delay_days, subject, preheader, body) values (4, 14, $q$Ways to go deeper (and a question for you)$q$, $q$Courses, workshops, book clubs, and one question I'd love you to answer.$q$, $q$# A few ways to go deeper
 
 Over the last two weeks I've shared the core idea: leadership is often a subtraction problem, and the leader goes first. If you want to keep going, here are the ways I can help.
@@ -113,11 +105,7 @@ Over the last two weeks I've shared the core idea: leadership is often a subtrac
 
 ## One question for you
 
-What's the one thing your team tolerates that you wish it didn't? Just hit reply and tell me. I read every answer, and your replies shape what I write next.
-
-Cut the crap. Keep the care. Do the work.
-
-Dr. Karen Hamilton$q$) on conflict (position) do nothing;
+What's the one thing your team tolerates that you wish it didn't? Just hit reply and tell me. I read every answer, and your replies shape what I write next.$q$) on conflict (position) do nothing;
 insert into public.campaigns (subject, preheader, body, status) select $q$Free: where is the crap costing your team?$q$, $q$Twelve honest statements and a first move for your highest score.$q$, $q$# Where is the crap costing your team?
 
 I've put together a free tool I wish every leader had: **the CRAP Leadership Self-Assessment.**
@@ -128,9 +116,7 @@ One rule before you start: rate behaviors and systems, not people.
 
 [[Get the Free Self-Assessment|https://cutthecrapleadership.com/self-assessment.html]]
 
-If you try it, hit reply and tell me your highest letter. I'm curious which one shows up most.
-
-Dr. Karen Hamilton$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$Free: where is the crap costing your team?$q$);
+If you try it, hit reply and tell me your highest letter. I'm curious which one shows up most.$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$Free: where is the crap costing your team?$q$);
 insert into public.campaigns (subject, preheader, body, status) select $q$Before you plan next year, try this$q$, $q$The 45-minute Year-End CRAP Review: subtract before you add.$q$, $q$# Before you plan next year
 
 Most year-end reviews add things: new goals, new initiatives, new priorities. This one subtracts first.
@@ -146,9 +132,7 @@ Then choose **one** thing not to carry into next year. Name what you'll protect 
 
 And go first: name one habit of your own you won't carry forward.
 
-Wishing you a clear and restful end of the year.
-
-Dr. Karen Hamilton$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$Before you plan next year, try this$q$);
+Wishing you a clear and restful end of the year.$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$Before you plan next year, try this$q$);
 insert into public.campaigns (subject, preheader, body, status) select $q$The Cut the CRAP Leadership Academy is open$q$, $q$Online courses, a 30-Day Challenge and tools you can use this week.$q$, $q$# The Academy is open.
 
 For the past few months I've been building something I'm proud of: **the Cut the CRAP Leadership Academy**, online courses that turn the book into practice.
@@ -164,9 +148,5 @@ Every course includes practice scenarios, saved activities you can print, short 
 
 [[Visit the Academy|https://cutthecrapleadership.com/academy/store.html]]
 
-Questions about which course fits you or your team? Just reply. I'll point you in the right direction.
-
-Cut the crap. Keep the care. Do the work.
-
-Dr. Karen Hamilton$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$The Cut the CRAP Leadership Academy is open$q$);
+Questions about which course fits you or your team? Just reply. I'll point you in the right direction.$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$The Cut the CRAP Leadership Academy is open$q$);
 select (select count(*) from public.welcome_emails) welcome, (select count(*) from public.campaigns where status='draft') drafts, (select count(*) from cron.job where jobname='welcome-series') job;

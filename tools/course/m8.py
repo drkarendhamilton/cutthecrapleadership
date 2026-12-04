@@ -8,7 +8,7 @@ OBJECTIVES = ["Tell the difference between service and a missing boundary",
 LESSONS = []
 
 LESSONS.append(dict(title="Module 8 Opening: Boundaries and the Long Game", kind="video", minutes=2, body=dict(
-    summary="For most of her life, Karen was everyone's fixer. It nearly cost her everything worth having.",
+    summary="For most of her life, Dr. K was everyone's fixer. It nearly cost her everything worth having.",
     transcript=P(
         "I have a confession that will sound like a humblebrag until you feel the weight underneath it. For most of my life, I was everyone's fixer.",
         "Bring me the problem, any problem, and I'd carry it. Partly because I love watching people win. And partly, if I'm honest, because being needed felt like being valuable.",
@@ -122,7 +122,7 @@ LESSONS.append(dict(title="Module 8 Quiz", kind="quiz", minutes=10, body=dict(
     questions=[
         dict(q="What happens when a leader tries to rescue everyone?", options=["The team gets stronger", "The leader and the team both burn out", "Results always improve", "People feel more independent"], answer=1,
              explain="Rescuing burns out the team (who never build the muscle) and the leader (whose well runs dry)."),
-        dict(q="What did Karen realize about the “debt” she felt she owed people who developed her?", options=["She owed them promotions", "It was a debt she'd invented; you honor them by becoming excellent", "She should stay in the same role forever", "She owed them her time every night"], answer=1,
+        dict(q="What did Dr. K realize about the “debt” she felt she owed people who developed her?", options=["She owed them promotions", "It was a debt she'd invented; you honor them by becoming excellent", "She should stay in the same role forever", "She owed them her time every night"], answer=1,
              explain="Being developed doesn't obligate you to lower your standards forever out of gratitude."),
         dict(q="“A depleted leader is not noble; they're just ______.”", options=["tired", "unavailable in slow motion", "dedicated", "underpaid"], answer=1,
              explain="Protect your capacity like a team resource."),
@@ -166,7 +166,7 @@ LESSONS.append(dict(title="Capstone: Your 90 Days of Visible Change", kind="acti
 )))
 
 LESSONS.append(dict(title="Course Evaluation", kind="activity", minutes=4, body=dict(
-    summary="Three minutes of honest feedback helps Karen make the course better.",
+    summary="Three minutes of honest feedback helps Dr. K make the course better.",
     intro=P("Your answers go to Dr. Karen Hamilton. Be candid; she can take it."),
     evaluation=True,
     fields=[
@@ -175,14 +175,14 @@ LESSONS.append(dict(title="Course Evaluation", kind="activity", minutes=4, body=
         dict(id="changed", label="One thing you've already done differently"),
         dict(id="improve", label="What would make the course better?"),
         dict(id="recommend", label="Would you recommend this course to another leader?", choices=["Yes, definitely", "Probably", "Not sure", "Probably not"]),
-        dict(id="quote", label="A sentence Karen may quote (optional)"),
+        dict(id="quote", label="A sentence Dr. K may quote (optional)"),
         dict(id="permission", label="May we share your words?", choices=["Yes, with my name and title", "Yes, without my name", "No, please don't quote me"]),
         dict(id="name_title", label="Your name and title, if you'd like to be credited"),
     ],
 )))
 
 LESSONS.append(dict(title="Course Close: Lead Clear", kind="video", minutes=3, body=dict(
-    summary="Karen's closing words, and how to claim your certificate.",
+    summary="Dr. K's closing words, and how to claim your certificate.",
     transcript=P(
         "You did it. You've finished all eight modules. I'm proud of you, and I mean that.",
         "Let's go back to where we started. Monday morning is the real test of leadership. You can finish this course inspired, walk into the same meeting, and hear the same excuses. Nothing changes, unless you change what happens next.",

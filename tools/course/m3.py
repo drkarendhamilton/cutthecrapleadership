@@ -129,9 +129,9 @@ LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=10, body=dict(
     questions=[
         dict(q="What is an assumption, as defined in this module?", options=["An educated guess that is always useful", "A conclusion accepted before the evidence has been checked", "A rule written by HR", "A feeling about the future"], answer=1,
              explain="An assumption is a conclusion accepted before the relevant evidence has been checked."),
-        dict(q="Why does Karen say being underestimated is inefficient, not just insulting?", options=["It leads to longer meetings", "Time spent deciding someone can't is time the work sits waiting", "It violates policy", "It makes people quit immediately"], answer=1,
+        dict(q="Why does Dr. K say being underestimated is inefficient, not just insulting?", options=["It leads to longer meetings", "Time spent deciding someone can't is time the work sits waiting", "It violates policy", "It makes people quit immediately"], answer=1,
              explain="Every minute spent deciding someone couldn't was a minute the actual work sat waiting."),
-        dict(q="What question did Karen ask her doctoral candidates over and over?", options=["What do you think?", "How do you know?", "When will you finish?", "Who agrees with you?"], answer=1,
+        dict(q="What question did Dr. K ask her doctoral candidates over and over?", options=["What do you think?", "How do you know?", "When will you finish?", "Who agrees with you?"], answer=1,
              explain="“How do you know?” stops an assumption cold and keeps the work honest."),
         dict(q="Which is a fair way to rewrite the label “difficult”?", options=["Challenging personality", "Not a culture fit", "Raised two objections about the deadline", "Has an attitude"], answer=2,
              explain="A description you can check replaces a label you can't."),

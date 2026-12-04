@@ -51,7 +51,8 @@ def module_sql(n):
            f"select mo.id into m from public.modules mo join public.courses c on c.id = mo.course_id where c.slug = '{COURSE}' and mo.position = {n};",
            "if m is null then raise exception 'module {n} of {COURSE} not found'; end if;",
            "update public.modules set objectives = array[" + ",".join("$o$" + o + "$o$" for o in m.OBJECTIVES) + "] where id = m;",
-           "delete from public.lessons where module_id = m;"]
+           # Update lessons in place (keeps students' progress and saved answers); add or remove only what changed.
+           f"delete from public.lessons where module_id = m and position > {len(m.LESSONS)};"]
     for i, L in enumerate(m.LESSONS, 1):
         body = dict(L["body"]); key = None
         if L["kind"] == "quiz":
@@ -60,7 +61,9 @@ def module_sql(n):
             body["questions"] = [dict(q=q["q"], options=q["options"]) for q in body["questions"]]
         for c in body.get("check", []): assert 0 <= c["answer"] < len(c["options"])
         bj = json.dumps(body, ensure_ascii=False); assert "$lj$" not in bj
-        out.append(f"insert into public.lessons (module_id, position, title, kind, body, minutes, is_preview) values (m, {i}, $t${L['title']}$t$, '{L['kind']}', $lj${bj}$lj$::jsonb, {L['minutes']}, {str(L.get('is_preview', False)).lower()}) returning id into l;")
+        vals = f"$t${L['title']}$t$, '{L['kind']}', $lj${bj}$lj$::jsonb, {L['minutes']}, {str(L.get('is_preview', False)).lower()}"
+        out.append(f"update public.lessons set (title, kind, body, minutes, is_preview) = ({vals}) where module_id = m and position = {i} returning id into l;")
+        out.append(f"if l is null then insert into public.lessons (module_id, position, title, kind, body, minutes, is_preview) values (m, {i}, {vals}) returning id into l; end if;")
         if key: out.append(f"insert into public.quiz_keys (lesson_id, key) values (l, $kj${json.dumps(key, ensure_ascii=False)}$kj$::jsonb) on conflict (lesson_id) do update set key = excluded.key;")
     out.append("end $mod$;")
     return "\n".join(out), sum(L["minutes"] for L in m.LESSONS), len(m.LESSONS)

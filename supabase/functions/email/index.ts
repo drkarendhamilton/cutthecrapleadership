@@ -85,11 +85,12 @@ export function bodyToHtml(body: string) {
     return `<p style="${P}">${lines.map(inline).join("<br>")}</p>`;
   }).join("\n");
 }
+const SIGN_TXT = "\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership";
 export function bodyToText(body: string) {
   return body.replace(/\[\[(.+?)\|(\S+?)\]\]/g, "$1: $2").replace(/\[([^\]]+)\]\((\S+?)\)/g, "$1 ($2)").replace(/\*\*|^#+ /gm, "");
 }
 
-function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string } = {}) {
+function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean } = {}) {
   const foot = [
     `You are receiving this because you asked to hear from Dr. Karen Hamilton at cutthecrapleadership.com.`,
     c.address ? esc(c.address) : "",
@@ -102,8 +103,10 @@ function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?:
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${C.ivory};border:1px solid ${C.line}">
 <tr><td align="center" style="padding:30px 36px 18px;border-bottom:1px solid ${C.line}"><a href="${SITE}"><img src="${SITE}/email-logo.png" width="260" alt="Cut the CRAP Leadership" style="display:block;width:260px;max-width:80%;height:auto;border:0;background:#FBF7F1"></a></td></tr>
 <tr><td style="padding:34px 40px 18px">${inner}</td></tr>
-<tr><td style="padding:0 40px 30px"><p style="margin:0;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care.</p>
-<p style="margin:4px 0 0;font-family:${SANS};font-size:14px;color:${C.muted}">Dr. Karen Hamilton</p></td></tr>
+${o.closing === false ? "" : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care. Do the work.</p>
+<p style="${P};margin:0">Sincerely,</p>
+<p style="margin:6px 0 0;font-family:${SERIF};font-size:22px;color:${C.head}">Dr. Karen Hamilton</p>
+<p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Founder, Cut the Crap Leadership&trade;</p></td></tr>`}
 <tr><td style="padding:20px 40px 26px;background:${C.satin};border-top:1px solid ${C.line};font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted}">${foot}</td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -152,7 +155,7 @@ async function notify(type: string, id: string) {
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 22px">${rows(details)}</table>
 ${bodyToHtml(`[[Open in Business Portal|${link}]]`)}<p style="${P};font-size:13px;color:${C.muted}">Reply to this email to answer ${esc(row.name || "them")} directly.</p>`;
   await send(c, { to: c.alert_to, subject, kind: "alert", replyTo: row.email,
-    html: layout(c, inner), text: `${heading}\n\n${Object.entries(details).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${link}` });
+    html: layout(c, inner, { closing: false }), text: `${heading}\n\n${Object.entries(details).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${link}` });
   if (type === "lead") {
     await inquiryReply(c, row);
     if (/book club/i.test(row.kind)) await sendKit(c, "bookclub", row.email, row.name, true);
@@ -178,7 +181,7 @@ async function sendKit(c: Cfg, key: string, to: string, name?: string | null, au
   const body = [`# Hello, ${first}.`, kit.intro, "## Your downloads", ...links,
     `*These download links work for ${days} days. Save the files to your computer. Need a fresh link later? Just reply to this email.*`,
     kit.after || "", "Questions? Reply to this email and I'll get back to you within two business days."].filter(Boolean).join("\n\n");
-  const ok = await send(c, { to, subject: kit.subject, kind: "kit", html: layout(c, bodyToHtml(body)), text: bodyToText(body) });
+  const ok = await send(c, { to, subject: kit.subject, kind: "kit", html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
   return ok ? { ok, to, sent: links.length } : { ok: false, error: "Amazon did not accept the email. See the send log." };
 }
 
@@ -210,14 +213,14 @@ async function inquiryReply(c: Cfg, row: Record<string, any>) {
   parts.push("Have a question before then? Just reply to this email.");
   const body = parts.join("\n\n");
   await send(c, { to: row.email, subject: `Thank you for your ${what} inquiry | Cut the Crap Leadership`, kind: "auto-reply",
-    html: layout(c, bodyToHtml(body)), text: bodyToText(body) });
+    html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
 }
 
 async function campaignEmail(c: Cfg, camp: { subject: string; preheader?: string | null; body: string }, token?: string) {
   const unsub = token ? `${SITE}/unsubscribe.html?t=${token}` : `${SITE}/unsubscribe.html`;
   return {
     html: layout(c, bodyToHtml(camp.body), { preheader: camp.preheader ?? "", unsubscribeUrl: unsub }),
-    text: `${bodyToText(camp.body)}\n\n--\nCut the crap. Keep the care.\nDr. Karen Hamilton\n${c.address}\nUnsubscribe: ${unsub}`,
+    text: `${bodyToText(camp.body)}\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\n\n--\n${c.address}\nUnsubscribe: ${unsub}`,
     headers: token ? { "List-Unsubscribe": `<${FN}?action=unsubscribe&t=${token}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined,
   };
 }
@@ -284,7 +287,7 @@ async function orderEmail(orderId: string) {
   const items = (o.order_items ?? []).map((i: { title: string }) => `- ${i.title}`).join("\n");
   const body = `# Thank you. You're in.\n\nYour order is confirmed and your access is ready. Here is what you now have:\n\n${items}\n\n[[Go to My Courses|${SITE}/academy/dashboard.html]]\n\nIf this is your first purchase, you'll also get a separate email to set your password. Sign in with this same email address.\n\nQuestions? Just reply to this email.`;
   await send(c, { to: o.email, subject: "Your Cut the CRAP Leadership access is ready", kind: "order",
-    html: layout(c, bodyToHtml(body)), text: bodyToText(body) });
+    html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
   return { ok: true };
 }
 

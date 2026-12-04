@@ -9,7 +9,7 @@ OBJECTIVES = ["See how rescuing burns out both the team and the leader",
 LESSONS = []
 
 LESSONS.append(dict(title="Welcome: Being Needed Isn't the Same as Being Valuable", kind="video", minutes=3, is_preview=True, body=dict(
-    summary="For most of her life, Karen was everyone's fixer. This course is what she learned.",
+    summary="For most of her life, Dr. K was everyone's fixer. This course is what she learned.",
     transcript=P(
         "Hi, I'm Dr. Karen Hamilton. Welcome to <em>Stop Carrying What Isn't Yours</em>.",
         "I have a confession that will sound like a humblebrag until you feel the weight underneath it. For most of my life, I was everyone's fixer. Bring me the problem, any problem, and I'd carry it. Partly because I love watching people win. And partly, if I'm honest, because being needed felt like being valuable.",
@@ -67,7 +67,7 @@ LESSONS.append(dict(title="Your Turn: Start Your 30-Day Rescue Audit", kind="act
 LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=6, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What braided together in Karen's habit of fixing everything?", options=["Speed and skill", "Loving to see people win, and feeling valuable when needed", "Fear and anger", "Ambition and money"], answer=1,
+        dict(q="What braided together in Dr. K's habit of fixing everything?", options=["Speed and skill", "Loving to see people win, and feeling valuable when needed", "Fear and anger", "Ambition and money"], answer=1,
              explain="For years she couldn't tell where one ended and the other began."),
         dict(q="Carrying people who aren't ready for a role:", options=["Is loyalty", "Exposes them and slows everyone around them", "Builds confidence", "Is required by gratitude"], answer=1,
              explain="It may be avoidance disguised as generosity."),
