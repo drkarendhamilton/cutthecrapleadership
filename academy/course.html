@@ -9,7 +9,7 @@
 <script src="config.js"></script>
 <style>
   .player { display: grid; grid-template-columns: 300px 1fr; gap: 34px; align-items: start; }
-  @media (max-width: 980px) { .player { grid-template-columns: 1fr; } }
+  @media (max-width: 980px) { .player { grid-template-columns: 1fr; } .lesson-body { order: -1; } .outline { position: static; max-height: 340px; } }
   .outline { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; padding: 22px; }
   .outline h3 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--camel); margin: 18px 0 6px; font-family: Jost, sans-serif; font-weight: 600; }
   .outline h3:first-of-type { margin-top: 0; }
