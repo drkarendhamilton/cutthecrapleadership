@@ -292,6 +292,17 @@ select coalesce(rev.month, exp.month) as month,
 from rev full join exp on rev.month = exp.month
 order by 1 desc;
 
+-- ---------- API permissions ----------
+-- The project does not expose new tables automatically, so each one is granted
+-- here. Row-level security above still decides which ROWS each person sees.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.products, public.product_grants, public.courses, public.modules, public.lessons to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant select on public.monthly_profit to authenticated;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+grant execute on function public.is_admin(), public.has_access(uuid) to anon, authenticated;
+
 -- ---------- First administrator ----------
 -- After you create your own account on the site's login page, run this once
 -- (replace the email) to make yourself the administrator:
