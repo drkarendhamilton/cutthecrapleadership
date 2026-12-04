@@ -46,7 +46,18 @@ export function initTheme(btn) {
 
 /* Collapsible sidebar (desktop) / slide-out (mobile). */
 export function initShell() {
-  const shell = $('.shell');
+  const shell = $('.shell'); if (!shell) return;
+  const side = shell.querySelector('.side');
+  // Phones and narrow windows: the menu slides over the page. Tap outside it, the X, a link or Escape to close.
+  const scrim = document.createElement('div'); scrim.className = 'side-scrim'; shell.appendChild(scrim);
+  const close = () => shell.classList.remove('mobile-open');
+  if (side && !side.querySelector('.side-close')) {
+    side.insertAdjacentHTML('afterbegin', '<button class="side-close" type="button" aria-label="Close menu">&times;</button>');
+    side.querySelector('.side-close').addEventListener('click', close);
+  }
+  scrim.addEventListener('click', close);
+  side?.addEventListener('click', (e) => { if (e.target.closest('a, button.navlink')) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   $('#toggleSide')?.addEventListener('click', () => {
     if (matchMedia('(max-width: 820px)').matches) shell.classList.toggle('mobile-open');
     else shell.classList.toggle('collapsed');
