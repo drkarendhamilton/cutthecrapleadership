@@ -1,0 +1,248 @@
+/* Cut the Crap Leadership – website FAQ helper.
+   Free, no AI service: answers come from the FAQ list below and live store data.
+   Questions it can't answer are saved in the Business Portal as a "Chat question" lead
+   (and Dr. K gets the usual new-lead alert).
+   To edit answers: change the FAQ list below. Keep answers short and true. */
+(function () {
+  if (window.__ctcChat) return; window.__ctcChat = 1;
+  var ROOT = '/';
+  var PHONE = '(615) 914-0086', MAIL = 'info@cutthecrapleadership.com';
+
+  function a(href, text) { return '<a href="' + ROOT + href + '">' + text + '</a>'; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(c) { return '$' + (c / 100).toFixed(c % 100 ? 2 : 0); }
+
+  // ---------- Live data ----------
+  var productsP = null;
+  function cfgP() {
+    if (window.ACADEMY_CONFIG) return Promise.resolve(window.ACADEMY_CONFIG);
+    return new Promise(function (res) {
+      var s = document.createElement('script'); s.src = ROOT + 'academy/config.js';
+      s.onload = function () { res(window.ACADEMY_CONFIG || null); }; s.onerror = function () { res(null); };
+      document.head.appendChild(s);
+    });
+  }
+  function products() {
+    if (productsP) return productsP;
+    productsP = cfgP().then(function (c) {
+      if (!c || !c.supabaseUrl) return [];
+      return fetch(c.supabaseUrl + '/rest/v1/products?select=slug,title,subtitle,kind,price_cents,billing,status,hours,sort_order&status=neq.draft&order=sort_order',
+        { headers: { apikey: c.supabaseAnonKey } }).then(function (r) { return r.ok ? r.json() : []; });
+    }).catch(function () { return []; });
+    return productsP;
+  }
+  function priceOf(p) {
+    if (!p.price_cents) return 'Free';
+    var per = /month/i.test(p.billing || '') ? '/month' : /year/i.test(p.billing || '') ? '/year' : '';
+    return money(p.price_cents) + per;
+  }
+  function line(p) {
+    return '<li><strong>' + esc(p.title) + '</strong> &middot; ' + priceOf(p) +
+      (p.hours ? ' &middot; ' + p.hours + ' hrs' : '') + (p.status === 'coming_soon' ? ' <em>(coming soon)</em>' : '') + '</li>';
+  }
+  function soonNote(list) {
+    return list.some(function (p) { return p.status === 'coming_soon'; })
+      ? '<p>Items marked <em>coming soon</em> open shortly. Tap <strong>Notify me</strong> in the store and you&rsquo;ll hear the day they open.</p>' : '';
+  }
+  function listOf(filter, intro) {
+    return products().then(function (ps) {
+      var l = ps.filter(filter);
+      if (!l.length) return intro + '<p>See everything in the ' + a('academy/store.html', 'Academy store') + '.</p>';
+      return intro + '<ul>' + l.map(line).join('') + '</ul>' + soonNote(l) + '<p>' + a('academy/store.html', 'Open the Academy store &rarr;') + '</p>';
+    });
+  }
+  function one(slug, before, after) {
+    return products().then(function (ps) {
+      var p = ps.filter(function (x) { return x.slug === slug; })[0];
+      return before + (p ? '<ul>' + line(p) + '</ul>' + soonNote([p]) : '') + (after || '');
+    });
+  }
+  function bookLinks() {
+    var L = ((window.SITE_CONFIG || {}).buyLinks) || {};
+    var names = { amazonPaperback: 'Amazon paperback', kindle: 'Kindle', directEbook: 'E-book direct', appleBooks: 'Apple Books', kobo: 'Kobo', nook: 'B&amp;N Nook' };
+    return Object.keys(names).filter(function (k) { return L[k]; })
+      .map(function (k) { return '<a href="' + esc(L[k]) + '" target="_blank" rel="noopener">' + names[k] + '</a>'; });
+  }
+
+  // ---------- FAQ ----------
+  // k: words or phrases that point to this answer (phrases count double).
+  var FAQ = [
+    { id: 'book', chip: 'The book', k: ['book', 'buy', 'purchase', 'amazon', 'kindle', 'paperback', 'ebook', 'e-book', 'isbn', 'launch', 'release', 'available', 'copy', 'read'],
+      a: function () {
+        var links = bookLinks();
+        return '<p><strong>Cut the Crap Leadership: Cut Complacency, Red Tape, Assumptions &amp; Politics, Then Lead with Clarity</strong> by Dr. Karen Hamilton, DSL. Most leadership books tell you what to add; this one shows you what to eliminate.</p>' +
+          (links.length ? '<p>Get your copy: ' + links.join(' &middot; ') + '</p>'
+            : '<p>It launches in December 2026. ' + a('early-readers.html', 'Join the Early Readers list') + ' to get the buy links on launch day.</p>') +
+          '<p>Paperback ISBN 9798145453454. Buying 10 or more? Ask me about <strong>bulk orders</strong>.</p>';
+      } },
+    { id: 'crap', k: ['crap stand', 'what does crap', 'stand for', 'acronym', 'meaning', 'framework', 'complacency', 'red tape', 'assumptions', 'politics'],
+      a: '<p>CRAP stands for the four things that get between leaders and their results: <strong>Complacency, Red Tape, Assumptions and Politics</strong>. Cut those, then lead with clarity.</p><p>Cutting the crap never means cutting people down: you look at behaviors and systems, not people. Want to see where your team stands? Try the free <strong>Self-Assessment</strong>.</p>' },
+    { id: 'assess', chip: 'Free Self-Assessment', k: ['free', 'self-assessment', 'self assessment', 'assessment', 'quiz', 'test', 'download', 'pdf', 'score'],
+      a: '<p>The free <strong>CRAP Leadership Self-Assessment</strong> is twelve honest statements that take about ten minutes. It shows whether Complacency, Red Tape, Assumptions or Politics is slowing your team down, plus a practical first move for your highest score.</p><p>' + a('self-assessment.html', 'Get it free &rarr;') + ' We email you a private download link right away.</p>' },
+    { id: 'academy', chip: 'Courses & prices', k: ['course', 'courses', 'class', 'classes', 'academy', 'online', 'program', 'programs', 'price', 'prices', 'cost', 'how much', 'training', 'learn', 'lessons', 'store'],
+      a: function () { return listOf(function (p) { return p.slug !== 'crap-leadership-self-assessment'; }, '<p>Here&rsquo;s what&rsquo;s in the Cut the CRAP Leadership Academy:</p>'); } },
+    { id: 'start', k: ['where to start', 'where do i start', 'which course', 'start with', 'recommend', 'beginner', 'best course', 'first course', 'new manager', 'new leader'],
+      a: function () {
+        return products().then(function (ps) {
+          var by = {}; ps.forEach(function (p) { by[p.slug] = p; });
+          function n(s, why) { var p = by[s]; return p ? '<li><strong>' + esc(p.title) + '</strong> (' + priceOf(p) + '): ' + why + '</li>' : ''; }
+          return '<p>A simple way to choose:</p><ul>' +
+            n('introductory-leadership-course', 'the core idea of the book in one short course. A great first step.') +
+            n('30-day-leadership-challenge', 'one small, visible change every day for a month, if you learn best by doing.') +
+            n('art-of-leading-with-clarity', 'the complete eight-module signature course.') +
+            n('executive-membership', 'every course plus a new Member Library resource each month.') +
+            '</ul><p>Not sure? Start with the free ' + a('self-assessment.html', 'Self-Assessment') + '. Your highest score points to the right course.</p>';
+        });
+      } },
+    { id: 'member', k: ['membership', 'member', 'subscription', 'subscribe monthly', 'monthly plan', 'executive membership', 'member library', 'cancel', 'cancellation'],
+      a: function () { return one('executive-membership', '<p>The <strong>Executive Membership</strong> unlocks every Academy course, plus a new Member Library resource each month.</p>',
+        '<p>You can cancel anytime from <strong>My membership</strong> in your dashboard. Your access continues to the end of the period you&rsquo;ve paid for.</p><p>' + a('academy/store.html', 'See it in the store &rarr;') + '</p>'); } },
+    { id: 'bundle', k: ['bundle', 'three courses', '3 courses', 'choose three', 'package', 'discount', 'deal', 'save money'],
+      a: function () { return one('three-course-bundle', '<p>The <strong>Three-Course Bundle</strong> lets you pick any three Academy courses for one price.</p>', '<p>' + a('academy/store.html', 'Choose your three &rarr;') + '</p>'); } },
+    { id: 'challenge', k: ['30-day', '30 day', 'thirty day', 'challenge', '90-day', '90 day', 'ninety', 'transformation', 'complete program'],
+      a: function () { return listOf(function (p) { return p.kind === 'program' || /challenge|transformation|complete/.test(p.slug); }, '<p>The Academy programs:</p>'); } },
+    { id: 'tools', k: ['workbook', 'toolkit', 'checklist', 'field guide', 'downloads', 'tools', 'worksheet', 'template'],
+      a: function () { return listOf(function (p) { return /checklist|field-guide|workbook|toolkit/.test(p.slug); }, '<p>Digital tools and workbooks:</p>'); } },
+    { id: 'login', chip: 'Sign-in help', k: ['login', 'log in', 'sign in', 'signin', 'password', 'forgot', 'reset', 'account', 'access', 'cant get in', "can't get in", 'locked'],
+      a: '<p>Sign in at ' + a('academy/login.html', 'the Academy sign-in page') + ' with the email you used at checkout.</p><p>Forgot your password? Choose <strong>Forgot password</strong> on that page and we&rsquo;ll email you a reset link. Check your spam folder if it doesn&rsquo;t arrive within a few minutes.</p><p>Still stuck? Type <strong>talk to a person</strong>.</p>' },
+    { id: 'mystuff', k: ['my downloads', 'where is my', 'find my', 'purchased', 'bought', 'my course', 'my order', 'receipt', 'certificate', 'transcript', 'progress'],
+      a: '<p>Everything you&rsquo;ve bought is in your ' + a('academy/dashboard.html', 'Academy dashboard') + ': your courses, <strong>My downloads</strong>, your certificates and your transcript.</p><p>Your receipt was emailed when you checked out. Can&rsquo;t find something? Type <strong>talk to a person</strong>.</p>' },
+    { id: 'refund', k: ['refund', 'money back', 'return', 'charged', 'charge', 'billing', 'payment problem', 'double charged'],
+      a: '<p>Dr. K reviews every billing and refund request personally. Type <strong>talk to a person</strong>, leave your email and the order details, and you&rsquo;ll hear back within two business days.</p>' },
+    { id: 'speaking', chip: 'Speaking', k: ['speak', 'speaker', 'speaking', 'keynote', 'conference', 'event', 'panel', 'fireside', 'breakout', 'talk', 'fee', 'fees', 'honorarium'],
+      a: '<p>Dr. Karen Hamilton speaks <strong>in person or virtually</strong>: keynotes, breakouts, workshop-style sessions, panels and fireside chats. She speaks to leadership teams, conferences, universities, churches and ministries, and nonprofits. Every talk is tailored, and every attendee gets a takeaway handout.</p><p>Signature topics include <em>Cut the Crap: Then Lead With Clarity</em>, <em>Complacency Is a Choice</em>, <em>Busy Isn&rsquo;t Better</em>, <em>Assumptions Cost You People</em>, <em>Integrity Over Politics</em> and <em>Leading Change in Higher Education</em>.</p><p>' + a('speaking.html', 'Topics and booking request &rarr;') + ' Fees depend on the event; Dr. K replies within two business days.</p>' },
+    { id: 'workshops', chip: 'Team workshops', k: ['workshop', 'workshops', 'retreat', 'team training', 'my team', 'staff', 'offsite', 'audit', 'crap audit', 'department', 'board'],
+      a: '<p>Hands-on team sessions that turn the book into decisions:</p><ul><li><strong>The CRAP Audit</strong>: your team names its complacency, red tape, assumptions and politics, then decides what to cut first.</li><li><strong>Leadership Team Retreat</strong>: an in-depth reset of priorities and decision-making for senior teams.</li><li><strong>The 30-Day Challenge</strong>: guided sessions with accountability in between.</li></ul><p>Teams leave with a shared language, a prioritized cut list, clear owners and participant workbooks. ' + a('workshops.html', 'Plan a workshop &rarr;') + '</p>' },
+    { id: 'coaching', chip: 'Coaching', k: ['coach', 'coaching', 'mentor', 'one-on-one', 'one on one', '1:1', 'cohort', 'executive coaching', 'emerging leader'],
+      a: '<p>Coaching options with Dr. K:</p><ul><li><strong>Executive Coaching</strong>: private, one-on-one.</li><li><strong>Leadership Cohorts</strong>: a small group of leaders with peer accountability.</li><li><strong>Emerging Leaders</strong>: for new managers and rising leaders.</li></ul><p>It starts with a discovery call. ' + a('coaching.html', 'Get started &rarr;') + ' You&rsquo;ll hear back within two business days.</p>' },
+    { id: 'clubs', chip: 'Book clubs', k: ['book club', 'bookclub', 'club', 'discussion', 'small group', 'church group', 'reading group', 'study guide', 'discussion guide'],
+      a: '<p>Register your book club and get a <strong>free kit</strong> by email: the ten-session discussion guide, a leader&rsquo;s guide and a reading &amp; action tracker. Each chapter ends with <em>Cut This, Do This, The Tool</em>, so it&rsquo;s easy to meet weekly.</p><p>' + a('book-clubs.html', 'Register your club &rarr;') + ' or ' + a('CutTheCrap-Discussion-Guide.pdf', 'download the discussion guide') + '.</p>' },
+    { id: 'bulk', k: ['bulk', 'copies', '10 copies', 'volume', 'wholesale', 'quantity', 'order for my team', 'many books', 'tax exempt', 'tax-exempt'],
+      a: '<p>Order <strong>10 or more paperbacks</strong> and save up to 30% (list price $18.99). You&rsquo;ll get a written quote within two business days, pay by secure card invoice, and books usually ship to you in 2 to 3 weeks. Tax-exempt organizations are welcome.</p><p>' + a('bulk-orders.html', 'Request a quote &rarr;') + '</p>' },
+    { id: 'media', k: ['media', 'podcast', 'interview', 'press', 'journalist', 'headshot', 'bio', 'media kit', 'host'],
+      a: '<p>Bios, headshots, book images and an introduction script are in the ' + a('media-kit.html', 'Media Kit') + '. For interviews and podcasts, send a request on the ' + a('book-now.html', 'Book Now') + ' page.</p>' },
+    { id: 'who', k: ['who is', 'about karen', 'about dr', 'dr. k', 'dr k', 'author', 'background', 'karen hamilton', 'credentials', 'experience'],
+      a: '<p><strong>Dr. Karen Hamilton, DSL</strong> (most people call her Dr. K) is an executive leader, author, educator and leadership consultant. She led her first team at fifteen, served as Vice President of Academic Affairs and as Dean of Business and Online Programs, and has guided more than 100 doctoral candidates.</p><p>More in the ' + a('media-kit.html', 'Media Kit') + '.</p>' },
+    { id: 'news', k: ['newsletter', 'email list', 'mailing list', 'updates', 'unsubscribe', 'leadership notes'],
+      a: '<p>Dr. K sends short, no-fluff monthly leadership notes. You can join when you get the free ' + a('self-assessment.html', 'Self-Assessment') + ' or ' + a('early-readers.html', 'join the Early Readers list') + '. Every email has an unsubscribe link.</p>' },
+    { id: 'contact', chip: 'Talk to a person', k: ['contact', 'talk to a person', 'human', 'real person', 'phone', 'call', 'email', 'reach', 'schedule', 'appointment', 'book a call', 'discovery call', 'help'],
+      a: function () { askMode(); return '<p>Happy to get you to a person. Call or text <strong>' + PHONE + '</strong>, email <a href="mailto:' + MAIL + '">' + MAIL + '</a>, or ' + a('book-now.html', 'send a request') + '.</p><p>Or type your question below and add your email, and Dr. K&rsquo;s team will reply within two business days.</p>'; } }
+  ];
+
+  var STOP = 'a an the i me my we our you your is are am be do does did can could would will to of for in on at it this that and or with how what when where who why there any about please hi hello hey thanks thank'.split(' ');
+  function norm(s) { return ' ' + s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9:'\- ]+/g, ' ').replace(/\s+/g, ' ') + ' '; }
+  function match(q) {
+    var t = norm(q), best = null, bestScore = 0;
+    FAQ.forEach(function (f) {
+      var s = 0;
+      f.k.forEach(function (k) {
+        if (k.indexOf(' ') > -1) { if (t.indexOf(' ' + k + ' ') > -1 || t.indexOf(k) > -1) s += 2; }
+        else if (STOP.indexOf(k) < 0 && (t.indexOf(' ' + k + ' ') > -1 || t.indexOf(' ' + k + 's ') > -1)) s += 1;
+      });
+      if (s > bestScore) { bestScore = s; best = f; }
+    });
+    return best;
+  }
+
+  // ---------- UI ----------
+  var css = '#ctc-chat-btn{position:fixed;right:20px;bottom:20px;z-index:9990;display:flex;align-items:center;gap:8px;padding:13px 18px;border:0;border-radius:999px;background:#a8703f;color:#fff;font:500 13px/1 Jost,system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 8px 24px rgba(59,48,42,.25);cursor:pointer}' +
+    '#ctc-chat-btn:hover{background:#8a5a31}#ctc-chat-btn svg{width:18px;height:18px}' +
+    '#ctc-chat{position:fixed;right:20px;bottom:84px;z-index:9991;width:370px;max-width:calc(100vw - 24px);height:540px;max-height:calc(100vh - 110px);display:none;flex-direction:column;background:#fbf7f1;border:1px solid #e6dccf;box-shadow:0 18px 50px rgba(59,48,42,.28);font:300 15px/1.6 Jost,system-ui,sans-serif;color:#3b302a}' +
+    '#ctc-chat.open{display:flex}#ctc-chat header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#3b302a;color:#fbf7f1}' +
+    '#ctc-chat header strong{font:500 20px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em}#ctc-chat header small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-top:3px}' +
+    '#ctc-chat header button{background:none;border:0;color:#fbf7f1;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}' +
+    '#ctc-log{flex:1;overflow-y:auto;padding:14px 14px 4px}.ctc-m{margin:0 0 12px;padding:10px 13px;max-width:88%;word-wrap:break-word}.ctc-m p{margin:0 0 8px}.ctc-m p:last-child{margin:0}.ctc-m ul{margin:4px 0 8px;padding-left:18px}.ctc-m li{margin-bottom:3px}' +
+    '.ctc-bot{background:#fff;border:1px solid #ece3d7}.ctc-me{background:#a8703f;color:#fff;margin-left:auto}.ctc-m a{color:#8a5a31;font-weight:500}' +
+    '#ctc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 10px}#ctc-chips button{border:1px solid #d9c6b0;background:#fff;color:#3b302a;border-radius:999px;padding:6px 11px;font:400 12.5px/1.2 Jost,system-ui,sans-serif;cursor:pointer}#ctc-chips button:hover{border-color:#a8703f;color:#8a5a31}' +
+    '#ctc-form{display:flex;gap:6px;padding:10px;border-top:1px solid #e6dccf;background:#fff}#ctc-form input{flex:1;min-width:0;border:1px solid #d9c6b0;padding:10px;font:300 15px Jost,system-ui,sans-serif;color:#3b302a;background:#fff}' +
+    '#ctc-form button{border:0;background:#a8703f;color:#fff;padding:0 14px;font:500 12px Jost,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}' +
+    '#ctc-ask{padding:10px;border-top:1px solid #e6dccf;background:#fff;display:none}#ctc-ask.on{display:block}#ctc-ask input,#ctc-ask textarea{width:100%;box-sizing:border-box;border:1px solid #d9c6b0;padding:8px 10px;margin-bottom:6px;font:300 14px Jost,system-ui,sans-serif;color:#3b302a}#ctc-ask textarea{height:64px;resize:none}' +
+    '#ctc-ask .row{display:flex;gap:6px}#ctc-ask button{border:0;background:#a8703f;color:#fff;padding:9px 14px;font:500 12px Jost,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}#ctc-ask button.ghost{background:none;color:#8a5a31;border:1px solid #d9c6b0}' +
+    '.ctc-note{font-size:11px;color:#8b7d72;text-align:center;padding:0 10px 8px;background:#fff}' +
+    '@media(max-width:520px){#ctc-chat{right:6px;left:6px;width:auto;bottom:78px;height:calc(100vh - 100px)}#ctc-chat-btn{right:14px;bottom:14px}#ctc-chat-btn span{display:none}}' +
+    '@media print{#ctc-chat,#ctc-chat-btn{display:none!important}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  var btn = document.createElement('button'); btn.id = 'ctc-chat-btn'; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'ctc-chat');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Questions?</span>';
+  btn.setAttribute('aria-label', 'Open the question helper');
+  var box = document.createElement('div'); box.id = 'ctc-chat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Questions about Cut the Crap Leadership');
+  box.innerHTML = '<header><div><strong>Questions?</strong><small>Cut the Crap Leadership helper</small></div><button type="button" aria-label="Close">&times;</button></header>' +
+    '<div id="ctc-log" aria-live="polite"></div><div id="ctc-chips"></div>' +
+    '<form id="ctc-form" autocomplete="off"><input id="ctc-in" type="text" maxlength="400" placeholder="Type your question…" aria-label="Your question"><button type="submit">Ask</button></form>' +
+    '<div id="ctc-ask"><input id="ctc-name" type="text" placeholder="First name (optional)" maxlength="80"><input id="ctc-email" type="email" placeholder="Your email *" maxlength="160"><textarea id="ctc-q" placeholder="Your question *" maxlength="1500"></textarea><div class="row"><button type="button" id="ctc-send">Send to Dr. K</button><button type="button" class="ghost" id="ctc-cancel">Cancel</button></div></div>' +
+    '<div class="ctc-note">Automated helper with answers from this site. For anything personal, ask for a person.</div>';
+  document.body.appendChild(btn); document.body.appendChild(box);
+
+  var log = box.querySelector('#ctc-log'), chips = box.querySelector('#ctc-chips'), form = box.querySelector('#ctc-form'),
+    inp = box.querySelector('#ctc-in'), ask = box.querySelector('#ctc-ask'), lastQ = '';
+
+  function say(html, who) {
+    var d = document.createElement('div'); d.className = 'ctc-m ' + (who === 'me' ? 'ctc-me' : 'ctc-bot');
+    if (who === 'me') d.textContent = html; else d.innerHTML = html;
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function answer(f) {
+    var r = typeof f.a === 'function' ? f.a() : f.a;
+    if (r && r.then) { var d = say('<p>…</p>'); r.then(function (h) { d.innerHTML = h; log.scrollTop = log.scrollHeight; }); }
+    else say(r);
+  }
+  function showChips() {
+    chips.innerHTML = '';
+    FAQ.filter(function (f) { return f.chip; }).forEach(function (f) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = f.chip;
+      b.onclick = function () { say(f.chip, 'me'); answer(f); }; chips.appendChild(b);
+    });
+  }
+  function askMode(q) {
+    ask.classList.add('on'); form.style.display = 'none';
+    box.querySelector('#ctc-q').value = q || lastQ || '';
+    setTimeout(function () { box.querySelector('#ctc-email').focus(); }, 50);
+  }
+  function closeAsk() { ask.classList.remove('on'); form.style.display = ''; inp.focus(); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); var q = inp.value.trim(); if (!q) return; inp.value = ''; lastQ = q; say(q, 'me');
+    var f = match(q);
+    if (f) answer(f);
+    else { say('<p>I don&rsquo;t have a ready answer for that one. Leave your email and I&rsquo;ll pass your question to Dr. K&rsquo;s team. You&rsquo;ll hear back within two business days.</p>'); askMode(q); }
+  });
+  box.querySelector('#ctc-cancel').onclick = closeAsk;
+  box.querySelector('#ctc-send').onclick = function () {
+    var email = box.querySelector('#ctc-email').value.trim(), q = box.querySelector('#ctc-q').value.trim(), name = box.querySelector('#ctc-name').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { box.querySelector('#ctc-email').focus(); say('<p>Please add a valid email so we can reply.</p>'); return; }
+    if (!q) { box.querySelector('#ctc-q').focus(); return; }
+    var sendBtn = this; sendBtn.disabled = true;
+    cfgP().then(function (c) {
+      if (!c || !c.supabaseUrl || !window.crypto || !crypto.randomUUID) throw new Error('no config');
+      var id = crypto.randomUUID(), h = { apikey: c.supabaseAnonKey, 'Content-Type': 'application/json' };
+      var row = { id: id, kind: 'Chat question', name: name || null, email: email, organization: null, newsletter: false,
+        details: { Question: q, Page: location.pathname } };
+      return fetch(c.supabaseUrl + '/rest/v1/leads', { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, h), body: JSON.stringify(row) })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          fetch(c.supabaseUrl + '/functions/v1/email', { method: 'POST', headers: h, body: JSON.stringify({ action: 'notify', type: 'lead', id: id }) });
+        });
+    }).then(function () {
+      closeAsk(); box.querySelector('#ctc-q').value = '';
+      say('<p>Thank you' + (name ? ', ' + esc(name) : '') + '. Your question is on its way to Dr. K&rsquo;s team, and you&rsquo;ll hear back at <strong>' + esc(email) + '</strong> within two business days.</p>');
+    }).catch(function () {
+      say('<p>Sorry, that didn&rsquo;t send. Please email <a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Question from the website') + '&body=' + encodeURIComponent(q) + '">' + MAIL + '</a> or call ' + PHONE + '.</p>');
+    }).then(function () { sendBtn.disabled = false; });
+  };
+
+  var started = false;
+  function open(v) {
+    box.classList.toggle('open', v); btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+    if (v && !started) {
+      started = true; products();
+      say('<p>Hi! I&rsquo;m the Cut the Crap Leadership helper. Ask me about the book, the Academy courses, speaking, workshops, coaching or book clubs, or tap a topic below.</p>');
+      showChips();
+    }
+    if (v) setTimeout(function () { inp.focus(); }, 50);
+  }
+  btn.onclick = function () { open(!box.classList.contains('open')); };
+  box.querySelector('header button').onclick = function () { open(false); btn.focus(); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) { open(false); btn.focus(); } });
+  window.ctcChatOpen = function () { open(true); };
+})();
