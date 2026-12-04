@@ -126,6 +126,20 @@
           <label for="irFoot">Note at the end (discounts, book add-on)</label><textarea id="irFoot" rows="2"></textarea>
           <button class="btn" style="margin-top:18px" id="irSave">Save Auto-Replies</button>
         </div>
+        <div class="card" style="margin-top:30px;max-width:760px" id="kitCard">
+          <h3>Client downloads</h3>
+          <p class="muted" style="font-size:14px">Private PDFs your clients receive by email, with download links that expire. Book clubs get their kit automatically when they register. For workshops, coaching and speaking, send the kit here (or from Website Leads) once the client has booked.</p>
+          <label for="kitFiles">Upload or replace PDFs (choose several at once)</label>
+          <input type="file" id="kitFiles" accept="application/pdf" multiple>
+          <div id="kitStatus" style="margin-top:12px"></div>
+          <h4 style="margin:22px 0 4px">Send a kit</h4>
+          <div class="row">
+            <div><label for="kitTo">Client email</label><input id="kitTo" type="email"></div>
+            <div><label for="kitName">Client name</label><input id="kitName"></div>
+            <div><label for="kitWhich">Kit</label><select id="kitWhich"></select></div>
+            <div style="flex:0 0 auto"><button class="btn" id="kitSend" type="button">Send Kit</button></div>
+          </div>
+        </div>
         <h3 style="margin-top:30px">Recent sends</h3>
         <div id="logTable" style="margin-top:10px"></div>
       </section>
@@ -482,6 +496,56 @@ $('#irSave').onclick = async () => {
     items: $(`#ir_${k}_items`).value.split('\n').map(x => x.split('|').map(y => y.trim())).filter(a => a[0]).map(a => [a[0], a[1] || '', a[2] || '']) };
   const { error } = await sb.from('settings').upsert({ key: 'inquiry_replies', value }); error ? flash(error.message, 'error') : (irVal = value, flash('Auto-replies saved.')); };
 const _emailLoader = loaders.email; loaders.email = async () => { await _emailLoader(); loadIR(); };
+
+// ---------- Client downloads ----------
+const slugPdf = (n) => n.replace(/\.pdf$/i, '').replace(/['’]/g, '').replace(/&/g, ' and ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+let kitCfg = null;
+async function loadKits() {
+  const [{ data }, { data: objs }] = await Promise.all([sb.from('settings').select('value').eq('key', 'client_downloads').maybeSingle(),
+    sb.storage.from('client-downloads').list('', { limit: 200 })]);
+  kitCfg = data?.value; const have = new Set((objs || []).map(o => o.name));
+  const kits = Object.entries(kitCfg?.kits || {});
+  $('#kitWhich').innerHTML = kits.map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
+  $('#kitStatus').innerHTML = kits.length ? `<table><thead><tr><th>Kit</th><th>Files</th></tr></thead><tbody>${kits.map(([k, v]) => `<tr><td><strong>${esc(v.name)}</strong>${v.auto ? '<br><span class="badge live">sent automatically</span>' : ''}</td>
+    <td>${v.files.map(f => `${have.has(f.path) ? '<span class="badge live">ready</span>' : '<span class="badge draft">missing</span>'} ${esc(f.title)}`).join('<br>')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Kits are not set up yet.</p>';
+  const leadSel = kits.map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
+  document.querySelectorAll('select[data-kitfor]').forEach(sel => { if (!sel.options.length) sel.innerHTML = leadSel; });
+}
+$('#kitFiles').onchange = async (e) => {
+  const files = [...e.target.files]; if (!files.length) return;
+  const known = new Set(Object.values(kitCfg?.kits || {}).flatMap(k => k.files.map(f => f.path)));
+  let ok = 0, skipped = [];
+  for (const f of files) {
+    const path = slugPdf(f.name);
+    if (!known.has(path)) { skipped.push(f.name); continue; }
+    const { error } = await sb.storage.from('client-downloads').upload(path, f, { upsert: true, contentType: 'application/pdf' });
+    error ? skipped.push(f.name + ' (' + error.message + ')') : ok++;
+  }
+  e.target.value = '';
+  flash(`${ok} file${ok === 1 ? '' : 's'} uploaded.` + (skipped.length ? ' Not matched to a kit: ' + esc(skipped.join(', ')) : ''), skipped.length ? 'error' : 'ok');
+  loadKits();
+};
+async function sendKitTo(kit, to, name, btn) {
+  btn.disabled = true;
+  try { const j = await callEmail({ action: 'kit', kit, to, name }); flash(`Kit sent to ${esc(j.to)} (${j.sent} download${j.sent === 1 ? '' : 's'}).`); }
+  catch (e) { flash(esc(e.message), 'error'); } finally { btn.disabled = false; }
+}
+$('#kitSend').onclick = (e) => sendKitTo($('#kitWhich').value, $('#kitTo').value.trim(), $('#kitName').value.trim(), e.target);
+const _emailLoader2 = loaders.email; loaders.email = async () => { await _emailLoader2(); loadKits(); };
+const _leadsLoader = loaders.leads; loaders.leads = async () => {
+  await _leadsLoader();
+  document.querySelectorAll('#leadTable select[data-lead]').forEach(sel => {
+    const td = sel.parentElement, id = sel.dataset.lead;
+    td.insertAdjacentHTML('beforeend', `<div style="margin-top:8px;display:flex;gap:6px"><select data-kitfor="${id}" aria-label="Kit to send" style="min-width:0"></select><button class="btn small ghost" data-sendkit="${id}" type="button">Send kit</button></div>`);
+  });
+  if (!kitCfg) await loadKits(); else loadKits();
+};
+document.addEventListener('click', (e) => {
+  const id = e.target.dataset?.sendkit; if (!id) return;
+  const row = e.target.closest('tr'); const email = row.querySelector('a[href^="mailto:"]')?.textContent; const name = row.querySelector('strong')?.textContent;
+  const kit = row.querySelector(`select[data-kitfor="${id}"]`).value;
+  if (confirm(`Email the ${kitCfg.kits[kit].name} kit to ${email}?`)) sendKitTo(kit, email, name === '—' ? '' : name, e.target);
+});
 if (me) { sb.from('leads').select('id', { count: 'exact', head: true }).eq('status', 'new').then(({ count }) => { if (count) { $('#leadsNew').hidden = false; $('#leadsNew').textContent = count + ' new'; } }); }
 if (location.hash === '#email') document.querySelector('[data-tab="email"]').click();
 if (location.hash === '#leads') document.querySelector('[data-tab="leads"]').click();

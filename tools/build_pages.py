@@ -186,6 +186,7 @@ speaking = f'''
         <li><strong>Delivery:</strong> in person or virtual</li>
         <li><strong>Audiences:</strong> leadership teams, conferences, universities, churches &amp; ministries, nonprofits</li>
         <li><strong>Speaker:</strong> Dr. Karen Hamilton, DSL &middot; Doctor of Global Strategic Leadership</li>
+        <li><strong>Included:</strong> a takeaway handout for every attendee</li>
       </ul>
     </aside>
   </div>
@@ -247,6 +248,7 @@ workshops = f'''
         <li>A prioritized list of what to cut first</li>
         <li>Clear owners and next steps</li>
         <li>A plan to keep the clutter from coming back</li>
+        <li>Downloadable participant workbooks for everyone</li>
       </ul>
     </aside>
   </div>
@@ -331,7 +333,7 @@ coaching = f'''
     <div class="steps stagger">
       <div><h3>Discovery call</h3><p>A conversation about where you are, where you want to go, and whether it&rsquo;s a fit.</p></div>
       <div><h3>Your CRAP check</h3><p>Identify the complacency, red tape, assumptions, and politics holding you back.</p></div>
-      <div><h3>Coaching plan</h3><p>Regular sessions with practical actions, honest feedback, and accountability.</p></div>
+      <div><h3>Coaching plan</h3><p>Regular sessions with practical actions, honest feedback, and accountability, starting with a welcome packet of tools you keep.</p></div>
     </div>
   </div>
 </section>
@@ -360,7 +362,7 @@ bookclubs = f'''
     <aside class="side reveal">
       <h3>Registered clubs receive</h3>
       <ul>
-        <li><strong>The discussion guide:</strong> ten sessions with questions and a group activity for every chapter</li>
+        <li><strong>A free book club kit by email:</strong> the ten-session discussion guide, a leader&rsquo;s guide and a reading &amp; action tracker</li>
         <li><strong>Bulk-copy options</strong> for your group</li>
         <li><strong>A chance to meet Karen</strong> at a virtual session, as her schedule allows</li>
         <li><strong>Launch news</strong> and book club updates</li>
@@ -385,13 +387,13 @@ bookclubs = f'''
 <section class="block alt" id="register">
   <div class="wrap">
     {form('form-bookclub', 'Book Club Registration', 'Register your club',
-      '<div class="eyebrow">Register</div><h2 class="display">Register your book club.</h2><p>Tell us about your group and we&rsquo;ll send launch updates and book club news. The discussion guide is free to download above.</p><p>Need copies for your group? Choose &ldquo;Yes&rdquo; below and we&rsquo;ll follow up about bulk orders.</p>',
+      '<div class="eyebrow">Register</div><h2 class="display">Register your book club.</h2><p>Register your group and we&rsquo;ll email your free book club kit right away: the discussion guide, a leader&rsquo;s guide for whoever hosts, and a reading &amp; action tracker for every reader.</p><p>Need copies for your group? Choose &ldquo;Yes&rdquo; below and we&rsquo;ll follow up about bulk orders.</p>',
       EMAIL_FIELDS + [('ROW', [('club_name', 'Book club / group name', 'text', {}), ('group_size', 'Number of readers', 'number', {'ph': 'e.g. 12'})]),
                       ('ROW', [('group_type', 'Type of group', 'select', {'options': ['Leadership team', 'Church / ministry', 'Class or cohort', 'Community book club', 'Other']}),
                                ('bulk', 'Need bulk copies?', 'select', {'options': ['Yes', 'No', 'Maybe']})]),
                       ('ROW', [('start_date', 'Planned start', 'date', {}), ('karen_visit', 'Interested in a visit from Karen?', 'select', {'options': ['Yes, virtual', 'Yes, in person', 'No']})]),
                       ('message', 'Anything else?', 'textarea', {})],
-      'Register Book Club', 'Your book club is registered. Watch your inbox for launch updates.', 'Book Clubs')}
+      'Register Book Club', 'Your book club is registered. Check your inbox for your book club kit; it&rsquo;s on its way now.', 'Book Clubs')}
   </div>
 </section>'''
 

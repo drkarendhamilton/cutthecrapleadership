@@ -153,8 +153,32 @@ async function notify(type: string, id: string) {
 ${bodyToHtml(`[[Open in Business Portal|${link}]]`)}<p style="${P};font-size:13px;color:${C.muted}">Reply to this email to answer ${esc(row.name || "them")} directly.</p>`;
   await send(c, { to: c.alert_to, subject, kind: "alert", replyTo: row.email,
     html: layout(c, inner), text: `${heading}\n\n${Object.entries(details).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${link}` });
-  if (type === "lead") await inquiryReply(c, row);
+  if (type === "lead") {
+    await inquiryReply(c, row);
+    if (/book club/i.test(row.kind)) await sendKit(c, "bookclub", row.email, row.name, true);
+  }
   return { ok: true };
+}
+
+// Client downloads: private PDFs, emailed as signed links that expire.
+type Kit = { name: string; subject: string; intro: string; auto?: boolean; files: { title: string; path: string }[]; after?: string };
+async function sendKit(c: Cfg, key: string, to: string, name?: string | null, autoOnly = false) {
+  const { data } = await db.from("settings").select("value").eq("key", "client_downloads").maybeSingle();
+  const cfgv = data?.value; const kit: Kit | undefined = cfgv?.kits?.[key];
+  if (!kit || (autoOnly && !kit.auto)) return { ok: false, error: "No such kit" };
+  const days = Number(cfgv.link_days) || 14;
+  const links: string[] = [];
+  for (const f of kit.files) {
+    const { data: sig } = await db.storage.from("client-downloads").createSignedUrl(f.path, days * 86400, { download: f.path });
+    if (sig?.signedUrl) links.push(`[[${f.title}|${sig.signedUrl}]]`);
+  }
+  if (!links.length) return { ok: false, error: "The PDFs for this kit have not been uploaded yet." };
+  const first = String(name ?? "").trim().split(/\s+/)[0] || "there";
+  const body = [`# Hello, ${first}.`, kit.intro, "## Your downloads", ...links,
+    `*These download links work for ${days} days. Save the files to your computer. Need a fresh link later? Just reply to this email.*`,
+    kit.after || "", "Questions? Reply to this email and I'll get back to you within two business days."].filter(Boolean).join("\n\n");
+  const ok = await send(c, { to, subject: kit.subject, kind: "kit", html: layout(c, bodyToHtml(body)), text: bodyToText(body) });
+  return ok ? { ok, to, sent: links.length } : { ok: false, error: "Amazon did not accept the email. See the send log." };
 }
 
 // Thank-you email with prices for speaking, workshop and coaching inquiries.
@@ -276,6 +300,11 @@ Deno.serve(async (req) => {
       }
       case "send":
         return json(await sendBatch(b.campaign_id));
+      case "kit": {
+        if (!/^\S+@\S+\.\S+$/.test(b.to ?? "")) return json({ error: "Enter a valid email address." }, 400);
+        const r = await sendKit(c, b.kit, b.to, b.name);
+        return r.ok ? json(r) : json(r, 400);
+      }
       case "status":
         return json({ connected: !!(Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS")) });
     }
