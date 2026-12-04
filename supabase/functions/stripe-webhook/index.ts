@@ -14,7 +14,7 @@ async function userIdFor(email: string, name?: string | null): Promise<string> {
   const { data: prof } = await db.from("profiles").select("id").ilike("email", email).maybeSingle();
   if (prof) return prof.id;
   // Guest checkout: create the account and send a sign-in link.
-  const { data, error } = await db.auth.admin.inviteUserByEmail(email, { data: { full_name: name ?? "" } });
+  const { data, error } = await db.auth.admin.inviteUserByEmail(email, { data: { full_name: name ?? "" }, redirectTo: `${Deno.env.get("SITE_URL") ?? "https://cutthecrapleadership.com"}/academy/reset.html` });
   if (error || !data.user) throw new Error("Could not create account: " + error?.message);
   return data.user.id;
 }
