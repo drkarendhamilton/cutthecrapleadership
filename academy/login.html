@@ -5,7 +5,7 @@
 <title>Sign In | Cut the CRAP Leadership™ Academy</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/brand.css?v=20261204">
 <script src="config.js"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
   </div>
 </main>
 <script type="module">
-import { sb, connected, $, initTheme } from './assets/app.js';
+import { sb, connected, $, initTheme } from './assets/app.js?v=20261204';
 initTheme();
 const msg = (t, cls = '') => $('#msg').innerHTML = `<div class="notice ${cls}">${t}</div>`;
 if (!connected) { msg('Sign-in opens once the Academy database is connected.'); $('#submit').disabled = true; }

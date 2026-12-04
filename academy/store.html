@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Academy | Cut the CRAP Leadership™</title>
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/brand.css?v=20261204">
 <script src="config.js"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
   <div class="card" style="margin-top:28px;max-width:520px"><label for="code">Discount code (optional)</label><input id="code" autocomplete="off"></div>
 </main>
 <script type="module">
-import { sb, connected, notConnected, initTheme, money, esc, fnUrl, $ } from './assets/app.js';
+import { sb, connected, notConnected, initTheme, money, esc, fnUrl, $ } from './assets/app.js?v=20261204';
 initTheme($('#theme'));
 const ref = new URLSearchParams(location.search).get('ref') || (() => { try { return sessionStorage.getItem('ctc-ref'); } catch {} })();
 try { if (ref) sessionStorage.setItem('ctc-ref', ref); } catch {}

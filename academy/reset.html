@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reset Password | Cut the CRAP Leadership™ Academy</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/brand.css?v=20261204">
 <script src="config.js"></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
   <button class="btn" style="width:100%;margin-top:22px">Save Password</button></form>
 </div></main>
 <script type="module">
-import { sb, connected, $ } from './assets/app.js';
+import { sb, connected, $ } from './assets/app.js?v=20261204';
 $('#f').onsubmit = async (e) => {
   e.preventDefault(); if (!connected) return;
   const { error } = await sb.auth.updateUser({ password: $('#pw').value });

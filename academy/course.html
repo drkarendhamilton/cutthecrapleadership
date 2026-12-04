@@ -5,7 +5,7 @@
 <title>Course | Cut the CRAP Leadership™ Academy</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/brand.css?v=20261204">
 <script src="config.js"></script>
 <style>
   .player { display: grid; grid-template-columns: 300px 1fr; gap: 34px; align-items: start; }
@@ -70,7 +70,7 @@
   </div>
 </div>
 <script type="module">
-import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, esc, $ } from './assets/app.js';
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, esc, $ } from './assets/app.js?v=20261204';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const params = new URLSearchParams(location.search);
 const slug = params.get('c') || 'art-of-leading-with-clarity';

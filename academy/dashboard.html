@@ -5,7 +5,7 @@
 <title>My Academy | Cut the CRAP Leadership™</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/brand.css?v=20261204">
 <script src="config.js"></script>
 </head>
 <body>
@@ -34,7 +34,7 @@
   </div>
 </div>
 <script type="module">
-import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, fnUrl, $ } from './assets/app.js';
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, fnUrl, $ } from './assets/app.js?v=20261204';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 if (!connected) { notConnected($('#courses')); } else {
   const me = await requireUser();

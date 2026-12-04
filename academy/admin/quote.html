@@ -5,7 +5,7 @@
 <title>Bulk Order Quote | Cut the CRAP Leadership™</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../../favicon.svg">
-<link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="../assets/brand.css?v=20261204">
 <script src="../config.js"></script>
 <style>
   body { background: var(--surface-2); }
@@ -94,7 +94,7 @@
 </article>
 
 <script type="module">
-import { sb, connected, requireUser, money, esc, $ } from '../assets/app.js';
+import { sb, connected, requireUser, money, esc, $ } from '../assets/app.js?v=20261204';
 const id = new URLSearchParams(location.search).get('id');
 const flash = (t, c = 'ok') => $('#flash').innerHTML = `<div class="notice ${c}">${t}</div>`;
 if (!connected) flash('Not connected.', 'error');

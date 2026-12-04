@@ -5,7 +5,7 @@
 <title>Business Portal | Cut the CRAP Leadership™</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../../favicon.svg">
-<link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="../assets/brand.css?v=20261204">
 <script src="../config.js"></script>
 <style>
   .panel[hidden] { display: none; }
@@ -248,7 +248,7 @@
 </form></dialog>
 
 <script type="module">
-import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, $ } from '../assets/app.js';
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, $ } from '../assets/app.js?v=20261204';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

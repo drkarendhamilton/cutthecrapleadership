@@ -5,7 +5,7 @@
 <title>My Transcript | Cut the CRAP Leadership™</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/brand.css?v=20261204">
 <script src="config.js"></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 </div>
 <style>@media print{.side,.topbar,.btn{display:none!important}.shell{display:block}}</style>
 <script type="module">
-import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, date, esc, $ } from './assets/app.js';
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, date, esc, $ } from './assets/app.js?v=20261204';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 if (!connected) { notConnected($('#tx')); } else {
   const me = await requireUser();
