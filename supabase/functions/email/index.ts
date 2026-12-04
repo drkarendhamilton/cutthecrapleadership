@@ -246,6 +246,37 @@ async function sendBatch(campaignId: string) {
   return { sent, remaining, done: remaining === 0 };
 }
 
+// Welcome series: emails new subscribers in order, each after its delay. Run hourly by a scheduled job.
+async function welcomeEmail(c: Cfg, w: { subject: string; preheader?: string; body: string }, token?: string) {
+  return campaignEmail(c, { subject: w.subject, preheader: w.preheader ?? "", body: w.body }, token);
+}
+async function drip() {
+  const { data: st } = await db.from("settings").select("value").eq("key", "welcome_series").maybeSingle();
+  if (!st?.value?.enabled || !st.value.started_at) return { ok: true, off: true };
+  const { data: emails } = await db.from("welcome_emails").select("*").order("position");
+  if (!emails?.length) return { ok: true, sent: 0 };
+  const c = await cfg();
+  const now = Date.now(); let sent = 0;
+  const { data: subs } = await db.from("subscribers").select("id, email, token, created_at, welcome_step, welcome_last_at")
+    .eq("status", "subscribed").gte("created_at", st.value.started_at).lt("welcome_step", emails.length).order("created_at").limit(200);
+  for (const s of subs ?? []) {
+    if (sent >= 40) break;
+    const next = emails.find((e) => e.position > s.welcome_step);
+    if (!next) continue;
+    const prev = emails.filter((e) => e.position <= s.welcome_step).pop();
+    // Delay counts from the day they joined; never two welcome emails within a day.
+    const dueAt = new Date(s.created_at).getTime() + next.delay_days * 86400_000;
+    const gapOk = !s.welcome_last_at || now - new Date(s.welcome_last_at).getTime() > 20 * 3600_000 || !prev;
+    if (now < dueAt || !gapOk) continue;
+    const m = await welcomeEmail(c, next, s.token);
+    if (await send(c, { to: s.email, subject: next.subject, kind: "welcome", ...m })) {
+      await db.from("subscribers").update({ welcome_step: next.position, welcome_last_at: new Date().toISOString() }).eq("id", s.id);
+      sent++;
+    } else break; // stop if Amazon refuses (e.g. account limits); the next hourly run retries
+  }
+  return { ok: true, sent };
+}
+
 async function orderEmail(orderId: string) {
   const { data: o } = await db.from("orders").select("email, amount_total_cents, order_items(title)").eq("id", orderId).single();
   if (!o) return { ok: false };
@@ -282,6 +313,11 @@ Deno.serve(async (req) => {
       case "order":
         if (!isServer(req)) return json({ error: "forbidden" }, 403);
         return json(await orderEmail(b.order_id));
+      case "drip": {
+        const { data: sec } = await db.from("private_config").select("value").eq("key", "drip_secret").maybeSingle();
+        if (!sec?.value || req.headers.get("x-drip-secret") !== sec.value) return json({ error: "forbidden" }, 403);
+        return json(await drip());
+      }
     }
     const admin = await isAdmin(req);
     if (!admin) return json({ error: "Please sign in as the site owner." }, 403);
@@ -301,6 +337,18 @@ Deno.serve(async (req) => {
       }
       case "send":
         return json(await sendBatch(b.campaign_id));
+      case "test_welcome": {
+        const { data: w } = await db.from("welcome_emails").select("*").eq("position", b.position).single();
+        if (!w) return json({ error: "Save the email first." }, 400);
+        const to = b.to || c.alert_to;
+        const ok = await send(c, { to, subject: "[TEST] " + w.subject, kind: "test", ...(await welcomeEmail(c, w)) });
+        return ok ? json({ ok, to }) : json({ error: "Amazon did not accept the email. See the send log." }, 502);
+      }
+      case "preview_welcome": {
+        const { data: w } = await db.from("welcome_emails").select("*").eq("position", b.position).single();
+        if (!w) return json({ error: "Save the email first." }, 400);
+        return json({ html: (await welcomeEmail(c, w)).html });
+      }
       case "kit": {
         if (!/^\S+@\S+\.\S+$/.test(b.to ?? "")) return json({ error: "Enter a valid email address." }, 400);
         const r = await sendKit(c, b.kit, b.to, b.name);

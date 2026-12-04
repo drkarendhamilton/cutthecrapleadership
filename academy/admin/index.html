@@ -96,6 +96,13 @@
         <div class="grid k4" id="emailKpis" style="margin-top:14px"></div>
         <h3 style="margin-top:30px">Newsletters</h3>
         <div id="campTable" style="margin-top:10px"></div>
+        <div class="card" style="margin-top:30px;max-width:860px" id="wsCard">
+          <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Welcome series</h3><span id="wsBadge"></span></div>
+          <p class="muted" style="font-size:14px">Automatic emails for new subscribers, sent in order after the number of days you set (counted from the day they join). Only people who join after you turn it on receive it. Everyone can unsubscribe from any email.</p>
+          <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="wsOn" style="width:auto"> Send the welcome series to new subscribers</label>
+          <div id="wsList" style="margin-top:14px"></div>
+          <div id="wsMsg" style="margin-top:10px"></div>
+        </div>
         <h3 style="margin-top:34px">Subscribers</h3>
         <div class="row" style="margin:10px 0">
           <div style="flex:1 1 260px"><input id="subQ" type="search" placeholder="Search subscribers" aria-label="Search subscribers"></div>
@@ -585,6 +592,45 @@ $('#irSave').onclick = async () => {
     items: $(`#ir_${k}_items`).value.split('\n').map(x => x.split('|').map(y => y.trim())).filter(a => a[0]).map(a => [a[0], a[1] || '', a[2] || '']) };
   const { error } = await sb.from('settings').upsert({ key: 'inquiry_replies', value }); error ? flash(error.message, 'error') : (irVal = value, flash('Auto-replies saved.')); };
 const _emailLoader = loaders.email; loaders.email = async () => { await _emailLoader(); loadIR(); };
+
+// ---------- Welcome series ----------
+async function loadWS() {
+  const [{ data: ws }, { data: st }] = await Promise.all([
+    sb.from('welcome_emails').select('*').order('position'),
+    sb.from('settings').select('value').eq('key', 'welcome_series').maybeSingle()]);
+  const on = !!st?.value?.enabled;
+  $('#wsOn').checked = on;
+  $('#wsBadge').innerHTML = on ? `<span class="badge live">On since ${date(st.value.started_at)}</span>` : '<span class="badge">Off</span>';
+  $('#wsList').innerHTML = (ws || []).map(w => `<details style="border-top:1px solid var(--line);padding:12px 0" data-pos="${w.position}">
+    <summary style="cursor:pointer"><strong>Email ${w.position}</strong> &middot; ${w.delay_days === 0 ? 'right away' : 'day ' + w.delay_days} &middot; ${esc(w.subject)}</summary>
+    <div class="row" style="margin-top:10px"><div style="flex:0 0 140px"><label>Send on day</label><input type="number" min="0" class="wDelay" value="${w.delay_days}"></div><div><label>Subject</label><input class="wSubj" value="${esc(w.subject)}"></div></div>
+    <label>Preview line (shows next to the subject in the inbox)</label><input class="wPre" value="${esc(w.preheader || '')}">
+    <label>Message (same formatting as newsletters)</label><textarea class="wBody" rows="14">${esc(w.body)}</textarea>
+    <div class="row" style="margin-top:10px;gap:10px"><button class="btn small wSave">Save</button><button class="btn small ghost wTest">Send Me a Test</button><button class="btn small ghost wPrev">Preview</button></div>
+  </details>`).join('') || '<p class="muted">No welcome emails yet.</p>';
+}
+$('#wsOn').addEventListener('change', async (e) => {
+  const on = e.target.checked;
+  if (on && !confirm('Turn on the welcome series? New subscribers from now on will start receiving these emails automatically.')) { e.target.checked = false; return; }
+  const { data: cur } = await sb.from('settings').select('value').eq('key', 'welcome_series').maybeSingle();
+  const value = { enabled: on, started_at: on ? (cur?.value?.started_at || new Date().toISOString()) : cur?.value?.started_at || null };
+  const { error } = await sb.from('settings').upsert({ key: 'welcome_series', value });
+  $('#wsMsg').innerHTML = error ? `<div class="notice error">${esc(error.message)}</div>` : `<div class="notice">${on ? 'Welcome series is on.' : 'Welcome series is off. No more welcome emails will go out.'}</div>`;
+  loadWS();
+});
+$('#wsList').addEventListener('click', async (e) => {
+  const d = e.target.closest('details'); if (!d) return; const pos = +d.dataset.pos;
+  const say = (m, bad) => $('#wsMsg').innerHTML = `<div class="notice${bad ? ' error' : ''}">${esc(m)}</div>`;
+  if (e.target.classList.contains('wSave')) {
+    const row = { delay_days: Math.max(0, +d.querySelector('.wDelay').value || 0), subject: d.querySelector('.wSubj').value.trim(), preheader: d.querySelector('.wPre').value.trim(), body: d.querySelector('.wBody').value, updated_at: new Date().toISOString() };
+    if (!row.subject || !row.body.trim()) return say('Add a subject and a message.', true);
+    const { error } = await sb.from('welcome_emails').update(row).eq('position', pos);
+    error ? say(error.message, true) : (say(`Email ${pos} saved.`), loadWS());
+  }
+  if (e.target.classList.contains('wTest')) { try { const r = await callEmail({ action: 'test_welcome', position: pos }); say(`Test sent to ${r.to}.`); } catch (err) { say(err.message, true); } }
+  if (e.target.classList.contains('wPrev')) { try { const r = await callEmail({ action: 'preview_welcome', position: pos }); const w = open('', '_blank'); w.document.write(r.html); w.document.close(); } catch (err) { say(err.message, true); } }
+});
+const _emailLoaderWS = loaders.email; loaders.email = async () => { await _emailLoaderWS(); loadWS(); };
 
 // ---------- Client downloads ----------
 const slugPdf = (n) => n.replace(/\.pdf$/i, '').replace(/(\s*\(\d+\)|[\s_-]+\d{1,2})\s*$/, '').replace(/\s*-\s*copy(\s*\(\d+\))?\s*$/i, '').replace(/\s*copy\s*$/i, '').replace(/['’]/g, '').replace(/&/g, ' and ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
