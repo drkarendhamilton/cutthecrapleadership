@@ -1,0 +1,91 @@
+// Creates a Stripe Checkout session for one or more published products.
+// Prices always come from the database, never from the browser.
+// Deploy: supabase functions deploy create-checkout
+// Secrets: STRIPE_SECRET_KEY, SITE_URL (e.g. https://cutthecrapleadership.com)
+import Stripe from "npm:stripe@17";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "2025-02-24.acacia" });
+const SITE = Deno.env.get("SITE_URL") ?? "https://cutthecrapleadership.com";
+const cors = {
+  "Access-Control-Allow-Origin": SITE,
+  "Access-Control-Allow-Headers": "authorization, content-type, apikey, x-client-info",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (b: unknown, status = 200) =>
+  new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+  // Who is buying (optional: guests may buy; the webhook links the purchase by email).
+  let userId: string | null = null, email: string | undefined;
+  const auth = req.headers.get("Authorization")?.replace("Bearer ", "");
+  if (auth) {
+    const { data } = await admin.auth.getUser(auth);
+    if (data.user) { userId = data.user.id; email = data.user.email ?? undefined; }
+  }
+
+  const { slugs, discountCode, referral } = await req.json().catch(() => ({}));
+  if (!Array.isArray(slugs) || slugs.length === 0 || slugs.length > 10) return json({ error: "Choose 1 to 10 products." }, 400);
+
+  const { data: open } = await admin.from("settings").select("value").eq("key", "store_open").single();
+  if (open?.value !== true) return json({ error: "The store is not open yet." }, 403);
+
+  const { data: products, error } = await admin.from("products")
+    .select("id, slug, title, price_cents, currency, billing").in("slug", slugs).eq("status", "published");
+  if (error || !products?.length || products.length !== new Set(slugs).size) return json({ error: "Product not available." }, 400);
+
+  // Free items: no payment needed, just a signed-in account.
+  if (products.every((p) => p.price_cents === 0)) {
+    if (!userId) return json({ error: "Please sign in or create a free account first.", signIn: true }, 401);
+    const { error: gErr } = await admin.from("entitlements").upsert(
+      products.map((p) => ({ user_id: userId, product_id: p.id, source: "free", active: true })),
+      { onConflict: "user_id,product_id", ignoreDuplicates: true });
+    if (gErr) return json({ error: "Could not add that item." }, 500);
+    return json({ url: `${SITE}/academy/dashboard.html?added=1` });
+  }
+  if (products.some((p) => p.price_cents > 0 && p.price_cents < 50)) return json({ error: "Price is below the card minimum." }, 400);
+
+  const subscription = products.some((p) => p.billing !== "one_time");
+  if (subscription && products.length > 1) return json({ error: "Memberships are purchased on their own." }, 400);
+
+  let discounts: Stripe.Checkout.SessionCreateParams.Discount[] | undefined;
+  if (discountCode) {
+    const { data: dc } = await admin.from("discount_codes").select("*")
+      .ilike("code", String(discountCode)).eq("active", true).maybeSingle();
+    const valid = dc && dc.stripe_coupon_id && (!dc.expires_at || new Date(dc.expires_at) > new Date())
+      && (dc.max_uses == null || dc.times_used < dc.max_uses);
+    if (!valid) return json({ error: "That discount code is not valid." }, 400);
+    discounts = [{ coupon: dc.stripe_coupon_id }];
+  }
+
+  const session = await stripe.checkout.sessions.create({
+    mode: subscription ? "subscription" : "payment",
+    customer_email: email,
+    line_items: products.map((p) => ({
+      quantity: 1,
+      price_data: {
+        currency: p.currency,
+        unit_amount: p.price_cents,
+        product_data: { name: p.title, metadata: { product_id: p.id } },
+        ...(p.billing !== "one_time" ? { recurring: { interval: p.billing === "yearly" ? "year" : "month" } } : {}),
+      },
+    })),
+    discounts,
+    allow_promotion_codes: discounts ? undefined : false,
+    metadata: {
+      user_id: userId ?? "",
+      product_ids: products.map((p) => p.id).join(","),
+      discount_code: discountCode ?? "",
+      referral: String(referral ?? "").slice(0, 120),
+    },
+    success_url: `${SITE}/academy/thank-you.html?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${SITE}/academy/store.html?cancelled=1`,
+  });
+
+  return json({ url: session.url });
+});
