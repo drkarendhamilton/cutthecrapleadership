@@ -131,6 +131,7 @@
           <p class="muted" style="font-size:14px">Private PDFs your clients receive by email, with download links that expire. Book clubs get their kit automatically when they register. For workshops, coaching and speaking, send the kit here (or from Website Leads) once the client has booked.</p>
           <label for="kitFiles">Upload or replace PDFs (choose several at once)</label>
           <input type="file" id="kitFiles" accept="application/pdf" multiple>
+          <div id="kitMsg" style="margin-top:10px"></div>
           <div id="kitStatus" style="margin-top:12px"></div>
           <h4 style="margin:22px 0 4px">Send a kit</h4>
           <div class="row">
@@ -498,7 +499,7 @@ $('#irSave').onclick = async () => {
 const _emailLoader = loaders.email; loaders.email = async () => { await _emailLoader(); loadIR(); };
 
 // ---------- Client downloads ----------
-const slugPdf = (n) => n.replace(/\.pdf$/i, '').replace(/['’]/g, '').replace(/&/g, ' and ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+const slugPdf = (n) => n.replace(/\.pdf$/i, '').replace(/\s*\(\d+\)\s*$/, '').replace(/\s*-\s*copy(\s*\(\d+\))?\s*$/i, '').replace(/\s*copy\s*$/i, '').replace(/['’]/g, '').replace(/&/g, ' and ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
 let kitCfg = null;
 async function loadKits() {
   const [{ data }, { data: objs }] = await Promise.all([sb.from('settings').select('value').eq('key', 'client_downloads').maybeSingle(),
@@ -513,6 +514,8 @@ async function loadKits() {
 }
 $('#kitFiles').onchange = async (e) => {
   const files = [...e.target.files]; if (!files.length) return;
+  $('#kitMsg').innerHTML = `<div class="notice">Uploading ${files.length} file${files.length === 1 ? '' : 's'}…</div>`;
+  if (!kitCfg) await loadKits();
   const known = new Set(Object.values(kitCfg?.kits || {}).flatMap(k => k.files.map(f => f.path)));
   let ok = 0, skipped = [];
   for (const f of files) {
@@ -522,8 +525,9 @@ $('#kitFiles').onchange = async (e) => {
     error ? skipped.push(f.name + ' (' + error.message + ')') : ok++;
   }
   e.target.value = '';
-  flash(`${ok} file${ok === 1 ? '' : 's'} uploaded.` + (skipped.length ? ' Not matched to a kit: ' + esc(skipped.join(', ')) : ''), skipped.length ? 'error' : 'ok');
-  loadKits();
+  const msg = `${ok} file${ok === 1 ? '' : 's'} uploaded.` + (skipped.length ? ' Not uploaded: ' + esc(skipped.join(', ')) : '');
+  $('#kitMsg').innerHTML = `<div class="notice ${skipped.length ? 'error' : 'ok'}">${msg}</div>`;
+  await loadKits();
 };
 async function sendKitTo(kit, to, name, btn) {
   btn.disabled = true;
