@@ -480,6 +480,39 @@ page('book-clubs.html', 'Book Clubs', 'Register your book club for Cut the Crap 
 page('early-readers.html', 'Early Readers', 'Join the Early Readers list for Cut the Crap Leadership.', 'early-readers.html', early)
 page('book-now.html', 'Book Now', 'Schedule a call or send a request to Dr. Karen Hamilton.', 'book-now.html', booknow)
 
+# ---------------------------------------------------------------- FREE SELF-ASSESSMENT (lead magnet)
+assess = f'''
+<header class="page-hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Free Download</div>
+      <h1 class="display">Where is the crap <em>costing your team?</em></h1>
+      <p class="lede">Twelve honest statements. Ten minutes. Find out whether Complacency, Red Tape, Assumptions or Politics is slowing your team down, and get a practical first move for your highest score.</p>
+      <div class="ctas"><a href="#get" class="btn">Get the Free Self-Assessment</a></div>
+    </div>
+    <aside class="side reveal">
+      <h3>What you&rsquo;ll get</h3>
+      <ul>
+        <li>The CRAP Leadership Self-Assessment (PDF)</li>
+        <li>A simple scoring sheet and what your scores mean</li>
+        <li>Your first move for each of the four obstructions</li>
+        <li>The four questions every leader should keep asking</li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<section class="block" id="get">
+  <div class="wrap">
+    {form('form-assessment', 'Free Self-Assessment', 'Get the free Self-Assessment',
+      '<div class="eyebrow">Free</div><h2 class="display">Send me the Self-Assessment.</h2><p>We&rsquo;ll email you a private download link right away. Cutting the crap never means cutting people down: rate behaviors and systems, not people.</p>',
+      [('ROW', [('first_name', 'First name', 'text', {'required': True}), ('email', 'Email', 'email', {'required': True})]),
+       ('role', 'I lead a…', 'select', {'options': ['Team or department', 'Whole organization', 'Nonprofit or ministry', 'School or university', 'Small business', 'Other']})],
+      'Email Me the Self-Assessment', 'Check your inbox. Your download link is on its way.', 'Self-Assessment')}
+  </div>
+</section>'''
+page('self-assessment.html', 'Free CRAP Leadership Self-Assessment', 'Free download: find where Complacency, Red Tape, Assumptions and Politics are costing your team.', 'self-assessment.html', assess)
+
 # ---------------------------------------------------------------- MEDIA KIT
 def dl(fname, label):
     return (f'<figure class="mk-shot reveal"><a href="media/{fname}" download><img src="media/thumb-{fname}" alt="{label}" loading="lazy"></a>'

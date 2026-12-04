@@ -42,11 +42,19 @@ Deno.serve(async (req) => {
   }
   if (!Array.isArray(slugs) || slugs.length === 0 || slugs.length > 10) return json({ error: "Choose 1 to 10 products." }, 400);
 
+  // Test purchases: an admin may check out closed or coming-soon items, but ONLY while Stripe is in test mode.
+  let tester = false;
+  if (userId && (Deno.env.get("STRIPE_SECRET_KEY") ?? "").startsWith("sk_test_")) {
+    const { data: prof } = await admin.from("profiles").select("role").eq("id", userId).single();
+    tester = prof?.role === "admin";
+  }
+
   const { data: open } = await admin.from("settings").select("value").eq("key", "store_open").single();
-  if (open?.value !== true) return json({ error: "The store is not open yet." }, 403);
+  if (open?.value !== true && !tester) return json({ error: "The store is not open yet." }, 403);
 
   const { data: products, error } = await admin.from("products")
-    .select("id, slug, title, price_cents, currency, billing").in("slug", slugs).eq("status", "published");
+    .select("id, slug, title, price_cents, currency, billing").in("slug", slugs)
+    .in("status", tester ? ["published", "coming_soon"] : ["published"]);
   if (error || !products?.length || products.length !== new Set(slugs).size) return json({ error: "Product not available." }, 400);
 
   // Three-Course Bundle: the buyer picks exactly three published courses.
@@ -54,7 +62,8 @@ Deno.serve(async (req) => {
   if (products.some((p) => p.slug === "three-course-bundle")) {
     const picks = [...new Set(Array.isArray(bundleChoices) ? bundleChoices.map(String) : [])];
     if (picks.length !== 3) return json({ error: "Please choose exactly three courses for your bundle." }, 400);
-    const { data: chosen } = await admin.from("products").select("id, slug").in("slug", picks).eq("kind", "course").eq("status", "published");
+    const { data: chosen } = await admin.from("products").select("id, slug").in("slug", picks).eq("kind", "course")
+      .in("status", tester ? ["published", "coming_soon"] : ["published"]);
     if (!chosen || chosen.length !== 3) return json({ error: "One of those courses isn't available. Please choose again." }, 400);
     bundleIds = chosen.map((c) => c.id);
   }

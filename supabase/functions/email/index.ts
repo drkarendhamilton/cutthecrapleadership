@@ -156,6 +156,7 @@ ${bodyToHtml(`[[Open in Business Portal|${link}]]`)}<p style="${P};font-size:13p
   if (type === "lead") {
     await inquiryReply(c, row);
     if (/book club/i.test(row.kind)) await sendKit(c, "bookclub", row.email, row.name, true);
+    if (/self-assessment/i.test(row.kind)) await sendKit(c, "selfassessment", row.email, row.name, true);
   }
   return { ok: true };
 }
