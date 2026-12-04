@@ -29,6 +29,12 @@ async function grantAll(userId: string, productIds: string[], orderId: string, s
   const { error } = await db.from("entitlements").upsert(rows,
     { onConflict: "user_id,product_id", ignoreDuplicates: source === "membership" });
   if (error) throw error;
+  // Re-joining members: switch their earlier membership access back on.
+  if (source === "membership") {
+    const { error: re } = await db.from("entitlements").update({ active: true, order_id: orderId })
+      .eq("user_id", userId).eq("source", "membership").in("product_id", [...all]);
+    if (re) throw re;
+  }
 }
 
 Deno.serve(async (req) => {
