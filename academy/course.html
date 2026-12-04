@@ -140,7 +140,7 @@ function render(l) {
   }
   if (l.kind === 'activity') {
     html += (b.intro || '') + `<form id="act">${(b.fields || []).map(f => `<label for="f_${f.id}">${esc(f.label)}</label>` + (f.choices ? `<select id="f_${f.id}"><option value="">Choose…</option>${f.choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>` : `<textarea id="f_${f.id}" rows="3"></textarea>`)).join('')}</form>
-      <div class="noprint" style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn ghost" id="saveAct" type="button">Save My Answers</button><button class="btn ghost" type="button" onclick="print()">Print / Save as PDF</button><span class="muted" id="actMsg" style="align-self:center"></span></div>`;
+      <div class="noprint" style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn ghost" id="saveAct" type="button">Save My Answers</button><button class="btn ghost" type="button" onclick="print()">Print / Save as PDF</button><span class="muted" id="actMsg" style="align-self:center"></span></div><div id="assessOut"></div>`;
   }
   if (l.kind === 'quiz') {
     html += `<div class="notice">You need ${course.passing_score || 80}% to pass. You can retake this quiz as many times as you need.${done.has(l.id) ? ' <strong>You have already passed this quiz.</strong>' : ''}</div>
@@ -176,11 +176,29 @@ function render(l) {
   if (l.kind === 'activity') {
     sb.from('activity_responses').select('data').eq('lesson_id', l.id).maybeSingle().then(({ data }) => {
       Object.entries(data?.data || {}).forEach(([k, v]) => { const el = $('#f_' + k); if (el) el.value = v; });
+      showScores();
     });
+    const showScores = async () => {
+      if (!b.assessment) return;
+      const vals = Object.fromEntries((b.fields || []).map(f => [f.id, $('#f_' + f.id).value]));
+      const avg = (v) => Object.fromEntries(['C', 'R', 'A', 'P'].map(k => { const xs = [1, 2, 3].map(i => +v?.[k + i]).filter(x => x >= 1 && x <= 5); return [k, xs.length >= 2 ? xs.reduce((a, c) => a + c, 0) / xs.length : null]; }));
+      const now = avg(vals); if (Object.values(now).every(x => x === null)) return;
+      let before = null;
+      if (b.assessment === 'final') {
+        const base = flat.find(x => x.body?.assessment === 'baseline');
+        if (base) { const { data } = await sb.from('activity_responses').select('data').eq('lesson_id', base.id).maybeSingle(); if (data) before = avg(data.data); }
+      }
+      const names = { C: 'Complacency', R: 'Red Tape', A: 'Assumptions', P: 'Politics' };
+      const band = (x) => x === null ? 'Not enough answers' : x < 2 ? 'Low observed obstruction' : x < 3 ? 'Emerging concern' : x < 4 ? 'Needs attention' : 'Urgent review';
+      const f1 = (x) => x === null ? '—' : x.toFixed(1);
+      $('#assessOut').innerHTML = `<div class="card" style="margin-top:22px"><h3 style="margin-top:0">${before ? 'Your growth' : 'Your results'}</h3>
+        <table><thead><tr><th></th>${before ? '<th>At the start</th>' : ''}<th>${before ? 'Now' : 'Average'}</th>${before ? '<th>Change</th>' : ''}<th>What it suggests</th></tr></thead><tbody>${['C', 'R', 'A', 'P'].map(k => `<tr><td><strong>${k} · ${names[k]}</strong></td>${before ? `<td>${f1(before[k])}</td>` : ''}<td>${f1(now[k])}</td>${before ? `<td>${before[k] !== null && now[k] !== null ? (now[k] < before[k] ? '▼ ' : now[k] > before[k] ? '▲ ' : '') + Math.abs(now[k] - before[k]).toFixed(1) : '—'}</td>` : ''}<td>${band(now[k])}</td></tr>`).join('')}</tbody></table>
+        <p class="muted" style="font-size:14px">Lower scores mean less obstruction. These are discussion guides, not scientific cutoffs.${before ? ' A lower number now than at the start means the crap is shrinking.' : ' Your highest score shows where to focus first. You\'ll retake this at the end of the course.'}</p></div>`;
+    };
     const save = async () => {
       const data = Object.fromEntries((b.fields || []).map(f => [f.id, $('#f_' + f.id).value]));
       const { error } = await sb.from('activity_responses').upsert({ user_id: me.user.id, lesson_id: l.id, data, updated_at: new Date().toISOString() });
-      $('#actMsg').textContent = error ? error.message : 'Saved.'; return !error;
+      $('#actMsg').textContent = error ? error.message : 'Saved.'; if (!error) showScores(); return !error;
     };
     $('#saveAct').onclick = save;
     $('#finish').onclick = async () => { if (await save()) { await markDone(l); goNext(l); } };
