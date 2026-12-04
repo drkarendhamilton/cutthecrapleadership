@@ -181,13 +181,15 @@
 
   var STOP = 'a an the i me my we our you your is are am be do does did can could would will to of for in on at it this that and or with how what when where who why there any about please hi hello hey thanks thank'.split(' ');
   function norm(s) { return ' ' + s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9:'\- ]+/g, ' ').replace(/\s+/g, ' ') + ' '; }
+  // Specific topics outrank broad ones ("Christian book" is about faith, not the book).
+  var SPECIFIC = ['faith', 'gift', 'ceu', 'audio', 'privacy', 'discount', 'refundpolicy', 'access', 'team', 'bulk', 'clubs'];
   function match(q) {
     var t = norm(q), best = null, bestScore = 0;
     FAQ.forEach(function (f) {
       var s = 0;
       f.k.forEach(function (k) {
         if (k.indexOf(' ') > -1) { if (t.indexOf(' ' + k + ' ') > -1 || t.indexOf(k) > -1) s += 2; }
-        else if (STOP.indexOf(k) < 0 && (t.indexOf(' ' + k + ' ') > -1 || t.indexOf(' ' + k + 's ') > -1)) s += 1;
+        else if (STOP.indexOf(k) < 0 && (t.indexOf(' ' + k + ' ') > -1 || t.indexOf(' ' + k + 's ') > -1)) s += SPECIFIC.indexOf(f.id) > -1 ? 2 : 1;
       });
       if (f.id === 'bulk' && /\d+\s*(copies|books|paperbacks)/.test(t)) s += 3;
       if (s > bestScore) { bestScore = s; best = f; }
