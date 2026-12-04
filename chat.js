@@ -46,7 +46,8 @@
   }
   function listOf(filter, intro) {
     return products().then(function (ps) {
-      var l = ps.filter(filter);
+      var rank = { course: 1, program: 2, bundle: 3, membership: 4 };
+      var l = ps.filter(filter).slice().sort(function (x, y) { return (rank[x.kind] || 5) - (rank[y.kind] || 5) || x.sort_order - y.sort_order; });
       if (!l.length) return intro + '<p>See everything in the ' + a('academy/store.html', 'Academy store') + '.</p>';
       return intro + '<ul>' + l.map(line).join('') + '</ul>' + soonNote(l) + '<p>' + a('academy/store.html', 'Open the Academy store &rarr;') + '</p>';
     });
@@ -111,13 +112,13 @@
       a: '<p>Dr. K reviews every billing and refund request personally. Type <strong>talk to a person</strong>, leave your email and the order details, and you&rsquo;ll hear back within two business days.</p>' },
     { id: 'speaking', chip: 'Speaking', k: ['speak', 'speaker', 'speaking', 'keynote', 'conference', 'event', 'panel', 'fireside', 'breakout', 'talk', 'fee', 'fees', 'honorarium'],
       a: '<p>Dr. Karen Hamilton speaks <strong>in person or virtually</strong>: keynotes, breakouts, workshop-style sessions, panels and fireside chats. She speaks to leadership teams, conferences, universities, churches and ministries, and nonprofits. Every talk is tailored, and every attendee gets a takeaway handout.</p><p>Signature topics include <em>Cut the Crap: Then Lead With Clarity</em>, <em>Complacency Is a Choice</em>, <em>Busy Isn&rsquo;t Better</em>, <em>Assumptions Cost You People</em>, <em>Integrity Over Politics</em> and <em>Leading Change in Higher Education</em>.</p><p>' + a('speaking.html', 'Topics and booking request &rarr;') + ' Fees depend on the event; Dr. K replies within two business days.</p>' },
-    { id: 'workshops', chip: 'Team workshops', k: ['workshop', 'workshops', 'retreat', 'team training', 'my team', 'staff', 'offsite', 'audit', 'crap audit', 'department', 'board'],
+    { id: 'workshops', chip: 'Team workshops', k: ['workshop', 'workshops', 'retreat', 'team training', 'team session', 'offsite', 'audit', 'crap audit', 'department', 'board'],
       a: '<p>Hands-on team sessions that turn the book into decisions:</p><ul><li><strong>The CRAP Audit</strong>: your team names its complacency, red tape, assumptions and politics, then decides what to cut first.</li><li><strong>Leadership Team Retreat</strong>: an in-depth reset of priorities and decision-making for senior teams.</li><li><strong>The 30-Day Challenge</strong>: guided sessions with accountability in between.</li></ul><p>Teams leave with a shared language, a prioritized cut list, clear owners and participant workbooks. ' + a('workshops.html', 'Plan a workshop &rarr;') + '</p>' },
     { id: 'coaching', chip: 'Coaching', k: ['coach', 'coaching', 'mentor', 'one-on-one', 'one on one', '1:1', 'cohort', 'executive coaching', 'emerging leader'],
       a: '<p>Coaching options with Dr. K:</p><ul><li><strong>Executive Coaching</strong>: private, one-on-one.</li><li><strong>Leadership Cohorts</strong>: a small group of leaders with peer accountability.</li><li><strong>Emerging Leaders</strong>: for new managers and rising leaders.</li></ul><p>It starts with a discovery call. ' + a('coaching.html', 'Get started &rarr;') + ' You&rsquo;ll hear back within two business days.</p>' },
     { id: 'clubs', chip: 'Book clubs', k: ['book club', 'bookclub', 'club', 'discussion', 'small group', 'church group', 'reading group', 'study guide', 'discussion guide'],
       a: '<p>Register your book club and get a <strong>free kit</strong> by email: the ten-session discussion guide, a leader&rsquo;s guide and a reading &amp; action tracker. Each chapter ends with <em>Cut This, Do This, The Tool</em>, so it&rsquo;s easy to meet weekly.</p><p>' + a('book-clubs.html', 'Register your club &rarr;') + ' or ' + a('CutTheCrap-Discussion-Guide.pdf', 'download the discussion guide') + '.</p>' },
-    { id: 'bulk', k: ['bulk', 'copies', '10 copies', 'volume', 'wholesale', 'quantity', 'order for my team', 'many books', 'tax exempt', 'tax-exempt'],
+    { id: 'bulk', k: ['bulk', 'copies', 'copies for', 'books for', '10 copies', 'volume', 'wholesale', 'quantity', 'order for my team', 'many books', 'tax exempt', 'tax-exempt'],
       a: '<p>Order <strong>10 or more paperbacks</strong> and save up to 30% (list price $18.99). You&rsquo;ll get a written quote within two business days, pay by secure card invoice, and books usually ship to you in 2 to 3 weeks. Tax-exempt organizations are welcome.</p><p>' + a('bulk-orders.html', 'Request a quote &rarr;') + '</p>' },
     { id: 'media', k: ['media', 'podcast', 'interview', 'press', 'journalist', 'headshot', 'bio', 'media kit', 'host'],
       a: '<p>Bios, headshots, book images and an introduction script are in the ' + a('media-kit.html', 'Media Kit') + '. For interviews and podcasts, send a request on the ' + a('book-now.html', 'Book Now') + ' page.</p>' },
@@ -139,6 +140,7 @@
         if (k.indexOf(' ') > -1) { if (t.indexOf(' ' + k + ' ') > -1 || t.indexOf(k) > -1) s += 2; }
         else if (STOP.indexOf(k) < 0 && (t.indexOf(' ' + k + ' ') > -1 || t.indexOf(' ' + k + 's ') > -1)) s += 1;
       });
+      if (f.id === 'bulk' && /\d+\s*(copies|books|paperbacks)/.test(t)) s += 3;
       if (s > bestScore) { bestScore = s; best = f; }
     });
     return best;
