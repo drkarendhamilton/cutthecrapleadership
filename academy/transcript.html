@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Transcript | Cut the CRAP Leadership™</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="assets/brand.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Academy menu">
+    <a class="brand" href="../index.html"><img src="../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
+    <a href="dashboard.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg><span class="txt">My Dashboard</span></a>
+    <a href="store.html"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13z M8 7a4 4 0 018 0"/></svg><span class="txt">Courses &amp; Store</span></a>
+    <a href="transcript.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z M9 9h6 M9 13h6 M9 17h4"/></svg><span class="txt">My Transcript</span></a>
+    <a href="dashboard.html#orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span class="txt">My Purchases</span></a>
+    <button class="navlink" id="out"><svg viewBox="0 0 24 24"><path d="M15 12H4 M8 8l-4 4 4 4 M14 4h6v16h-6"/></svg><span class="txt">Sign Out</span></button>
+  </aside>
+  <div>
+    <header class="topbar">
+      <button class="iconbtn" id="toggleSide" aria-label="Toggle menu">☰</button>
+      <span class="eyebrow">The Academy</span>
+      <button class="iconbtn" id="theme" aria-label="Switch light or dark mode">◐</button>
+    </header>
+    <main class="main" id="main">
+      <p class="eyebrow">Professional Development</p>
+      <h1>My Transcript</h1><div class="rule"></div>
+      <p class="muted" id="who" style="margin-top:6px"></p>
+      <div id="tx" style="margin-top:22px"></div>
+      <p style="margin-top:22px"><button class="btn" onclick="window.print()">Print or Save as PDF</button></p>
+      <p class="muted" style="font-size:13px;margin-top:18px">Each certificate can be verified by following its link. Issued by the Cut the Crap Leadership™ Academy, cutthecrapleadership.com.</p>
+    </main>
+  </div>
+</div>
+<style>@media print{.side,.topbar,.btn{display:none!important}.shell{display:block}}</style>
+<script type="module">
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, date, esc, $ } from './assets/app.js';
+initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
+if (!connected) { notConnected($('#tx')); } else {
+  const me = await requireUser();
+  if (me) {
+    $('#who').textContent = (me.profile?.full_name || me.user.email || '') + ' \u00b7 as of ' + date(new Date().toISOString());
+    const { data: certs } = await sb.from('certificates').select('id, full_name, hours, issued_at, courses(title)').eq('user_id', me.user.id).order('issued_at');
+    const total = (certs || []).reduce((s, c) => s + Number(c.hours || 0), 0);
+    $('#tx').innerHTML = certs?.length ? `<table><thead><tr><th>Completed</th><th>Course or program</th><th>Hours</th><th>Verify</th></tr></thead><tbody>${
+      certs.map(c => `<tr><td>${date(c.issued_at)}</td><td>${esc(c.courses?.title || '')}</td><td>${Number(c.hours || 0).toFixed(1)}</td><td><a href="certificate.html?id=${c.id}" target="_blank">View certificate</a></td></tr>`).join('')
+    }</tbody><tfoot><tr><th colspan="2" style="text-align:right">Total instructional hours</th><th>${total.toFixed(1)}</th><th></th></tr></tfoot></table>`
+    : '<div class="card"><p>Your transcript will list each course you complete, with its hours and a link to verify the certificate.</p><a class="btn" style="margin-top:14px" href="dashboard.html">Go to My Courses</a></div>';
+  }
+}
+</script>
+</body>
+</html>
