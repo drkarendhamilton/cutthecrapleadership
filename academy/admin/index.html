@@ -117,6 +117,15 @@
           <label for="esRate">Sending speed (emails per second; Amazon sets your limit)</label><input id="esRate" type="number" min="1" max="50">
           <button class="btn" style="margin-top:18px" id="esSave">Save Sender Settings</button>
         </div>
+        <div class="card" style="margin-top:30px;max-width:760px">
+          <h3>Inquiry auto-replies (prices)</h3>
+          <p class="muted" style="font-size:14px">When someone asks about speaking, workshops or coaching, they get a thank-you email with these prices and your discovery-call link. Prices are never shown on the website. One item per line: <em>Name | Price | Note</em></p>
+          <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="irOn" style="width:auto"> Send automatic replies</label>
+          <label for="irBook">Discovery call booking link</label><input id="irBook">
+          <div id="irSvcs"></div>
+          <label for="irFoot">Note at the end (discounts, book add-on)</label><textarea id="irFoot" rows="2"></textarea>
+          <button class="btn" style="margin-top:18px" id="irSave">Save Auto-Replies</button>
+        </div>
         <h3 style="margin-top:30px">Recent sends</h3>
         <div id="logTable" style="margin-top:10px"></div>
       </section>
@@ -455,6 +464,24 @@ $('#cSend').onclick = async () => {
     flash(`Newsletter sent to ${total} subscriber${total === 1 ? '' : 's'}.`); $('#cd').close(); loaders.email(); }
   catch (e) { flash(esc(e.message) + ' You can reopen the newsletter and click Resume Sending; no one gets it twice.', 'error'); }
   finally { $('#cSend').disabled = false; $('#cSend').textContent = 'Send to List…'; } };
+
+const IR = [['speaking', 'Speaking'], ['workshops', 'Workshops'], ['coaching', 'Coaching']];
+let irVal = null;
+async function loadIR() {
+  const { data } = await sb.from('settings').select('value').eq('key', 'inquiry_replies').maybeSingle();
+  irVal = data?.value || { enabled: false, items: {} };
+  $('#irOn').checked = !!irVal.enabled; $('#irBook').value = irVal.booking_url || ''; $('#irFoot').value = irVal.footer_note || '';
+  $('#irSvcs').innerHTML = IR.map(([k, l]) => { const v = irVal[k] || { items: [] }; return `<h4 style="margin:20px 0 4px">${l}</h4>
+    <label for="ir_${k}_intro">Opening sentence</label><textarea id="ir_${k}_intro" rows="2">${esc(v.intro || '')}</textarea>
+    <label for="ir_${k}_items">Prices</label><textarea id="ir_${k}_items" rows="5">${esc((v.items || []).map(i => i.join(' | ')).join('\n'))}</textarea>
+    <label for="ir_${k}_note">Small note (travel, etc.)</label><input id="ir_${k}_note" value="${esc(v.note || '')}">`; }).join('');
+}
+$('#irSave').onclick = async () => {
+  const value = { ...irVal, enabled: $('#irOn').checked, booking_url: $('#irBook').value.trim(), footer_note: $('#irFoot').value.trim() };
+  for (const [k, l] of IR) value[k] = { label: irVal[k]?.label || l.toLowerCase(), intro: $(`#ir_${k}_intro`).value.trim(), note: $(`#ir_${k}_note`).value.trim(),
+    items: $(`#ir_${k}_items`).value.split('\n').map(x => x.split('|').map(y => y.trim())).filter(a => a[0]).map(a => [a[0], a[1] || '', a[2] || '']) };
+  const { error } = await sb.from('settings').upsert({ key: 'inquiry_replies', value }); error ? flash(error.message, 'error') : (irVal = value, flash('Auto-replies saved.')); };
+const _emailLoader = loaders.email; loaders.email = async () => { await _emailLoader(); loadIR(); };
 if (me) { sb.from('leads').select('id', { count: 'exact', head: true }).eq('status', 'new').then(({ count }) => { if (count) { $('#leadsNew').hidden = false; $('#leadsNew').textContent = count + ' new'; } }); }
 if (location.hash === '#email') document.querySelector('[data-tab="email"]').click();
 if (location.hash === '#leads') document.querySelector('[data-tab="leads"]').click();

@@ -153,7 +153,39 @@ async function notify(type: string, id: string) {
 ${bodyToHtml(`[[Open in Business Portal|${link}]]`)}<p style="${P};font-size:13px;color:${C.muted}">Reply to this email to answer ${esc(row.name || "them")} directly.</p>`;
   await send(c, { to: c.alert_to, subject, kind: "alert", replyTo: row.email,
     html: layout(c, inner), text: `${heading}\n\n${Object.entries(details).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${link}` });
+  if (type === "lead") await inquiryReply(c, row);
   return { ok: true };
+}
+
+// Thank-you email with prices for speaking, workshop and coaching inquiries.
+type Svc = { label: string; intro: string; items: [string, string, string][]; note?: string };
+async function inquiryReply(c: Cfg, row: Record<string, any>) {
+  const { data } = await db.from("settings").select("value").eq("key", "inquiry_replies").maybeSingle();
+  const r = data?.value;
+  if (!r?.enabled) return;
+  const all = [row.kind, ...Object.values(row.details ?? {})].join(" ").toLowerCase();
+  const keys: string[] = [];
+  if (/speak|keynote/.test(all)) keys.push("speaking");
+  if (/workshop|retreat|audit|30-day|series/.test(all)) keys.push("workshops");
+  if (/coach/.test(all)) keys.push("coaching");
+  const svcs = keys.map((k) => r[k] as Svc).filter(Boolean);
+  if (!svcs.length) return;
+  const first = String(row.name ?? "").trim().split(/\s+/)[0] || "there";
+  const what = svcs.map((s) => s.label).join(" and ");
+  const parts = [`# Thank you, ${first}.`,
+    `Thank you for reaching out about ${what}. I read every inquiry personally, and I will follow up within two business days to learn more about your people and your goals.`];
+  for (const s of svcs) {
+    parts.push(`## ${s.label.charAt(0).toUpperCase() + s.label.slice(1)}: investment`, s.intro,
+      s.items.map(([l, p, n]) => `- **${l}:** ${p}${n ? ` (${n})` : ""}`).join("\n"));
+    if (s.note) parts.push(`*${s.note}*`);
+  }
+  if (r.footer_note) parts.push(r.footer_note);
+  parts.push("## The next step", "The best place to start is a short discovery call. We'll talk about your goals and what's getting in the way, and I'll recommend the right fit.");
+  if (r.booking_url) parts.push(`[[Book a Discovery Call|${r.booking_url}]]`);
+  parts.push("Have a question before then? Just reply to this email.");
+  const body = parts.join("\n\n");
+  await send(c, { to: row.email, subject: `Thank you for your ${what} inquiry | Cut the Crap Leadership`, kind: "auto-reply",
+    html: layout(c, bodyToHtml(body)), text: bodyToText(body) });
 }
 
 async function campaignEmail(c: Cfg, camp: { subject: string; preheader?: string | null; body: string }, token?: string) {
