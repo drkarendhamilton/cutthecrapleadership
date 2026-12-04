@@ -28,6 +28,8 @@ def nav(current, home='index.html'):
     <ul>
       <li><a href="index.html#book">The Book</a></li>
       {items}
+      <li><a href="academy/store.html">Courses</a></li>
+      <li><a href="academy/login.html">Sign In</a></li>
       <li><a href="book-now.html" class="nav-cta">Book Now</a></li>
     </ul>
   </div>
