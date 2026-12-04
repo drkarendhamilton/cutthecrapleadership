@@ -104,12 +104,29 @@
       a: function () { return listOf(function (p) { return p.kind === 'program' || /challenge|transformation|complete/.test(p.slug); }, '<p>The Academy programs:</p>'); } },
     { id: 'tools', k: ['workbook', 'toolkit', 'checklist', 'field guide', 'downloads', 'tools', 'worksheet', 'template'],
       a: function () { return listOf(function (p) { return /checklist|field-guide|workbook|toolkit/.test(p.slug); }, '<p>Digital tools and workbooks:</p>'); } },
-    { id: 'login', chip: 'Sign-in help', k: ['login', 'log in', 'sign in', 'signin', 'password', 'forgot', 'reset', 'account', 'access', 'cant get in', "can't get in", 'locked'],
+    { id: 'login', chip: 'Sign-in help', k: ['login', 'log in', 'sign in', 'signin', 'password', 'forgot', 'reset', 'account', 'cant get in', "can't get in", 'locked'],
       a: '<p>Sign in at ' + a('academy/login.html', 'the Academy sign-in page') + ' with the email you used at checkout.</p><p>Forgot your password? Choose <strong>Forgot password</strong> on that page and we&rsquo;ll email you a reset link. Check your spam folder if it doesn&rsquo;t arrive within a few minutes.</p><p>Still stuck? Type <strong>talk to a person</strong>.</p>' },
-    { id: 'mystuff', k: ['my downloads', 'where is my', 'find my', 'purchased', 'bought', 'my course', 'my order', 'receipt', 'certificate', 'transcript', 'progress'],
+    { id: 'mystuff', k: ['my downloads', 'where is my', 'find my', 'purchased', 'bought', 'my course', 'my order', 'certificate', 'transcript', 'progress'],
       a: '<p>Everything you&rsquo;ve bought is in your ' + a('academy/dashboard.html', 'Academy dashboard') + ': your courses, <strong>My downloads</strong>, your certificates and your transcript.</p><p>Your receipt was emailed when you checked out. Can&rsquo;t find something? Type <strong>talk to a person</strong>.</p>' },
-    { id: 'refund', k: ['refund', 'money back', 'return', 'charged', 'charge', 'billing', 'payment problem', 'double charged'],
+    { id: 'refund', k: ['refund', 'refunds', 'money back', 'return', 'double charged', 'charged twice', 'payment problem'],
       a: '<p>Dr. K reviews every billing and refund request personally. Type <strong>talk to a person</strong>, leave your email and the order details, and you&rsquo;ll hear back within two business days.</p>' },
+    { id: 'billing', chip: 'Billing help', topic: 'Billing support', k: ['billing', 'bill', 'invoice', 'receipt', 'payment', 'pay', 'paid', 'card', 'credit card', 'update card', 'change card', 'payment method', 'declined', 'charge', 'charged', 'subscription', 'renew', 'renewal'],
+      a: '<p>Billing help:</p><ul>' +
+        '<li><strong>Paying:</strong> checkout is by card through Stripe&rsquo;s secure checkout. Your card details never touch our site.</li>' +
+        '<li><strong>Receipts:</strong> a receipt is emailed right after checkout. Check spam if you don&rsquo;t see it.</li>' +
+        '<li><strong>Card declined:</strong> double-check the card number, expiry date and ZIP code, or try another card. Your bank can tell you why a card was declined.</li>' +
+        '<li><strong>Membership:</strong> to update your card, see invoices or cancel, open ' + a('academy/dashboard.html', 'your dashboard') + ' and choose <strong>My membership</strong>. If you cancel, your access continues to the end of the period you&rsquo;ve paid for.</li>' +
+        '<li><strong>Bulk book orders</strong> are paid by secure card invoice after you approve your quote.</li></ul>' +
+        '<p>Charged twice, need a refund, or something else? Tap <strong>Talk to a person</strong> and Dr. K will review it personally.</p>' },
+    { id: 'tech', chip: 'Tech help', topic: 'Tech support', k: ['tech', 'technical', 'not working', "doesn't work", 'doesnt work', 'broken', 'error', 'bug', 'video', 'videos', 'play', 'loading', 'load', 'stuck', 'blank', 'link expired', 'expired', 'link', 'browser', 'phone', 'mobile', 'ipad', 'tablet', 'save', 'saving', 'progress', 'email not', "didn't get", 'didnt get', 'not receiving', 'spam', 'it support'],
+      a: '<p>Quick fixes for most tech problems:</p><ul>' +
+        '<li><strong>Page won&rsquo;t load or looks wrong:</strong> refresh the page. Still wrong? Try another browser (Chrome, Safari, Edge or Firefox, kept up to date) or a private window.</li>' +
+        '<li><strong>Didn&rsquo;t get an email</strong> (download link, receipt, password reset): check spam and promotions, then add ' + MAIL + ' to your contacts.</li>' +
+        '<li><strong>Download link expired:</strong> links expire for your security. In ' + a('academy/dashboard.html', 'your dashboard') + ', open <strong>My downloads</strong> and tap the file again for a fresh link.</li>' +
+        '<li><strong>Course progress not saving:</strong> make sure you&rsquo;re signed in, then tap <strong>Mark Complete &amp; Continue</strong> at the end of each lesson.</li>' +
+        '<li><strong>Video won&rsquo;t play:</strong> check your connection, turn off any VPN, and refresh.</li>' +
+        '<li><strong>Phone or tablet:</strong> everything works on mobile. Tap the ☰ menu button to see the course outline.</li></ul>' +
+        '<p>Still stuck? Tap <strong>Talk to a person</strong> and tell us your device, browser and what you see.</p>' },
     { id: 'speaking', chip: 'Speaking', k: ['speak', 'speaker', 'speaking', 'keynote', 'conference', 'event', 'panel', 'fireside', 'breakout', 'talk', 'fee', 'fees', 'honorarium'],
       a: '<p>Dr. Karen Hamilton speaks <strong>in person or virtually</strong>: keynotes, breakouts, workshop-style sessions, panels and fireside chats. She speaks to leadership teams, conferences, universities, churches and ministries, and nonprofits. Every talk is tailored, and every attendee gets a takeaway handout.</p><p>Signature topics include <em>Cut the Crap: Then Lead With Clarity</em>, <em>Complacency Is a Choice</em>, <em>Busy Isn&rsquo;t Better</em>, <em>Assumptions Cost You People</em>, <em>Integrity Over Politics</em> and <em>Leading Change in Higher Education</em>.</p><p>' + a('speaking.html', 'Topics and booking request &rarr;') + ' Fees depend on the event; Dr. K replies within two business days.</p>' },
     { id: 'workshops', chip: 'Team workshops', k: ['workshop', 'workshops', 'retreat', 'team training', 'team session', 'offsite', 'audit', 'crap audit', 'department', 'board'],
@@ -126,7 +143,7 @@
       a: '<p><strong>Dr. Karen Hamilton, DSL</strong> (most people call her Dr. K) is an executive leader, author, educator and leadership consultant. She led her first team at fifteen, served as Vice President of Academic Affairs and as Dean of Business and Online Programs, and has guided more than 100 doctoral candidates.</p><p>More in the ' + a('media-kit.html', 'Media Kit') + '.</p>' },
     { id: 'news', k: ['newsletter', 'email list', 'mailing list', 'updates', 'unsubscribe', 'leadership notes'],
       a: '<p>Dr. K sends short, no-fluff monthly leadership notes. You can join when you get the free ' + a('self-assessment.html', 'Self-Assessment') + ' or ' + a('early-readers.html', 'join the Early Readers list') + '. Every email has an unsubscribe link.</p>' },
-    { id: 'contact', chip: 'Talk to a person', k: ['contact', 'talk to a person', 'human', 'real person', 'phone', 'call', 'email', 'reach', 'schedule', 'appointment', 'book a call', 'discovery call', 'help'],
+    { id: 'contact', chip: 'Talk to a person', k: ['contact', 'talk to a person', 'human', 'real person', 'call you', 'phone number', 'email address', 'reach', 'schedule', 'appointment', 'book a call', 'discovery call'],
       a: function () { askMode(); return '<p>Happy to get you to a person. Call or text <strong>' + PHONE + '</strong>, email <a href="mailto:' + MAIL + '">' + MAIL + '</a>, or ' + a('book-now.html', 'send a request') + '.</p><p>Or type your question below and add your email, and Dr. K&rsquo;s team will reply within two business days.</p>'; } }
   ];
 
@@ -158,7 +175,7 @@
     '#ctc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 10px}#ctc-chips button{border:1px solid #d9c6b0;background:#fff;color:#3b302a;border-radius:999px;padding:6px 11px;font:400 12.5px/1.2 Jost,system-ui,sans-serif;cursor:pointer}#ctc-chips button:hover{border-color:#a8703f;color:#8a5a31}' +
     '#ctc-form{display:flex;gap:6px;padding:10px;border-top:1px solid #e6dccf;background:#fff}#ctc-form input{flex:1;min-width:0;border:1px solid #d9c6b0;padding:10px;font:300 15px Jost,system-ui,sans-serif;color:#3b302a;background:#fff}' +
     '#ctc-form button{border:0;background:#a8703f;color:#fff;padding:0 14px;font:500 12px Jost,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}' +
-    '#ctc-ask{padding:10px;border-top:1px solid #e6dccf;background:#fff;display:none}#ctc-ask.on{display:block}#ctc-ask input,#ctc-ask textarea{width:100%;box-sizing:border-box;border:1px solid #d9c6b0;padding:8px 10px;margin-bottom:6px;font:300 14px Jost,system-ui,sans-serif;color:#3b302a}#ctc-ask textarea{height:64px;resize:none}' +
+    '#ctc-ask{padding:10px;border-top:1px solid #e6dccf;background:#fff;display:none}#ctc-ask.on{display:block}#ctc-ask select,#ctc-ask input,#ctc-ask textarea{background:#fff;width:100%;box-sizing:border-box;border:1px solid #d9c6b0;padding:8px 10px;margin-bottom:6px;font:300 14px Jost,system-ui,sans-serif;color:#3b302a}#ctc-ask textarea{height:64px;resize:none}' +
     '#ctc-ask .row{display:flex;gap:6px}#ctc-ask button{border:0;background:#a8703f;color:#fff;padding:9px 14px;font:500 12px Jost,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}#ctc-ask button.ghost{background:none;color:#8a5a31;border:1px solid #d9c6b0}' +
     '.ctc-note{font-size:11px;color:#8b7d72;text-align:center;padding:0 10px 8px;background:#fff}' +
     '@media(max-width:520px){#ctc-chat{right:6px;left:6px;width:auto;bottom:78px;height:calc(100vh - 100px)}#ctc-chat-btn{right:14px;bottom:14px}#ctc-chat-btn span{display:none}}' +
@@ -166,18 +183,18 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var btn = document.createElement('button'); btn.id = 'ctc-chat-btn'; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'ctc-chat');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Questions?</span>';
-  btn.setAttribute('aria-label', 'Open the question helper');
-  var box = document.createElement('div'); box.id = 'ctc-chat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Questions about Cut the Crap Leadership');
-  box.innerHTML = '<header><div><strong>Questions?</strong><small>Cut the Crap Leadership helper</small></div><button type="button" aria-label="Close">&times;</button></header>' +
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask Clara</span>';
+  btn.setAttribute('aria-label', 'Ask Clara, the website helper');
+  var box = document.createElement('div'); box.id = 'ctc-chat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Clara, the Cut the Crap Leadership helper');
+  box.innerHTML = '<header><div><strong>Clara</strong><small>Cut the Crap Leadership helper</small></div><button type="button" aria-label="Close">&times;</button></header>' +
     '<div id="ctc-log" aria-live="polite"></div><div id="ctc-chips"></div>' +
     '<form id="ctc-form" autocomplete="off"><input id="ctc-in" type="text" maxlength="400" placeholder="Type your question…" aria-label="Your question"><button type="submit">Ask</button></form>' +
-    '<div id="ctc-ask"><input id="ctc-name" type="text" placeholder="First name (optional)" maxlength="80"><input id="ctc-email" type="email" placeholder="Your email *" maxlength="160"><textarea id="ctc-q" placeholder="Your question *" maxlength="1500"></textarea><div class="row"><button type="button" id="ctc-send">Send to Dr. K</button><button type="button" class="ghost" id="ctc-cancel">Cancel</button></div></div>' +
-    '<div class="ctc-note">Automated helper with answers from this site. For anything personal, ask for a person.</div>';
+    '<div id="ctc-ask"><select id="ctc-topic" aria-label="Topic"><option value="Chat question">General question</option><option value="Billing support">Billing</option><option value="Tech support">Tech problem</option></select><input id="ctc-name" type="text" placeholder="First name (optional)" maxlength="80"><input id="ctc-email" type="email" placeholder="Your email *" maxlength="160"><textarea id="ctc-q" placeholder="Your question *" maxlength="1500"></textarea><div class="row"><button type="button" id="ctc-send">Send to Dr. K</button><button type="button" class="ghost" id="ctc-cancel">Cancel</button></div></div>' +
+    '<div class="ctc-note">Clara is an automated helper. For anything personal, ask for a person.</div>';
   document.body.appendChild(btn); document.body.appendChild(box);
 
   var log = box.querySelector('#ctc-log'), chips = box.querySelector('#ctc-chips'), form = box.querySelector('#ctc-form'),
-    inp = box.querySelector('#ctc-in'), ask = box.querySelector('#ctc-ask'), lastQ = '';
+    inp = box.querySelector('#ctc-in'), ask = box.querySelector('#ctc-ask'), lastQ = '', lastTopic = '';
 
   function say(html, who) {
     var d = document.createElement('div'); d.className = 'ctc-m ' + (who === 'me' ? 'ctc-me' : 'ctc-bot');
@@ -185,6 +202,7 @@
     log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
   }
   function answer(f) {
+    if (f.topic) lastTopic = f.topic; else if (f.id !== 'contact') lastTopic = '';
     var r = typeof f.a === 'function' ? f.a() : f.a;
     if (r && r.then) { var d = say('<p>…</p>'); r.then(function (h) { d.innerHTML = h; log.scrollTop = log.scrollHeight; }); }
     else say(r);
@@ -199,9 +217,11 @@
   function askMode(q) {
     ask.classList.add('on'); form.style.display = 'none';
     box.querySelector('#ctc-q').value = q || lastQ || '';
+    var t = lastTopic || (/bill|card|charge|refund|invoice|receipt|pay/i.test(q || lastQ) ? 'Billing support' : /error|broken|not working|load|video|link|password|sign in|log in|email/i.test(q || lastQ) ? 'Tech support' : 'Chat question');
+    box.querySelector('#ctc-topic').value = t; chips.style.display = 'none';
     setTimeout(function () { box.querySelector('#ctc-email').focus(); }, 50);
   }
-  function closeAsk() { ask.classList.remove('on'); form.style.display = ''; inp.focus(); }
+  function closeAsk() { ask.classList.remove('on'); form.style.display = ''; chips.style.display = ''; inp.focus(); }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault(); var q = inp.value.trim(); if (!q) return; inp.value = ''; lastQ = q; say(q, 'me');
@@ -218,7 +238,7 @@
     cfgP().then(function (c) {
       if (!c || !c.supabaseUrl || !window.crypto || !crypto.randomUUID) throw new Error('no config');
       var id = crypto.randomUUID(), h = { apikey: c.supabaseAnonKey, 'Content-Type': 'application/json' };
-      var row = { id: id, kind: 'Chat question', name: name || null, email: email, organization: null, newsletter: false,
+      var row = { id: id, kind: box.querySelector('#ctc-topic').value, name: name || null, email: email, organization: null, newsletter: false,
         details: { Question: q, Page: location.pathname } };
       return fetch(c.supabaseUrl + '/rest/v1/leads', { method: 'POST', headers: Object.assign({ Prefer: 'return=minimal' }, h), body: JSON.stringify(row) })
         .then(function (r) {
@@ -227,7 +247,7 @@
         });
     }).then(function () {
       closeAsk(); box.querySelector('#ctc-q').value = '';
-      say('<p>Thank you' + (name ? ', ' + esc(name) : '') + '. Your question is on its way to Dr. K&rsquo;s team, and you&rsquo;ll hear back at <strong>' + esc(email) + '</strong> within two business days.</p>');
+      say('<p>Thank you' + (name ? ', ' + esc(name) : '') + '. Clara has passed your question on to Dr. K&rsquo;s team, and you&rsquo;ll hear back at <strong>' + esc(email) + '</strong> within two business days.</p>');
     }).catch(function () {
       say('<p>Sorry, that didn&rsquo;t send. Please email <a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Question from the website') + '&body=' + encodeURIComponent(q) + '">' + MAIL + '</a> or call ' + PHONE + '.</p>');
     }).then(function () { sendBtn.disabled = false; });
@@ -238,7 +258,7 @@
     box.classList.toggle('open', v); btn.setAttribute('aria-expanded', v ? 'true' : 'false');
     if (v && !started) {
       started = true; products();
-      say('<p>Hi! I&rsquo;m the Cut the Crap Leadership helper. Ask me about the book, the Academy courses, speaking, workshops, coaching or book clubs, or tap a topic below.</p>');
+      say('<p>Hi! I&rsquo;m <strong>Clara</strong>, the Cut the Crap Leadership helper. Ask me about the book, the Academy, speaking, workshops, coaching or book clubs. I can also help with <strong>billing</strong> and <strong>tech problems</strong>. Type a question or tap a topic below.</p>');
       showChips();
     }
     if (v) setTimeout(function () { inp.focus(); }, 50);
