@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk Order Quote | Cut the CRAP Leadership™</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../assets/brand.css">
+<script src="../config.js"></script>
+<style>
+  body { background: var(--surface-2); }
+  .tools { max-width: 820px; margin: 24px auto 0; display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 0 16px; }
+  .editor { max-width: 820px; margin: 16px auto; background: var(--surface); border: 1px solid var(--line); padding: 24px; }
+  .editor .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .doc { max-width: 820px; margin: 16px auto 48px; background: #fff; color: #3b302a; padding: 56px 60px; box-shadow: var(--shadow); }
+  .doc header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #c49a5e; padding-bottom: 22px; }
+  .doc header img { height: 64px; width: auto; }
+  .doc .meta { text-align: right; font-size: 13px; line-height: 1.7; }
+  .doc .meta .t { font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #2a211b; line-height: 1; margin-bottom: 8px; }
+  .doc .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 28px 0; font-size: 14px; line-height: 1.6; }
+  .doc h4 { font: 500 11px 'Jost', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #a8703f; margin-bottom: 6px; }
+  .doc table { margin-top: 6px; }
+  .doc th { color: #7d6e62; border-bottom: 1px solid #dcc3a6; }
+  .doc td { border-bottom: 1px solid rgba(122,92,64,.15); }
+  .doc td.n, .doc th.n { text-align: right; }
+  .doc .totals { margin-left: auto; width: 300px; margin-top: 14px; font-size: 15px; }
+  .doc .totals div { display: flex; justify-content: space-between; padding: 6px 0; }
+  .doc .totals .grand { border-top: 2px solid #c49a5e; margin-top: 6px; padding-top: 10px; font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #2a211b; }
+  .doc .thanks { margin-top: 36px; background: #f4ece0; padding: 22px 26px; font-size: 14px; line-height: 1.7; }
+  .doc .thanks p.sig { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #2a211b; margin-top: 8px; }
+  .doc footer { margin-top: 30px; font-size: 12px; color: #7d6e62; text-align: center; border-top: 1px solid #dcc3a6; padding-top: 14px; }
+  @media print {
+    body { background: #fff; } .tools, .editor, #flash { display: none !important; }
+    .doc { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+    @page { margin: 0.6in; }
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a class="btn small ghost" href="index.html#bulk">← Back to Bulk Orders</a>
+  <span><button class="btn small ghost" id="save">Save Quote</button> <button class="btn small" id="print">Print / Save as PDF</button></span>
+</div>
+<div id="flash" style="max-width:820px;margin:10px auto 0;padding:0 16px"></div>
+
+<section class="editor" id="editor" aria-label="Quote details">
+  <p class="eyebrow">Prepare the quote</p>
+  <div class="row">
+    <div><label for="q-qty">Copies</label><input id="q-qty" type="number" min="10" max="999"></div>
+    <div><label for="q-unit">Price per copy ($)</label><input id="q-unit" type="number" step="0.01" min="0"></div>
+    <div><label for="q-ship">Shipping charged ($)</label><input id="q-ship" type="number" step="0.01" min="0"></div>
+    <div><label for="q-tax">Sales tax rate (%)</label><input id="q-tax" type="number" step="0.01" min="0"></div>
+  </div>
+  <div class="row">
+    <div><label for="q-kdp">Your KDP cost: copies + shipping ($)</label><input id="q-kdp" type="number" step="0.01" min="0"></div>
+    <div><label for="q-status">Status</label><select id="q-status"><option>new</option><option>quoted</option><option>invoiced</option><option>paid</option><option>ordered</option><option>shipped</option><option>cancelled</option></select></div>
+    <div><label for="q-invoice">Stripe invoice link</label><input id="q-invoice" placeholder="https://invoice.stripe.com/…"></div>
+    <div><label for="q-track">Tracking number</label><input id="q-track"></div>
+  </div>
+  <p class="muted" id="q-profit" style="margin-top:12px;font-size:14px"></p>
+  <p class="muted" style="font-size:13px">Tip: in KDP, start an author-copy order to the buyer's address and stop at the final checkout page to see the exact shipping and tax before you quote.</p>
+</section>
+
+<article class="doc" id="doc">
+  <header>
+    <img src="../../logo-flat.png" alt="Cut the CRAP Leadership™">
+    <div class="meta"><div class="t">Quote</div>
+      <div>No. <strong id="d-no">—</strong></div><div>Date: <span id="d-date"></span></div><div>Valid for 30 days</div></div>
+  </header>
+  <div class="two">
+    <div><h4>Prepared for</h4><div id="d-to"></div></div>
+    <div><h4>Ship to</h4><div id="d-ship"></div></div>
+  </div>
+  <table>
+    <thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cut the CRAP Leadership™</strong> by Dr. Karen Hamilton<br><span style="font-size:13px;color:#7d6e62">Paperback · bulk order · list price <span id="d-list"></span></span></td>
+        <td class="n" id="d-qty"></td><td class="n" id="d-unit"></td><td class="n" id="d-sub"></td></tr>
+      <tr><td>Shipping to your address</td><td class="n"></td><td class="n"></td><td class="n" id="d-ship-amt"></td></tr>
+    </tbody>
+  </table>
+  <div class="totals">
+    <div><span>You save</span><span id="d-save"></span></div>
+    <div><span>Subtotal</span><span id="d-subtotal"></span></div>
+    <div><span id="d-tax-label">Sales tax</span><span id="d-tax"></span></div>
+    <div class="grand"><span>Total</span><span id="d-total"></span></div>
+  </div>
+  <div class="thanks">
+    <h4>Thank you</h4>
+    <p>Thank you for investing in the leaders around you. To accept this quote, simply pay the secure invoice we send by email. Your books are printed and shipped directly to the address above, usually within 2 to 3 weeks of payment.</p>
+    <p class="sig">Dr. Karen Hamilton</p>
+  </div>
+  <footer>Cut the CRAP Leadership™ · cutthecrapleadership.com · info@cutthecrapleadership.com · (615) 914-0086</footer>
+</article>
+
+<script type="module">
+import { sb, connected, requireUser, money, esc, $ } from '../assets/app.js';
+const id = new URLSearchParams(location.search).get('id');
+const flash = (t, c = 'ok') => $('#flash').innerHTML = `<div class="notice ${c}">${t}</div>`;
+if (!connected) flash('Not connected.', 'error');
+const me = connected ? await requireUser({ admin: true }) : null;
+let r, P;
+if (me) {
+  const [{ data: req }, { data: s }] = await Promise.all([
+    sb.from('bulk_requests').select('*').eq('id', id).single(),
+    sb.from('settings').select('value').eq('key', 'bulk_pricing').single()]);
+  r = req; P = s?.value || { list_price_cents: 1899, tiers: [], tn_tax_rate: 9.75, tax_shipping: true };
+  if (!r) flash('Request not found.', 'error'); else init();
+}
+function tierUnit(q) { let pct = 0; (P.tiers || []).forEach(t => { if (q >= t.min) pct = t.pct; }); return Math.round(P.list_price_cents * (100 - pct) / 100); }
+function init() {
+  $('#q-qty').value = r.quantity;
+  $('#q-unit').value = ((r.unit_price_cents ?? tierUnit(r.quantity)) / 100).toFixed(2);
+  $('#q-ship').value = r.shipping_cents != null ? (r.shipping_cents / 100).toFixed(2) : '';
+  const defaultTax = (r.ship_state || '').toUpperCase() === 'TN' && !r.tax_exempt ? P.tn_tax_rate : 0;
+  $('#q-tax').value = r.tax_rate ?? defaultTax;
+  $('#q-kdp').value = r.kdp_cost_cents != null ? (r.kdp_cost_cents / 100).toFixed(2) : '';
+  $('#q-status').value = r.status; $('#q-invoice').value = r.invoice_url || ''; $('#q-track').value = r.tracking || '';
+  $('#d-no').textContent = r.quote_number ?? 'assigned on save';
+  $('#d-date').textContent = new Date(r.quoted_at || Date.now()).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  $('#d-to').innerHTML = [r.name, r.organization, r.email, r.phone].filter(Boolean).map(esc).join('<br>') + (r.tax_exempt ? '<br><em>Tax-exempt (certificate on file required)</em>' : '');
+  $('#d-ship').innerHTML = [r.ship_name, r.ship_line1, r.ship_line2, `${r.ship_city}, ${r.ship_state} ${r.ship_zip}`].filter(Boolean).map(esc).join('<br>');
+  $('#d-list').textContent = money(P.list_price_cents);
+  document.querySelectorAll('#editor input, #editor select').forEach(el => el.addEventListener('input', calc));
+  calc();
+}
+function nums() {
+  const q = parseInt($('#q-qty').value || '0', 10), unit = Math.round(parseFloat($('#q-unit').value || '0') * 100);
+  const ship = Math.round(parseFloat($('#q-ship').value || '0') * 100), rate = parseFloat($('#q-tax').value || '0');
+  const sub = q * unit, taxBase = sub + (P.tax_shipping ? ship : 0), tax = Math.round(taxBase * rate / 100);
+  return { q, unit, ship, rate, sub, tax, total: sub + ship + tax, kdp: Math.round(parseFloat($('#q-kdp').value || '0') * 100) };
+}
+function calc() {
+  const n = nums();
+  $('#d-qty').textContent = n.q; $('#d-unit').textContent = money(n.unit); $('#d-sub').textContent = money(n.sub);
+  $('#d-ship-amt').textContent = $('#q-ship').value === '' ? 'to be confirmed' : money(n.ship);
+  $('#d-save').textContent = money(Math.max(0, (P.list_price_cents - n.unit) * n.q));
+  $('#d-subtotal').textContent = money(n.sub + n.ship);
+  $('#d-tax-label').textContent = n.rate ? `Sales tax (${n.rate}%${P.tax_shipping ? ', incl. shipping' : ''})` : 'Sales tax';
+  $('#d-tax').textContent = n.rate ? money(n.tax) : (r.tax_exempt ? 'Exempt' : 'Not applicable');
+  $('#d-total').textContent = money(n.total);
+  $('#q-profit').textContent = n.kdp ? `Your profit on this order: ${money(n.sub + n.ship - n.kdp)} (total minus sales tax you owe the state and minus your KDP cost).`
+    : 'Enter your KDP cost to see your profit on this order.';
+}
+$('#print').onclick = () => window.print();
+$('#save').onclick = async () => {
+  if (!r) return;
+  const n = nums(), status = $('#q-status').value;
+  const row = { quantity: n.q, unit_price_cents: n.unit, shipping_cents: $('#q-ship').value === '' ? null : n.ship, tax_rate: n.rate,
+    tax_cents: n.tax, total_cents: n.total, kdp_cost_cents: $('#q-kdp').value === '' ? null : n.kdp, status: status === 'new' ? 'quoted' : status,
+    invoice_url: $('#q-invoice').value.trim() || null, tracking: $('#q-track').value.trim() || null, quoted_at: r.quoted_at || new Date().toISOString() };
+  const { data, error } = await sb.from('bulk_requests').update(row).eq('id', r.id).select().single();
+  if (error) return flash(error.message, 'error');
+  r = data; $('#q-status').value = r.status; $('#d-no').textContent = r.quote_number; flash('Quote saved. Use "Print / Save as PDF" to send it.');
+};
+</script>
+</body>
+</html>

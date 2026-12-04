@@ -25,6 +25,7 @@
     <button class="navlink on" data-tab="overview"><svg viewBox="0 0 24 24"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg><span class="txt">Overview</span></button>
     <button class="navlink" data-tab="products"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4z M4 7l8 4 8-4 M12 11v10"/></svg><span class="txt">Products &amp; Pricing</span></button>
     <button class="navlink" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span class="txt">Orders</span></button>
+    <button class="navlink" data-tab="bulk"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3z M16 10h4l1 3v4h-5 M6 19a2 2 0 100-4 2 2 0 000 4z M18 19a2 2 0 100-4 2 2 0 000 4z"/></svg><span class="txt">Bulk Book Orders</span><span class="badge" id="bulkNew" hidden style="margin-left:auto"></span></button>
     <button class="navlink" data-tab="people"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6 M17 11a3 3 0 100-6 M22 21c0-3-2-5-5-5"/></svg><span class="txt">Students &amp; Customers</span></button>
     <button class="navlink" data-tab="discounts"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h9v9l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="txt">Discount Codes</span></button>
     <button class="navlink" data-tab="finance"><svg viewBox="0 0 24 24"><path d="M12 2v20 M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span class="txt">Profit &amp; Expenses</span></button>
@@ -58,6 +59,25 @@
         <h1>Orders</h1><div class="rule"></div>
         <p class="muted">Only payments verified by Stripe appear here. To refund, open the order in Stripe; access is removed automatically when the refund completes.</p>
         <div id="orderTable" style="margin-top:16px"></div>
+      </section>
+
+      <section class="panel" id="bulk" hidden>
+        <h1>Bulk book orders</h1><div class="rule"></div>
+        <p class="muted">Requests from your Bulk Orders page. Open one to prepare a branded quote, then send a Stripe invoice and order KDP author copies shipped to the buyer.</p>
+        <div class="row" style="margin:14px 0"><div style="flex:0 1 220px"><label for="bulkFilter">Show</label><select id="bulkFilter"><option value="open">Open orders</option><option value="all">All</option><option value="new">New</option><option value="quoted">Quoted</option><option value="invoiced">Invoiced</option><option value="paid">Paid</option><option value="ordered">Ordered</option><option value="shipped">Shipped</option><option value="cancelled">Cancelled</option></select></div></div>
+        <div id="bulkTable"></div>
+        <div class="card" style="margin-top:28px;max-width:760px">
+          <h3>Bulk pricing</h3><p class="muted" style="font-size:14px">These numbers drive the public Bulk Orders page and new quotes.</p>
+          <div class="row">
+            <div><label for="bpList">List price ($)</label><input id="bpList" type="number" step="0.01"></div>
+            <div><label for="bpMin">Minimum copies</label><input id="bpMin" type="number" min="1"></div>
+            <div><label for="bpTax">Tennessee sales tax (%)</label><input id="bpTax" type="number" step="0.01"></div>
+            <div><label for="bpCost">Your cost per copy ($)</label><input id="bpCost" type="number" step="0.01"></div>
+          </div>
+          <label for="bpTiers">Discount tiers (copies:percent, comma separated)</label><input id="bpTiers" placeholder="10:10, 25:20, 100:30">
+          <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;margin-top:14px"><input type="checkbox" id="bpTaxShip" style="width:auto"> Charge sales tax on shipping too</label>
+          <button class="btn" style="margin-top:18px" id="bpSave">Save Bulk Pricing</button>
+        </div>
       </section>
 
       <section class="panel" id="people" hidden>
@@ -174,6 +194,23 @@ const loaders = {
       <td>${money(o.amount_total_cents, o.currency)}</td><td><span class="badge ${o.status === 'paid' ? 'live' : ''}">${esc(o.status)}</span>${o.livemode ? '' : ' <span class="badge draft">test</span>'}</td>
       <td>${esc(o.referral_source || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No orders yet.</p>';
   },
+  async bulk() {
+    const f = $('#bulkFilter').value;
+    let q = sb.from('bulk_requests').select('*').order('created_at', { ascending: false });
+    if (f === 'open') q = q.not('status', 'in', '(shipped,cancelled)'); else if (f !== 'all') q = q.eq('status', f);
+    const [{ data }, { data: s }] = await Promise.all([q, sb.from('settings').select('value').eq('key', 'bulk_pricing').single()]);
+    $('#bulkTable').innerHTML = data?.length ? `<table><thead><tr><th>Received</th><th>Customer</th><th>Copies</th><th>Ship to</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>${data.map(r => `<tr>
+      <td>${date(r.created_at)}${r.needed_by ? `<br><span class="muted" style="font-size:12px">needed ${date(r.needed_by + 'T12:00')}</span>` : ''}</td>
+      <td><strong>${esc(r.name)}</strong>${r.organization ? '<br>' + esc(r.organization) : ''}<br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></td>
+      <td>${r.quantity}</td><td>${esc(r.ship_city)}, ${esc(r.ship_state)}${r.tax_exempt ? '<br><span class="badge">tax-exempt</span>' : ''}</td>
+      <td>${r.total_cents != null ? money(r.total_cents) : '—'}</td>
+      <td><span class="badge ${r.status === 'new' ? 'draft' : (r.status === 'shipped' ? 'live' : '')}">${esc(r.status)}</span>${r.quote_number ? `<br><span class="muted" style="font-size:12px">#${r.quote_number}</span>` : ''}</td>
+      <td><a class="btn small" href="quote.html?id=${r.id}">${r.status === 'new' ? 'Prepare Quote' : 'Open'}</a></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No bulk requests here yet.</p>';
+    const P = s?.value; if (P) {
+      $('#bpList').value = (P.list_price_cents / 100).toFixed(2); $('#bpMin').value = P.min_qty; $('#bpTax').value = P.tn_tax_rate;
+      $('#bpCost').value = ((P.author_cost_cents || 0) / 100).toFixed(2); $('#bpTiers').value = (P.tiers || []).map(t => `${t.min}:${t.pct}`).join(', ');
+      $('#bpTaxShip').checked = !!P.tax_shipping; }
+  },
   async people() {
     const { data } = await sb.from('profiles').select('id, email, full_name, role, created_at, entitlements(products(title))').order('created_at', { ascending: false });
     const draw = () => { const q = $('#peopleQ').value.toLowerCase();
@@ -237,6 +274,16 @@ $('#saveSettings').onclick = async () => { if (!connected) return;
   const { error } = await sb.from('settings').upsert([{ key: 'store_open', value: $('#storeOpen').value === 'true' }, { key: 'default_passing_score', value: parseInt($('#passScore').value, 10) }]);
   error ? flash(error.message, 'error') : flash('Settings saved.'); };
 
+$('#bulkFilter').onchange = () => loaders.bulk();
+$('#bpSave').onclick = async () => { if (!connected) return;
+  const tiers = $('#bpTiers').value.split(',').map(s => s.split(':').map(x => parseFloat(x))).filter(p => p.length === 2 && p.every(x => !isNaN(x))).map(([min, pct]) => ({ min, pct })).sort((a, b) => a.min - b.min);
+  const value = { list_price_cents: Math.round(parseFloat($('#bpList').value) * 100), min_qty: parseInt($('#bpMin').value, 10), tiers,
+    tn_tax_rate: parseFloat($('#bpTax').value), tax_shipping: $('#bpTaxShip').checked, author_cost_cents: Math.round(parseFloat($('#bpCost').value || '0') * 100) };
+  if (!value.list_price_cents || !tiers.length) return flash('Check the list price and tiers (for example 10:10, 25:20, 100:30).', 'error');
+  const { error } = await sb.from('settings').upsert({ key: 'bulk_pricing', value });
+  error ? flash(error.message, 'error') : flash('Bulk pricing saved. The public page uses it right away.'); };
+if (me) { sb.from('bulk_requests').select('id', { count: 'exact', head: true }).eq('status', 'new').then(({ count }) => { if (count) { $('#bulkNew').hidden = false; $('#bulkNew').textContent = count + ' new'; } }); }
+if (location.hash === '#bulk') document.querySelector('[data-tab="bulk"]').click();
 if (me) loaders.overview();
 </script>
 </body>
