@@ -2,7 +2,7 @@
    (Supabase's "anon" key only allows what the database security rules allow).
    Never paste a secret key, service-role key or Stripe secret key here. */
 window.ACADEMY_CONFIG = {
-  supabaseUrl: '',      // e.g. https://abcd1234.supabase.co
-  supabaseAnonKey: '',  // Supabase > Project Settings > API > anon public
+  supabaseUrl: 'https://ytmaramqllpwwroqzbkc.supabase.co',
+  supabaseAnonKey: 'sb_publishable_lRL20MWosc--YjvSuPPnwA_amwHQlIQ',  // publishable key: safe in a browser
   siteName: 'Cut the CRAP Leadership™ Academy'
 };
