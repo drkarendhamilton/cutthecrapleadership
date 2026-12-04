@@ -45,6 +45,7 @@ if (!connected) { notConnected($('#courses')); } else {
     const { data: prog } = await sb.from('lesson_progress').select('lesson_id');
     const done = new Set((prog || []).map(p => p.lesson_id));
     const owned = new Set((ents || []).map(e => e.product_id));
+    { const { data: inc } = await sb.rpc('my_products'); (inc || []).forEach(r => owned.add(r.id || r)); }
     const mine = (courses || []).filter(c => owned.has(c.product_id) || me.profile?.role === 'admin');
     $('#courses').innerHTML = mine.length ? mine.map(c => {
       const ids = c.modules.flatMap(m => m.lessons.map(l => l.id));
