@@ -237,7 +237,7 @@ Deno.serve(async (req) => {
       case "test": {
         const { data: camp } = await db.from("campaigns").select("*").eq("id", b.campaign_id).single();
         if (!camp) return json({ error: "Save the newsletter first." }, 400);
-        const to = b.to || admin;
+        const to = b.to || c.alert_to;
         const m = await campaignEmail(c, camp);
         const ok = await send(c, { to, subject: "[TEST] " + camp.subject, kind: "test", ...m });
         return ok ? json({ ok, to }) : json({ error: "Amazon did not accept the email. See the send log." }, 502);
