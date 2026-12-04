@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses &amp; Store | Cut the CRAP Leadership™ Academy</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="assets/brand.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a href="../index.html"><img src="../logo-flat.png" alt="Cut the CRAP Leadership™" style="height:40px;width:auto"></a>
+  <span><a class="btn small ghost" href="dashboard.html">My Academy</a> <button class="iconbtn" id="theme" aria-label="Switch light or dark mode">◐</button></span>
+</header>
+<main class="main" style="margin:0 auto">
+  <p class="eyebrow">The Academy</p>
+  <h1>Courses &amp; leadership tools</h1><div class="rule"></div>
+  <div id="msg"></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px">
+    <input id="q" type="search" placeholder="Search courses and tools" aria-label="Search" style="max-width:320px">
+    <select id="kind" aria-label="Filter by type" style="max-width:220px">
+      <option value="">All types</option><option value="course">Courses</option><option value="program">Programs</option>
+      <option value="bundle">Bundles</option><option value="digital">Digital tools</option><option value="membership">Membership</option>
+    </select>
+  </div>
+  <div class="grid c3" id="list"></div>
+  <div class="card" style="margin-top:28px;max-width:520px"><label for="code">Discount code (optional)</label><input id="code" autocomplete="off"></div>
+</main>
+<script type="module">
+import { sb, connected, notConnected, initTheme, money, esc, fnUrl, $ } from './assets/app.js';
+initTheme($('#theme'));
+const ref = new URLSearchParams(location.search).get('ref') || (() => { try { return sessionStorage.getItem('ctc-ref'); } catch {} })();
+try { if (ref) sessionStorage.setItem('ctc-ref', ref); } catch {}
+if (new URLSearchParams(location.search).get('cancelled')) $('#msg').innerHTML = '<div class="notice">Checkout was cancelled. Nothing was charged.</div>';
+let all = [];
+function render() {
+  const q = $('#q').value.toLowerCase(), k = $('#kind').value;
+  const rows = all.filter(p => (!k || p.kind === k) && (!q || (p.title + ' ' + (p.subtitle || '')).toLowerCase().includes(q)));
+  $('#list').innerHTML = rows.length ? rows.map(p => `<article class="card lift">
+    <span class="badge">${esc(p.kind)}</span><h3 style="margin-top:12px">${esc(p.title)}</h3>
+    <p class="muted" style="margin:8px 0 18px">${esc(p.subtitle || '')}</p>
+    <p class="display" style="font-size:30px">${p.price_cents ? money(p.price_cents, p.currency) : 'Free'}${p.billing === 'monthly' ? '<span class="muted" style="font-size:15px"> / month</span>' : ''}</p>
+    <button class="btn" style="margin-top:16px;width:100%" data-slug="${esc(p.slug)}">${p.price_cents ? 'Enroll' : 'Get it free'}</button></article>`).join('')
+    : '<p class="muted">Nothing matches that search.</p>';
+}
+if (!connected) notConnected($('#list')); else {
+  const { data } = await sb.from('products').select('*').eq('status', 'published').order('sort_order');
+  all = data || []; render();
+  $('#q').oninput = render; $('#kind').onchange = render;
+  $('#list').onclick = async (e) => {
+    const b = e.target.closest('button[data-slug]'); if (!b) return;
+    b.disabled = true; b.textContent = 'Opening secure checkout…';
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(fnUrl('create-checkout'), { method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: window.ACADEMY_CONFIG.supabaseAnonKey, ...(session ? { Authorization: 'Bearer ' + session.access_token } : {}) },
+      body: JSON.stringify({ slugs: [b.dataset.slug], discountCode: $('#code').value.trim() || undefined, referral: ref || undefined }) });
+    const j = await r.json().catch(() => ({}));
+    if (j.url) location.href = j.url;
+    else if (j.signIn) location.href = 'login.html?next=' + encodeURIComponent(location.pathname);
+    else { $('#msg').innerHTML = `<div class="notice error">${esc(j.error || 'Checkout is unavailable right now.')}</div>`; b.disabled = false; b.textContent = 'Enroll'; }
+  };
+}
+</script>
+</body>
+</html>

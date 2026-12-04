@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Portal | Cut the CRAP Leadership™</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../assets/brand.css">
+<script src="../config.js"></script>
+<style>
+  .panel[hidden] { display: none; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+  .row > div { flex: 1 1 180px; }
+  dialog { margin: auto; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 30px; width: min(620px, 94vw); box-shadow: var(--shadow); }
+  dialog::backdrop { background: rgba(42,33,27,.45); }
+  .bar { display: flex; align-items: end; gap: 10px; height: 160px; padding-top: 10px; }
+  .bar div { flex: 1; background: linear-gradient(180deg, var(--gold), var(--camel)); min-height: 2px; position: relative; }
+  .bar span { position: absolute; bottom: -22px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Business portal menu">
+    <a class="brand" href="../../index.html"><img src="../../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
+    <button class="navlink on" data-tab="overview"><svg viewBox="0 0 24 24"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg><span class="txt">Overview</span></button>
+    <button class="navlink" data-tab="products"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4z M4 7l8 4 8-4 M12 11v10"/></svg><span class="txt">Products &amp; Pricing</span></button>
+    <button class="navlink" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span class="txt">Orders</span></button>
+    <button class="navlink" data-tab="people"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6 M17 11a3 3 0 100-6 M22 21c0-3-2-5-5-5"/></svg><span class="txt">Students &amp; Customers</span></button>
+    <button class="navlink" data-tab="discounts"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h9v9l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="txt">Discount Codes</span></button>
+    <button class="navlink" data-tab="finance"><svg viewBox="0 0 24 24"><path d="M12 2v20 M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span class="txt">Profit &amp; Expenses</span></button>
+    <button class="navlink" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 00-1.9.1 7 7 0 01-1.6.9 1.7 1.7 0 00-1 1.6V23H9v-.2a1.7 1.7 0 00-1-1.6 7 7 0 01-1.6-.9 1.7 1.7 0 00-1.9-.1l-.2.1-2-3.4.1-.1a1.7 1.7 0 00.3-1.8 7 7 0 010-1.8 1.7 1.7 0 00-.3-1.8L2.3 11l2-3.4.2.1a1.7 1.7 0 001.9-.1A7 7 0 018 6.7 1.7 1.7 0 009 5.1V5h4v.1a1.7 1.7 0 001 1.6 7 7 0 011.6.9 1.7 1.7 0 001.9.1l.2-.1 2 3.4-.1.1a1.7 1.7 0 00-.3 1.8 7 7 0 010 1.8z"/></svg><span class="txt">Settings</span></button>
+    <button class="navlink" id="out"><svg viewBox="0 0 24 24"><path d="M15 12H4 M8 8l-4 4 4 4 M14 4h6v16h-6"/></svg><span class="txt">Sign Out</span></button>
+  </aside>
+  <div>
+    <header class="topbar">
+      <button class="iconbtn" id="toggleSide" aria-label="Toggle menu">☰</button>
+      <span class="eyebrow">Business Portal</span>
+      <span><span class="badge" id="mode">—</span> <button class="iconbtn" id="theme" aria-label="Switch light or dark mode">◐</button></span>
+    </header>
+    <main class="main" id="main">
+      <div id="flash"></div>
+
+      <section class="panel" id="overview">
+        <h1>Good to see you, Karen</h1><div class="rule"></div>
+        <div class="grid k4" id="kpis"></div>
+        <div class="card" style="margin-top:24px"><h3>Net operating profit by month</h3>
+          <p class="muted" style="font-size:14px">Live payments minus the expenses you record. Test payments are never counted. Goal: $3,000 / month.</p>
+          <div class="bar" id="chart" role="img" aria-label="Monthly net profit"></div><div style="height:26px"></div></div>
+      </section>
+
+      <section class="panel" id="products" hidden>
+        <div class="row" style="justify-content:space-between"><h1>Products &amp; pricing</h1><button class="btn" id="newProduct">New Product</button></div><div class="rule"></div>
+        <p class="muted">Change a price here and the store and checkout use it right away. Drafts are hidden from customers.</p>
+        <div id="productTable" style="margin-top:16px"></div>
+      </section>
+
+      <section class="panel" id="orders" hidden>
+        <h1>Orders</h1><div class="rule"></div>
+        <p class="muted">Only payments verified by Stripe appear here. To refund, open the order in Stripe; access is removed automatically when the refund completes.</p>
+        <div id="orderTable" style="margin-top:16px"></div>
+      </section>
+
+      <section class="panel" id="people" hidden>
+        <h1>Students &amp; customers</h1><div class="rule"></div>
+        <input id="peopleQ" type="search" placeholder="Search by name or email" aria-label="Search people" style="max-width:360px">
+        <div id="peopleTable" style="margin-top:16px"></div>
+      </section>
+
+      <section class="panel" id="discounts" hidden>
+        <h1>Discount codes</h1><div class="rule"></div>
+        <form class="card row" id="dcForm">
+          <div><label for="dcCode">Code</label><input id="dcCode" required placeholder="LAUNCH20"></div>
+          <div><label for="dcPct">Percent off</label><input id="dcPct" type="number" min="1" max="100"></div>
+          <div><label for="dcMax">Max uses (blank = unlimited)</label><input id="dcMax" type="number" min="1"></div>
+          <div><label for="dcCoupon">Stripe coupon ID</label><input id="dcCoupon" placeholder="from Stripe > Coupons"></div>
+          <div><button class="btn">Add Code</button></div>
+        </form>
+        <div id="dcTable" style="margin-top:16px"></div>
+      </section>
+
+      <section class="panel" id="finance" hidden>
+        <h1>Profit &amp; expenses</h1><div class="rule"></div>
+        <form class="card row" id="exForm">
+          <div><label for="exDate">Date</label><input id="exDate" type="date" required></div>
+          <div><label for="exVendor">Vendor</label><input id="exVendor" required placeholder="Supabase"></div>
+          <div><label for="exCat">Category</label><select id="exCat"><option>Software &amp; hosting</option><option>Email delivery</option><option>Video hosting</option><option>Payment fees</option><option>Advertising</option><option>Book production</option><option>Shipping</option><option>Other</option></select></div>
+          <div><label for="exAmt">Amount ($)</label><input id="exAmt" type="number" min="0" step="0.01" required></div>
+          <div><button class="btn">Add Expense</button></div>
+        </form>
+        <div id="profitTable" style="margin-top:20px"></div>
+        <h3 style="margin-top:30px">Recorded expenses</h3>
+        <div id="exTable" style="margin-top:10px"></div>
+      </section>
+
+      <section class="panel" id="settings" hidden>
+        <h1>Settings</h1><div class="rule"></div>
+        <div class="card" style="max-width:560px">
+          <label for="storeOpen">Store</label>
+          <select id="storeOpen"><option value="false">Closed (no checkout)</option><option value="true">Open for orders</option></select>
+          <label for="passScore">Default passing score for quizzes (%)</label>
+          <input id="passScore" type="number" min="0" max="100">
+          <button class="btn" style="margin-top:20px" id="saveSettings">Save Settings</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="pd"><form id="pForm" method="dialog">
+  <h2 id="pdTitle">Product</h2><div class="rule"></div>
+  <input type="hidden" id="pId">
+  <label for="pTitle">Title</label><input id="pTitle" required>
+  <label for="pSub">Short description</label><input id="pSub">
+  <div class="row">
+    <div><label for="pKind">Type</label><select id="pKind"><option>course</option><option>program</option><option>bundle</option><option>digital</option><option>membership</option><option>book</option><option>service</option></select></div>
+    <div><label for="pPrice">Price ($)</label><input id="pPrice" type="number" min="0" step="0.01" required></div>
+    <div><label for="pBill">Billing</label><select id="pBill"><option value="one_time">One time</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div>
+  </div>
+  <div class="row">
+    <div><label for="pStatus">Status</label><select id="pStatus"><option>draft</option><option>published</option><option>archived</option></select></div>
+    <div><label for="pSort">Display order</label><input id="pSort" type="number"></div>
+  </div>
+  <div class="row" style="margin-top:24px;justify-content:flex-end"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" id="pSave" value="save">Save</button></div>
+</form></dialog>
+
+<script type="module">
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, $ } from '../assets/app.js';
+initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
+const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
+const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== b.dataset.tab);
+  loaders[b.dataset.tab]?.();
+});
+
+if (!connected) { notConnected($('#kpis')); $('#mode').textContent = 'Not connected'; }
+const me = connected ? await requireUser({ admin: true }) : null;
+
+const loaders = {
+  async overview() {
+    const [{ data: orders }, { data: people }, { data: ents }, { data: profit }] = await Promise.all([
+      sb.from('orders').select('amount_total_cents, status, livemode, paid_at').eq('livemode', true),
+      sb.from('profiles').select('id', { count: 'exact' }),
+      sb.from('entitlements').select('id').eq('active', true),
+      sb.from('monthly_profit').select('*').limit(6)]);
+    const paid = (orders || []).filter(o => o.status === 'paid');
+    const thisMonth = (profit || [])[0];
+    $('#mode').textContent = paid.length ? 'Live' : 'No live sales yet';
+    $('#kpis').innerHTML = [
+      ['Revenue, all time', money(paid.reduce((s, o) => s + o.amount_total_cents, 0))],
+      ['Net profit, latest month', money(thisMonth?.net_cents || 0)],
+      ['Paid orders', paid.length],
+      ['Accounts', people?.length ?? 0],
+      ['Active enrollments', ents?.length ?? 0]].map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('');
+    const rows = (profit || []).slice().reverse(); const max = Math.max(300000, ...rows.map(r => Math.abs(r.net_cents)));
+    $('#chart').innerHTML = rows.length ? rows.map(r => `<div style="height:${Math.max(1, 100 * Math.max(0, r.net_cents) / max)}%" title="${money(r.net_cents)}"><span>${new Date(r.month + 'T12:00').toLocaleString('en-US', { month: 'short' })}</span></div>`).join('')
+      : '<p class="muted">No months to show yet. Profit appears after your first live sale or recorded expense.</p>';
+  },
+  async products() {
+    const { data } = await sb.from('products').select('*').order('sort_order');
+    $('#productTable').innerHTML = data?.length ? `<table><thead><tr><th>Product</th><th>Type</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>${data.map(p => `<tr>
+      <td><strong>${esc(p.title)}</strong><br><span class="muted" style="font-size:13px">${esc(p.subtitle || '')}</span></td><td>${esc(p.kind)}</td>
+      <td>${p.price_cents ? money(p.price_cents) : 'Free'}${p.billing !== 'one_time' ? ' / ' + (p.billing === 'monthly' ? 'mo' : 'yr') : ''}</td>
+      <td><span class="badge ${p.status === 'published' ? 'live' : 'draft'}">${esc(p.status)}</span></td>
+      <td><button class="btn small ghost" data-edit="${p.id}">Edit</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No products yet. Use “New Product” to add your first one.</p>';
+    $('#productTable').onclick = (e) => { const id = e.target.dataset.edit; if (id) openProduct(data.find(p => p.id === id)); };
+  },
+  async orders() {
+    const { data } = await sb.from('orders').select('*, order_items(title)').order('created_at', { ascending: false }).limit(200);
+    $('#orderTable').innerHTML = data?.length ? `<table><thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Source</th></tr></thead><tbody>${data.map(o => `<tr>
+      <td>${date(o.paid_at || o.created_at)}</td><td>${esc(o.email)}</td><td>${o.order_items.map(i => esc(i.title)).join(', ')}</td>
+      <td>${money(o.amount_total_cents, o.currency)}</td><td><span class="badge ${o.status === 'paid' ? 'live' : ''}">${esc(o.status)}</span>${o.livemode ? '' : ' <span class="badge draft">test</span>'}</td>
+      <td>${esc(o.referral_source || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No orders yet.</p>';
+  },
+  async people() {
+    const { data } = await sb.from('profiles').select('id, email, full_name, role, created_at, entitlements(products(title))').order('created_at', { ascending: false });
+    const draw = () => { const q = $('#peopleQ').value.toLowerCase();
+      const rows = (data || []).filter(p => !q || (p.email + ' ' + (p.full_name || '')).toLowerCase().includes(q));
+      $('#peopleTable').innerHTML = rows.length ? `<table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Access</th><th>Joined</th></tr></thead><tbody>${rows.map(p => `<tr>
+        <td>${esc(p.full_name || '—')}</td><td>${esc(p.email)}</td><td>${esc(p.role)}</td><td>${p.entitlements.map(e => esc(e.products?.title)).join(', ') || '—'}</td><td>${date(p.created_at)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No accounts yet.</p>'; };
+    $('#peopleQ').oninput = draw; draw();
+  },
+  async discounts() {
+    const { data } = await sb.from('discount_codes').select('*').order('created_at', { ascending: false });
+    $('#dcTable').innerHTML = data?.length ? `<table><thead><tr><th>Code</th><th>Off</th><th>Used</th><th>Status</th><th></th></tr></thead><tbody>${data.map(d => `<tr>
+      <td><strong>${esc(d.code)}</strong></td><td>${d.percent_off ? d.percent_off + '%' : money(d.amount_off_cents)}</td><td>${d.times_used}${d.max_uses ? ' / ' + d.max_uses : ''}</td>
+      <td><span class="badge ${d.active ? 'live' : ''}">${d.active ? 'active' : 'off'}</span></td><td><button class="btn small ghost" data-toggle="${d.id}" data-on="${d.active}">${d.active ? 'Turn off' : 'Turn on'}</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No codes yet.</p>';
+    $('#dcTable').onclick = async (e) => { const id = e.target.dataset.toggle; if (!id) return;
+      await sb.from('discount_codes').update({ active: e.target.dataset.on !== 'true' }).eq('id', id); loaders.discounts(); };
+  },
+  async finance() {
+    const [{ data: ex }, { data: pr }] = await Promise.all([
+      sb.from('expenses').select('*').order('spent_on', { ascending: false }).limit(100), sb.from('monthly_profit').select('*').limit(12)]);
+    $('#profitTable').innerHTML = pr?.length ? `<table><thead><tr><th>Month</th><th>Revenue</th><th>Expenses</th><th>Net operating profit</th><th>vs. $3,000 goal</th></tr></thead><tbody>${pr.map(r => `<tr>
+      <td>${new Date(r.month + 'T12:00').toLocaleString('en-US', { month: 'long', year: 'numeric' })}</td><td>${money(r.revenue_cents)}</td><td>${money(r.expense_cents)}</td>
+      <td><strong>${money(r.net_cents)}</strong></td><td>${r.net_cents >= 300000 ? '<span class="badge live">met</span>' : money(300000 - r.net_cents) + ' to go'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nothing recorded yet.</p>';
+    $('#exTable').innerHTML = ex?.length ? `<table><thead><tr><th>Date</th><th>Vendor</th><th>Category</th><th>Amount</th><th></th></tr></thead><tbody>${ex.map(x => `<tr>
+      <td>${date(x.spent_on + 'T12:00')}</td><td>${esc(x.vendor)}</td><td>${esc(x.category)}</td><td>${money(x.amount_cents)}</td><td><button class="btn small danger" data-del="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '';
+    $('#exTable').onclick = async (e) => { const id = e.target.dataset.del; if (id && confirm('Remove this expense?')) { await sb.from('expenses').delete().eq('id', id); loaders.finance(); } };
+  },
+  async settings() {
+    const { data } = await sb.from('settings').select('*');
+    const s = Object.fromEntries((data || []).map(r => [r.key, r.value]));
+    $('#storeOpen').value = String(s.store_open === true); $('#passScore').value = s.default_passing_score ?? 80;
+  }
+};
+
+function openProduct(p = {}) {
+  $('#pdTitle').textContent = p.id ? 'Edit product' : 'New product';
+  $('#pId').value = p.id || ''; $('#pTitle').value = p.title || ''; $('#pSub').value = p.subtitle || '';
+  $('#pKind').value = p.kind || 'course'; $('#pPrice').value = p.price_cents != null ? (p.price_cents / 100).toFixed(2) : '';
+  $('#pBill').value = p.billing || 'one_time'; $('#pStatus').value = p.status || 'draft'; $('#pSort').value = p.sort_order ?? 0;
+  $('#pd').showModal();
+}
+$('#newProduct').onclick = () => openProduct();
+$('#pd').addEventListener('close', async () => {
+  if ($('#pd').returnValue !== 'save' || !connected) return;
+  const row = { title: $('#pTitle').value.trim(), subtitle: $('#pSub').value.trim(), kind: $('#pKind').value,
+    price_cents: Math.round(parseFloat($('#pPrice').value || '0') * 100), billing: $('#pBill').value,
+    status: $('#pStatus').value, sort_order: parseInt($('#pSort').value || '0', 10), updated_at: new Date().toISOString() };
+  if (!row.title) return flash('A title is required.', 'error');
+  const id = $('#pId').value;
+  const { error } = id ? await sb.from('products').update(row).eq('id', id) : await sb.from('products').insert({ ...row, slug: slugify(row.title) });
+  error ? flash(error.message, 'error') : (flash('Saved.'), loaders.products());
+});
+$('#dcForm').onsubmit = async (e) => { e.preventDefault(); if (!connected) return;
+  const { error } = await sb.from('discount_codes').insert({ code: $('#dcCode').value.trim().toUpperCase(), percent_off: parseInt($('#dcPct').value, 10) || null,
+    max_uses: parseInt($('#dcMax').value, 10) || null, stripe_coupon_id: $('#dcCoupon').value.trim() || null });
+  error ? flash(error.message, 'error') : (e.target.reset(), flash('Code added.'), loaders.discounts()); };
+$('#exForm').onsubmit = async (e) => { e.preventDefault(); if (!connected) return;
+  const { error } = await sb.from('expenses').insert({ spent_on: $('#exDate').value, vendor: $('#exVendor').value.trim(), category: $('#exCat').value,
+    amount_cents: Math.round(parseFloat($('#exAmt').value) * 100) });
+  error ? flash(error.message, 'error') : (e.target.reset(), flash('Expense recorded.'), loaders.finance()); };
+$('#saveSettings').onclick = async () => { if (!connected) return;
+  const { error } = await sb.from('settings').upsert([{ key: 'store_open', value: $('#storeOpen').value === 'true' }, { key: 'default_passing_score', value: parseInt($('#passScore').value, 10) }]);
+  error ? flash(error.message, 'error') : flash('Settings saved.'); };
+
+if (me) loaders.overview();
+</script>
+</body>
+</html>

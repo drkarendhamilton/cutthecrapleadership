@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In | Cut the CRAP Leadership™ Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="assets/brand.css">
+<script src="config.js"></script>
+</head>
+<body>
+<main class="auth">
+  <div class="card">
+    <a href="../index.html"><img class="logo" src="../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
+    <p class="eyebrow" style="text-align:center">The Academy</p>
+    <h1 style="text-align:center;font-size:34px;margin-top:6px" id="title">Welcome back</h1>
+    <div id="msg"></div>
+    <form id="form" novalidate>
+      <div id="nameRow" hidden><label for="name">Full name (as it should appear on certificates)</label><input id="name" autocomplete="name"></div>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" minlength="10" required>
+      <button class="btn" style="width:100%;margin-top:24px" id="submit">Sign In</button>
+    </form>
+    <p style="text-align:center;margin-top:18px;font-size:14px">
+      <a href="#" id="swap">New here? Create an account</a> &nbsp;·&nbsp; <a href="#" id="reset">Forgot password?</a>
+    </p>
+  </div>
+</main>
+<script type="module">
+import { sb, connected, $, initTheme } from './assets/app.js';
+initTheme();
+const msg = (t, cls = '') => $('#msg').innerHTML = `<div class="notice ${cls}">${t}</div>`;
+if (!connected) { msg('Sign-in opens once the Academy database is connected.'); $('#submit').disabled = true; }
+let mode = 'in';
+const next = new URLSearchParams(location.search).get('next');
+
+$('#swap').onclick = (e) => {
+  e.preventDefault(); mode = mode === 'in' ? 'up' : 'in';
+  $('#title').textContent = mode === 'in' ? 'Welcome back' : 'Create your account';
+  $('#submit').textContent = mode === 'in' ? 'Sign In' : 'Create Account';
+  $('#nameRow').hidden = mode === 'in';
+  $('#pw').autocomplete = mode === 'in' ? 'current-password' : 'new-password';
+  $('#swap').textContent = mode === 'in' ? 'New here? Create an account' : 'Have an account? Sign in';
+};
+$('#reset').onclick = async (e) => {
+  e.preventDefault(); if (!connected) return;
+  const email = $('#email').value.trim(); if (!email) return msg('Enter your email first.', 'error');
+  await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname.replace('login.html', 'reset.html') });
+  msg('If that email has an account, a reset link is on its way.', 'ok');
+};
+$('#form').onsubmit = async (e) => {
+  e.preventDefault(); if (!connected) return;
+  const email = $('#email').value.trim(), password = $('#pw').value;
+  if (password.length < 10) return msg('Passwords need at least 10 characters.', 'error');
+  $('#submit').disabled = true;
+  const r = mode === 'in'
+    ? await sb.auth.signInWithPassword({ email, password })
+    : await sb.auth.signUp({ email, password, options: { data: { full_name: $('#name').value.trim() }, emailRedirectTo: location.origin + location.pathname.replace('login.html', 'dashboard.html') } });
+  $('#submit').disabled = false;
+  if (r.error) return msg(r.error.message, 'error');
+  if (mode === 'up' && !r.data.session) return msg('Check your email to confirm your account, then sign in.', 'ok');
+  const { data: p } = await sb.from('profiles').select('role').eq('id', r.data.user.id).single();
+  location.href = next && next.startsWith('/') ? next : (p?.role === 'admin' ? 'admin/index.html' : 'dashboard.html');
+};
+</script>
+</body>
+</html>
