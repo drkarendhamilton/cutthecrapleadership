@@ -19,7 +19,6 @@ window.SITE_CONFIG = {
   // Where to buy. Paste each store link as it goes live; empty = "Coming soon".
   buyLinks: {
     directEbook: '',      // Payhip product link for the e-book
-    directSigned: '',     // Payhip product link for signed paperbacks
     amazonPaperback: '',
     kindle: '',
     appleBooks: '',
