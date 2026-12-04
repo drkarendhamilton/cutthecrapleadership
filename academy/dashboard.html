@@ -27,6 +27,7 @@
       <p class="eyebrow">My Dashboard</p>
       <h1 id="hello">Welcome</h1><div class="rule"></div>
       <section aria-labelledby="mc"><h2 id="mc">My courses</h2><div class="grid c3" id="courses" style="margin-top:18px"></div></section>
+      <section aria-labelledby="md" style="margin-top:48px" id="downloads" hidden><h2 id="md">My downloads</h2><div class="grid c3" id="dlList" style="margin-top:18px"></div><p class="muted" id="dlMsg" style="margin-top:10px"></p></section>
       <section aria-labelledby="mo" style="margin-top:48px" id="orders"><h2 id="mo">My purchases</h2><div id="orderList" style="margin-top:14px"></div></section>
     </main>
   </div>
@@ -53,6 +54,22 @@ if (!connected) { notConnected($('#courses')); } else {
         <a class="btn" style="margin-top:16px" href="course.html?c=${encodeURIComponent(c.slug)}">${pct ? (pct === 100 ? 'Review &amp; Certificate' : 'Continue') : 'Start Course'}</a></article>`;
     }).join('') : `<div class="card"><p>You haven't enrolled in a course yet.</p><a class="btn" style="margin-top:16px" href="store.html">Explore Courses</a></div>`;
     requestAnimationFrame(() => document.querySelectorAll('.progress span').forEach(s => s.style.width = s.dataset.w + '%'));
+    // Downloads: digital products you own (directly or through a program), plus free ones
+    const { data: prods } = await sb.from('products').select('id, title, subtitle, price_cents, files').neq('files', '[]');
+    const grants = new Set(); for (const p of prods || []) { if (p.price_cents === 0 || owned.has(p.id) || me.profile?.role === 'admin') grants.add(p.id); }
+    if ((prods || []).length) { const { data: inc } = await sb.rpc('my_download_products'); (inc || []).forEach(r => grants.add(r.id || r)); }
+    const dl = (prods || []).filter(p => grants.has(p.id));
+    if (dl.length) {
+      $('#downloads').hidden = false;
+      $('#dlList').innerHTML = dl.map(p => `<article class="card"><h3>${esc(p.title)}</h3><p class="muted" style="margin:8px 0 14px">${esc(p.subtitle || '')}</p>
+        ${p.files.map(f => `<button class="btn small" data-path="${esc(f.path)}" style="margin:4px 6px 0 0">Download PDF</button>`).join('')}</article>`).join('');
+      $('#dlList').onclick = async (e) => { const path = e.target.dataset.path; if (!path) return;
+        e.target.disabled = true; $('#dlMsg').textContent = 'Preparing your download…';
+        const { data, error } = await sb.storage.from('client-downloads').createSignedUrl(path, 600, { download: path.split('/').pop() });
+        e.target.disabled = false;
+        if (error) { $('#dlMsg').textContent = 'That file is not available yet. Please email info@cutthecrapleadership.com and we will send it right away.'; return; }
+        $('#dlMsg').textContent = ''; location.href = data.signedUrl; };
+    }
     const { data: orders } = await sb.from('orders').select('created_at, amount_total_cents, currency, status, order_items(title)').order('created_at', { ascending: false });
     $('#orderList').innerHTML = orders?.length ? `<table><thead><tr><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>${
       orders.map(o => `<tr><td>${date(o.created_at)}</td><td>${o.order_items.map(i => esc(i.title)).join(', ')}</td><td>${money(o.amount_total_cents, o.currency)}</td><td><span class="badge">${esc(o.status)}</span></td></tr>`).join('')
