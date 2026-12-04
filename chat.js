@@ -106,10 +106,20 @@
       a: function () { return listOf(function (p) { return /checklist|field-guide|workbook|toolkit/.test(p.slug); }, '<p>Digital tools and workbooks:</p>'); } },
     { id: 'login', chip: 'Sign-in help', k: ['login', 'log in', 'sign in', 'signin', 'password', 'forgot', 'reset', 'account', 'cant get in', "can't get in", 'locked'],
       a: '<p>Sign in at ' + a('academy/login.html', 'the Academy sign-in page') + ' with the email you used at checkout.</p><p>Forgot your password? Choose <strong>Forgot password</strong> on that page and we&rsquo;ll email you a reset link. Check your spam folder if it doesn&rsquo;t arrive within a few minutes.</p><p>Still stuck? Type <strong>talk to a person</strong>.</p>' },
-    { id: 'mystuff', k: ['my downloads', 'where is my', 'find my', 'purchased', 'bought', 'my course', 'my order', 'certificate', 'transcript', 'progress'],
+    { id: 'mystuff', k: ['my downloads', 'where is my', 'find my', 'purchased', 'bought', 'my order', 'cant find', "can't find", 'missing'],
       a: '<p>Everything you&rsquo;ve bought is in your ' + a('academy/dashboard.html', 'Academy dashboard') + ': your courses, <strong>My downloads</strong>, your certificates and your transcript.</p><p>Your receipt was emailed when you checked out. Can&rsquo;t find something? Type <strong>talk to a person</strong>.</p>' },
     { id: 'refund', k: ['refund', 'refunds', 'money back', 'return', 'double charged', 'charged twice', 'payment problem'],
       a: '<p>Dr. K reviews every billing and refund request personally. Type <strong>talk to a person</strong>, leave your email and the order details, and you&rsquo;ll hear back within two business days.</p>' },
+    { id: 'acadhelp', chip: 'Academy help', topic: 'Academy support', k: ['academy help', 'how does the academy', 'how do courses work', 'how it works', 'how do i start', 'get started', 'after i buy', 'after purchase', 'quiz', 'quizzes', 'pass', 'retake', 'certificate', 'certificates', 'transcript', 'lesson', 'lessons', 'module', 'modules', 'activity', 'activities', 'worksheet answers', 'self-paced', 'self paced', 'at my own pace', 'how long', 'dashboard', 'my courses', 'student'],
+      a: '<p>How the Academy works:</p><ul>' +
+        '<li><strong>After you buy:</strong> your course appears in ' + a('academy/dashboard.html', 'your dashboard') + ' within a minute. Checked out as a guest? Look for an email to set your password.</li>' +
+        '<li><strong>Self-paced:</strong> learn whenever it suits you. Your place is saved, so you can pick up where you left off, on any device.</li>' +
+        '<li><strong>Lessons and activities:</strong> work through each lesson, then tap <strong>Mark Complete &amp; Continue</strong>. Your answers in the activities are saved to your account.</li>' +
+        '<li><strong>Quizzes:</strong> each module ends with a short quiz. You need 80% to pass, and you can retake it as often as you like.</li>' +
+        '<li><strong>Certificate:</strong> finish every lesson and pass every module quiz, then enter your name to issue a verified certificate you can print or share with your employer.</li>' +
+        '<li><strong>Transcript:</strong> open <strong>My Transcript</strong> from your dashboard to see every course you&rsquo;ve completed.</li>' +
+        '<li><strong>Downloads:</strong> workbooks and tools are under <strong>My downloads</strong> in your dashboard.</li></ul>' +
+        '<p>Need a hand with something specific? Tap <strong>Talk to a person</strong>.</p>' },
     { id: 'billing', chip: 'Billing help', topic: 'Billing support', k: ['billing', 'bill', 'invoice', 'receipt', 'payment', 'pay', 'paid', 'card', 'credit card', 'update card', 'change card', 'payment method', 'declined', 'charge', 'charged', 'subscription', 'renew', 'renewal'],
       a: '<p>Billing help:</p><ul>' +
         '<li><strong>Paying:</strong> checkout is by card through Stripe&rsquo;s secure checkout. Your card details never touch our site.</li>' +
@@ -189,7 +199,7 @@
   box.innerHTML = '<header><div><strong>Clara</strong><small>Cut the Crap Leadership helper</small></div><button type="button" aria-label="Close">&times;</button></header>' +
     '<div id="ctc-log" aria-live="polite"></div><div id="ctc-chips"></div>' +
     '<form id="ctc-form" autocomplete="off"><input id="ctc-in" type="text" maxlength="400" placeholder="Type your question…" aria-label="Your question"><button type="submit">Ask</button></form>' +
-    '<div id="ctc-ask"><select id="ctc-topic" aria-label="Topic"><option value="Chat question">General question</option><option value="Billing support">Billing</option><option value="Tech support">Tech problem</option></select><input id="ctc-name" type="text" placeholder="First name (optional)" maxlength="80"><input id="ctc-email" type="email" placeholder="Your email *" maxlength="160"><textarea id="ctc-q" placeholder="Your question *" maxlength="1500"></textarea><div class="row"><button type="button" id="ctc-send">Send to Dr. K</button><button type="button" class="ghost" id="ctc-cancel">Cancel</button></div></div>' +
+    '<div id="ctc-ask"><select id="ctc-topic" aria-label="Topic"><option value="Chat question">General question</option><option value="Billing support">Billing</option><option value="Tech support">Tech problem</option><option value="Academy support">Academy / courses</option></select><input id="ctc-name" type="text" placeholder="First name (optional)" maxlength="80"><input id="ctc-email" type="email" placeholder="Your email *" maxlength="160"><textarea id="ctc-q" placeholder="Your question *" maxlength="1500"></textarea><div class="row"><button type="button" id="ctc-send">Send to Dr. K</button><button type="button" class="ghost" id="ctc-cancel">Cancel</button></div></div>' +
     '<div class="ctc-note">Clara is an automated helper. For anything personal, ask for a person.</div>';
   document.body.appendChild(btn); document.body.appendChild(box);
 
@@ -209,7 +219,8 @@
   }
   function showChips() {
     chips.innerHTML = '';
-    FAQ.filter(function (f) { return f.chip; }).forEach(function (f) {
+    var order = ['book', 'assess', 'academy', 'acadhelp', 'billing', 'tech', 'login', 'speaking', 'workshops', 'coaching', 'clubs', 'contact'];
+    FAQ.filter(function (f) { return f.chip; }).sort(function (x, y) { return order.indexOf(x.id) - order.indexOf(y.id); }).forEach(function (f) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = f.chip;
       b.onclick = function () { say(f.chip, 'me'); answer(f); }; chips.appendChild(b);
     });
@@ -258,7 +269,7 @@
     box.classList.toggle('open', v); btn.setAttribute('aria-expanded', v ? 'true' : 'false');
     if (v && !started) {
       started = true; products();
-      say('<p>Hi! I&rsquo;m <strong>Clara</strong>, the Cut the Crap Leadership helper. Ask me about the book, the Academy, speaking, workshops, coaching or book clubs. I can also help with <strong>billing</strong> and <strong>tech problems</strong>. Type a question or tap a topic below.</p>');
+      say('<p>Hi! I&rsquo;m <strong>Clara</strong>, the Cut the Crap Leadership helper. Ask me about the book, the Academy, speaking, workshops, coaching or book clubs. I can also help with <strong>the Academy</strong>, <strong>billing</strong> and <strong>tech problems</strong>. Type a question or tap a topic below.</p>');
       showChips();
     }
     if (v) setTimeout(function () { inp.focus(); }, 50);
