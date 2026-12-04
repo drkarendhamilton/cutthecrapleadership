@@ -64,7 +64,7 @@ You'll hear from me about once a month with something you can use that week. If 
 
 Cut the crap. Keep the care. Do the work.
 
-Karen$q$) on conflict (position) do nothing;
+Dr. Karen Hamilton$q$) on conflict (position) do nothing;
 insert into public.welcome_emails (position, delay_days, subject, preheader, body) values (2, 3, $q$Leadership is often a subtraction problem$q$, $q$What are you tolerating that you'd never design on purpose?$q$, $q$# The job is subtraction.
 
 When something isn't working, most of us reach for something new: another meeting, another approval, another initiative. Some of those help. But adding more to a system that's already clogged often makes the real problem harder to see.
@@ -82,7 +82,7 @@ Then pick **one** thing. Not five. One cut you can actually make this week, and 
 
 The answer to question four should include you. The leader goes first.
 
-Karen$q$) on conflict (position) do nothing;
+Dr. Karen Hamilton$q$) on conflict (position) do nothing;
 insert into public.welcome_emails (position, delay_days, subject, preheader, body) values (3, 7, $q$The leader goes first$q$, $q$The sentence that changes what your team is willing to tell you.$q$, $q$# The leader goes first.
 
 Here's a sentence I've seen change a room:
@@ -99,7 +99,7 @@ Cut the CRAP Essentials is a short online course (about two and a half hours) th
 
 [[See the Academy|https://cutthecrapleadership.com/academy/store.html]]
 
-Karen$q$) on conflict (position) do nothing;
+Dr. Karen Hamilton$q$) on conflict (position) do nothing;
 insert into public.welcome_emails (position, delay_days, subject, preheader, body) values (4, 14, $q$Ways to go deeper (and a question for you)$q$, $q$Courses, workshops, book clubs, and one question I'd love you to answer.$q$, $q$# A few ways to go deeper
 
 Over the last two weeks I've shared the core idea: leadership is often a subtraction problem, and the leader goes first. If you want to keep going, here are the ways I can help.
@@ -117,7 +117,7 @@ What's the one thing your team tolerates that you wish it didn't? Just hit reply
 
 Cut the crap. Keep the care. Do the work.
 
-Karen$q$) on conflict (position) do nothing;
+Dr. Karen Hamilton$q$) on conflict (position) do nothing;
 insert into public.campaigns (subject, preheader, body, status) select $q$Free: where is the crap costing your team?$q$, $q$Twelve honest statements and a first move for your highest score.$q$, $q$# Where is the crap costing your team?
 
 I've put together a free tool I wish every leader had: **the CRAP Leadership Self-Assessment.**
@@ -130,7 +130,7 @@ One rule before you start: rate behaviors and systems, not people.
 
 If you try it, hit reply and tell me your highest letter. I'm curious which one shows up most.
 
-Karen$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$Free: where is the crap costing your team?$q$);
+Dr. Karen Hamilton$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$Free: where is the crap costing your team?$q$);
 insert into public.campaigns (subject, preheader, body, status) select $q$Before you plan next year, try this$q$, $q$The 45-minute Year-End CRAP Review: subtract before you add.$q$, $q$# Before you plan next year
 
 Most year-end reviews add things: new goals, new initiatives, new priorities. This one subtracts first.
@@ -148,7 +148,7 @@ And go first: name one habit of your own you won't carry forward.
 
 Wishing you a clear and restful end of the year.
 
-Karen$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$Before you plan next year, try this$q$);
+Dr. Karen Hamilton$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$Before you plan next year, try this$q$);
 insert into public.campaigns (subject, preheader, body, status) select $q$The Cut the CRAP Leadership Academy is open$q$, $q$Online courses, a 30-Day Challenge and tools you can use this week.$q$, $q$# The Academy is open.
 
 For the past few months I've been building something I'm proud of: **the Cut the CRAP Leadership Academy**, online courses that turn the book into practice.
@@ -168,5 +168,5 @@ Questions about which course fits you or your team? Just reply. I'll point you i
 
 Cut the crap. Keep the care. Do the work.
 
-Karen$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$The Cut the CRAP Leadership Academy is open$q$);
+Dr. Karen Hamilton$q$, 'draft' where not exists (select 1 from public.campaigns where subject = $q$The Cut the CRAP Leadership Academy is open$q$);
 select (select count(*) from public.welcome_emails) welcome, (select count(*) from public.campaigns where status='draft') drafts, (select count(*) from cron.job where jobname='welcome-series') job;
