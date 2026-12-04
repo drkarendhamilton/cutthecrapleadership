@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Courses &amp; Store | Cut the CRAP Leadership™ Academy</title>
+<title>The Academy | Cut the CRAP Leadership™</title>
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="assets/brand.css">
 <script src="config.js"></script>
@@ -14,13 +14,13 @@
 </header>
 <main class="main" style="margin:0 auto">
   <p class="eyebrow">The Academy</p>
-  <h1>Courses &amp; leadership tools</h1><div class="rule"></div>
+  <h1>Courses, programs &amp; leadership tools</h1><p class="muted" style="margin-top:10px;max-width:680px">Everything is built on <em>Cut the CRAP Leadership&trade;</em>: cut Complacency, Red Tape, Assumptions and Politics, then lead with clarity.</p><div class="rule"></div>
   <div id="msg"></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px">
     <input id="q" type="search" placeholder="Search courses and tools" aria-label="Search" style="max-width:320px">
     <select id="kind" aria-label="Filter by type" style="max-width:220px">
       <option value="">All types</option><option value="course">Courses</option><option value="program">Programs</option>
-      <option value="bundle">Bundles</option><option value="digital">Digital tools</option><option value="membership">Membership</option>
+      <option value="bundle">Bundles</option><option value="digital">Tools &amp; workbooks</option><option value="membership">Membership</option>
     </select>
   </div>
   <div class="grid c3" id="list"></div>
@@ -33,27 +33,33 @@ const ref = new URLSearchParams(location.search).get('ref') || (() => { try { re
 try { if (ref) sessionStorage.setItem('ctc-ref', ref); } catch {}
 if (new URLSearchParams(location.search).get('cancelled')) $('#msg').innerHTML = '<div class="notice">Checkout was cancelled. Nothing was charged.</div>';
 let all = [];
+const GROUPS = [['course','Courses'],['program','Programs'],['bundle','Bundles'],['digital','Tools & Workbooks'],['membership','Membership']];
+const card = (p) => {
+  const soon = p.status !== 'published';
+  return `<article class="card lift" style="display:flex;flex-direction:column">
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge">${esc(p.kind === 'digital' ? 'tool' : p.kind)}</span>${soon ? '<span class="badge draft">Coming soon</span>' : ''}${p.hours ? `<span class="badge">${p.hours} hrs</span>` : ''}</div>
+    <h3 style="margin-top:12px">${esc(p.title)}</h3>
+    <p class="muted" style="margin:8px 0 12px">${esc(p.subtitle || '')}</p>
+    ${p.outline?.length ? `<details style="margin-bottom:14px"><summary style="cursor:pointer;color:var(--accent-strong);font-size:14px">What&rsquo;s inside</summary><ul style="margin:10px 0 0 18px;font-size:14px;line-height:1.6">${p.outline.map(o => `<li style="margin-bottom:6px">${esc(o)}</li>`).join('')}</ul></details>` : ''}
+    <p class="display" style="font-size:30px;margin-top:auto">${p.price_cents ? money(p.price_cents, p.currency) : 'Free'}${p.billing === 'monthly' ? '<span class="muted" style="font-size:15px"> / month</span>' : ''}</p>
+    ${soon ? `<a class="btn ghost" style="margin-top:16px;width:100%" href="../early-readers.html">Notify Me</a>`
+           : `<button class="btn" style="margin-top:16px;width:100%" data-slug="${esc(p.slug)}">${p.price_cents ? 'Enroll' : 'Get it free'}</button>`}
+  </article>`; };
 function render() {
-  if (!all.length) {
-    $('#list').innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:48px 32px">
-      <p class="eyebrow">Opening soon</p>
-      <h2 style="margin-top:10px">The first Cut the CRAP Leadership™ courses are on their way</h2>
-      <p class="muted" style="max-width:560px;margin:14px auto 24px">Join the Early Readers list to hear first when enrollment opens, or create your free Academy account now.</p>
-      <a class="btn" href="../early-readers.html">Join the Early Readers</a> <a class="btn ghost" href="login.html">Create an Account</a></div>`;
-    [$('#q').parentElement, $('#code').parentElement].forEach(el => el.style.display = 'none');
-    return;
-  }
   const q = $('#q').value.toLowerCase(), k = $('#kind').value;
-  const rows = all.filter(p => (!k || p.kind === k) && (!q || (p.title + ' ' + (p.subtitle || '')).toLowerCase().includes(q)));
-  $('#list').innerHTML = rows.length ? rows.map(p => `<article class="card lift">
-    <span class="badge">${esc(p.kind)}</span><h3 style="margin-top:12px">${esc(p.title)}</h3>
-    <p class="muted" style="margin:8px 0 18px">${esc(p.subtitle || '')}</p>
-    <p class="display" style="font-size:30px">${p.price_cents ? money(p.price_cents, p.currency) : 'Free'}${p.billing === 'monthly' ? '<span class="muted" style="font-size:15px"> / month</span>' : ''}</p>
-    <button class="btn" style="margin-top:16px;width:100%" data-slug="${esc(p.slug)}">${p.price_cents ? 'Enroll' : 'Get it free'}</button></article>`).join('')
-    : '<p class="muted">Nothing matches that search.</p>';
+  const rows = all.filter(p => (!k || p.kind === k) && (!q || (p.title + ' ' + (p.subtitle || '') + ' ' + (p.outline || []).join(' ')).toLowerCase().includes(q)));
+  if (!all.length) { $('#list').innerHTML = '<p class="muted">The Academy catalog is loading. Please refresh in a moment.</p>'; return; }
+  const html = GROUPS.map(([kind, label]) => { const g = rows.filter(p => p.kind === kind); return g.length ? `<h2 style="grid-column:1/-1;margin-top:28px">${label}</h2>${g.map(card).join('')}` : ''; }).join('');
+  $('#list').innerHTML = (html || '<p class="muted">Nothing matches that search.</p>') + `
+    <div class="card" style="grid-column:1/-1;margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;background:var(--surface-2)">
+      <div><h3>Training for your organization</h3><p class="muted" style="margin:8px 0 14px">Workshops and leadership programs for teams, boards and cohorts, priced by group size.</p><a class="btn ghost small" href="../book-now.html#request">Request a Proposal</a></div>
+      <div><h3>Books for your whole team</h3><p class="muted" style="margin:8px 0 14px">10 or more paperbacks, up to 30% off, shipped to your door.</p><a class="btn ghost small" href="../bulk-orders.html">See Bulk Pricing</a></div>
+    </div>`;
+  const anyLive = all.some(p => p.status === 'published');
+  $('#code').parentElement.style.display = anyLive ? '' : 'none';
 }
 if (!connected) notConnected($('#list')); else {
-  const { data } = await sb.from('products').select('*').eq('status', 'published').order('sort_order');
+  const { data } = await sb.from('products').select('*').in('status', ['published', 'coming_soon']).order('sort_order');
   all = data || []; render();
   $('#q').oninput = render; $('#kind').onchange = render;
   $('#list').onclick = async (e) => {

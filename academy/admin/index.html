@@ -137,7 +137,7 @@
     <div><label for="pBill">Billing</label><select id="pBill"><option value="one_time">One time</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div>
   </div>
   <div class="row">
-    <div><label for="pStatus">Status</label><select id="pStatus"><option>draft</option><option>published</option><option>archived</option></select></div>
+    <div><label for="pStatus">Status</label><select id="pStatus"><option value="draft">draft (hidden)</option><option value="coming_soon">coming soon (shown, not for sale)</option><option value="published">published (for sale)</option><option value="archived">archived</option></select></div>
     <div><label for="pSort">Display order</label><input id="pSort" type="number"></div>
   </div>
   <div class="row" style="margin-top:24px;justify-content:flex-end"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" id="pSave" value="save">Save</button></div>
@@ -183,7 +183,7 @@ const loaders = {
     $('#productTable').innerHTML = data?.length ? `<table><thead><tr><th>Product</th><th>Type</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>${data.map(p => `<tr>
       <td><strong>${esc(p.title)}</strong><br><span class="muted" style="font-size:13px">${esc(p.subtitle || '')}</span></td><td>${esc(p.kind)}</td>
       <td>${p.price_cents ? money(p.price_cents) : 'Free'}${p.billing !== 'one_time' ? ' / ' + (p.billing === 'monthly' ? 'mo' : 'yr') : ''}</td>
-      <td><span class="badge ${p.status === 'published' ? 'live' : 'draft'}">${esc(p.status)}</span></td>
+      <td><span class="badge ${p.status === 'published' ? 'live' : 'draft'}">${esc(p.status.replace('_', ' '))}</span></td>
       <td><button class="btn small ghost" data-edit="${p.id}">Edit</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No products yet. Use “New Product” to add your first one.</p>';
     $('#productTable').onclick = (e) => { const id = e.target.dataset.edit; if (id) openProduct(data.find(p => p.id === id)); };
   },
