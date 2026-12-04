@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate of Completion | Cut the CRAP Leadership™ Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  @page { size: 11in 8.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #EAD9C4; font-family: Jost, Arial, sans-serif; color: #3B302A; }
+  .bar { display: flex; gap: 10px; justify-content: center; padding: 16px; flex-wrap: wrap; }
+  .bar button, .bar a { font: 500 13px Jost, sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 12px 22px; border: 1px solid #A8703F; background: #A8703F; color: #fff; text-decoration: none; cursor: pointer; }
+  .bar a { background: transparent; color: #8A5A31; }
+  .cert { width: 11in; height: 8.5in; margin: 0 auto 30px; background: #FBF7F1; position: relative; padding: .55in .7in; text-align: center; box-shadow: 0 10px 40px rgba(42,33,27,.15); }
+  .cert:before { content: ''; position: absolute; inset: .28in; border: 1.5px solid #C49A5E; }
+  .cert:after { content: ''; position: absolute; inset: .36in; border: .5px solid #DCC3A6; }
+  .inner { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .logo { width: 3in; }
+  .kicker { margin-top: .22in; font-size: 11px; letter-spacing: .42em; text-transform: uppercase; color: #A8703F; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 46px; margin: .06in 0 .14in; color: #2A211B; letter-spacing: .02em; }
+  .certifies { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #7D6E62; }
+  .name { font-family: 'Cormorant Garamond', serif; font-size: 50px; font-weight: 500; color: #2A211B; margin: .06in 0 .02in; padding: 0 .4in .06in; border-bottom: 1px solid #C49A5E; min-width: 6in; }
+  .completed { margin-top: .16in; font-size: 14px; color: #3B302A; }
+  .course { font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 600; color: #8A5A31; margin: .05in 0; max-width: 8.4in; }
+  .meta { font-size: 13px; color: #7D6E62; letter-spacing: .03em; }
+  .foot { width: 100%; display: flex; justify-content: space-between; align-items: flex-end; margin-top: .34in; padding: 0 .35in; }
+  .sig { width: 3.2in; text-align: center; }
+  .sig .ink { height: .62in; display: flex; align-items: flex-end; justify-content: center; }
+  .sig .ink img { max-height: .62in; max-width: 2.8in; }
+  .sig .script { font-family: 'Great Vibes', cursive; font-size: 36px; color: #2A211B; line-height: 1; }
+  .sig .line { border-top: 1px solid #3B302A; margin-top: 4px; padding-top: 6px; font-size: 13px; font-weight: 500; color: #2A211B; }
+  .sig .title { font-size: 11.5px; color: #7D6E62; margin-top: 2px; }
+  .seal { width: 1.15in; height: 1.15in; border-radius: 50%; border: 1.5px solid #C49A5E; display: grid; place-items: center; text-align: center; color: #8A5A31; font-family: 'Cormorant Garamond', serif; font-size: 13px; line-height: 1.15; padding: 10px; background: radial-gradient(circle, #F4ECE0 60%, #FBF7F1); }
+  .seal b { display: block; font-size: 15px; letter-spacing: .08em; }
+  .verify { font-size: 9.5px; color: #7D6E62; margin-top: .16in; letter-spacing: .03em; }
+  .msg { max-width: 560px; margin: 60px auto; text-align: center; font-size: 17px; }
+  @media screen and (max-width: 11.4in) { .cert { transform-origin: top center; } }
+  @media print { body { background: #fff; } .bar { display: none; } .cert { margin: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="bar" id="bar" hidden><button onclick="print()">Print / Save as PDF</button><a href="dashboard.html">Back to My Academy</a></div>
+<div id="out"><p class="msg">Loading certificate…</p></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const cfg = window.ACADEMY_CONFIG; const sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const id = new URLSearchParams(location.search).get('id') || '';
+const [{ data, error }, { data: s }] = await Promise.all([
+  /^[0-9a-f-]{36}$/i.test(id) ? sb.rpc('verify_certificate', { p_id: id }) : Promise.resolve({ data: [] }),
+  sb.from('settings').select('value').eq('key', 'certificate').maybeSingle()]);
+const c = (data || [])[0];
+if (error || !c) {
+  document.getElementById('out').innerHTML = '<p class="msg">We couldn’t find this certificate. Please check the link, or contact info@cutthecrapleadership.com to verify a certificate.</p>';
+} else {
+  const sig = s?.value || {}; const signer = sig.signer || 'Dr. Karen D. Hamilton, DSL';
+  const issued = new Date(c.issued_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  document.title = `${c.full_name} · Certificate of Completion`;
+  document.getElementById('bar').hidden = false;
+  document.getElementById('out').innerHTML = `<section class="cert" aria-label="Certificate of completion"><div class="inner">
+    <img class="logo" src="../logo-flat.png" alt="Cut the CRAP Leadership">
+    <div class="kicker">Cut the CRAP Leadership™ Academy</div>
+    <h1>Certificate of Completion</h1>
+    <div class="certifies">This certifies that</div>
+    <div class="name">${esc(c.full_name)}</div>
+    <div class="completed">has successfully completed</div>
+    <div class="course">${esc(c.course_title)}</div>
+    <div class="meta">${c.hours ? `${Number(c.hours).toFixed(1).replace(/\.0$/, '')} instructional hours · ` : ''}All modules completed with a passing score of 80% or higher · ${issued}</div>
+    <div class="foot">
+      <div class="sig"><div class="ink">${sig.signature_url ? `<img src="${esc(sig.signature_url)}" alt="Signature">` : `<span class="script">Karen D. Hamilton</span>`}</div>
+        <div class="line">${esc(signer)}</div><div class="title">${esc(sig.title || 'Founder, Cut the Crap Leadership™ Academy')}</div></div>
+      <div class="seal"><span><b>CUT THE CRAP</b>Keep the care.<br>Do the work.</span></div>
+      <div class="sig"><div class="ink"><span class="script" style="font-family:'Cormorant Garamond',serif;font-size:22px">${issued}</span></div>
+        <div class="line">Date of completion</div><div class="title">cutthecrapleadership.com</div></div>
+    </div>
+    <div class="verify">Certificate ID ${esc(id)} · Verify at cutthecrapleadership.com/academy/certificate.html?id=${esc(id)}</div>
+  </div></section>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course | Cut the CRAP Leadership™ Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="assets/brand.css">
+<script src="config.js"></script>
+<style>
+  .player { display: grid; grid-template-columns: 300px 1fr; gap: 34px; align-items: start; }
+  @media (max-width: 980px) { .player { grid-template-columns: 1fr; } }
+  .outline { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; padding: 22px; }
+  .outline h3 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--camel); margin: 18px 0 6px; font-family: Jost, sans-serif; font-weight: 600; }
+  .outline h3:first-of-type { margin-top: 0; }
+  .outline a { display: flex; gap: 10px; align-items: flex-start; padding: 7px 8px; color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.35; border-left: 2px solid transparent; }
+  .outline a:hover { background: var(--satin); }
+  .outline a.on { border-left-color: var(--camel); background: var(--satin); font-weight: 500; }
+  .outline .dot { flex: 0 0 16px; height: 16px; border: 1.5px solid var(--sand); border-radius: 50%; margin-top: 1px; font-size: 10px; display: grid; place-items: center; color: #fff; }
+  .outline .done .dot { background: var(--camel); border-color: var(--camel); }
+  .outline .locked { opacity: .55; }
+  .lesson-body { max-width: 760px; }
+  .lesson-body h2 { margin-top: 0; }
+  .lesson-body h3 { margin: 26px 0 8px; }
+  .lesson-body p, .lesson-body li { font-size: 17px; line-height: 1.7; }
+  .lesson-body blockquote { margin: 18px 0; padding: 14px 20px; border-left: 3px solid var(--camel); background: var(--satin); font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; }
+  .lesson-body table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  .lesson-body th, .lesson-body td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+  .lesson-body th { background: var(--champagne, #EAD9C4); }
+  .video { aspect-ratio: 16/9; background: linear-gradient(135deg, var(--satin), var(--ivory)); border: 1px solid var(--line); display: grid; place-items: center; text-align: center; margin: 8px 0 22px; }
+  .video video, .video iframe { width: 100%; height: 100%; border: 0; }
+  .video .soon { padding: 24px; color: var(--muted); }
+  .video .soon strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--text); font-weight: 500; margin-bottom: 6px; }
+  details.transcript { margin: 4px 0 18px; }
+  details.transcript summary { cursor: pointer; color: var(--camel-dark); font-weight: 500; }
+  .q { margin: 18px 0 24px; }
+  .q .stem { font-weight: 500; margin-bottom: 10px; font-size: 17px; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border: 1px solid var(--line); margin-bottom: 8px; cursor: pointer; background: var(--surface); text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 400; }
+  .opt:hover { border-color: var(--sand); }
+  .opt input { width: auto; margin-top: 4px; }
+  .opt.right { border-color: #4f7a4f; background: rgba(79,122,79,.08); }
+  .opt.wrong { border-color: #b23224; background: rgba(178,50,36,.06); }
+  .fb { margin-top: 8px; font-size: 15px; }
+  .navrow { display: flex; justify-content: space-between; gap: 12px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .scoreline { font-family: 'Cormorant Garamond', serif; font-size: 40px; }
+  @media print { .side, .topbar, .outline, .navrow, .noprint { display: none !important; } .player { display: block; } textarea { border: 1px solid #ccc; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Academy menu">
+    <a class="brand" href="../index.html"><img src="../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
+    <a href="dashboard.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg><span class="txt">My Dashboard</span></a>
+    <a href="store.html"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13z M8 7a4 4 0 018 0"/></svg><span class="txt">Courses &amp; Store</span></a>
+    <button class="navlink" id="out"><svg viewBox="0 0 24 24"><path d="M15 12H4 M8 8l-4 4 4 4 M14 4h6v16h-6"/></svg><span class="txt">Sign Out</span></button>
+  </aside>
+  <div>
+    <header class="topbar">
+      <button class="iconbtn" id="toggleSide" aria-label="Toggle menu">☰</button>
+      <span class="eyebrow" id="courseName">The Academy</span>
+      <button class="iconbtn" id="theme" aria-label="Switch light or dark mode">◐</button>
+    </header>
+    <main class="main" id="main">
+      <div id="flash"></div>
+      <div class="player">
+        <nav class="card outline" id="outline" aria-label="Course outline"></nav>
+        <article class="lesson-body" id="lesson"><p class="muted">Loading…</p></article>
+      </div>
+    </main>
+  </div>
+</div>
+<script type="module">
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, esc, $ } from './assets/app.js';
+initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
+const params = new URLSearchParams(location.search);
+const slug = params.get('c') || 'art-of-leading-with-clarity';
+const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 6000); };
+
+if (!connected) notConnected($('#lesson'));
+const me = connected ? await requireUser() : null;
+let course, flat = [], done = new Set();
+
+async function load() {
+  const { data, error } = await sb.from('courses').select('id, title, summary, passing_score, product_id, modules(id, position, title, objectives, lessons(id, position, title, kind, minutes, body, is_preview))').eq('slug', slug).maybeSingle();
+  if (error || !data) { $('#lesson').innerHTML = `<div class="notice error">This course isn't available to your account yet. <a href="store.html">See the Academy</a>.</div>`; $('#outline').hidden = true; return false; }
+  course = data;
+  course.modules.sort((a, b) => a.position - b.position).forEach(m => m.lessons.sort((a, b) => a.position - b.position));
+  flat = course.modules.flatMap(m => m.lessons.map(l => ({ ...l, module: m })));
+  const { data: prog } = await sb.from('lesson_progress').select('lesson_id');
+  done = new Set((prog || []).map(p => p.lesson_id));
+  $('#courseName').textContent = course.title; document.title = course.title + ' | Cut the CRAP Leadership™ Academy';
+  return true;
+}
+
+function drawOutline(current) {
+  const total = flat.length, n = flat.filter(l => done.has(l.id)).length, pct = total ? Math.round(100 * n / total) : 0;
+  $('#outline').innerHTML = `<p style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.2;margin:0 0 10px">${esc(course.title)}</p>
+    <div class="progress" aria-label="${pct}% complete"><span style="width:${pct}%"></span></div><p class="muted" style="font-size:13px;margin:6px 0 16px">${n} of ${total} lessons · ${pct}%</p>` +
+    course.modules.map(m => `<h3>Module ${m.position}: ${esc(m.title)}</h3>` + (m.lessons.length ? m.lessons.map(l =>
+      `<a href="?c=${encodeURIComponent(slug)}&l=${l.id}" class="${l.id === current ? 'on' : ''} ${done.has(l.id) ? 'done' : ''}"><span class="dot">${done.has(l.id) ? '✓' : ''}</span><span>${esc(l.title)}<br><span class="muted" style="font-size:12px">${kindLabel(l.kind)} · ${l.minutes} min</span></span></a>`).join('')
+      : `<p class="muted" style="font-size:13px;padding:4px 8px">Coming soon</p>`)).join('') +
+    `<h3>Certificate</h3><a href="?c=${encodeURIComponent(slug)}&l=certificate" class="${current === 'certificate' ? 'on' : ''}"><span class="dot"></span><span>Your certificate</span></a>`;
+}
+const kindLabel = (k) => ({ video: 'Video', reading: 'Reading', scenario: 'Scenario', activity: 'Your turn', quiz: 'Quiz', self_check: 'Check yourself', download: 'Download' }[k] || 'Lesson');
+
+async function markDone(l) {
+  if (done.has(l.id)) return;
+  const { error } = await sb.from('lesson_progress').insert({ user_id: me.user.id, lesson_id: l.id });
+  if (!error || error.code === '23505') { done.add(l.id); drawOutline(l.id); }
+  else flash(esc(error.message), 'error');
+}
+
+function navRow(l, canFinish = true) {
+  const i = flat.findIndex(x => x.id === l.id), prev = flat[i - 1], next = flat[i + 1];
+  return `<div class="navrow">${prev ? `<a class="btn ghost" href="?c=${encodeURIComponent(slug)}&l=${prev.id}">← Previous</a>` : '<span></span>'}
+    ${l.kind === 'quiz' ? '' : `<button class="btn" id="finish" ${canFinish ? '' : 'disabled'}>${done.has(l.id) ? 'Completed ✓ · Next' : 'Mark Complete & Continue'}</button>`}
+    ${l.kind === 'quiz' && done.has(l.id) && next ? `<a class="btn" href="?c=${encodeURIComponent(slug)}&l=${next.id}">Next →</a>` : ''}</div>`;
+}
+function goNext(l) { const i = flat.findIndex(x => x.id === l.id); const next = flat[i + 1]; location.search = `?c=${encodeURIComponent(slug)}&l=${next ? next.id : 'certificate'}`; }
+
+function checkHtml(qs, name) {
+  return (qs || []).map((q, qi) => `<div class="q" data-q="${qi}"><div class="stem">${esc(q.q)}</div>${q.options.map((o, oi) =>
+    `<label class="opt"><input type="radio" name="${name}${qi}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}<div class="fb"></div></div>`).join('');
+}
+
+function render(l) {
+  const b = l.body || {}; let html = `<p class="eyebrow">Module ${l.module.position} · ${kindLabel(l.kind)} · ${l.minutes} min</p><h2>${esc(l.title)}</h2>`;
+  if (b.summary) html += `<p class="muted" style="font-size:18px">${esc(b.summary)}</p>`;
+  let needsCheck = false;
+  if (l.kind === 'video' || l.kind === 'reading') {
+    if (l.kind === 'video') html += `<div class="video">${b.video_url ? (/youtube|vimeo/.test(b.video_url) ? `<iframe src="${esc(b.video_url)}" allow="autoplay; fullscreen" allowfullscreen title="${esc(l.title)}"></iframe>` : `<video src="${esc(b.video_url)}" controls controlslist="nodownload" playsinline></video>`)
+      : `<div class="soon"><strong>Video coming soon</strong>Read the full lesson below in the meantime.</div>`}</div>`;
+    if (b.transcript) html += b.video_url ? `<details class="transcript"><summary>Read the transcript</summary>${b.transcript}</details>` : `<h3>The lesson</h3>${b.transcript}`;
+    if (b.html) html += b.html;
+    if (b.after) html += b.after;
+    if (b.check?.length) { needsCheck = true; html += `<div class="card" style="margin-top:28px"><p class="eyebrow">Check yourself</p>${checkHtml(b.check, 'c')}<p class="muted" style="font-size:13px;margin:0">This doesn't count toward your grade.</p></div>`; }
+  }
+  if (l.kind === 'scenario') {
+    html += `<div class="card">${b.setup || ''}</div><div id="steps"></div>`;
+  }
+  if (l.kind === 'activity') {
+    html += (b.intro || '') + `<form id="act">${(b.fields || []).map(f => `<label for="f_${f.id}">${esc(f.label)}</label>` + (f.choices ? `<select id="f_${f.id}"><option value="">Choose…</option>${f.choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>` : `<textarea id="f_${f.id}" rows="3"></textarea>`)).join('')}</form>
+      <div class="noprint" style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn ghost" id="saveAct" type="button">Save My Answers</button><button class="btn ghost" type="button" onclick="print()">Print / Save as PDF</button><span class="muted" id="actMsg" style="align-self:center"></span></div>`;
+  }
+  if (l.kind === 'quiz') {
+    html += `<div class="notice">You need ${course.passing_score || 80}% to pass. You can retake this quiz as many times as you need.${done.has(l.id) ? ' <strong>You have already passed this quiz.</strong>' : ''}</div>
+      <form id="quiz">${checkHtml(b.questions, 'q')}<button class="btn" type="submit">Submit My Answers</button></form><div id="quizResult"></div>`;
+  }
+  html += navRow(l, !needsCheck || done.has(l.id));
+  $('#lesson').innerHTML = html;
+
+  // self-check
+  if (needsCheck) $('#lesson').querySelectorAll('.card .q').forEach((qd, qi) => qd.addEventListener('change', (e) => {
+    const q = b.check[qi], pick = +e.target.value;
+    qd.querySelectorAll('.opt').forEach((o, oi) => { o.classList.remove('right', 'wrong'); if (oi === pick) o.classList.add(pick === q.answer ? 'right' : 'wrong'); });
+    qd.querySelector('.fb').textContent = pick === q.answer ? q.right : q.wrong;
+    if (pick === q.answer && $('#finish')) $('#finish').disabled = false;
+  }));
+  // scenario
+  if (l.kind === 'scenario') {
+    let step = 0; const steps = b.steps || [];
+    const show = () => {
+      const s = steps[step]; if (!s) { $('#steps').insertAdjacentHTML('beforeend', `<div class="card" style="margin-top:18px">${b.close || ''}</div>`); $('#finish').disabled = false; return; }
+      $('#steps').insertAdjacentHTML('beforeend', `<div class="q card" style="margin-top:18px" id="st${step}"><div class="stem">${esc(s.q)}</div>${s.options.map((o, oi) => `<label class="opt"><input type="radio" name="s${step}" value="${oi}"> <span>${esc(o.text)}</span></label>`).join('')}<div class="fb"></div></div>`);
+      const box = $('#st' + step);
+      box.addEventListener('change', (e) => {
+        const o = s.options[+e.target.value]; const labels = box.querySelectorAll('.opt'); labels.forEach(x => x.classList.remove('right', 'wrong'));
+        labels[+e.target.value].classList.add(o.ok ? 'right' : 'wrong');
+        box.querySelector('.fb').textContent = o.feedback + (o.ok ? '' : ' Try another response.');
+        if (o.ok && !box.dataset.done) { box.dataset.done = 1; step++; setTimeout(show, 400); }
+      });
+    };
+    $('#finish').disabled = !done.has(l.id); show();
+  }
+  // activity
+  if (l.kind === 'activity') {
+    sb.from('activity_responses').select('data').eq('lesson_id', l.id).maybeSingle().then(({ data }) => {
+      Object.entries(data?.data || {}).forEach(([k, v]) => { const el = $('#f_' + k); if (el) el.value = v; });
+    });
+    const save = async () => {
+      const data = Object.fromEntries((b.fields || []).map(f => [f.id, $('#f_' + f.id).value]));
+      const { error } = await sb.from('activity_responses').upsert({ user_id: me.user.id, lesson_id: l.id, data, updated_at: new Date().toISOString() });
+      $('#actMsg').textContent = error ? error.message : 'Saved.'; return !error;
+    };
+    $('#saveAct').onclick = save;
+    $('#finish').onclick = async () => { if (await save()) { await markDone(l); goNext(l); } };
+  }
+  // quiz
+  if (l.kind === 'quiz') $('#quiz').onsubmit = async (e) => {
+    e.preventDefault();
+    const answers = (b.questions || []).map((_, qi) => { const c = $(`input[name="q${qi}"]:checked`); return c ? +c.value : null; });
+    if (answers.some(a => a === null)) return flash('Please answer every question.', 'error');
+    const btn = e.target.querySelector('button'); btn.disabled = true;
+    const { data, error } = await sb.rpc('submit_quiz', { p_lesson: l.id, p_answers: answers });
+    btn.disabled = false;
+    if (error) return flash(esc(error.message), 'error');
+    $('#quiz').querySelectorAll('.q').forEach((qd, qi) => {
+      const r = data.results[qi]; const labels = qd.querySelectorAll('.opt'); labels.forEach(x => x.classList.remove('right', 'wrong'));
+      labels[answers[qi]].classList.add(r.correct ? 'right' : 'wrong');
+      qd.querySelector('.fb').textContent = (r.correct ? 'Correct. ' : 'Not quite. ') + (r.explain || '');
+    });
+    if (data.passed) { done.add(l.id); drawOutline(l.id); }
+    $('#quizResult').innerHTML = `<div class="card" style="margin-top:22px;text-align:center"><div class="scoreline">${data.score}%</div>
+      <p>${data.right} of ${data.total} correct. ${data.passed ? '<strong>You passed. Well done.</strong>' : `You need ${data.passing}% to pass. Review the explanations above, then try again.`}</p>
+      ${data.passed ? `<button class="btn" id="quizNext">Continue</button>` : `<button class="btn ghost" onclick="location.reload()">Retake the Quiz</button>`}</div>`;
+    $('#quizNext')?.addEventListener('click', () => goNext(l));
+    $('#quizResult').scrollIntoView({ behavior: 'smooth' });
+  };
+  // finish (non-activity)
+  if (l.kind !== 'activity' && l.kind !== 'quiz') $('#finish').onclick = async () => { await markDone(l); goNext(l); };
+  window.scrollTo(0, 0);
+}
+
+async function renderCertificate() {
+  const total = flat.length, n = flat.filter(l => done.has(l.id)).length;
+  const { data: existing } = await sb.from('certificates').select('id').eq('course_id', course.id).maybeSingle();
+  let html = `<p class="eyebrow">Certificate</p><h2>Your certificate of completion</h2>`;
+  if (existing) html += `<p>You've earned your certificate. Congratulations.</p><a class="btn" href="certificate.html?id=${existing.id}" target="_blank">View &amp; Print My Certificate</a><p class="muted" style="margin-top:14px">Share the certificate link with your employer. It shows that your certificate is verified.</p>`;
+  else if (n < total) html += `<p>Finish every lesson and pass every module quiz to earn your certificate.</p><div class="progress" style="max-width:420px"><span style="width:${Math.round(100 * n / Math.max(total, 1))}%"></span></div><p class="muted">${n} of ${total} lessons complete.</p>`;
+  else html += `<p>You've completed every lesson. Enter your name exactly as it should appear on your certificate.</p>
+    <form id="certForm" style="max-width:460px"><label for="certName">Full name</label><input id="certName" required value="${esc(me.profile?.full_name || '')}"><button class="btn" style="margin-top:16px">Issue My Certificate</button></form>`;
+  $('#lesson').innerHTML = html;
+  $('#certForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault(); const { data, error } = await sb.rpc('claim_certificate', { p_course: course.id, p_name: $('#certName').value });
+    if (error) return flash(esc(error.message), 'error');
+    location.href = 'certificate.html?id=' + data;
+  });
+}
+
+if (me && await load()) {
+  const want = params.get('l');
+  if (want === 'certificate') { drawOutline('certificate'); renderCertificate(); }
+  else {
+    const l = flat.find(x => x.id === want) || flat.find(x => !done.has(x.id)) || flat[0];
+    drawOutline(l?.id);
+    if (l) render(l); else $('#lesson').innerHTML = '<p class="muted">Lessons are on the way.</p>';
+  }
+}
+</script>
+</body>
+</html>

@@ -39,17 +39,18 @@ if (!connected) { notConnected($('#courses')); } else {
   if (me) {
     $('#hello').textContent = 'Welcome, ' + (me.profile?.full_name?.split(' ')[0] || 'leader');
     const { data: ents } = await sb.from('entitlements').select('product_id, products(title, kind, slug)').eq('active', true);
-    const { data: courses } = await sb.from('courses').select('id, title, summary, product_id, modules(id, lessons(id))');
+    const { data: courses } = await sb.from('courses').select('id, slug, title, summary, product_id, modules(id, lessons(id))');
     const { data: prog } = await sb.from('lesson_progress').select('lesson_id');
     const done = new Set((prog || []).map(p => p.lesson_id));
     const owned = new Set((ents || []).map(e => e.product_id));
-    const mine = (courses || []).filter(c => owned.has(c.product_id));
+    const mine = (courses || []).filter(c => owned.has(c.product_id) || me.profile?.role === 'admin');
     $('#courses').innerHTML = mine.length ? mine.map(c => {
       const ids = c.modules.flatMap(m => m.lessons.map(l => l.id));
       const pct = ids.length ? Math.round(100 * ids.filter(i => done.has(i)).length / ids.length) : 0;
       return `<article class="card lift"><h3>${esc(c.title)}</h3><p class="muted" style="margin:8px 0 16px">${esc(c.summary || '')}</p>
         <div class="progress" aria-label="${pct}% complete"><span data-w="${pct}"></span></div>
-        <p class="muted" style="font-size:13px;margin-top:8px">${pct}% complete</p></article>`;
+        <p class="muted" style="font-size:13px;margin-top:8px">${pct}% complete</p>
+        <a class="btn" style="margin-top:16px" href="course.html?c=${encodeURIComponent(c.slug)}">${pct ? (pct === 100 ? 'Review &amp; Certificate' : 'Continue') : 'Start Course'}</a></article>`;
     }).join('') : `<div class="card"><p>You haven't enrolled in a course yet.</p><a class="btn" style="margin-top:16px" href="store.html">Explore Courses</a></div>`;
     requestAnimationFrame(() => document.querySelectorAll('.progress span').forEach(s => s.style.width = s.dataset.w + '%'));
     const { data: orders } = await sb.from('orders').select('created_at, amount_total_cents, currency, status, order_items(title)').order('created_at', { ascending: false });
