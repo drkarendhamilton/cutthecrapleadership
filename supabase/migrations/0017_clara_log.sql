@@ -17,3 +17,6 @@ create index if not exists chat_log_created on public.chat_log (created_at desc)
 -- Keep it lean: drop entries older than 18 months.
 select cron.schedule('chat-log-cleanup', '41 3 * * 0', $$delete from public.chat_log where created_at < now() - interval '18 months'$$);
 select 'ok';
+-- Table privileges (RLS still decides who sees what).
+grant insert on public.chat_log to anon, authenticated;
+grant select, update, delete on public.chat_log to authenticated;
