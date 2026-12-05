@@ -64,7 +64,7 @@ if (!connected) { notConnected($('#courses')); } else {
     if (dl.length) {
       $('#downloads').hidden = false;
       $('#dlList').innerHTML = dl.map(p => `<article class="card"><h3>${esc(p.title)}</h3><p class="muted" style="margin:8px 0 14px">${esc(p.subtitle || '')}</p>
-        ${p.files.map(f => `<button class="btn small" data-path="${esc(f.path)}" style="margin:4px 6px 0 0">Download PDF</button>`).join('')}</article>`).join('');
+        ${p.files.map(f => `<button class="btn small" data-path="${esc(f.path)}" title="${esc(f.title || '')}" style="margin:4px 6px 0 0">Download ${/\.epub$/i.test(f.path) ? 'ePub' : 'PDF'}</button>`).join('')}${p.files.some(f => /\.epub$/i.test(f.path)) ? '<p class="muted" style="font-size:13px;margin-top:10px">ePub opens in Apple Books, Google Play Books, Kobo and most reading apps. To read on a Kindle, use Amazon&rsquo;s free Send to Kindle.</p>' : ''}</article>`).join('');
       $('#dlList').onclick = async (e) => { const path = e.target.dataset.path; if (!path) return;
         e.target.disabled = true; $('#dlMsg').textContent = 'Preparing your download…';
         const { data, error } = await sb.storage.from('client-downloads').createSignedUrl(path, 600, { download: path.split('/').pop() });

@@ -44,17 +44,17 @@ const ref = new URLSearchParams(location.search).get('ref') || (() => { try { re
 try { if (ref) sessionStorage.setItem('ctc-ref', ref); } catch {}
 if (new URLSearchParams(location.search).get('cancelled')) $('#msg').innerHTML = '<div class="notice">Checkout was cancelled. Nothing was charged.</div>';
 let all = [];
-const GROUPS = [['course','Courses'],['program','Programs'],['bundle','Bundles'],['digital','Tools & Workbooks'],['membership','Membership']];
+const GROUPS = [['book','The Book'],['course','Courses'],['program','Programs'],['bundle','Bundles'],['digital','Tools & Workbooks'],['membership','Membership']];
 const card = (p) => {
   const soon = p.status !== 'published';
   return `<article class="card lift" style="display:flex;flex-direction:column">
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge">${esc(p.kind === 'digital' ? 'tool' : p.kind)}</span>${soon ? '<span class="badge draft">Coming soon</span>' : ''}${p.hours ? `<span class="badge">${p.hours} hrs</span>` : ''}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge">${esc(p.kind === 'digital' ? 'tool' : p.kind === 'book' ? 'eBook' : p.kind)}</span>${soon ? '<span class="badge draft">Coming soon</span>' : ''}${p.hours ? `<span class="badge">${p.hours} hrs</span>` : ''}</div>
     <h3 style="margin-top:12px">${esc(p.title)}</h3>
     <p class="muted" style="margin:8px 0 12px">${esc(p.subtitle || '')}</p>
     ${p.outline?.length ? `<details style="margin-bottom:14px"><summary style="cursor:pointer;color:var(--accent-strong);font-size:14px">What&rsquo;s inside</summary><ul style="margin:10px 0 0 18px;font-size:14px;line-height:1.6">${p.outline.map(o => `<li style="margin-bottom:6px">${esc(o)}</li>`).join('')}</ul></details>` : ''}
     <p class="display" style="font-size:30px;margin-top:auto">${p.price_cents ? money(p.price_cents, p.currency) : 'Free'}${p.billing === 'monthly' ? '<span class="muted" style="font-size:15px"> / month</span>' : ''}</p>
     ${soon ? `<button class="btn ghost" style="margin-top:16px;width:100%" data-notify="${esc(p.title)}">Notify Me</button>`
-           : `<button class="btn" style="margin-top:16px;width:100%" data-slug="${esc(p.slug)}">${p.slug === 'three-course-bundle' ? 'Choose Your Three' : p.billing === 'monthly' ? 'Join' : p.price_cents ? 'Enroll' : 'Get it free'}</button>`}
+           : `<button class="btn" style="margin-top:16px;width:100%" data-slug="${esc(p.slug)}">${p.kind === 'book' ? 'Buy the eBook' : p.slug === 'three-course-bundle' ? 'Choose Your Three' : p.billing === 'monthly' ? 'Join' : p.price_cents ? 'Enroll' : 'Get it free'}</button>`}
   </article>`; };
 const dlg = $('#notifyDlg'); let nfTitle = '';
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-notify]'); if (!b) return;

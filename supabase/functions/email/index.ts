@@ -285,7 +285,7 @@ async function orderEmail(orderId: string) {
   if (!o) return { ok: false };
   const c = await cfg();
   const items = (o.order_items ?? []).map((i: { title: string }) => `- ${i.title}`).join("\n");
-  const body = `# Thank you. You're in.\n\nYour order is confirmed and your access is ready. Here is what you now have:\n\n${items}\n\n[[Go to My Courses|${SITE}/academy/dashboard.html]]\n\nIf this is your first purchase, you'll also get a separate email to set your password. Sign in with this same email address.\n\nQuestions? Just reply to this email.`;
+  const body = `# Thank you. You're in.\n\nYour order is confirmed and your access is ready. Here is what you now have:\n\n${items}\n\nYour courses and downloads (including any eBook) are waiting in My Academy, and you can download your files again any time.\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nIf this is your first purchase, you'll also get a separate email to set your password. Sign in with this same email address.\n\nQuestions? Just reply to this email.`;
   await send(c, { to: o.email, subject: "Your Cut the CRAP Leadership access is ready", kind: "order",
     html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
   return { ok: true };
