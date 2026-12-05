@@ -12,3 +12,21 @@ insert into public.products (slug, title, subtitle, kind, price_cents, billing, 
         'Instant download from My Academy, available again any time you need it',
         'For one reader. Buying for your team? See bulk pricing or ask about a team license'])
 on conflict (slug) do update set files = excluded.files, outline = excluded.outline;
+
+-- Website-only bundle: the eBook plus the Digital Companion Workbook ($9.99 + $19 bought separately).
+insert into public.products (slug, title, subtitle, kind, price_cents, billing, sort_order, status, outline) values
+ ('ebook-workbook-bundle',
+  'The Book + Workbook Bundle',
+  'The eBook and the Digital Companion Workbook together. Only available here.',
+  'book', 2400, 'one_time', 2, 'coming_soon',
+  array['Cut the Crap Leadership™ eBook in ePub and PDF',
+        'The Digital Companion Workbook: every worksheet from the book, ready to fill in',
+        'Save about $5 compared with buying them separately'])
+on conflict (slug) do nothing;
+
+insert into public.product_grants (product_id, granted_product_id)
+select p.id, g.id from public.products p, public.products g
+where p.slug = 'ebook-workbook-bundle' and g.slug in ('cut-the-crap-leadership-ebook', 'digital-companion-workbook')
+on conflict do nothing;
+
+select slug, title, price_cents, status from public.products where kind = 'book' order by sort_order;
