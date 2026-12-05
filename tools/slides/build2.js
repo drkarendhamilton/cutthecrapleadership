@@ -15,10 +15,16 @@ const THEME = { name: 'Cut the CRAP Leadership', headFontFace: 'Cambria', bodyFo
   colors: { dk1: '3B302A', lt1: 'FFFFFF', dk2: '2A211C', lt2: 'FBF7F1', accent1: 'A8703F', accent2: '8A5A31', accent3: 'E6DCCF', accent4: '7A6A5E', accent5: 'C9A27A', accent6: 'F3ECE2', hlink: '8A5A31', folHlink: '7A6A5E' } };
 const H = THEME.colors;
 const LOGO_DARK = path.join(__dirname, 'assets/logo-dark.png'), LOGO_LIGHT = path.join(__dirname, 'assets/logo-light.png');
+const GOLD_SCISSORS = path.join(__dirname, 'assets/gold-scissors.png'), SCISSORS_RATIO = 145 / 210; // Dr. K's gold scissors from the logo
+const KAREN = path.join(__dirname, 'assets/karen.jpg');
 const X0 = 0.6, CW = 7.3; // safe content column 0.6"–7.9"
 
 const PHOTO_DIR = path.join(__dirname, 'photos');
 const photoCache = {};
+async function photoFile(file, w, h) {
+  const buf = await sharp(file).resize(Math.round(w * 220), Math.round(h * 220), { fit: 'cover', position: 'top' }).jpeg({ quality: 85 }).toBuffer();
+  return 'image/jpeg;base64,' + buf.toString('base64');
+}
 async function photoData(id, w, h) { // crop a downloaded Unsplash photo to the box's shape, focusing on the most interesting area
   const key = id + w + 'x' + h; if (photoCache[key]) return photoCache[key];
   const px = Math.round(w * 220), py = Math.round(h * 220);
@@ -64,8 +70,9 @@ async function build(video) {
   const T = (sl, text, o) => sl.addText(text, Object.assign({ isTextBox: true, margin: 0 }, o));
   const oval = (sl, x, y, d, fill, name = 'Circle') => sl.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: fill }, line: { color: fill }, objectName: name });
   const rect = (sl, x, y, w, h, fill, o = {}) => sl.addShape(o.round === false ? pres.shapes.RECTANGLE : pres.shapes.ROUNDED_RECTANGLE, Object.assign({ x, y, w, h, fill: { color: fill }, line: { color: o.line || fill, width: 0.75 }, objectName: o.name || 'Panel' }, o.round === false ? {} : { rectRadius: o.r ?? 0.1 }, o.shadow ? { shadow: { type: 'outer', color: '3B302A', opacity: 0.12, blur: 8, offset: 3, angle: 90 } } : {}));
-  const ic = async (sl, name, color, x, y, d) => sl.addImage({ data: await icon(name, color), x, y, w: d, h: d, altText: name.replace(/^Pi|Bold$/g, '') + ' icon' });
-  const badge = async (sl, name, x, y, d, fill = H.accent1, fg = 'FFFFFF') => { oval(sl, x, y, d, fill, 'Icon circle'); await ic(sl, name, fg, x + d * 0.22, y + d * 0.22, d * 0.56); };
+  const gold = (sl, x, y, w) => sl.addImage({ path: GOLD_SCISSORS, x, y: y + (w - w * SCISSORS_RATIO) / 2, w, h: w * SCISSORS_RATIO, altText: 'Gold scissors' });
+  const ic = async (sl, name, color, x, y, d) => name === 'PiScissorsBold' ? gold(sl, x, y, d) : sl.addImage({ data: await icon(name, color), x, y, w: d, h: d, altText: name.replace(/^Pi|Bold$/g, '') + ' icon' });
+  const badge = async (sl, name, x, y, d, fill = H.accent1, fg = 'FFFFFF') => { if (name === 'PiScissorsBold') { oval(sl, x, y, d, fill === H.dk1 ? '4A3D35' : H.dk1, 'Icon circle'); gold(sl, x + d * 0.14, y + d * 0.14, d * 0.72); return; } oval(sl, x, y, d, fill, 'Icon circle'); await ic(sl, name, fg, x + d * 0.22, y + d * 0.22, d * 0.56); };
   const light = (title) => { const s = pres.addSlide({ masterName: 'Light' }); if (title) s.addText(title, { placeholder: 'title' }); return s; };
   const dark = () => pres.addSlide({ masterName: 'Dark' });
   const photo = async (sl, id, x, y, w, h) => { credits.push(`${video.file}: https://images.unsplash.com/photo-${id}`); sl.addImage({ data: await photoData(id, w, h), x, y, w, h, altText: 'Photo' }); };
@@ -82,8 +89,8 @@ async function build(video) {
           await badge(sl, s.icon || 'PiScissorsBold', 5.05, 0.55, 0.9, H.accent1);
         } else {
           oval(sl, 6.1, -1.1, 4.6, '4A3D35', 'Decor circle');
-          oval(sl, 6.75, -0.45, 3.3, H.accent1, 'Icon circle');
-          await ic(sl, s.icon || 'PiScissorsBold', 'FFFFFF', 7.6, 0.4, 1.6);
+          if ((s.icon || 'PiScissorsBold') === 'PiScissorsBold') gold(sl, 6.7, 0.2, 2.6);
+          else { oval(sl, 6.75, -0.45, 3.3, H.accent1, 'Icon circle'); await ic(sl, s.icon, 'FFFFFF', 7.6, 0.4, 1.6); }
         }
         sl.addImage({ path: LOGO_LIGHT, x: X0, y: 0.5, w: 2.4, h: 0.56 });
         eyebrow(sl, s.eyebrow, X0, 1.8, tw, C.accent5);
@@ -241,9 +248,14 @@ async function build(video) {
         break; }
       case 'close': {
         sl = dark();
-        oval(sl, 6.1, -1.1, 4.6, '4A3D35', 'Decor circle');
-        oval(sl, 6.75, -0.45, 3.3, H.accent1, 'Icon circle');
-        await ic(sl, 'PiScissorsBold', 'FFFFFF', 7.6, 0.4, 1.6);
+        if (s.me) { // course finale: Dr. K's photo
+          const pw = 2.75, ph = pw * 1.25;
+          sl.addImage({ data: await photoFile(KAREN, pw, ph), x: 6.45, y: 0.45, w: pw, h: ph, altText: 'Dr. Karen Hamilton' });
+          gold(sl, 5.55, 0.5, 1.25);
+        } else {
+          oval(sl, 6.1, -1.1, 4.6, '4A3D35', 'Decor circle');
+          gold(sl, 6.7, 0.2, 2.6);
+        }
         sl.addImage({ path: LOGO_LIGHT, x: X0, y: 0.6, w: 2.4, h: 0.56 });
         T(sl, [{ text: 'Cut the crap.', options: { breakLine: true } }, { text: 'Keep the care.', options: { breakLine: true } }, { text: 'Do the work.', options: { color: C.accent5 } }],
           { x: X0, y: 1.55, w: 6, h: 2.5, fontFace: THEME.headFontFace, fontSize: 44, italic: true, color: C.background2, valign: 'middle', paraSpaceAfter: 4 });
