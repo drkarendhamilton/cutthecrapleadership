@@ -8,7 +8,8 @@ const { applyTheme } = require('/root/.claude/skills/synced/042f68b5-674f-4490-9
 
 const [, , specFile, txFile, outDir] = process.argv;
 const spec = require(path.resolve(specFile));
-const transcripts = JSON.parse(fs.readFileSync(txFile, 'utf8'));
+let transcripts = JSON.parse(fs.readFileSync(txFile, 'utf8'));
+if (!Array.isArray(transcripts)) transcripts = (transcripts[spec.src] || transcripts).videos;
 fs.mkdirSync(outDir, { recursive: true });
 
 const THEME = { name: 'Cut the CRAP Leadership', headFontFace: 'Cambria', bodyFontFace: 'Calibri',
@@ -19,6 +20,7 @@ const GOLD_SCISSORS = path.join(__dirname, 'assets/gold-scissors.png'), SCISSORS
 const KAREN = path.join(__dirname, 'assets/karen.jpg');
 const X0 = 0.6, CW = 7.3; // safe content column 0.6"–7.9"
 
+const LIB = require('./photolib.js');
 const PHOTO_DIR = path.join(__dirname, 'photos');
 const photoCache = {};
 async function photoFile(file, w, h) {
@@ -45,7 +47,7 @@ async function build(video) {
   const norm = (x) => x.replace(/[’']/g, "'");
   const tx = transcripts.find(t => norm(t.title) === norm(video.lesson));
   if (!tx) throw new Error('No transcript for ' + video.lesson);
-  const used = video.slides.flatMap(s => s.n);
+  const used = video.slides.flatMap(s => s.n).map(x => parseInt(x, 10)).filter((x, i, a) => i === 0 || x !== a[i - 1]);
   if (JSON.stringify(used) !== JSON.stringify(tx.paras.map((_, i) => i))) throw new Error(`${video.file}: notes must cover every paragraph in order (got ${used})`);
 
   const pres = new pptxgen();
@@ -53,7 +55,7 @@ async function build(video) {
   pres.author = 'Dr. Karen Hamilton'; pres.company = 'Cut the CRAP Leadership'; pres.title = video.lesson;
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   const C = pres.SchemeColor;
-  const footer = `${spec.course}  ·  ${spec.module}`;
+  const footer = `${spec.course}  ·  ${video.module || spec.module}`;
   pres.defineSlideMaster({ title: 'Dark', background: { color: H.dk1 },
     objects: [{ text: { text: footer, options: { x: X0, y: 5.15, w: 6.5, h: 0.28, fontSize: 10, color: C.accent5, margin: 0 } } }] });
   pres.defineSlideMaster({ title: 'Light', background: { color: H.lt2 },
@@ -73,9 +75,9 @@ async function build(video) {
   const gold = (sl, x, y, w) => sl.addImage({ path: GOLD_SCISSORS, x, y: y + (w - w * SCISSORS_RATIO) / 2, w, h: w * SCISSORS_RATIO, altText: 'Gold scissors' });
   const ic = async (sl, name, color, x, y, d) => name === 'PiScissorsBold' ? gold(sl, x, y, d) : sl.addImage({ data: await icon(name, color), x, y, w: d, h: d, altText: name.replace(/^Pi|Bold$/g, '') + ' icon' });
   const badge = async (sl, name, x, y, d, fill = H.accent1, fg = 'FFFFFF') => { if (name === 'PiScissorsBold') { oval(sl, x, y, d, fill === H.dk1 ? '4A3D35' : H.dk1, 'Icon circle'); gold(sl, x + d * 0.14, y + d * 0.14, d * 0.72); return; } oval(sl, x, y, d, fill, 'Icon circle'); await ic(sl, name, fg, x + d * 0.22, y + d * 0.22, d * 0.56); };
-  const light = (title) => { const s = pres.addSlide({ masterName: 'Light' }); if (title) s.addText(title, { placeholder: 'title' }); return s; };
+  const light = (title) => { const s = pres.addSlide({ masterName: 'Light' }); if (title) s.addText(title, { placeholder: 'title', fontSize: title.length > 44 ? 18 : title.length > 34 ? 20 : title.length > 28 ? 25 : 30 }); return s; };
   const dark = () => pres.addSlide({ masterName: 'Dark' });
-  const photo = async (sl, id, x, y, w, h) => { credits.push(`${video.file}: https://images.unsplash.com/photo-${id}`); sl.addImage({ data: await photoData(id, w, h), x, y, w, h, altText: 'Photo' }); };
+  const photo = async (sl, key, x, y, w, h) => { const id = LIB[key] || key; credits.push(`${video.file}: https://images.unsplash.com/photo-${id}`); sl.addImage({ data: await photoData(id, w, h), x, y, w, h, altText: 'Photo' }); };
   const eyebrow = (sl, text, x, y, w, color) => T(sl, text.toUpperCase(), { x, y, w, h: 0.32, fontSize: 13, bold: true, charSpacing: 4, color });
 
   for (const s of video.slides) {
@@ -108,8 +110,8 @@ async function build(video) {
         sl = dark();
         if (s.photo) await photo(sl, s.photo, 6.0, 0, 4.0, 5.625);
         else await ic(sl, 'PiQuotesFill', '5A4A40', 6.4, 0.3, 3.0);
-        T(sl, s.text, { x: X0, y: 1.25, w: s.photo ? 5.2 : 8.2, h: 1.5, fontFace: THEME.headFontFace, fontSize: s.photo ? 46 : 60, italic: true, color: C.background2, valign: 'middle' });
-        oval(sl, X0, 3.05, 0.22, H.accent1, 'Dot');
+        T(sl, s.text, { x: X0, y: 1.25, w: s.photo ? 5.2 : 8.2, h: 1.5, fontFace: THEME.headFontFace, fontSize: (s.photo ? 46 : 60) * (s.text.length > 34 ? 0.72 : s.text.length > 24 ? 0.85 : 1), fit: 'shrink', italic: true, color: C.background2, valign: 'middle' });
+        if (s.sub) oval(sl, X0, 3.05, 0.22, H.accent1, 'Dot');
         T(sl, s.sub, { x: X0 + 0.45, y: 2.95, w: s.photo ? 4.0 : 6.4, h: 1.2, fontSize: 20, color: C.accent3, valign: 'top' });
         break; }
       case 'question': {
@@ -155,7 +157,7 @@ async function build(video) {
         const fills = [H.accent1, H.dk1, H.accent2, H.accent4];
         for (let i = 0; i < 4; i++) {
           const [k, v, ico] = s.items[i]; const x = X0 + (i % 2) * 3.7, y = 1.35 + Math.floor(i / 2) * 1.72;
-          rect(sl, x, y, 3.55, 1.55, fills[i], { name: 'Tile' });
+          rect(sl, x, y, 3.55, 1.55, ico === 'PiScissorsBold' ? H.dk1 : fills[i], { name: 'Tile' });
           if (s.big) T(sl, k, { x: x + 0.25, y: y + 0.1, w: 1.0, h: 1.35, fontFace: THEME.headFontFace, fontSize: 64, bold: true, color: C.background1, valign: 'middle' });
           else if (ico) await ic(sl, ico, 'FFFFFF', x + 0.3, y + 0.42, 0.72);
           T(sl, v, { x: x + 1.3, y: y + 0.15, w: 2.1, h: 1.25, fontFace: THEME.headFontFace, fontSize: 21, color: C.background1, valign: 'middle', fit: 'shrink' });
@@ -202,11 +204,12 @@ async function build(video) {
       case 'choice': {
         sl = light(s.title);
         await badge(sl, 'PiArrowsSplitBold', X0 + 3.27, 2.4, 0.76, H.accent3, H.accent2);
-        for (const [i, key, [h1, h2], ico] of [[0, 'a', s.a, 'PiThumbsUpBold'], [1, 'b', s.b, 'PiClipboardTextBold']]) {
+        const icA = s.pick === 'none' ? 'PiUserCircleBold' : s.pick === 'b' ? 'PiXCircleBold' : 'PiCheckCircleBold', icB = s.pick === 'none' ? 'PiUserCircleBold' : s.pick === 'b' ? 'PiCheckCircleBold' : 'PiXCircleBold';
+        for (const [i, key, [h1, h2], ico] of [[0, 'a', s.a, icA], [1, 'b', s.b, icB]]) {
           const x = X0 + i * 4.1, on = key === s.pick;
           rect(sl, x, 1.35, 3.2, 3.3, on ? H.dk1 : H.lt1, { line: on ? H.dk1 : H.accent3, shadow: !on, name: 'Option' });
           await badge(sl, ico, x + 0.3, 1.6, 0.75, on ? H.accent1 : H.accent3, on ? 'FFFFFF' : H.accent2);
-          eyebrow(sl, on ? 'Recommended' : 'Option ' + (i + 1), x + 1.2, 1.82, 1.9, on ? C.accent5 : C.accent4);
+          eyebrow(sl, s.labels ? s.labels[i] : (on ? 'Recommended' : 'Option ' + (i + 1)), x + 1.2, 1.75, 1.9, on ? C.accent5 : C.accent4);
           T(sl, h1, { x: x + 0.3, y: 2.55, w: 2.65, h: 0.95, fontFace: THEME.headFontFace, fontSize: 27, color: on ? C.background2 : C.text1, valign: 'top', fit: 'shrink' });
           T(sl, h2, { x: x + 0.3, y: 3.55, w: 2.65, h: 0.8, fontSize: 18, color: on ? C.accent3 : C.accent4, valign: 'top' });
         }
@@ -263,7 +266,9 @@ async function build(video) {
         break; }
       default: throw new Error('Unknown slide type ' + s.t);
     }
-    sl.addNotes(s.n.map(i => tx.paras[i]).join('\n\n'));
+    const firstSentence = (p) => { const m = p.match(/^.*?[.!?]["”’]?(\s|$)/); return m ? m[0].trim() : p; };
+    sl.addNotes(s.n.map(x => { const i = parseInt(x, 10), p = tx.paras[i], f = firstSentence(p);
+      return typeof x === 'string' ? (x.endsWith('a') ? f : p.slice(f.length).trim()) : p; }).join('\n\n'));
   }
   const out = path.join(outDir, video.file + '.pptx');
   await pres.writeFile({ fileName: out }); await applyTheme(out, THEME); return out;

@@ -1,0 +1,39 @@
+module.exports = { src: '.', course: 'The Art of Leading with Clarity', module: 'Module 8 · Stop Carrying What Isn’t Yours', folder: 'Module 8 - Stop Carrying What Isnt Yours', videos: [
+  { file: 'M8-01 Module 8 Opening', lesson: 'Module 8 Opening: Boundaries and the Long Game', slides: [
+    { t: 'title', eyebrow: 'Module 8', title: 'Stop Carrying What Isn’t Yours', sub: 'Boundaries and the long game', icon: 'PiBackpackBold', photo: 'exhausted_desk', n: [0] },
+    { t: 'contrast', title: 'Why I carried everything', left: { head: 'Partly', icon: 'PiHeartBold', items: ['I love watching people win'] }, right: { head: 'And partly', icon: 'PiUserCircleBold', text: 'Being needed felt like being valuable.' }, n: [1] },
+    { t: 'quote', text: '“It nearly cost me everything worth having.”', sub: '', photo: 'head_in_hands', n: [2] },
+    { t: 'choice', title: 'Rescue everyone, and two things burn out', a: ['The team', 'every problem you lift is a muscle they never build'], b: ['You', 'there’s a bottom to the well'], pick: 'none', labels: ['First', 'Second'], n: [3] },
+    { t: 'steps', title: 'In this final module', items: [['Tell', 'Service from a missing boundary', 'PiScalesBold'], ['Hand back', 'Work, without abandoning people', 'PiHandshakeBold'], ['Plan', 'Your own 90 days', 'PiCalendarCheckBold']], tool: 'Your tool for this module: the Three-Column Handoff', n: [4] } ] },
+  { file: 'M8-02 Lesson 8.1 The Debt You Invented', lesson: 'Lesson 8.1: The Debt You Invented', slides: [
+    { t: 'title', eyebrow: 'Lesson 8.1', title: 'The Debt You Invented', sub: 'When carrying disguises itself as loyalty', icon: 'PiBackpackBold', photo: 'stressed_laptop', n: [0] },
+    { t: 'statement', text: 'I tried to take everyone with me, ready or not.', sub: 'Some of it was fear of one word: sellout.', icon: 'PiMountainsBold', n: [1] },
+    { t: 'statement', text: 'Carrying people who aren’t ready doesn’t help them. It exposes them.', sub: 'Avoidance disguised as generosity, and the whole team pays the bill.', icon: 'PiWarningBold', photo: 'stressed_man', n: [2] },
+    { t: 'quote', text: '“You honor the people who built you by becoming excellent.”', sub: 'Gratitude doesn’t obligate you to lower your standards forever.', photo: 'mentor_pair', n: [3] },
+    { t: 'signs', title: 'Dedication, or a warning light?', items: [['Every unfinished report lands on the leader’s desk', 'PiFileTextBold'], ['Every vacation becomes a string of emergency calls', 'PiPhoneCallBold'], ['The organization can’t function without one person', 'PiWarningBold']], n: [4] },
+    { t: 'statement', text: 'Protect your capacity like it’s a team resource, because it is.', sub: 'A depleted leader is just unavailable in slow motion.', icon: 'PiBatteryHighBold', photo: 'coffee_window', n: [5] } ] },
+  { file: 'M8-03 Lesson 8.2 How to Hand Work Back', lesson: 'Lesson 8.2: How to Hand Work Back Without Abandoning People', slides: [
+    { t: 'title', eyebrow: 'Lesson 8.2', title: 'How to Hand Work Back Without Abandoning People', icon: 'PiHandshakeBold', photo: 'handshake_women', n: ['0a'] },
+    { t: 'cards3', title: 'Start with the ownership question', items: [['A decision', 'My role must make', 'PiScalesBold'], ['An outcome', 'I must oversee', 'PiEyeglassesBold'], ['A task', 'Someone else can responsibly do', 'PiHandshakeBold']], note: 'Delegation can’t erase duties that belong to a leader.', n: ['0b'] },
+    { t: 'grid4', title: 'Do they have what they need?', items: [['1', 'Skills', 'PiGraduationCapBold'], ['2', 'Resources', 'PiToolboxBold'], ['3', 'Authority', 'PiKeyBold'], ['4', 'Time', 'PiClockBold']], n: [1] },
+    { t: 'script', title: 'The handoff script', text: '“This decision belongs to your role. Here is the result we need and the deadline. You have the authority to choose the method within these safeguards. Tell me what support you need, and bring me an update on this date.”', sub: 'Then stop hovering.', n: [2] },
+    { t: 'script', title: 'When it truly isn’t yours', text: '“I can help you think through the next step, but I can’t own this for you.”', sub: 'No apology long enough to undo your boundary.', icon: 'PiHandPalmBold', n: [3] },
+    { t: 'statement', text: 'Not every table is yours to keep sitting at.', sub: 'I thanked the people who deserved thanking, and removed myself.', icon: 'PiDoorOpenBold', photo: 'boardroom_window', n: [4] },
+    { t: 'steps', title: 'If you do step away', items: [['Weigh', 'The facts, your obligations, who depends on you', 'PiScalesBold'], ['Transition', 'Finish an orderly handoff', 'PiArrowsLeftRightBold']], tool: 'Stepping away clarifies which duties remain.', n: [5] } ] },
+  { file: 'M8-04 Lesson 8.3 Your Tool the Three-Column Handoff', lesson: 'Lesson 8.3: Your Tool, the Three-Column Handoff', slides: [
+    { t: 'title', eyebrow: 'Lesson 8.3 · Your tool', title: 'The Three-Column Handoff', icon: 'PiColumnsBold', photo: 'sticky_wall', n: [0] },
+    { t: 'cards3', title: 'Step 1: Sort by accountability', items: [['Mine to Decide', 'Choices my role must make', 'PiScalesBold'], ['Mine to Oversee', 'Others do the work; I stay accountable', 'PiEyeglassesBold'], ['Not Mine to Own', 'Belongs with someone else', 'PiHandPalmBold']], note: 'Not by who asked most loudly.', n: [1] },
+    { t: 'script', title: 'Step 2: Hand it off', text: '“This result belongs with you. Here’s what success looks like, what you may decide, what you need to bring back for approval, and when we’ll check progress.”', sub: 'Confirm they have the time, skill and resources.', n: [2] },
+    { t: 'script', title: 'Step 3: Offer a boundary', text: '“I can’t take ownership of that, but I can point you to the person or process responsible.”', sub: 'Instead of an apology marathon.', icon: 'PiSignpostBold', n: [3] },
+    { t: 'steps', title: 'A supported handoff isn’t abandonment', items: [['Support', 'Agree on it', 'PiLifebuoyBold'], ['Limits', 'Of their authority', 'PiKeyBold'], ['Review', 'A draft check', 'PiFileTextBold'], ['Escalate', 'A clear point', 'PiArrowBendUpRightBold']], n: [4] },
+    { t: 'stat', value: '3', label: 'ways to measure', items: [['Right owners', 'PiUserCircleBold'], ['Less rework', 'PiArrowCounterClockwiseBold'], ['Time back', 'PiClockBold'], ['Your real duties', 'PiTargetBold']], note: 'Did your time come back to the duties only you can do?', n: [5] },
+    { t: 'question', eyebrow: 'Take this with you', text: 'What have I been calling service that has become avoidance of a boundary?', n: [6] } ] },
+  { file: 'M8-05 Course Close Lead Clear', lesson: 'Course Close: Lead Clear', slides: [
+    { t: 'title', eyebrow: 'Course close', title: 'Lead Clear', sub: 'You finished all eight modules', icon: 'PiTrophyBold', photo: 'team_celebrate', n: [0] },
+    { t: 'statement', text: 'Monday morning is still the real test of leadership.', sub: 'Nothing changes, unless you change what happens next.', icon: 'PiCoffeeBold', photo: 'coffee_window', n: [1] },
+    { t: 'steps', title: 'My last request', items: [['Pick one', 'One cut, this week', 'PiHandPointingBold'], ['Do it well', 'Make it responsibly', 'PiShieldCheckBold'], ['Ask', 'Is the work actually better?', 'PiChatCircleTextBold']], n: [2] },
+    { t: 'grid4', title: 'Cut the CRAP. Never cut these.', big: false, items: [['1', 'Cut complacency, red tape, assumptions and politics', 'PiScissorsBold'], ['2', 'Keep your standards', 'PiShieldCheckBold'], ['3', 'Keep fairness', 'PiScalesBold'], ['4', 'Keep compassion', 'PiHeartBold']], n: [3] },
+    { t: 'question', eyebrow: 'One last question', text: 'Who is paying the price for what you keep tolerating, and what will you cut today?', n: [4] },
+    { t: 'statement', text: 'Your certificate is waiting for you.', sub: 'Claim it, share it, and then go do the work.', icon: 'PiCertificateBold', n: [5] },
+    { t: 'close', me: true, n: [6] } ] },
+] };
