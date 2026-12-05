@@ -53,9 +53,26 @@ const card = (p) => {
     <p class="muted" style="margin:8px 0 12px">${esc(p.subtitle || '')}</p>
     ${p.outline?.length ? `<details style="margin-bottom:14px"><summary style="cursor:pointer;color:var(--accent-strong);font-size:14px">What&rsquo;s inside</summary><ul style="margin:10px 0 0 18px;font-size:14px;line-height:1.6">${p.outline.map(o => `<li style="margin-bottom:6px">${esc(o)}</li>`).join('')}</ul></details>` : ''}
     <p class="display" style="font-size:30px;margin-top:auto">${p.price_cents ? money(p.price_cents, p.currency) : 'Free'}${p.billing === 'monthly' ? '<span class="muted" style="font-size:15px"> / month</span>' : ''}</p>
-    ${soon ? `<a class="btn ghost" style="margin-top:16px;width:100%" href="../early-readers.html">Notify Me</a>`
+    ${soon ? `<button class="btn ghost" style="margin-top:16px;width:100%" data-notify="${esc(p.title)}">Notify Me</button>`
            : `<button class="btn" style="margin-top:16px;width:100%" data-slug="${esc(p.slug)}">${p.slug === 'three-course-bundle' ? 'Choose Your Three' : p.billing === 'monthly' ? 'Join' : p.price_cents ? 'Enroll' : 'Get it free'}</button>`}
   </article>`; };
+const dlg = $('#notifyDlg'); let nfTitle = '';
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-notify]'); if (!b) return;
+  nfTitle = b.dataset.notify; $('#notifyFor').textContent = 'Be the first to know when “' + nfTitle + '” opens.';
+  $('#nfMsg').innerHTML = ''; $('#nfSend').hidden = false; $('#notifyForm').reset(); dlg.showModal(); });
+$('#nfClose').onclick = () => dlg.close();
+$('#notifyForm').addEventListener('submit', async (e) => { e.preventDefault();
+  const name = $('#nfName').value.trim(), email = $('#nfEmail').value.trim();
+  if (!name || !/\S+@\S+\.\S+/.test(email)) { $('#nfMsg').innerHTML = '<p class="notice">Please add your first name and a valid email.</p>'; return; }
+  $('#nfSend').disabled = true;
+  try {
+    const id = crypto.randomUUID();
+    const { error } = await sb.from('leads').insert({ id, kind: 'Academy Notify Me', name, email, newsletter: true, details: { 'Interested in': nfTitle } });
+    if (error) throw error;
+    fetch(fnUrl('email'), { method: 'POST', headers: { apikey: window.ACADEMY_CONFIG.supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'notify', type: 'lead', id }) }).catch(() => {});
+    $('#nfMsg').innerHTML = '<p><strong>Thank you, ' + esc(name) + '.</strong> You’re on the list. We’ll email you when it opens.</p>'; $('#nfSend').hidden = true;
+  } catch (err) { $('#nfMsg').innerHTML = '<p class="notice">Something went wrong. Please email info@cutthecrapleadership.com and we’ll add you.</p>'; }
+  $('#nfSend').disabled = false; });
 function render() {
   const q = $('#q').value.toLowerCase(), k = $('#kind').value;
   const rows = all.filter(p => (!k || p.kind === k) && (!q || (p.title + ' ' + (p.subtitle || '') + ' ' + (p.outline || []).join(' ')).toLowerCase().includes(q)));
@@ -107,6 +124,17 @@ if (!connected) notConnected($('#list')); else {
   };
 }
 </script>
+<dialog id="notifyDlg" style="max-width:440px;width:92vw;border:0;border-radius:14px;padding:0">
+  <form id="notifyForm" class="card" style="margin:0" method="dialog">
+    <h3 style="margin-top:0">Get Academy news</h3>
+    <p class="muted" id="notifyFor" style="margin:6px 0 16px"></p>
+    <label for="nfName">First name</label><input id="nfName" required autocomplete="given-name">
+    <label for="nfEmail" style="margin-top:10px">Email</label><input id="nfEmail" type="email" required autocomplete="email">
+    <p class="muted" style="font-size:13px;margin:12px 0">We&rsquo;ll email you when this opens, plus occasional Academy news. Unsubscribe anytime. See our <a href="../privacy.html">Privacy &amp; Data Statement</a>.</p>
+    <div id="nfMsg" role="status" aria-live="polite"></div>
+    <div style="display:flex;gap:10px;margin-top:8px"><button class="btn" id="nfSend" type="submit">Notify Me</button><button class="btn ghost" type="button" id="nfClose">Close</button></div>
+  </form>
+</dialog>
 <script src="/chat.js?v=1" defer></script>
 </body>
 </html>
