@@ -17,6 +17,15 @@ const H = THEME.colors;
 const LOGO_DARK = path.join(__dirname, 'assets/logo-dark.png'), LOGO_LIGHT = path.join(__dirname, 'assets/logo-light.png');
 const X0 = 0.6, CW = 7.3; // safe content column 0.6"–7.9"
 
+const PHOTO_DIR = path.join(__dirname, 'photos');
+const photoCache = {};
+async function photoData(id, w, h) { // crop a downloaded Unsplash photo to the box's shape, focusing on the most interesting area
+  const key = id + w + 'x' + h; if (photoCache[key]) return photoCache[key];
+  const px = Math.round(w * 220), py = Math.round(h * 220);
+  const buf = await sharp(path.join(PHOTO_DIR, id + '.jpg')).resize(px, py, { fit: 'cover', position: sharp.strategy.attention }).jpeg({ quality: 82 }).toBuffer();
+  return (photoCache[key] = 'image/jpeg;base64,' + buf.toString('base64'));
+}
+const credits = [];
 const iconCache = {};
 async function icon(name, color) {
   const key = name + color; if (iconCache[key]) return iconCache[key];
@@ -59,6 +68,7 @@ async function build(video) {
   const badge = async (sl, name, x, y, d, fill = H.accent1, fg = 'FFFFFF') => { oval(sl, x, y, d, fill, 'Icon circle'); await ic(sl, name, fg, x + d * 0.22, y + d * 0.22, d * 0.56); };
   const light = (title) => { const s = pres.addSlide({ masterName: 'Light' }); if (title) s.addText(title, { placeholder: 'title' }); return s; };
   const dark = () => pres.addSlide({ masterName: 'Dark' });
+  const photo = async (sl, id, x, y, w, h) => { credits.push(`${video.file}: https://images.unsplash.com/photo-${id}`); sl.addImage({ data: await photoData(id, w, h), x, y, w, h, altText: 'Photo' }); };
   const eyebrow = (sl, text, x, y, w, color) => T(sl, text.toUpperCase(), { x, y, w, h: 0.32, fontSize: 13, bold: true, charSpacing: 4, color });
 
   for (const s of video.slides) {
@@ -66,33 +76,42 @@ async function build(video) {
     switch (s.t) {
       case 'title': {
         sl = dark();
-        oval(sl, 6.1, -1.1, 4.6, '4A3D35', 'Decor circle');
-        oval(sl, 6.75, -0.45, 3.3, H.accent1, 'Icon circle');
-        await ic(sl, s.icon || 'PiScissorsBold', 'FFFFFF', 7.6, 0.4, 1.6);
+        const tw = s.photo ? 4.6 : 6.0;
+        if (s.photo) {
+          await photo(sl, s.photo, 5.5, 0, 4.5, 5.625);
+          await badge(sl, s.icon || 'PiScissorsBold', 5.05, 0.55, 0.9, H.accent1);
+        } else {
+          oval(sl, 6.1, -1.1, 4.6, '4A3D35', 'Decor circle');
+          oval(sl, 6.75, -0.45, 3.3, H.accent1, 'Icon circle');
+          await ic(sl, s.icon || 'PiScissorsBold', 'FFFFFF', 7.6, 0.4, 1.6);
+        }
         sl.addImage({ path: LOGO_LIGHT, x: X0, y: 0.5, w: 2.4, h: 0.56 });
-        eyebrow(sl, s.eyebrow, X0, 1.8, 5.4, C.accent5);
-        T(sl, s.title, { x: X0, y: 2.2, w: 6.0, h: 1.55, fontFace: THEME.headFontFace, fontSize: s.title.length > 36 ? 32 : 40, color: C.background2, valign: 'top', fit: 'shrink' });
-        if (s.sub) T(sl, s.sub, { x: X0, y: 3.85, w: 6.4, h: 0.55, fontSize: 18, italic: true, color: C.accent3, valign: 'top' });
+        eyebrow(sl, s.eyebrow, X0, 1.8, tw, C.accent5);
+        T(sl, s.title, { x: X0, y: 2.2, w: tw, h: 1.55, fontFace: THEME.headFontFace, fontSize: s.title.length > 36 ? (s.photo ? 28 : 32) : (s.photo ? 34 : 40), color: C.background2, valign: 'top', fit: 'shrink' });
+        if (s.sub) T(sl, s.sub, { x: X0, y: 3.85, w: tw, h: 0.75, fontSize: 18, italic: true, color: C.accent3, valign: 'top' });
         break; }
       case 'statement': {
         sl = pres.addSlide({ masterName: 'Split' });
-        await badge(sl, s.icon || 'PiQuotesBold', 0.75, 1.55, 1.8, H.accent1);
+        if (s.photo) { await photo(sl, s.photo, 0, 0, 3.3, 4.75); await badge(sl, s.icon || 'PiQuotesBold', 2.85, 0.55, 0.9, H.accent1); }
+        else await badge(sl, s.icon || 'PiQuotesBold', 0.75, 1.55, 1.8, H.accent1);
         T(sl, s.text, { x: 3.8, y: 1.0, w: 5.6, h: 2.2, fontFace: THEME.headFontFace, fontSize: 32, color: C.text1, valign: 'middle', fit: 'shrink' });
         if (s.sub) T(sl, s.sub, { x: 3.8, y: 3.35, w: 3.7, h: 1.2, fontSize: 18, italic: true, color: C.accent2, valign: 'top', fit: 'shrink' });
         break; }
       case 'quote': {
         sl = dark();
-        await ic(sl, 'PiQuotesFill', '5A4A40', 6.4, 0.3, 3.0);
-        T(sl, s.text, { x: X0, y: 1.25, w: 8.2, h: 1.5, fontFace: THEME.headFontFace, fontSize: 60, italic: true, color: C.background2, valign: 'middle' });
+        if (s.photo) await photo(sl, s.photo, 6.0, 0, 4.0, 5.625);
+        else await ic(sl, 'PiQuotesFill', '5A4A40', 6.4, 0.3, 3.0);
+        T(sl, s.text, { x: X0, y: 1.25, w: s.photo ? 5.2 : 8.2, h: 1.5, fontFace: THEME.headFontFace, fontSize: s.photo ? 46 : 60, italic: true, color: C.background2, valign: 'middle' });
         oval(sl, X0, 3.05, 0.22, H.accent1, 'Dot');
-        T(sl, s.sub, { x: X0 + 0.45, y: 2.95, w: 6.4, h: 0.9, fontSize: 20, color: C.accent3, valign: 'top' });
+        T(sl, s.sub, { x: X0 + 0.45, y: 2.95, w: s.photo ? 4.0 : 6.4, h: 1.2, fontSize: 20, color: C.accent3, valign: 'top' });
         break; }
       case 'question': {
         sl = dark();
-        await ic(sl, s.icon || 'PiQuestionBold', '4F423A', 7.05, 0.3, 2.5);
-        if (s.eyebrow) eyebrow(sl, s.eyebrow, X0, 1.1, 7, C.accent5);
-        T(sl, s.text, { x: X0, y: 1.55, w: 6.3, h: 2.0, fontFace: THEME.headFontFace, fontSize: s.text.length > 45 ? 34 : 38, color: C.background2, valign: 'top', fit: 'shrink' });
-        if (s.sub) T(sl, s.sub, { x: X0, y: 3.75, w: 6.8, h: 0.5, fontSize: 20, color: C.accent5 });
+        if (s.photo) { await photo(sl, s.photo, 5.5, 0, 4.5, 5.625); sl.addShape(pres.shapes.RECTANGLE, { x: 5.5, y: 0, w: 4.5, h: 5.625, fill: { color: H.dk1, transparency: 70 }, line: { color: H.dk1, transparency: 100 }, objectName: 'Photo shade' }); }
+        else await ic(sl, s.icon || 'PiQuestionBold', '4F423A', 7.05, 0.3, 2.5);
+        if (s.eyebrow) eyebrow(sl, s.eyebrow, X0, 1.1, s.photo ? 4.6 : 7, C.accent5);
+        T(sl, s.text, { x: X0, y: 1.55, w: s.photo ? 4.6 : 6.3, h: 2.0, fontFace: THEME.headFontFace, fontSize: s.text.length > 45 ? 34 : 38, color: C.background2, valign: 'top', fit: 'shrink' });
+        if (s.sub) T(sl, s.sub, { x: X0, y: 3.75, w: s.photo ? 4.6 : 6.8, h: 0.6, fontSize: s.photo ? 17 : 20, color: C.accent5, fit: 'shrink' });
         break; }
       case 'definition': {
         sl = light();
@@ -163,13 +182,14 @@ async function build(video) {
         break; }
       case 'signs': {
         sl = light(s.title);
-        const n = s.items.length, h = 1.0;
+        const n = s.items.length, h = 1.0, cw = s.photo ? 5.0 : CW;
+        if (s.photo) await photo(sl, s.photo, 5.85, 1.35, 3.55, 2.15);
         for (let i = 0; i < n; i++) {
           const [t, ico] = Array.isArray(s.items[i]) ? s.items[i] : [s.items[i]]; const y = 1.35 + i * (h + 0.17);
-          rect(sl, X0, y, CW, h, H.lt1, { line: H.accent3, shadow: true, name: 'Card' });
+          rect(sl, X0, y, cw, h, H.lt1, { line: H.accent3, shadow: true, name: 'Card' });
           if (s.numbered) { oval(sl, X0 + 0.2, y + 0.17, 0.66, H.accent1, 'Number'); T(sl, String(i + 1), { x: X0 + 0.2, y: y + 0.17, w: 0.66, h: 0.66, fontFace: THEME.headFontFace, fontSize: 24, bold: true, color: C.background1, align: 'center', valign: 'middle' }); }
           else await badge(sl, ico || 'PiWarningBold', X0 + 0.2, y + 0.17, 0.66);
-          T(sl, t, { x: X0 + 1.1, y, w: CW - 1.3, h, fontSize: 19, color: C.text1, valign: 'middle', fit: 'shrink' });
+          T(sl, t, { x: X0 + 1.1, y, w: cw - 1.3, h, fontSize: s.photo ? 17 : 19, color: C.text1, valign: 'middle', fit: 'shrink' });
         }
         break; }
       case 'choice': {
@@ -236,4 +256,5 @@ async function build(video) {
   const out = path.join(outDir, video.file + '.pptx');
   await pres.writeFile({ fileName: out }); await applyTheme(out, THEME); return out;
 }
-(async () => { for (const v of spec.videos) console.log(await build(v)); })().catch(e => { console.error(e); process.exit(1); });
+(async () => { for (const v of spec.videos) console.log(await build(v));
+  fs.writeFileSync(path.join(outDir, 'Photo credits.txt'), 'Photos from Unsplash (free to use under the Unsplash License; credit not required).\n\n' + [...new Set(credits)].join('\n') + '\n'); })().catch(e => { console.error(e); process.exit(1); });
