@@ -141,6 +141,14 @@
           <label for="irFoot">Note at the end (discounts, book add-on)</label><textarea id="irFoot" rows="2"></textarea>
           <button class="btn" style="margin-top:18px" id="irSave">Save Auto-Replies</button>
         </div>
+        <div class="card" style="margin-top:30px;max-width:760px" id="pfCard">
+          <h3>Store download files</h3>
+          <p class="muted" style="font-size:14px">The files buyers download from My Academy after purchase: the ebook (ePub and PDF) and the digital tools. Choose one or more files; each goes to the product it belongs to, based on its file name. Uploading again replaces the old file.</p>
+          <label for="pfFiles">Upload or replace store files (PDF or ePub)</label>
+          <input type="file" id="pfFiles" accept=".pdf,.epub,application/pdf,application/epub+zip" multiple>
+          <div id="pfMsg" style="margin-top:10px"></div>
+          <div id="pfStatus" style="margin-top:12px"></div>
+        </div>
         <div class="card" style="margin-top:30px;max-width:760px" id="kitCard">
           <h3>Client downloads</h3>
           <p class="muted" style="font-size:14px">Private PDFs your clients receive by email, with download links that expire. Book clubs get their kit automatically when they register. For workshops, coaching and speaking, send the kit here (or from Website Leads) once the client has booked.</p>
@@ -776,10 +784,41 @@ $('#wsList').addEventListener('click', async (e) => {
 });
 const _emailLoaderWS = loaders.email; loaders.email = async () => { await _emailLoaderWS(); loadWS(); };
 
+// ---------- Store download files (products/...) ----------
+const pfKey = (n) => n.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9.]+/g, '-');
+async function loadPF() {
+  const [{ data: prods }, { data: objs }] = await Promise.all([
+    sb.from('products').select('slug,title,files').not('files', 'is', null),
+    sb.storage.from('client-downloads').list('products', { limit: 200 })]);
+  const have = new Set((objs || []).map(o => 'products/' + o.name));
+  const rows = (prods || []).filter(p => Array.isArray(p.files) && p.files.length);
+  window._pfPaths = rows.flatMap(p => p.files.map(f => f.path));
+  $('#pfStatus').innerHTML = `<table><thead><tr><th>Product</th><th>Files</th></tr></thead><tbody>${rows.map(p => `<tr><td><strong>${esc(p.title)}</strong></td><td>${p.files.map(f => `${have.has(f.path) ? '<span class="badge live">ready</span>' : '<span class="badge draft">missing</span>'} ${esc(f.title || f.path)}<br><span class="muted" style="font-size:12px">name it: ${esc(f.path.split('/').pop())}</span>`).join('<br>')}</td></tr>`).join('')}</tbody></table>`;
+}
+$('#pfFiles').onchange = async (e) => {
+  const files = [...e.target.files]; if (!files.length) return;
+  $('#pfMsg').innerHTML = `<div class="notice">Uploading ${files.length} file${files.length === 1 ? '' : 's'}…</div>`;
+  if (!window._pfPaths) await loadPF();
+  let ok = 0, skipped = [];
+  for (const f of files) {
+    const ext = f.name.toLowerCase().endsWith('.epub') ? '.epub' : '.pdf';
+    const key = pfKey(f.name);
+    // exact name match first, then the closest product file with the same extension
+    let path = window._pfPaths.find(p => p.split('/').pop() === key)
+      || window._pfPaths.filter(p => p.endsWith(ext)).find(p => key.replace(ext, '').includes(p.split('/').pop().replace(ext, '')) || p.split('/').pop().replace(ext, '').includes(key.replace(ext, '')));
+    if (!path) { skipped.push(f.name + ' (no matching product; rename it as shown below)'); continue; }
+    const { error } = await sb.storage.from('client-downloads').upload(path, f, { upsert: true, contentType: ext === '.epub' ? 'application/epub+zip' : 'application/pdf' });
+    error ? skipped.push(f.name + ' (' + error.message + ')') : ok++;
+  }
+  e.target.value = '';
+  $('#pfMsg').innerHTML = `<div class="notice ${skipped.length ? 'error' : 'ok'}">${ok} file${ok === 1 ? '' : 's'} uploaded.${skipped.length ? ' Not uploaded: ' + esc(skipped.join(', ')) : ''}</div>`;
+  await loadPF();
+};
 // ---------- Client downloads ----------
 const slugPdf = (n) => n.replace(/\.pdf$/i, '').replace(/(\s*\(\d+\)|[\s_-]+\d{1,2})\s*$/, '').replace(/\s*-\s*copy(\s*\(\d+\))?\s*$/i, '').replace(/\s*copy\s*$/i, '').replace(/['’]/g, '').replace(/&/g, ' and ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
 let kitCfg = null;
 async function loadKits() {
+  loadPF().catch(() => {});
   const [{ data }, { data: objs }] = await Promise.all([sb.from('settings').select('value').eq('key', 'client_downloads').maybeSingle(),
     sb.storage.from('client-downloads').list('', { limit: 200 })]);
   kitCfg = data?.value; const have = new Set((objs || []).map(o => o.name));
