@@ -790,7 +790,8 @@ async function loadPF() {
   const [{ data: prods }, { data: objs }] = await Promise.all([
     sb.from('products').select('slug,title,files').not('files', 'is', null),
     sb.storage.from('client-downloads').list('products', { limit: 200 })]);
-  const have = new Set((objs || []).map(o => 'products/' + o.name));
+  const { data: rootObjs } = await sb.storage.from('client-downloads').list('', { limit: 200 });
+  const have = new Set([...(objs || []).map(o => 'products/' + o.name), ...(rootObjs || []).map(o => o.name)]);
   const rows = (prods || []).filter(p => Array.isArray(p.files) && p.files.length);
   window._pfPaths = rows.flatMap(p => p.files.map(f => f.path));
   $('#pfStatus').innerHTML = `<table><thead><tr><th>Product</th><th>Files</th></tr></thead><tbody>${rows.map(p => `<tr><td><strong>${esc(p.title)}</strong></td><td>${p.files.map(f => `${have.has(f.path) ? '<span class="badge live">ready</span>' : '<span class="badge draft">missing</span>'} ${esc(f.title || f.path)}<br><span class="muted" style="font-size:12px">name it: ${esc(f.path.split('/').pop())}</span>`).join('<br>')}</td></tr>`).join('')}</tbody></table>`;
