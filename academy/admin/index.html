@@ -822,7 +822,8 @@ async function loadKits() {
   loadPF().catch(() => {});
   const [{ data }, { data: objs }] = await Promise.all([sb.from('settings').select('value').eq('key', 'client_downloads').maybeSingle(),
     sb.storage.from('client-downloads').list('', { limit: 200 })]);
-  kitCfg = data?.value; const have = new Set((objs || []).map(o => o.name));
+  const { data: prodObjs } = await sb.storage.from('client-downloads').list('products', { limit: 200 });
+  kitCfg = data?.value; const have = new Set([...(objs || []).map(o => o.name), ...(prodObjs || []).map(o => 'products/' + o.name)]);
   const kits = Object.entries(kitCfg?.kits || {});
   $('#kitWhich').innerHTML = kits.map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
   $('#kitStatus').innerHTML = kits.length ? `<table><thead><tr><th>Kit</th><th>Files</th></tr></thead><tbody>${kits.map(([k, v]) => `<tr><td><strong>${esc(v.name)}</strong>${v.auto ? '<br><span class="badge live">sent automatically</span>' : ''}</td>
