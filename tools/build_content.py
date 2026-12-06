@@ -87,8 +87,8 @@ about_body = '''
       <h3>At a glance</h3>
       <ul>
         <li><strong>Degree:</strong> Doctor of Strategic Leadership (DSL)</li>
-        <li><strong>Today:</strong> university chancellor, executive leader and leadership consultant</li>
-        <li><strong>Before:</strong> Vice President of Academic Affairs; Dean of Business and Online Programs</li>
+        <li><strong>Today:</strong> university chancellor; director of degree-based programs at a nonprofit; leadership consultant</li>
+        <li><strong>Before:</strong> Vice President of Academic Affairs; Dean of Doctoral Programs; Dean of Business and Online Programs</li>
         <li><strong>Books:</strong> Cut the Crap Leadership; The Christian Millennial</li>
         <li><strong>Based in:</strong> Nashville, Tennessee, working with teams everywhere</li>
       </ul>
@@ -102,8 +102,8 @@ about_body = '''
     <div class="prose reveal" style="margin:0">
       <h2 style="margin-top:0">She led her first team at fifteen.</h2>
       <p>Before she had a title, Karen Hamilton had a team. That early start set the pattern for everything since: step in, see what is actually getting in the way, and do something about it.</p>
-      <p>She has served as Vice President of Academic Affairs and as Dean of Business and Online Programs across many institutions. She has turned failing programs around, built a university from zero students, built 36 degree programs from the ground up, and led more than 100 doctoral candidates to their defense.</p>
-      <p>Today she is a university chancellor, an executive leader and leadership consultant, an award-winning educator, and a mentor through nonprofit and workforce training programs. People who work with her usually just call her Dr. K.</p>
+      <p>She has served as Vice President of Academic Affairs, Dean of Doctoral Programs, and Dean of Business and Online Programs across many institutions. She has turned failing programs around, built a university from zero students, built 36 degree programs from the ground up, and led more than 100 doctoral candidates to their defense.</p>
+      <p>Today she is a university chancellor, a director of degree-based programs at a nonprofit, an executive leader and leadership consultant, an award-winning educator, and a mentor through nonprofit and workforce training programs. People who work with her usually just call her Dr. K.</p>
       <div class="pq">&ldquo;I have seen leadership from every seat in the room: the seat where the crap gets done to you, and the seat where you decide whether to keep doing it to someone else.&rdquo;</div>
       <h2>Why Cut the Crap Leadership</h2>
       <p>Most leadership advice tells you what to add: another meeting, another policy, another strategy. After years of watching good teams stall, Dr. K saw the same four things standing in the way again and again: <strong>Complacency, Red Tape, Assumptions and Politics</strong>. Cut the Crap Leadership is her framework for removing them, written for every workplace and built so a leader can use it on Monday morning.</p>
@@ -134,7 +134,7 @@ about_body = '''
 </section>
 '''
 about_schema = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "about.html",
-                "mainEntity": dict(AUTHOR, **{"description": "Leadership consultant, university chancellor, former Vice President of Academic Affairs, and author of Cut the Crap Leadership.",
+                "mainEntity": dict(AUTHOR, **{"description": "Leadership consultant, university chancellor, nonprofit director of degree-based programs, former Vice President of Academic Affairs and Dean of Doctoral Programs, and author of Cut the Crap Leadership.",
                                       "knowsAbout": ["Leadership", "Organizational culture", "Higher education leadership", "Team development"],
                                       "sameAs": ["https://www.youtube.com/channel/UC2I4Iaj7enA2HZBRs8jnZ7A"]})}
 page('about.html', 'About Dr. Karen Hamilton, DSL | Cut the Crap Leadership',
