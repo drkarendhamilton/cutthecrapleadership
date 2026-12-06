@@ -24,7 +24,6 @@ window.SITE_CONFIG = {
     appleBooks: '',
     kobo: '',
     nook: '',
-    walmart: '',
     googlePlay: ''
   },
 

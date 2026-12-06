@@ -60,7 +60,7 @@
   }
   function bookLinks() {
     var L = ((window.SITE_CONFIG || {}).buyLinks) || {};
-    var names = { amazonPaperback: 'Amazon paperback', kindle: 'Kindle', directEbook: 'E-book direct', appleBooks: 'Apple Books', kobo: 'Kobo', nook: 'B&amp;N Nook', walmart: 'Walmart', googlePlay: 'Google Play' };
+    var names = { amazonPaperback: 'Amazon paperback', kindle: 'Kindle', directEbook: 'E-book direct', appleBooks: 'Apple Books', kobo: 'Kobo', nook: 'B&amp;N Nook', googlePlay: 'Google Play' };
     return Object.keys(names).filter(function (k) { return L[k]; })
       .map(function (k) { return '<a href="' + esc(L[k]) + '" target="_blank" rel="noopener">' + names[k] + '</a>'; });
   }
