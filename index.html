@@ -1016,7 +1016,7 @@
 <script src="site-config.js"></script>
 <script>
 (function(){var L=(window.SITE_CONFIG||{}).buyLinks||{};
-document.querySelectorAll('.buy-link').forEach(function(a){var u=L[a.dataset.key];if(!u)return;a.href=u;a.target='_blank';a.rel='noopener';a.classList.add('live');var s=a.querySelector('.soon');if(s)s.innerHTML='Buy &rarr;';});})();
+document.querySelectorAll('.buy-link').forEach(function(a){var u=L[a.dataset.key];if(!u)return;a.href=u;if(u.indexOf(location.host)<0){a.target='_blank';a.rel='noopener';}a.classList.add('live');var s=a.querySelector('.soon');if(s)s.innerHTML='Buy &rarr;';});})();
 </script>
 <script src="/chat.js?v=1" defer></script>
 </body>
