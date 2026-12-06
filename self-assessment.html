@@ -679,6 +679,49 @@
   .lead-form button { width: 100%; border: 0; cursor: pointer; }
   .lead-form .fine { font-size: 12px; color: var(--muted); margin-top: 14px; text-align: center; }
   .lead-form .fine a { color: var(--camel-dark); }
+  .assess-form{max-width:900px;margin:0 auto}
+  .qgroup{border:0;margin:0 0 34px;padding:0}
+  .qgroup legend{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;color:var(--espresso);margin-bottom:4px}
+  .ql{display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;background:var(--espresso);color:var(--ivory);font-family:'Jost',sans-serif;font-size:18px;font-weight:500;margin-right:8px;vertical-align:middle}
+  .qdesc{color:var(--muted);font-size:15px;margin-bottom:12px}
+  .qitem{padding:16px 0;border-top:1px solid var(--line)}
+  .qitem.miss{background:#fff4ef;outline:1px solid #b23224;outline-offset:6px}
+  .qtext{font-size:17px;margin-bottom:10px}
+  .scale{display:flex;gap:8px;flex-wrap:wrap}
+  .lead-form .scale label.scbtn{display:inline-block;margin:0;letter-spacing:0;text-transform:none;font-size:15px;color:var(--text)}
+  .scbtn input{position:absolute;opacity:0;width:1px;height:1px}
+  .scbtn span{display:inline-flex;min-width:52px;height:46px;padding:0 12px;align-items:center;justify-content:center;border:1px solid var(--sand);background:var(--ivory);cursor:pointer;font-weight:400}
+  .scbtn input:checked+span{background:var(--camel);border-color:var(--camel);color:#fff;font-weight:500}
+  .scbtn input:focus-visible+span{outline:2px solid var(--espresso);outline-offset:2px}
+  .qprogress{text-align:center;color:var(--camel-dark);font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin:6px 0 26px}
+  .gate{border-top:2px solid var(--gold);padding-top:28px}
+  .gate h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;color:var(--espresso);margin-bottom:6px}
+  .gate>p{color:var(--muted);margin-bottom:18px}
+  .qerr{color:#b23224;font-size:15px;margin-bottom:12px}
+  .form-done #results{text-align:left}
+  .res-head{text-align:center;margin-bottom:26px}
+  .res-head h3{font-size:40px}
+  .res-row{display:grid;grid-template-columns:200px 1fr 70px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .res-bar{height:14px;background:var(--satin);position:relative}
+  .res-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--camel)}
+  .res-row.top .res-bar i{background:var(--espresso)}
+  .res-band{grid-column:2/4;font-size:14px;color:var(--muted);margin-top:-6px}
+  .res-move{background:var(--satin);border-top:2px solid var(--gold);padding:26px 28px;margin:28px 0}
+  .res-move h4,.res-q h4{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;color:var(--espresso);margin-bottom:10px}
+  .res-q ol{padding-left:22px;margin:8px 0 16px}
+  .res-explain{margin:34px 0 10px}
+  .res-explain h4{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;color:var(--espresso);margin-bottom:8px}
+  .res-how{color:var(--muted);margin-bottom:18px}
+  .res-card{border:1px solid var(--line);padding:22px 24px;margin-bottom:16px;background:#fff}
+  .res-card-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
+  .res-card-h strong{font-size:19px;color:var(--espresso)}
+  .res-pill{display:inline-block;font-size:13px;background:var(--satin);padding:3px 10px;margin-left:6px;color:var(--camel-dark)}
+  .res-def{font-size:15px;color:var(--muted)}
+  .res-card p{margin-bottom:8px}
+  .res-card ul{margin:0 0 10px 20px}
+  .res-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+  .res-ctas .btn{width:auto}
+  @media (max-width:640px){.scale{gap:6px}.scbtn span{min-width:0;width:42px;padding:0}.lead-form .scale label.scbtn:last-child span{width:50px}.res-row{grid-template-columns:1fr 60px}.res-bar{grid-column:1/3;order:3}.res-band{grid-column:1/3}}
   .form-done { display: none; text-align: center; padding: 30px 10px; }
   .form-done h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 34px; color: var(--espresso); margin-bottom: 8px; }
   .form-done p { color: var(--muted); }
@@ -729,13 +772,13 @@
       <div class="eyebrow">Free Download</div>
       <h1 class="display">Where is the crap <em>costing your team?</em></h1>
       <p class="lede">Twelve honest statements. Ten minutes. Find out whether Complacency, Red Tape, Assumptions or Politics is slowing your team down, and get a practical first move for your highest score.</p>
-      <div class="ctas"><a href="#get" class="btn">Get the Free Self-Assessment</a></div>
+      <div class="ctas"><a href="#get" class="btn">Take the Free Assessment</a></div>
     </div>
     <aside class="side reveal">
       <h3>What you&rsquo;ll get</h3>
       <ul>
-        <li>The CRAP Leadership Self-Assessment (PDF)</li>
-        <li>A simple scoring sheet and what your scores mean</li>
+        <li>Your scores for all four letters, calculated instantly</li>
+        <li>What your scores mean, and the printable PDF</li>
         <li>Your first move for each of the four obstructions</li>
         <li>The four questions every leader should keep asking</li>
       </ul>
@@ -745,18 +788,24 @@
 
 <section class="block" id="get">
   <div class="wrap">
-    <div class="form-wrap">
-      <div class="intro reveal"><div class="eyebrow">Free</div><h2 class="display">Send me the Self-Assessment.</h2><p>We&rsquo;ll email you a private download link right away. Cutting the crap never means cutting people down: rate behaviors and systems, not people.</p></div>
-      <form class="lead-form reveal" id="form-assessment" data-kind="Free Self-Assessment" data-group="Self-Assessment" novalidate>
-        <div class="fields">
+    <div class="intro reveal" style="max-width:760px;margin-bottom:36px"><div class="eyebrow">Free · Scored instantly</div><h2 class="display" style="font-size:clamp(36px,4.4vw,54px);margin:12px 0 16px">Take the Self-Assessment.</h2><p style="color:var(--muted)">Think about your team over the last 60 to 90 days and score each statement by what you have actually seen. <strong>1</strong> = rarely or never, <strong>5</strong> = consistently. Choose <strong>N/O</strong> if you haven&rsquo;t observed it or can&rsquo;t judge. Rate behaviors and systems, not people. Your results appear as soon as you finish.</p></div>
+    <form class="lead-form assess-form" id="form-assessment" data-kind="Free Self-Assessment" data-group="Self-Assessment" novalidate>
+      <div class="fields">
+        <fieldset class="qgroup"><legend><span class="ql">C</span> Complacency</legend><p class="qdesc">Comfort has replaced an honest look at results.</p><div class="qitem" data-q="C1"><p class="qtext"><strong>C1.</strong> We keep doing work because it is familiar even when its results are unclear.</p><div class="scale" role="radiogroup" aria-label="C1 score"><label class="scbtn"><input type="radio" name="C1" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="C1" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="C1" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="C1" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="C1" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="C1" value="N/O"><span>N/O</span></label></div></div><div class="qitem" data-q="C2"><p class="qtext"><strong>C2.</strong> Problems are allowed to repeat because no one wants to challenge the current approach.</p><div class="scale" role="radiogroup" aria-label="C2 score"><label class="scbtn"><input type="radio" name="C2" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="C2" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="C2" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="C2" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="C2" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="C2" value="N/O"><span>N/O</span></label></div></div><div class="qitem" data-q="C3"><p class="qtext"><strong>C3.</strong> Our leaders celebrate prior achievements more often than they review present outcomes.</p><div class="scale" role="radiogroup" aria-label="C3 score"><label class="scbtn"><input type="radio" name="C3" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="C3" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="C3" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="C3" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="C3" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="C3" value="N/O"><span>N/O</span></label></div></div></fieldset><fieldset class="qgroup"><legend><span class="ql">R</span> Red Tape</legend><p class="qdesc">Steps use up energy without adding needed protection or value.</p><div class="qitem" data-q="R1"><p class="qtext"><strong>R1.</strong> Decisions or services stall in approval steps whose purpose is unclear.</p><div class="scale" role="radiogroup" aria-label="R1 score"><label class="scbtn"><input type="radio" name="R1" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="R1" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="R1" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="R1" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="R1" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="R1" value="N/O"><span>N/O</span></label></div></div><div class="qitem" data-q="R2"><p class="qtext"><strong>R2.</strong> People complete the same forms or provide the same information more than once.</p><div class="scale" role="radiogroup" aria-label="R2 score"><label class="scbtn"><input type="radio" name="R2" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="R2" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="R2" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="R2" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="R2" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="R2" value="N/O"><span>N/O</span></label></div></div><div class="qitem" data-q="R3"><p class="qtext"><strong>R3.</strong> We cannot clearly distinguish required safeguards from inherited habits.</p><div class="scale" role="radiogroup" aria-label="R3 score"><label class="scbtn"><input type="radio" name="R3" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="R3" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="R3" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="R3" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="R3" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="R3" value="N/O"><span>N/O</span></label></div></div></fieldset><fieldset class="qgroup"><legend><span class="ql">A</span> Assumptions</legend><p class="qdesc">Unchecked beliefs shape decisions about people or work.</p><div class="qitem" data-q="A1"><p class="qtext"><strong>A1.</strong> Decisions are made about employees or customers without checking their perspective.</p><div class="scale" role="radiogroup" aria-label="A1 score"><label class="scbtn"><input type="radio" name="A1" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="A1" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="A1" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="A1" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="A1" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="A1" value="N/O"><span>N/O</span></label></div></div><div class="qitem" data-q="A2"><p class="qtext"><strong>A2.</strong> We treat titles, age, tenure or first impressions as substitutes for evidence.</p><div class="scale" role="radiogroup" aria-label="A2 score"><label class="scbtn"><input type="radio" name="A2" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="A2" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="A2" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="A2" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="A2" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="A2" value="N/O"><span>N/O</span></label></div></div><div class="qitem" data-q="A3"><p class="qtext"><strong>A3.</strong> Team members are reluctant to ask, &ldquo;How do we know?&rdquo; before acting.</p><div class="scale" role="radiogroup" aria-label="A3 score"><label class="scbtn"><input type="radio" name="A3" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="A3" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="A3" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="A3" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="A3" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="A3" value="N/O"><span>N/O</span></label></div></div></fieldset><fieldset class="qgroup"><legend><span class="ql">P</span> Politics</legend><p class="qdesc">Image, access or favoritism gets in the way of honest work.</p><div class="qitem" data-q="P1"><p class="qtext"><strong>P1.</strong> People avoid raising concerns because they fear the reaction.</p><div class="scale" role="radiogroup" aria-label="P1 score"><label class="scbtn"><input type="radio" name="P1" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="P1" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="P1" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="P1" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="P1" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="P1" value="N/O"><span>N/O</span></label></div></div><div class="qitem" data-q="P2"><p class="qtext"><strong>P2.</strong> Decisions depend more on relationships or appearances than on published criteria.</p><div class="scale" role="radiogroup" aria-label="P2 score"><label class="scbtn"><input type="radio" name="P2" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="P2" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="P2" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="P2" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="P2" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="P2" value="N/O"><span>N/O</span></label></div></div><div class="qitem" data-q="P3"><p class="qtext"><strong>P3.</strong> Bad news is softened, hidden or delayed before it reaches decision-makers.</p><div class="scale" role="radiogroup" aria-label="P3 score"><label class="scbtn"><input type="radio" name="P3" value="1"><span>1</span></label><label class="scbtn"><input type="radio" name="P3" value="2"><span>2</span></label><label class="scbtn"><input type="radio" name="P3" value="3"><span>3</span></label><label class="scbtn"><input type="radio" name="P3" value="4"><span>4</span></label><label class="scbtn"><input type="radio" name="P3" value="5"><span>5</span></label><label class="scbtn"><input type="radio" name="P3" value="N/O"><span>N/O</span></label></div></div></fieldset>
+        <div class="qprogress" id="qprog" aria-live="polite">0 of 12 answered</div>
+        <div class="gate">
+          <h3>Where should we send your results?</h3>
+          <p>Your scores and your first move appear right here, and we&rsquo;ll also email you the printable version.</p>
           <div class="row"><div class="f"><label for="f-first_name-181">First name *</label><input id="f-first_name-181" type="text" name="first_name" required></div><div class="f"><label for="f-email-948">Email *</label><input id="f-email-948" type="email" name="email" required></div></div><div class="f"><label for="f-role-7621">I lead a…</label><select id="f-role-7621" name="role"><option value="">Select…</option><option>Team or department</option><option>Whole organization</option><option>Nonprofit or ministry</option><option>School or university</option><option>Small business</option><option>Other</option></select></div>
           <label class="check"><input type="checkbox" name="newsletter" value="yes" checked> <span>Also send me Karen&rsquo;s monthly leadership notes and launch news. Unsubscribe anytime.</span></label>
-          <button type="submit" class="btn">Email Me the Self-Assessment</button>
+          <label for="f-results" hidden>Results</label><input type="hidden" id="f-results" name="results" value="">
+          <p class="qerr" id="qerr" role="alert" hidden></p>
+          <button type="submit" class="btn">See My Results</button>
           <p class="fine">We respect your privacy. See our <a href="privacy.html">Privacy &amp; Data Statement</a>.</p>
         </div>
-        <div class="form-done" role="status" aria-live="polite"><h3>Thank you.</h3><p>Check your inbox. Your download link is on its way.</p></div>
-      </form>
-    </div>
+      </div>
+      <div class="form-done" role="status" aria-live="polite"><div id="results"></div></div>
+    </form>
   </div>
 </section>
 <footer class="grand-footer">
@@ -802,6 +851,66 @@
   if(window.matchMedia('(hover: hover)').matches){document.querySelectorAll('.crap-item').forEach(function(c){
     c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='translateY(-10px) rotateX('+(-y*8)+'deg) rotateY('+(x*10)+'deg)';});
     c.addEventListener('mouseleave',function(){c.style.transform='';});});}
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('form-assessment'); if(!form) return;
+  var L={C:'Complacency',R:'Red Tape',A:'Assumptions',P:'Politics'};
+  var MOVE={
+    C:'Choose one program, habit or service whose reputation may be stronger than its current results. Ask: Is it doing what we promised? What evidence would convince someone who wasn’t in the room? Would we design it the same way if we started tomorrow? Honor the history, then review the present.',
+    R:'Put one frustrating process on a single page. For every form, approval and wait, ask: What does this step protect? Who owns it? Keep every legal, safety, financial and ethical safeguard. Question the steps nobody can explain.',
+    A:'Write down one belief you hold about a person or situation. Underneath, write only what you directly observed. Then ask one fair, open question before you decide: “What am I missing about this from your position?”',
+    P:'Pick one upcoming decision. Write the criteria before you think about names. Then try the swap test: if this involved someone less connected, or someone I don’t like, would the standard change? If yes, stop and review.'};
+  var DEF={C:'Comfort has replaced an honest look at results.',R:'Steps use up energy without adding needed protection or value.',A:'Unchecked beliefs shape decisions about people or work.',P:'Image, access or favoritism gets in the way of honest work.'};
+  var LOOK={C:'delayed improvements, recurring complaints, outdated services and missed milestones',R:'repeated handoffs, duplicate data entry, unclear ownership and avoidable waiting',A:'misunderstood needs, repeated rework, overlooked talent and preventable conflict',P:'inconsistent exceptions, unexplained decisions, silence in meetings and selective information'};
+  var ASK={C:'What are we protecting simply because it used to work?',R:'What does this step protect, and who owns it?',A:'What belief are we acting on that no one has verified?',P:'Can people tell the truth here without being punished for raising it?'};
+  var STMT={C1:'We keep doing work because it is familiar even when its results are unclear.',C2:'Problems are allowed to repeat because no one wants to challenge the current approach.',C3:'Our leaders celebrate prior achievements more often than they review present outcomes.',R1:'Decisions or services stall in approval steps whose purpose is unclear.',R2:'People complete the same forms or provide the same information more than once.',R3:'We cannot clearly distinguish required safeguards from inherited habits.',A1:'Decisions are made about employees or customers without checking their perspective.',A2:'We treat titles, age, tenure or first impressions as substitutes for evidence.',A3:'Team members are reluctant to ask, “How do we know?” before acting.',P1:'People avoid raising concerns because they fear the reaction.',P2:'Decisions depend more on relationships or appearances than on published criteria.',P3:'Bad news is softened, hidden or delayed before it reaches decision-makers.'};
+  function mean(l,x){if(x===null)return 'You marked most of these N/O, so there isn’t enough to judge. Watch for it over the next few weeks, then take the assessment again.';
+    if(x<2)return 'You rarely see '+L[l]+' on your team right now. That’s a strength. Protect it by keeping the question below in your regular conversations.';
+    if(x<3)return L[l]+' shows up now and then. It’s early, which is the best time to deal with it, before it becomes “just how we do things here.”';
+    if(x<4)return L[l]+' is showing up regularly and is likely costing your team time, trust or results. Make it a priority in the next 30 days.';
+    return L[l]+' is a consistent pattern on your team. It is very likely slowing your people down and wearing out your best performers. Start here.';}
+  var keys=['C1','C2','C3','R1','R2','R3','A1','A2','A3','P1','P2','P3'];
+  function val(k){var c=form.querySelector('input[name="'+k+'"]:checked');return c?c.value:null;}
+  function band(x){return x===null?'Not enough answers to judge':x<2?'Low observed obstruction':x<3?'Emerging concern':x<4?'Needs attention':'Urgent review';}
+  function score(){var out={};Object.keys(L).forEach(function(l){var xs=[1,2,3].map(function(i){return +val(l+i);}).filter(function(x){return x>=1&&x<=5;});out[l]=xs.length>=2?xs.reduce(function(a,c){return a+c;},0)/xs.length:null;});return out;}
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function prog(){var n=keys.filter(val).length;document.getElementById('qprog').textContent=n+' of 12 answered';}
+  form.addEventListener('change',function(e){var q=e.target.closest('.qitem');if(q)q.classList.remove('miss');prog();});
+  // runs before forms.js: block until every statement is answered, then store the scores with the lead
+  form.addEventListener('submit',function(e){
+    var miss=keys.filter(function(k){return !val(k);}), err=document.getElementById('qerr');
+    if(miss.length){e.preventDefault();e.stopImmediatePropagation();
+      miss.forEach(function(k){form.querySelector('[data-q="'+k+'"]').classList.add('miss');});
+      err.textContent='Please answer every statement ('+miss.length+' left). Choose N/O if you can’t judge.';err.hidden=false;
+      form.querySelector('[data-q="'+miss[0]+'"]').scrollIntoView({behavior:'smooth',block:'center'});return;}
+    err.hidden=true; var s=score();
+    var top=Object.keys(s).filter(function(l){return s[l]!==null;}); var mx=Math.max.apply(null,top.map(function(l){return s[l];}));
+    var hi=top.filter(function(l){return s[l]===mx;});
+    document.getElementById('f-results').value=Object.keys(L).map(function(l){return l+' '+(s[l]===null?'n/a':s[l].toFixed(1));}).join(' · ')+(hi.length?' · Highest: '+hi.map(function(l){return L[l];}).join(', '):'');
+  },true);
+  function render(){
+    var s=score(), have=Object.keys(s).filter(function(l){return s[l]!==null;});
+    var mx=have.length?Math.max.apply(null,have.map(function(l){return s[l];})):null;
+    var hi=have.filter(function(l){return s[l]===mx;});
+    var name=(form.querySelector('[name="first_name"]').value||'').trim();
+    var rows=Object.keys(L).map(function(l){var x=s[l];return '<div class="res-row'+(hi.indexOf(l)>-1?' top':'')+'"><strong>'+l+' · '+L[l]+'</strong><div class="res-bar"><i style="width:'+(x===null?0:(x/5*100))+'%"></i></div><strong style="text-align:right">'+(x===null?'—':x.toFixed(1))+'</strong><div class="res-band">'+band(x)+'</div></div>';}).join('');
+    var order=Object.keys(L).slice().sort(function(a,b){return (s[b]===null?-1:s[b])-(s[a]===null?-1:s[a]);});
+    var explain='<div class="res-explain"><h4>What your scores mean</h4><p class="res-how">Each letter is the average of its three statements, from 1 (rarely seen) to 5 (seen consistently). Under 2 is low, 2s are an emerging concern, 3s need attention and 4 or higher calls for an urgent review.</p>'+order.map(function(l){var x=s[l];
+      var strong=[1,2,3].map(function(i){return l+i;}).filter(function(k){return +val(k)>=4;});
+      return '<div class="res-card"><div class="res-card-h"><span class="ql">'+l+'</span><div><strong>'+L[l]+'</strong> <span class="res-pill">'+(x===null?'—':x.toFixed(1))+' · '+band(x)+'</span><div class="res-def">'+DEF[l]+'</div></div></div>'+
+        '<p>'+mean(l,x)+'</p>'+
+        (strong.length?'<p><strong>What stood out to you:</strong></p><ul>'+strong.map(function(k){return '<li>'+STMT[k]+' <em>('+val(k)+')</em></li>';}).join('')+'</ul>':'')+
+        '<p><strong>What it can look like:</strong> '+LOOK[l]+'.</p><p><strong>The question to ask:</strong> <em>'+ASK[l]+'</em></p></div>';}).join('')+'</div>';
+    var moves=hi.length?hi.map(function(l){return '<div class="res-move"><h4>Your first move: '+L[l]+'</h4><p>'+MOVE[l]+'</p></div>';}).join(''):'<div class="res-move"><h4>Not enough answers yet</h4><p>You marked most statements N/O. Watch your team for the next few weeks, then take it again.</p></div>';
+    var low=have.length&&mx<2?'<p style="text-align:center;color:var(--muted)">Your scores are low across the board. Keep an eye on your highest letter so it stays that way.</p>':'';
+    document.getElementById('results').innerHTML='<div class="res-head"><div class="eyebrow">Your results</div><h3>'+(name?esc(name)+', here’s':'Here’s')+' where the crap is.</h3><p>'+(hi.length?'Your highest score is <strong>'+hi.map(function(l){return L[l];}).join(' and ')+'</strong> ('+mx.toFixed(1)+', '+band(mx).toLowerCase()+'). That’s where to focus first.':'Higher scores mean more obstruction.')+'</p></div>'+rows+low+explain+moves+
+      '<div class="res-q"><h4>The four questions to keep asking</h4><ol><li>What are we tolerating?</li><li>What is it costing the people we serve?</li><li>What must we stop, repair or protect?</li><li>Who will own the change and report back?</li></ol><p><strong>The leader goes first.</strong> Before you ask your team to change, name one thing you have done that made their work harder, and what you will do about it.</p>'+
+      '<p style="font-size:14px;color:var(--muted)">These are practical discussion bands, not research cutoffs. A single serious concern about ethics, safety, money or retaliation deserves prompt attention through the proper channel, whatever the average says.</p></div>'+
+      '<div class="res-ctas"><a class="btn" href="downloads/crap-leadership-self-assessment.pdf" download>Download the Printable Version</a><a class="btn ghost" href="academy/store.html">Get the Book</a><a class="btn ghost" href="workshops.html">Run It With Your Team</a></div>';
+  }
+  new MutationObserver(function(){if(form.classList.contains('sent'))render();}).observe(form,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script src="academy/config.js"></script>

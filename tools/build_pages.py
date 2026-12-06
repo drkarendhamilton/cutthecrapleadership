@@ -1,4 +1,5 @@
 """Builds the inner pages of the site from index.html's head/nav/footer.
+# NOTE: self-assessment.html is now edited by hand (online scored assessment); don't regenerate it from here.
 Run: python3 tools/build_pages.py   (from the repo root)
 
 Form + booking settings live in site-config.js (edit there, not here).
