@@ -15,7 +15,7 @@ REVEAL_JS = idx[idx.index('<script>\n(function(){\n  var reduce'):]
 REVEAL_JS = REVEAL_JS[:REVEAL_JS.index('</script>') + 9]
 
 NAV_LINKS = [('about.html', 'About'), ('speaking.html', 'Speaking'), ('workshops.html', 'Workshops'),
-             ('coaching.html', 'Coaching'), ('book-clubs.html', 'Book Clubs')]
+             ('coaching.html', 'Coaching'), ('book-clubs.html', 'Book Clubs'), ('blog.html', 'Blog')]
 
 
 def nav(current, home='index.html'):
