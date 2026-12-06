@@ -23,7 +23,9 @@ window.SITE_CONFIG = {
     kindle: '',
     appleBooks: '',
     kobo: '',
-    nook: ''
+    nook: '',
+    walmart: '',
+    googlePlay: ''
   },
 
   // MailerLite. Fill these in once the account exists.
