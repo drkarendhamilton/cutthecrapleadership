@@ -73,7 +73,7 @@
         var links = bookLinks();
         return '<p><strong>Cut the Crap Leadership: Cut Complacency, Red Tape, Assumptions &amp; Politics, Then Lead with Clarity</strong> by Dr. Karen Hamilton, DSL. Most leadership books tell you what to add; this one shows you what to eliminate.</p>' +
           (links.length ? '<p>Get your copy: ' + links.join(' &middot; ') + '</p>'
-            : '<p>It is launching this week. ' + a('early-readers.html', 'Join the Early Readers list') + ' to get the buy links as each store goes live.</p>') +
+            : '<p>It is coming soon. ' + a('early-readers.html', 'Join the Early Readers list') + ' to get the buy links as each store goes live.</p>') +
           '<p>Paperback ISBN 9798145453454. Buying 10 or more? Ask me about <strong>bulk orders</strong>.</p>';
       } },
     { id: 'crap', k: ['crap stand', 'what does crap', 'stand for', 'acronym', 'meaning', 'framework', 'complacency', 'red tape', 'assumptions', 'politics'],

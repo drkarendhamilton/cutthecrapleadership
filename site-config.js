@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
 
   // Where to buy. Paste each store link as it goes live; empty = "Coming soon".
   buyLinks: {
-    directEbook: 'https://cutthecrapleadership.com/academy/store.html',      // the Academy store (ebook + bundle)
+    directEbook: '',      // the Academy store (ebook + bundle)
     amazonPaperback: '',
     kindle: '',
     appleBooks: '',
