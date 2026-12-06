@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /academy/login.html
+Disallow: /academy/dashboard.html
+Disallow: /academy/course.html
+Disallow: /academy/certificate.html
+Disallow: /academy/transcript.html
+Disallow: /academy/reset.html
+Disallow: /academy/thank-you.html
+Disallow: /unsubscribe.html
+Disallow: /supabase/
+Disallow: /tools/
+Disallow: /docs/
+
+Sitemap: https://cutthecrapleadership.com/sitemap.xml
