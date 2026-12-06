@@ -159,14 +159,65 @@ ${bodyToHtml(`[[Open in Business Portal|${link}]]`)}<p style="${P};font-size:13p
   if (type === "lead") {
     await inquiryReply(c, row);
     if (/book club/i.test(row.kind)) await sendKit(c, "bookclub", row.email, row.name, true);
-    if (/self-assessment/i.test(row.kind)) await sendKit(c, "selfassessment", row.email, row.name, true);
+    if (/self-assessment/i.test(row.kind)) await sendKit(c, "selfassessment", row.email, row.name, true, assessResults(row.details));
   }
   return { ok: true };
 }
 
+
+// Free Self-Assessment: turn the saved answers (C1..P3) into a personal results section for the email.
+const AS_L: Record<string, string> = { C: "Complacency", R: "Red Tape", A: "Assumptions", P: "Politics" };
+const AS_DEF: Record<string, string> = { C: "Comfort has replaced an honest look at results.", R: "Steps use up energy without adding needed protection or value.", A: "Unchecked beliefs shape decisions about people or work.", P: "Image, access or favoritism gets in the way of honest work." };
+const AS_LOOK: Record<string, string> = { C: "delayed improvements, recurring complaints, outdated services and missed milestones", R: "repeated handoffs, duplicate data entry, unclear ownership and avoidable waiting", A: "misunderstood needs, repeated rework, overlooked talent and preventable conflict", P: "inconsistent exceptions, unexplained decisions, silence in meetings and selective information" };
+const AS_ASK: Record<string, string> = { C: "What are we protecting simply because it used to work?", R: "What does this step protect, and who owns it?", A: "What belief are we acting on that no one has verified?", P: "Can people tell the truth here without being punished for raising it?" };
+const AS_MOVE: Record<string, string> = {
+  C: "Choose one program, habit or service whose reputation may be stronger than its current results. Ask: Is it doing what we promised? What evidence would convince someone who wasn't in the room? Would we design it the same way if we started tomorrow? Honor the history, then review the present.",
+  R: "Put one frustrating process on a single page. For every form, approval and wait, ask: What does this step protect? Who owns it? Keep every legal, safety, financial and ethical safeguard. Question the steps nobody can explain.",
+  A: "Write down one belief you hold about a person or situation. Underneath, write only what you directly observed. Then ask one fair, open question before you decide: \"What am I missing about this from your position?\"",
+  P: "Pick one upcoming decision. Write the criteria before you think about names. Then try the swap test: if this involved someone less connected, or someone I don't like, would the standard change? If yes, stop and review." };
+const AS_STMT: Record<string, string> = { C1: "We keep doing work because it is familiar even when its results are unclear.", C2: "Problems are allowed to repeat because no one wants to challenge the current approach.", C3: "Our leaders celebrate prior achievements more often than they review present outcomes.", R1: "Decisions or services stall in approval steps whose purpose is unclear.", R2: "People complete the same forms or provide the same information more than once.", R3: "We cannot clearly distinguish required safeguards from inherited habits.", A1: "Decisions are made about employees or customers without checking their perspective.", A2: "We treat titles, age, tenure or first impressions as substitutes for evidence.", A3: "Team members are reluctant to ask, \"How do we know?\" before acting.", P1: "People avoid raising concerns because they fear the reaction.", P2: "Decisions depend more on relationships or appearances than on published criteria.", P3: "Bad news is softened, hidden or delayed before it reaches decision-makers." };
+function asBand(x: number | null) { return x === null ? "Not enough answers to judge" : x < 2 ? "Low observed obstruction" : x < 3 ? "Emerging concern" : x < 4 ? "Needs attention" : "Urgent review"; }
+function asMean(l: string, x: number | null) {
+  const n = AS_L[l];
+  if (x === null) return "You marked most of these N/O, so there isn't enough to judge. Watch for it over the next few weeks, then take the assessment again.";
+  if (x < 2) return `You rarely see ${n} on your team right now. That's a strength. Protect it by keeping the question below in your regular conversations.`;
+  if (x < 3) return `${n} shows up now and then. It's early, which is the best time to deal with it, before it becomes "just how we do things here."`;
+  if (x < 4) return `${n} is showing up regularly and is likely costing your team time, trust or results. Make it a priority in the next 30 days.`;
+  return `${n} is a consistent pattern on your team. It is very likely slowing your people down and wearing out your best performers. Start here.`;
+}
+export function assessResults(d: Record<string, unknown> | null | undefined): string | null {
+  if (!d || !("C1" in d)) return null;
+  const v = (k: string) => { const x = Number(d[k]); return x >= 1 && x <= 5 ? x : null; };
+  const s: Record<string, number | null> = {};
+  for (const l of Object.keys(AS_L)) { const xs = [1, 2, 3].map((i) => v(l + i)).filter((x): x is number => x !== null); s[l] = xs.length >= 2 ? xs.reduce((a, c) => a + c, 0) / xs.length : null; }
+  const have = Object.keys(s).filter((l) => s[l] !== null);
+  if (!have.length) return null;
+  const mx = Math.max(...have.map((l) => s[l] as number));
+  const hi = have.filter((l) => s[l] === mx);
+  const order = Object.keys(s).sort((a, b) => (s[b] ?? -1) - (s[a] ?? -1));
+  const f = (x: number | null) => x === null ? "n/a" : x.toFixed(1);
+  const parts = ["## Your results",
+    `Your highest score is **${hi.map((l) => AS_L[l]).join(" and ")}** (${mx.toFixed(1)}, ${asBand(mx).toLowerCase()}). That's where to focus first.`,
+    Object.keys(AS_L).map((l) => `- **${l} · ${AS_L[l]}:** ${f(s[l])} (${asBand(s[l])})`).join("\n"),
+    "*How to read your scores: each letter is the average of its three statements, from 1 (rarely seen) to 5 (seen consistently). 1.0 to 1.9 is low, 2.0 to 2.9 an emerging concern, 3.0 to 3.9 needs attention and 4.0 to 5.0 calls for an urgent review.*",
+    "## What each score means"];
+  for (const l of order) {
+    const strong = [1, 2, 3].map((i) => l + i).filter((k) => (v(k) ?? 0) >= 4);
+    parts.push(`**${AS_L[l]}: ${f(s[l])}${hi.includes(l) ? " · Start here" : ""}**\n${AS_DEF[l]}`, asMean(l, s[l]));
+    if (strong.length) parts.push("What stood out in your answers:", strong.map((k) => `- ${AS_STMT[k]} *(you scored it ${v(k)})*`).join("\n"));
+    parts.push(`**What it can look like:** ${AS_LOOK[l]}.\n**The question to ask:** *${AS_ASK[l]}*`);
+  }
+  for (const l of hi) parts.push(`## Your first move: ${AS_L[l]}`, AS_MOVE[l]);
+  parts.push("## The four questions to keep asking", "- What are we tolerating?\n- What is it costing the people we serve?\n- What must we stop, repair or protect?\n- Who will own the change and report back?",
+    "**The leader goes first.** Before you ask your team to change, name one thing you have done that made their work harder, and what you will do about it.",
+    "*These are practical discussion bands, not research cutoffs. A single serious concern about ethics, safety, money or retaliation deserves prompt attention through the proper channel, whatever the average says.*",
+    "---");
+  return parts.join("\n\n");
+}
+
 // Client downloads: private PDFs, emailed as signed links that expire.
 type Kit = { name: string; subject: string; intro: string; auto?: boolean; files: { title: string; path: string }[]; after?: string };
-async function sendKit(c: Cfg, key: string, to: string, name?: string | null, autoOnly = false) {
+async function sendKit(c: Cfg, key: string, to: string, name?: string | null, autoOnly = false, extra?: string | null) {
   const { data } = await db.from("settings").select("value").eq("key", "client_downloads").maybeSingle();
   const cfgv = data?.value; const kit: Kit | undefined = cfgv?.kits?.[key];
   if (!kit || (autoOnly && !kit.auto)) return { ok: false, error: "No such kit" };
@@ -178,10 +229,10 @@ async function sendKit(c: Cfg, key: string, to: string, name?: string | null, au
   }
   if (!links.length) return { ok: false, error: "The PDFs for this kit have not been uploaded yet." };
   const first = String(name ?? "").trim().split(/\s+/)[0] || "there";
-  const body = [`# Hello, ${first}.`, kit.intro, "## Your downloads", ...links,
+  const body = [`# Hello, ${first}.`, extra ? "Thank you for taking the CRAP Leadership Self-Assessment. Here are your results, what each score means, and your first move. Your printable copy is below." : kit.intro, extra || "", "## Your downloads", ...links,
     `*These download links work for ${days} days. Save the files to your computer. Need a fresh link later? Just reply to this email.*`,
     kit.after || "", "Questions? Reply to this email and I'll get back to you within two business days."].filter(Boolean).join("\n\n");
-  const ok = await send(c, { to, subject: kit.subject, kind: "kit", html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
+  const ok = await send(c, { to, subject: extra ? "Your CRAP Leadership Self-Assessment results" : kit.subject, kind: "kit", html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
   return ok ? { ok, to, sent: links.length } : { ok: false, error: "Amazon did not accept the email. See the send log." };
 }
 
@@ -356,6 +407,20 @@ Deno.serve(async (req) => {
         if (!/^\S+@\S+\.\S+$/.test(b.to ?? "")) return json({ error: "Enter a valid email address." }, 400);
         const r = await sendKit(c, b.kit, b.to, b.name);
         return r.ok ? json(r) : json(r, 400);
+      }
+      case "assessment_catchup": {
+        // Emails results to everyone who took the online assessment but never got a successful results email.
+        const { data: leads } = await db.from("leads").select("email,name,details,created_at").ilike("kind", "%self-assessment%").order("created_at");
+        const { data: sent } = await db.from("email_log").select("to_email").eq("kind", "kit").eq("status", "sent").eq("subject", "Your CRAP Leadership Self-Assessment results");
+        const done = new Set((sent ?? []).map((r) => String(r.to_email).toLowerCase()));
+        let ok = 0, failed = 0;
+        for (const l of leads ?? []) {
+          const em = String(l.email).toLowerCase(); const extra = assessResults(l.details);
+          if (!extra || done.has(em)) continue;
+          const r = await sendKit(c, "selfassessment", l.email, l.name, false, extra);
+          if (r.ok) { ok++; done.add(em); } else failed++;
+        }
+        return json({ ok: true, sent: ok, failed });
       }
       case "status":
         return json({ connected: !!(Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS")) });
