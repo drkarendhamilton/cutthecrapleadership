@@ -32,7 +32,7 @@
     <button class="navlink" data-tab="slides"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3z M12 16v4 M8 20h8 M10 8l5 2-5 2z"/></svg><span class="txt">Video Slides</span></button>
     <button class="navlink" data-tab="people"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6 M17 11a3 3 0 100-6 M22 21c0-3-2-5-5-5"/></svg><span class="txt">Students &amp; Customers</span></button>
     <button class="navlink" data-tab="discounts"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h9v9l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="txt">Discount Codes</span></button>
-    <button class="navlink" data-tab="finance"><svg viewBox="0 0 24 24"><path d="M12 2v20 M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span class="txt">Profit &amp; Expenses</span></button>
+    <button class="navlink" data-tab="finance"><svg viewBox="0 0 24 24"><path d="M12 2v20 M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span class="txt">Bookkeeping</span></button>
     <button class="navlink" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 00-1.9.1 7 7 0 01-1.6.9 1.7 1.7 0 00-1 1.6V23H9v-.2a1.7 1.7 0 00-1-1.6 7 7 0 01-1.6-.9 1.7 1.7 0 00-1.9-.1l-.2.1-2-3.4.1-.1a1.7 1.7 0 00.3-1.8 7 7 0 010-1.8 1.7 1.7 0 00-.3-1.8L2.3 11l2-3.4.2.1a1.7 1.7 0 001.9-.1A7 7 0 018 6.7 1.7 1.7 0 009 5.1V5h4v.1a1.7 1.7 0 001 1.6 7 7 0 011.6.9 1.7 1.7 0 001.9.1l.2-.1 2 3.4-.1.1a1.7 1.7 0 00-.3 1.8 7 7 0 010 1.8z"/></svg><span class="txt">Settings</span></button>
     <button class="navlink" id="out"><svg viewBox="0 0 24 24"><path d="M15 12H4 M8 8l-4 4 4 4 M14 4h6v16h-6"/></svg><span class="txt">Sign Out</span></button>
   </aside>
@@ -49,7 +49,7 @@
         <h1>Good to see you, Karen</h1><div class="rule"></div>
         <div class="grid k4" id="kpis"></div>
         <div class="card" style="margin-top:24px"><h3>Net operating profit by month</h3>
-          <p class="muted" style="font-size:14px">Live payments minus the expenses you record. Test payments are never counted. Goal: $3,000 / month.</p>
+          <p class="muted" style="font-size:14px">Website sales plus royalties and other income you record, minus your expenses. Test payments are never counted. Goal: $3,000 / month.</p>
           <div class="bar" id="chart" role="img" aria-label="Monthly net profit"></div><div style="height:26px"></div></div>
       </section>
 
@@ -340,17 +340,44 @@
       </section>
 
       <section class="panel" id="finance" hidden>
-        <h1>Profit &amp; expenses</h1><div class="rule"></div>
-        <form class="card row" id="exForm">
+        <h1>Bookkeeping</h1><div class="rule"></div>
+        <div class="row" style="align-items:center"><div style="flex:0 0 160px"><label for="bkYear">Tax year</label><select id="bkYear"></select></div>
+          <div style="flex:1 1 auto"><p class="muted" style="font-size:14px;margin:0">Website sales come in automatically from Stripe (live sales only; refunds removed). Add royalties, other income and every business expense below, with the receipt. At tax time, click Export for your tax preparer.</p></div>
+          <div style="flex:0 0 auto"><button class="btn ghost" type="button" id="bkExport">Export year (CSV)</button></div></div>
+        <div class="grid k4" id="bkKpis" style="margin-top:18px"></div>
+
+        <div class="card" style="margin-top:24px"><h3>Add an expense</h3>
+        <form class="row" id="exForm">
           <div><label for="exDate">Date</label><input id="exDate" type="date" required></div>
-          <div><label for="exVendor">Vendor</label><input id="exVendor" required placeholder="Supabase"></div>
-          <div><label for="exCat">Category</label><select id="exCat"><option>Software &amp; hosting</option><option>Email delivery</option><option>Video hosting</option><option>Payment fees</option><option>Advertising</option><option>Book production</option><option>Shipping</option><option>Other</option></select></div>
+          <div><label for="exVendor">Paid to</label><input id="exVendor" required placeholder="Supabase"></div>
+          <div><label for="exCat">Category</label><select id="exCat"><option>Software &amp; subscriptions</option><option>Website &amp; hosting</option><option>Email delivery</option><option>Payment processing fees</option><option>Advertising &amp; marketing</option><option>Book production (ISBNs, proofs, covers)</option><option>Publishing &amp; distribution fees</option><option>Author copies &amp; inventory</option><option>Shipping &amp; postage</option><option>Office supplies</option><option>Equipment &amp; computers</option><option>Phone &amp; internet</option><option>Education &amp; training</option><option>Professional services (legal, accounting)</option><option>Travel</option><option>Business meals</option><option>Home office</option><option>Other</option></select></div>
           <div><label for="exAmt">Amount ($)</label><input id="exAmt" type="number" min="0" step="0.01" required></div>
+          <div><label for="exPaid">Paid with</label><input id="exPaid" placeholder="Business card"></div>
+          <div style="flex-basis:100%"><label for="exNotes">What it was for</label><input id="exNotes" placeholder="Monthly database hosting for the Academy"></div>
+          <div><label for="exFile">Receipt (photo or PDF)</label><input id="exFile" type="file" accept="image/*,application/pdf"></div>
           <div><button class="btn">Add Expense</button></div>
-        </form>
-        <div id="profitTable" style="margin-top:20px"></div>
-        <h3 style="margin-top:30px">Recorded expenses</h3>
+        </form></div>
+
+        <div class="card" style="margin-top:20px"><h3>Add income (royalties, speaking, other)</h3>
+        <form class="row" id="inForm">
+          <div><label for="inDate">Date received</label><input id="inDate" type="date" required></div>
+          <div><label for="inSrc">From</label><input id="inSrc" list="inSrcList" required placeholder="Amazon KDP"><datalist id="inSrcList"><option>Amazon KDP</option><option>Kobo</option><option>Google Play Books</option><option>Draft2Digital</option><option>Speaking client</option><option>Coaching client</option><option>Other</option></datalist></div>
+          <div><label for="inCat">Category</label><select id="inCat"><option>Book royalties</option><option>Speaking fees</option><option>Coaching &amp; consulting</option><option>Workshops &amp; training</option><option>Bulk book sales (paid outside the website)</option><option>Other income</option></select></div>
+          <div><label for="inAmt">Amount ($)</label><input id="inAmt" type="number" min="0" step="0.01" required></div>
+          <div style="flex-basis:100%"><label for="inNotes">Notes</label><input id="inNotes" placeholder="November ebook royalties"></div>
+          <div><label for="inFile">Statement (optional)</label><input id="inFile" type="file" accept="image/*,application/pdf,.csv,.xlsx"></div>
+          <div><button class="btn">Add Income</button></div>
+        </form></div>
+
+        <h3 style="margin-top:30px">Month by month</h3>
+        <div id="profitTable" style="margin-top:10px"></div>
+        <h3 style="margin-top:30px">Expenses by category</h3>
+        <div id="catTable" style="margin-top:10px"></div>
+        <h3 style="margin-top:30px">Income entries</h3>
+        <div id="inTable" style="margin-top:10px"></div>
+        <h3 style="margin-top:30px">Expense entries</h3>
         <div id="exTable" style="margin-top:10px"></div>
+        <p class="muted" style="font-size:13px;margin-top:24px">This is a record-keeping tool, not tax advice. Your tax preparer decides what is deductible.</p>
       </section>
 
       <section class="panel" id="settings" hidden>
@@ -562,14 +589,31 @@ const loaders = {
       await sb.from('discount_codes').update({ active: e.target.dataset.on !== 'true' }).eq('id', id); loaders.discounts(); };
   },
   async finance() {
-    const [{ data: ex }, { data: pr }] = await Promise.all([
-      sb.from('expenses').select('*').order('spent_on', { ascending: false }).limit(100), sb.from('monthly_profit').select('*').limit(12)]);
-    $('#profitTable').innerHTML = pr?.length ? `<table><thead><tr><th>Month</th><th>Revenue</th><th>Expenses</th><th>Net operating profit</th><th>vs. $3,000 goal</th></tr></thead><tbody>${pr.map(r => `<tr>
-      <td>${new Date(r.month + 'T12:00').toLocaleString('en-US', { month: 'long', year: 'numeric' })}</td><td>${money(r.revenue_cents)}</td><td>${money(r.expense_cents)}</td>
-      <td><strong>${money(r.net_cents)}</strong></td><td>${r.net_cents >= 300000 ? '<span class="badge live">met</span>' : money(300000 - r.net_cents) + ' to go'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nothing recorded yet.</p>';
-    $('#exTable').innerHTML = ex?.length ? `<table><thead><tr><th>Date</th><th>Vendor</th><th>Category</th><th>Amount</th><th></th></tr></thead><tbody>${ex.map(x => `<tr>
-      <td>${date(x.spent_on + 'T12:00')}</td><td>${esc(x.vendor)}</td><td>${esc(x.category)}</td><td>${money(x.amount_cents)}</td><td><button class="btn small danger" data-del="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '';
-    $('#exTable').onclick = async (e) => { const id = e.target.dataset.del; if (id && confirm('Remove this expense?')) { await sb.from('expenses').delete().eq('id', id); loaders.finance(); } };
+    const ysel = $('#bkYear');
+    if (!ysel.options.length) { const now = new Date().getFullYear(); ysel.innerHTML = [now, now - 1, now + 1].sort((x, y) => y - x).map(y => `<option ${y === now ? 'selected' : ''}>${y}</option>`).join(''); ysel.onchange = () => loaders.finance(); }
+    const y = +ysel.value, from = `${y}-01-01`, to = `${y + 1}-01-01`;
+    const [{ data: ex }, { data: inc }, { data: ord }, { data: pr }] = await Promise.all([
+      sb.from('expenses').select('*').gte('spent_on', from).lt('spent_on', to).order('spent_on', { ascending: false }),
+      sb.from('other_income').select('*').gte('received_on', from).lt('received_on', to).order('received_on', { ascending: false }),
+      sb.from('orders').select('id, email, amount_total_cents, status, paid_at, stripe_payment_intent').eq('livemode', true).in('status', ['paid', 'partially_refunded']).gte('paid_at', from).lt('paid_at', to).order('paid_at'),
+      sb.from('monthly_profit').select('*').gte('month', from).lt('month', to)]);
+    bk = { y, ex: ex || [], inc: inc || [], ord: ord || [] };
+    const sum = (a, k = 'amount_cents') => a.reduce((s, r) => s + (r[k] || 0), 0);
+    const web = sum(bk.ord, 'amount_total_cents'), oth = sum(bk.inc), exp = sum(bk.ex);
+    $('#bkKpis').innerHTML = [[`Website sales ${y}`, money(web)], [`Royalties & other income`, money(oth)], [`Expenses ${y}`, money(exp)], [`Net profit ${y}`, money(web + oth - exp)]]
+      .map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('');
+    const mname = (m) => new Date(m + 'T12:00').toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    $('#profitTable').innerHTML = pr?.length ? `<table><thead><tr><th>Month</th><th>Website sales</th><th>Other income</th><th>Expenses</th><th>Net profit</th><th>vs. $3,000 goal</th></tr></thead><tbody>${pr.map(r => `<tr>
+      <td>${mname(r.month)}</td><td>${money(r.website_cents ?? r.revenue_cents)}</td><td>${money(r.other_income_cents || 0)}</td><td>${money(r.expense_cents)}</td>
+      <td><strong>${money(r.net_cents)}</strong></td><td>${r.net_cents >= 300000 ? '<span class="badge live">met</span>' : money(300000 - r.net_cents) + ' to go'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nothing recorded for this year yet.</p>';
+    const cats = {}; bk.ex.forEach(x => cats[x.category] = (cats[x.category] || 0) + x.amount_cents);
+    const ce = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+    $('#catTable').innerHTML = ce.length ? `<table><thead><tr><th>Category</th><th>Total</th></tr></thead><tbody>${ce.map(([c, v]) => `<tr><td>${esc(c)}</td><td>${money(v)}</td></tr>`).join('')}<tr><td><strong>Total expenses</strong></td><td><strong>${money(exp)}</strong></td></tr></tbody></table>` : '<p class="muted">No expenses recorded for this year.</p>';
+    const rcpt = (r) => r.receipt_path ? `<button class="btn small ghost" data-rcpt="${esc(r.receipt_path)}">View</button>` : '<span class="muted" style="font-size:12px">none</span>';
+    $('#inTable').innerHTML = bk.inc.length ? `<table><thead><tr><th>Date</th><th>From</th><th>Category</th><th>Amount</th><th>Notes</th><th>Statement</th><th></th></tr></thead><tbody>${bk.inc.map(x => `<tr>
+      <td>${date(x.received_on + 'T12:00')}</td><td>${esc(x.source)}</td><td>${esc(x.category)}</td><td>${money(x.amount_cents)}</td><td>${esc(x.notes || '')}</td><td>${rcpt(x)}</td><td><button class="btn small danger" data-delin="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No royalties or other income recorded for this year. Website sales are counted automatically.</p>';
+    $('#exTable').innerHTML = bk.ex.length ? `<table><thead><tr><th>Date</th><th>Paid to</th><th>Category</th><th>Amount</th><th>For</th><th>Receipt</th><th></th></tr></thead><tbody>${bk.ex.map(x => `<tr>
+      <td>${date(x.spent_on + 'T12:00')}</td><td>${esc(x.vendor)}${x.paid_with ? `<br><span class="muted" style="font-size:12px">${esc(x.paid_with)}</span>` : ''}</td><td>${esc(x.category)}</td><td>${money(x.amount_cents)}</td><td>${esc(x.notes || '')}</td><td>${rcpt(x)}</td><td><button class="btn small danger" data-del="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '';
   },
   async settings() {
     const { data } = await sb.from('settings').select('*');
@@ -600,10 +644,44 @@ $('#dcForm').onsubmit = async (e) => { e.preventDefault(); if (!connected) retur
   const { error } = await sb.from('discount_codes').insert({ code: $('#dcCode').value.trim().toUpperCase(), percent_off: parseInt($('#dcPct').value, 10) || null,
     max_uses: parseInt($('#dcMax').value, 10) || null, stripe_coupon_id: $('#dcCoupon').value.trim() || null });
   error ? flash(error.message, 'error') : (e.target.reset(), flash('Code added.'), loaders.discounts()); };
+let bk = { y: 0, ex: [], inc: [], ord: [] };
+async function uploadReceipt(input, kind) {
+  const f = input.files?.[0]; if (!f) return null;
+  if (f.size > 20 * 1024 * 1024) throw new Error('That file is over 20 MB.');
+  const path = `${kind}/${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID().slice(0, 8)}-${f.name.replace(/[^\w.\-]+/g, '_')}`;
+  const { error } = await sb.storage.from('receipts').upload(path, f, { contentType: f.type || 'application/octet-stream' });
+  if (error) throw error; return path;
+}
 $('#exForm').onsubmit = async (e) => { e.preventDefault(); if (!connected) return;
-  const { error } = await sb.from('expenses').insert({ spent_on: $('#exDate').value, vendor: $('#exVendor').value.trim(), category: $('#exCat').value,
-    amount_cents: Math.round(parseFloat($('#exAmt').value) * 100) });
-  error ? flash(error.message, 'error') : (e.target.reset(), flash('Expense recorded.'), loaders.finance()); };
+  try {
+    const receipt_path = await uploadReceipt($('#exFile'), 'expenses');
+    const { error } = await sb.from('expenses').insert({ spent_on: $('#exDate').value, vendor: $('#exVendor').value.trim(), category: $('#exCat').value,
+      amount_cents: Math.round(parseFloat($('#exAmt').value) * 100), paid_with: $('#exPaid').value.trim() || null, notes: $('#exNotes').value.trim() || null, receipt_path });
+    if (error) throw error; e.target.reset(); flash('Expense recorded.'); loaders.finance();
+  } catch (err) { flash(err.message, 'error'); } };
+$('#inForm').onsubmit = async (e) => { e.preventDefault(); if (!connected) return;
+  try {
+    const receipt_path = await uploadReceipt($('#inFile'), 'income');
+    const { error } = await sb.from('other_income').insert({ received_on: $('#inDate').value, source: $('#inSrc').value.trim(), category: $('#inCat').value,
+      amount_cents: Math.round(parseFloat($('#inAmt').value) * 100), notes: $('#inNotes').value.trim() || null, receipt_path });
+    if (error) throw error; e.target.reset(); flash('Income recorded.'); loaders.finance();
+  } catch (err) { flash(err.message, 'error'); } };
+$('#finance').addEventListener('click', async (e) => {
+  const t = e.target;
+  if (t.dataset.rcpt) { const { data, error } = await sb.storage.from('receipts').createSignedUrl(t.dataset.rcpt, 300); error ? flash(error.message, 'error') : window.open(data.signedUrl, '_blank', 'noopener'); }
+  else if (t.dataset.del && confirm('Remove this expense?')) { await sb.from('expenses').delete().eq('id', t.dataset.del); loaders.finance(); }
+  else if (t.dataset.delin && confirm('Remove this income entry?')) { await sb.from('other_income').delete().eq('id', t.dataset.delin); loaders.finance(); }
+});
+$('#bkExport').onclick = () => {
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`, d = (c) => (c / 100).toFixed(2);
+  const rows = [['Date', 'Type', 'Category', 'Payee or source', 'Amount', 'Notes', 'Receipt on file']];
+  bk.ord.forEach(o => rows.push([o.paid_at.slice(0, 10), 'Income', 'Website sales (Stripe)', o.email, d(o.amount_total_cents), o.status === 'partially_refunded' ? 'Partially refunded' : (o.stripe_payment_intent || ''), 'Stripe']));
+  bk.inc.forEach(x => rows.push([x.received_on, 'Income', x.category, x.source, d(x.amount_cents), x.notes, x.receipt_path ? 'Yes' : 'No']));
+  bk.ex.forEach(x => rows.push([x.spent_on, 'Expense', x.category, x.vendor, d(x.amount_cents), [x.notes, x.paid_with && ('Paid with ' + x.paid_with)].filter(Boolean).join('; '), x.receipt_path ? 'Yes' : 'No']));
+  const body = [rows[0]].concat(rows.slice(1).sort((a, b) => a[0] < b[0] ? -1 : 1));
+  const blob = new Blob([body.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Bookkeeping ${bk.y}.csv`; a.click(); URL.revokeObjectURL(a.href);
+};
 $('#saveSettings').onclick = async () => { if (!connected) return;
   const { error } = await sb.from('settings').upsert([{ key: 'store_open', value: $('#storeOpen').value === 'true' }, { key: 'default_passing_score', value: parseInt($('#passScore').value, 10) }]);
   error ? flash(error.message, 'error') : flash('Settings saved.'); };
@@ -895,6 +973,7 @@ if (location.hash === '#learning') document.querySelector('[data-tab="learning"]
 if (location.hash === '#email') document.querySelector('[data-tab="email"]').click();
 if (location.hash === '#leads') document.querySelector('[data-tab="leads"]').click();
 if (location.hash === '#slides') document.querySelector('[data-tab="slides"]').click();
+if (location.hash === '#bookkeeping') document.querySelector('[data-tab="finance"]').click();
 if (location.hash === '#bulk') document.querySelector('[data-tab="bulk"]').click();
 if (me) loaders.overview();
 </script>
