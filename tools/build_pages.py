@@ -14,7 +14,7 @@ FOOTER = re.search(r'<footer class="grand-footer">.*?</footer>', idx, re.S).grou
 REVEAL_JS = idx[idx.index('<script>\n(function(){\n  var reduce'):]
 REVEAL_JS = REVEAL_JS[:REVEAL_JS.index('</script>') + 9]
 
-NAV_LINKS = [('speaking.html', 'Speaking'), ('workshops.html', 'Workshops'),
+NAV_LINKS = [('about.html', 'About'), ('speaking.html', 'Speaking'), ('workshops.html', 'Workshops'),
              ('coaching.html', 'Coaching'), ('book-clubs.html', 'Book Clubs')]
 
 
@@ -186,7 +186,7 @@ speaking = f'''
         <li><strong>Formats:</strong> keynote, breakout, workshop-style session, panel or fireside chat</li>
         <li><strong>Delivery:</strong> in person or virtual</li>
         <li><strong>Audiences:</strong> leadership teams, conferences, universities, churches &amp; ministries, nonprofits</li>
-        <li><strong>Speaker:</strong> Dr. Karen Hamilton, DSL &middot; Doctor of Global Strategic Leadership</li>
+        <li><strong>Speaker:</strong> Dr. Karen Hamilton, DSL &middot; Doctor of Strategic Leadership</li>
         <li><strong>Included:</strong> a takeaway handout for every attendee</li>
       </ul>
     </aside>
