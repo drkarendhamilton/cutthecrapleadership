@@ -39,7 +39,13 @@ initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 if (!connected) { notConnected($('#courses')); } else {
   const me = await requireUser();
   if (me) {
-    $('#hello').textContent = 'Welcome, ' + (me.profile?.full_name?.split(' ')[0] || 'leader');
+    $('#hello').textContent = 'Welcome, ' + (() => {
+      const parts = (me.profile?.full_name || '').trim().split(/\s+/).filter(Boolean);
+      const titles = /^(dr|mr|mrs|ms|miss|mx|rev|prof|pastor|bishop|apostle|elder|minister|sir|dame)\.?$/i;
+      const lead = [];
+      while (parts.length > 1 && titles.test(parts[0])) lead.push(parts.shift());
+      return parts[0] ? [...lead, parts[0]].join(' ') : 'leader';
+    })();
     const { data: ents } = await sb.from('entitlements').select('product_id, products(title, kind, slug)').eq('active', true);
     const { data: courses } = await sb.from('courses').select('id, slug, title, summary, product_id, modules(id, lessons(id))');
     const { data: prog } = await sb.from('lesson_progress').select('lesson_id');
