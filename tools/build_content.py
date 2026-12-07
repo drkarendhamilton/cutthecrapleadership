@@ -22,6 +22,17 @@ EXTRA_CSS = '''<style>
   .prose li { margin-bottom: 8px; }
   .prose strong { color: var(--espresso); font-weight: 500; }
   .prose a { color: var(--camel-dark); }
+  /* "crap" dictionary definition */
+  .prose .define { position: relative; z-index: 1; max-width: 720px; margin: 30px 0 34px; padding: 34px 40px 32px; background: var(--satin); border-left: 2px solid var(--gold); }
+  .define .dw { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 600; color: var(--espresso); line-height: 1.1; }
+  .define .dp { font-size: 20px; font-weight: 400; color: var(--muted); margin-left: 10px; }
+  .define .dpos { font-family: 'Jost', sans-serif; font-size: 13px; font-style: italic; font-weight: 400; letter-spacing: 0.04em; color: var(--camel); margin-left: 10px; }
+  .define .ds { font-family: 'Cormorant Garamond', serif; font-size: 27px; line-height: 1.4; color: var(--espresso); margin: 10px 0 6px; }
+  .define .ds em { color: var(--camel); }
+  .define .dsrc { font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--camel); }
+  .define .dm { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--sand); color: var(--text); font-size: 17px; }
+  .define .dm cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 520px) { .define { padding: 26px 24px; } .define .dw { font-size: 36px; } .define .ds { font-size: 23px; } }
   .prose .pq { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 27px; line-height: 1.4; color: var(--espresso); border-left: 2px solid var(--gold); padding: 4px 0 4px 24px; margin: 34px 0; }
   .prose .box { background: var(--satin); border-top: 2px solid var(--camel); padding: 28px 30px; margin: 34px 0; }
   .prose .box h3 { margin-top: 0; }
@@ -107,6 +118,12 @@ about_body = '''
       <div class="pq">&ldquo;I have seen leadership from every seat in the room: the seat where the crap gets done to you, and the seat where you decide whether to keep doing it to someone else.&rdquo;</div>
       <h2>Why Cut the Crap Leadership</h2>
       <p>Most leadership advice tells you what to add: another meeting, another policy, another strategy. After years of watching good teams stall, Dr. K saw the same four things standing in the way again and again: <strong>Complacency, Red Tape, Assumptions and Politics</strong>. Cut the Crap Leadership is her framework for removing them, written for every workplace and built so a leader can use it on Monday morning.</p>
+      <aside class="define" aria-label="Dictionary definition of crap">
+      <div class="dw">crap<span class="dp">&#92;&#712;krap&#92;</span><span class="dpos">noun</span></div>
+      <p class="ds">nonsense, rubbish; <em>also</em>: stuff</p>
+      <div class="dsrc">&mdash; Merriam-Webster Dictionary</div>
+      <p class="dm">&ldquo;That is exactly what I mean by crap: the nonsense we have stopped questioning, the rubbish that piles up in our systems, and the stuff we keep carrying because no one decided to put it down. It is never the people, and it is never the standard.&rdquo;<cite>From the Introduction to Cut the Crap Leadership</cite></p>
+    </aside>
       <h2>Work with Dr. K</h2>
       <ul>
         <li><a href="speaking.html">Keynotes and speaking</a> for conferences, leadership teams, universities and nonprofits</li>

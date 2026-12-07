@@ -84,7 +84,7 @@
   .book .front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 4%, rgba(0,0,0,0.25) 5.5%, rgba(255,255,255,0.06) 7%, rgba(255,255,255,0) 30%, rgba(255,255,255,0.05) 70%, rgba(0,0,0,0.10) 100%); pointer-events: none; }
   .book .pages { width: var(--d); height: calc(var(--h) - 8px); top: 4px; left: calc(var(--w) - var(--d) / 2 - 3px); transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #fbf8f2 0px, #fbf8f2 2px, #e8e1d4 3px, #fbf8f2 4px); box-shadow: inset 0 0 8px rgba(0,0,0,0.12); }
   .book .spine { width: var(--d); height: var(--h); left: calc(var(--d) / -2); transform: rotateY(-90deg); background: linear-gradient(90deg, #0d0e11, #1b1c21 50%, #0d0e11); }
-  .book .back { width: var(--w); height: var(--h); transform: translateZ(calc(var(--d) / -2)) rotateY(180deg); background: #141519 url('back-cover-v5.jpg') center/cover no-repeat; box-shadow: -30px 30px 60px rgba(74,48,26,0.35); }
+  .book .back { width: var(--w); height: var(--h); transform: translateZ(calc(var(--d) / -2)) rotateY(180deg); background: #141519 url('back-cover-v6.jpg') center/cover no-repeat; box-shadow: -30px 30px 60px rgba(74,48,26,0.35); }
   .book .top { width: var(--w); height: var(--d); top: calc(var(--d) / -2); transform: rotateX(90deg); background: #f4efe6; }
   .book.flipped, .book.flipped:hover { transform: rotateY(152deg) rotateX(4deg); }
   .flip-btn { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); background: none; border: 0; border-bottom: 1px solid var(--camel); color: var(--camel); font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; padding: 4px 2px; cursor: pointer; }
@@ -252,6 +252,17 @@
   .crap-item .letter { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 500; color: var(--camel); line-height: 1; }
   .crap-item h3 { font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--espresso); margin: 18px 0 10px; }
   .crap-item p { color: var(--muted); font-size: 16px; }
+  /* "crap" dictionary definition */
+  .define { position: relative; z-index: 1; max-width: 720px; margin: 0 0 60px; padding: 34px 40px 32px; background: var(--satin); border-left: 2px solid var(--gold); }
+  .define .dw { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 600; color: var(--espresso); line-height: 1.1; }
+  .define .dp { font-size: 20px; font-weight: 400; color: var(--muted); margin-left: 10px; }
+  .define .dpos { font-family: 'Jost', sans-serif; font-size: 13px; font-style: italic; font-weight: 400; letter-spacing: 0.04em; color: var(--camel); margin-left: 10px; }
+  .define .ds { font-family: 'Cormorant Garamond', serif; font-size: 27px; line-height: 1.4; color: var(--espresso); margin: 10px 0 6px; }
+  .define .ds em { color: var(--camel); }
+  .define .dsrc { font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--camel); }
+  .define .dm { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--sand); color: var(--text); font-size: 17px; }
+  .define .dm cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 520px) { .define { padding: 26px 24px; } .define .dw { font-size: 36px; } .define .ds { font-size: 23px; } }
   .clarity { margin-top: 52px; font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.45; max-width: 800px; color: var(--espresso); }
   .clarity strong { color: var(--camel); font-style: italic; font-weight: 600; }
 
@@ -739,6 +750,12 @@
       <h2 class="display" style="margin-top:12px;">Four things stand between every leader and their results.</h2>
       <p>More meetings. More policies. More strategies. But what if the problem isn&rsquo;t what&rsquo;s missing&mdash;it&rsquo;s what leaders keep tolerating? Leadership is not always an addition problem. Sometimes the responsible move is subtraction.</p>
     </div>
+    <aside class="define reveal" aria-label="Dictionary definition of crap">
+      <div class="dw">crap<span class="dp">&#92;&#712;krap&#92;</span><span class="dpos">noun</span></div>
+      <p class="ds">nonsense, rubbish; <em>also</em>: stuff</p>
+      <div class="dsrc">&mdash; Merriam-Webster Dictionary</div>
+      <p class="dm">&ldquo;That is exactly what I mean by crap: the nonsense we have stopped questioning, the rubbish that piles up in our systems, and the stuff we keep carrying because no one decided to put it down. It is never the people, and it is never the standard.&rdquo;<cite>Dr. Karen Hamilton, from the Introduction</cite></p>
+    </aside>
     <div class="crap stagger">
       <div class="crap-item">
         <div class="letter" aria-label="C"><span class="h t">C</span><span class="h b" aria-hidden="true">C</span></div>
@@ -795,7 +812,7 @@
         <a href="front-cover-v5.jpg" target="_blank" rel="noopener"><img src="front-cover-v5.jpg" alt="Front cover of Cut the Crap Leadership" loading="lazy"></a>
       </figure>
       <figure>
-        <a href="back-cover-v5.jpg" target="_blank" rel="noopener"><img src="back-cover-v5.jpg" alt="Back cover of Cut the Crap Leadership with endorsement, the CRAP framework, and author bio" loading="lazy"></a>
+        <a href="back-cover-v6.jpg" target="_blank" rel="noopener"><img src="back-cover-v6.jpg" alt="Back cover of Cut the Crap Leadership with endorsements, the CRAP framework, author bio, and the Merriam-Webster definition of crap" loading="lazy"></a>
       </figure>
     </div>
   </div>
