@@ -222,8 +222,8 @@ speaking = f'''
 
 <section class="block" id="inquire">
   <div class="wrap">
-    {form('form-speaking', 'Speaking Inquiry', 'Request Karen to speak',
-      '<div class="eyebrow">Request Karen</div><h2 class="display">Bring Karen to your event.</h2><p>Share a few details and we&rsquo;ll follow up within two business days.</p><p>Prefer to talk first? <a href="book-now.html" style="color:var(--camel-dark)">Schedule a call</a>.</p>',
+    {form('form-speaking', 'Speaking Inquiry', 'Request Dr. K to speak',
+      '<div class="eyebrow">Request Dr. K</div><h2 class="display">Bring Dr. K to your event.</h2><p>Share a few details and we&rsquo;ll follow up within two business days.</p><p>Prefer to talk first? <a href="book-now.html" style="color:var(--camel-dark)">Schedule a call</a>.</p>',
       EMAIL_FIELDS + [('ROW', [('organization', 'Organization', 'text', {}), ('phone', 'Phone', 'tel', {})]),
                       ('ROW', [('event_date', 'Event date', 'date', {}), ('audience', 'Audience size', 'number', {'ph': 'e.g. 150'})]),
                       ('format', 'Format', 'select', {'options': ['Keynote', 'Breakout session', 'Workshop-style session', 'Panel / fireside chat', 'Virtual event', 'Not sure yet']}),
