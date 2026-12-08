@@ -661,6 +661,31 @@
 }
 </script>
 <style>/* menu fit: keeps every menu label on one line */ nav ul a { white-space: nowrap; } @media (min-width: 901px) { nav ul { gap: 15px !important; } nav ul a { font-size: 11px; letter-spacing: .13em; } nav .nav-cta { padding: 9px 12px; } nav .logo-img { height: 34px; } } @media (max-width: 1040px) and (min-width: 901px) { nav ul { gap: 11px !important; } nav ul a { font-size: 10px; letter-spacing: .08em; } nav .logo-img { height: 30px; } }</style>
+
+<style>/* Dec 2026 tighter homepage */
+  section { padding: 80px 0; }
+  .hero { padding: 80px 0 84px; }
+  .watch { padding: 64px 0; }
+  .watch h2 { margin: 12px 0 26px; }
+  .watch-frame { max-width: 760px; }
+  .quote { padding: 64px 0; }
+  .pull { padding: 96px 0; }
+  .pull::before, .pull::after { height: 40px; }
+  .pull::before { top: 24px; } .pull::after { bottom: 24px; }
+  .pull p { font-size: clamp(34px, 4.6vw, 60px); }
+  footer.grand-footer { padding-top: 72px; }
+  .formats:has(> .format:only-child) { grid-template-columns: minmax(0, 520px); }
+  .formats:has(> .format:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1000px; }
+  @media (max-width: 900px) {
+    section { padding: 56px 0; }
+    .hero { padding: 48px 0 60px; }
+    .watch { padding: 48px 0; }
+    .quote { padding: 48px 0; }
+    .pull { padding: 76px 0; }
+    footer.grand-footer { padding-top: 56px; }
+    .formats:has(> .format:nth-child(2):last-child) { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
@@ -709,6 +734,57 @@
   </div>
 </header>
 
+<section id="buy" class="buy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="rule"></div>
+      <div class="eyebrow"><span class="sec-num">01</span><span class="sec-line"></span>Get Your Copy</div>
+      <h2 class="display" style="margin-top:12px;">Now available as an <span style="white-space:nowrap">e-book</span></h2>
+      <p>Choose your favorite store and start reading today.</p>
+    </div>
+    <div class="formats stagger">
+      <div class="format featured">
+        <h3>Buy Direct</h3>
+        <div class="sub">From Karen&rsquo;s own store, the best way to support the author.</div>
+        <div class="stores">
+          <a class="store buy-link" data-key="directEbook" href="#buy">E-book <small>(EPUB + PDF)</small> <span class="soon">Notify me</span></a>
+        </div>
+      </div>
+      <div class="format">
+        <h3>Paperback</h3>
+        <div class="sub">Printed and shipped by Amazon</div>
+        <div class="stores">
+          <a class="store buy-link" data-key="amazonPaperback" href="#buy">Amazon <span class="soon">Notify me</span></a>
+        </div>
+        <p class="isbn">ISBN 9798145453454</p>
+      </div>
+      <div class="format">
+        <h3>E-book</h3>
+        <div class="sub">Read on any device</div>
+        <div class="stores">
+          <a class="store buy-link" data-key="kindle" href="#buy">Kindle <span class="soon">Notify me</span></a>
+          <a class="store buy-link" data-key="appleBooks" href="#buy">Apple Books <span class="soon">Notify me</span></a>
+          <a class="store buy-link" data-key="kobo" href="#buy">Kobo <span class="soon">Notify me</span></a>
+          <a class="store buy-link" data-key="nook" href="#buy">B&amp;N Nook <span class="soon">Notify me</span></a>
+          <a class="store buy-link" data-key="bookshop" href="#buy">Bookshop.org <span class="soon">Notify me</span></a>
+          <a class="store buy-link" data-key="googlePlay" href="#buy">Google Play <span class="soon">Notify me</span></a>
+          <a class="store buy-link" data-key="smashwords" href="#buy">Smashwords <span class="soon">Notify me</span></a>
+          <a class="store buy-link" data-key="moreStores" href="#buy">All stores <small>(Tolino, Vivlio &amp; more)</small> <span class="soon">Notify me</span></a>
+        </div>
+      </div>
+      <div class="format">
+        <h3>Teams &amp; Book Clubs</h3>
+        <div class="sub">Reading it together</div>
+        <div class="stores">
+          <a class="store" href="bulk-orders.html">Copies for your team <small>(10+)</small> <span class="soon">Bulk pricing &rarr;</span></a>
+          <a class="store" href="book-clubs.html">Book club kit <small>(free)</small> <span class="soon">Register &rarr;</span></a>
+          <a class="store" href="speaking.html">Book Dr. K for an event <span class="soon">Learn more &rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="watch" class="watch" aria-label="Watch the book commercial">
   <div class="wrap">
     <div class="eyebrow">Watch the Commercial</div>
@@ -743,14 +819,13 @@
   </div>
 </section>
 
-<div class="cutline" aria-hidden="true"><div class="wrap"><div class="cl-track"><div class="cl-cut"></div><div class="cl-label">Cut here</div><div class="cl-sc"><svg class="sc" viewBox="0 0 200 100" aria-hidden="true"><defs><linearGradient id="SCs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6df"/><stop offset=".5" stop-color="#e3c38a"/><stop offset="1" stop-color="#a8743c"/></linearGradient><linearGradient id="SCr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d9a3"/><stop offset=".55" stop-color="#c49a5e"/><stop offset="1" stop-color="#8a5a31"/></linearGradient></defs><g class="jaw up"><path d="M58 65 L92 51" stroke="url(#SCr2)" stroke-width="9" stroke-linecap="round"/><ellipse cx="36" cy="74" rx="25" ry="16" transform="rotate(-20 36 74)" fill="none" stroke="url(#SCr2)" stroke-width="9"/><ellipse cx="35" cy="72.5" rx="20.5" ry="11.5" transform="rotate(-20 35 72.5)" fill="none" stroke="#fff3d6" stroke-width="1.4" opacity=".5"/><path d="M86 50.5 L196 24.2 Q200.5 23.6 197.6 26.6 L102 56.5 Z" fill="url(#SCs2)" stroke="#8a5a31" stroke-width=".7" stroke-linejoin="round"/><path d="M104 48.6 L194 26" stroke="#ffffff" stroke-width="1.1" opacity=".85"/></g><g class="jaw dn"><g transform="translate(0 100) scale(1 -1)"><path d="M58 65 L92 51" stroke="url(#SCr2)" stroke-width="9" stroke-linecap="round"/><ellipse cx="36" cy="74" rx="25" ry="16" transform="rotate(-20 36 74)" fill="none" stroke="url(#SCr2)" stroke-width="9"/><ellipse cx="35" cy="72.5" rx="20.5" ry="11.5" transform="rotate(-20 35 72.5)" fill="none" stroke="#fff3d6" stroke-width="1.4" opacity=".5"/><path d="M86 50.5 L196 24.2 Q200.5 23.6 197.6 26.6 L102 56.5 Z" fill="url(#SCs2)" stroke="#8a5a31" stroke-width=".7" stroke-linejoin="round"/><path d="M104 48.6 L194 26" stroke="#ffffff" stroke-width="1.1" opacity=".85"/></g></g><circle cx="95" cy="50" r="5.2" fill="url(#SCs2)" stroke="#8a5a31" stroke-width="1.1"/><circle cx="95" cy="50" r="1.5" fill="#8a5a31"/></svg></div></div></div></div>
 
 <section id="book">
   <div class="bg-crap" aria-hidden="true">CRAP &middot; CRAP &middot; CRAP</div>
   <div class="wrap">
     <div class="section-head reveal">
       <div class="rule"></div>
-      <div class="eyebrow"><span class="sec-num">01</span><span class="sec-line"></span>The Book</div>
+      <div class="eyebrow"><span class="sec-num">02</span><span class="sec-line"></span>The Book</div>
       <h2 class="display" style="margin-top:12px;">Four things stand between every leader and their results.</h2>
       <p>More meetings. More policies. More strategies. But what if the problem isn&rsquo;t what&rsquo;s missing? What if it&rsquo;s what leaders keep tolerating?</p>
     </div>
@@ -790,7 +865,7 @@
 <section id="inside" class="inside">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow"><span class="sec-num">02</span><span class="sec-line"></span>What&rsquo;s Inside</div>
+      <div class="eyebrow"><span class="sec-num">03</span><span class="sec-line"></span>What&rsquo;s Inside</div>
       <h2 class="display" style="margin-top:12px;">A book you can <em>use</em> on Monday morning.</h2>
       <p>Every chapter ends with three practical features: <strong>Cut This</strong>, <strong>Do This</strong>, and <strong>The Tool</strong>. You&rsquo;ll also get:</p>
     </div>
@@ -807,23 +882,6 @@
   </div>
 </section>
 
-<section id="covers" class="covers">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="rule"></div>
-      <div class="eyebrow"><span class="sec-num">03</span><span class="sec-line"></span>The Book</div>
-      <h2 class="display" style="margin-top:12px;">Take a closer look</h2>
-    </div>
-    <div class="cover-pair reveal">
-      <figure>
-        <a href="front-cover-v5.jpg" target="_blank" rel="noopener"><img src="front-cover-v5.jpg" alt="Front cover of Cut the Crap Leadership" loading="lazy"></a>
-      </figure>
-      <figure>
-        <a href="back-cover-v6.jpg" target="_blank" rel="noopener"><img src="back-cover-v6.jpg" alt="Back cover of Cut the Crap Leadership with endorsements, the CRAP framework, author bio, and the Merriam-Webster definition of crap" loading="lazy"></a>
-      </figure>
-    </div>
-  </div>
-</section>
 
 <section class="pull" aria-label="From the book">
   <div class="wrap">
@@ -854,93 +912,13 @@
   </div>
 </section>
 
-<section id="promos" class="promos">
-  <div class="wrap">
-    <div class="promo-hero reveal">
-      <div class="promo-copy">
-        <div class="eyebrow">Out now</div>
-        <h2 class="display">Cut the noise.<br><em>Lead with clarity.</em></h2>
-        <p>The e-book is out now on Kindle, Nook, Bookshop.org and more. Get your copy and start cutting the crap this week.</p>
-        <a href="#buy" class="btn">Buy the Book &rarr;</a>
-      </div>
-      <div class="promo-crap reveal"><span class="promo-sc"><svg class="sc" viewBox="0 0 200 100" aria-hidden="true"><defs><linearGradient id="SCs3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6df"/><stop offset=".5" stop-color="#e3c38a"/><stop offset="1" stop-color="#a8743c"/></linearGradient><linearGradient id="SCr3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d9a3"/><stop offset=".55" stop-color="#c49a5e"/><stop offset="1" stop-color="#8a5a31"/></linearGradient></defs><g class="jaw up"><path d="M58 65 L92 51" stroke="url(#SCr3)" stroke-width="9" stroke-linecap="round"/><ellipse cx="36" cy="74" rx="25" ry="16" transform="rotate(-20 36 74)" fill="none" stroke="url(#SCr3)" stroke-width="9"/><ellipse cx="35" cy="72.5" rx="20.5" ry="11.5" transform="rotate(-20 35 72.5)" fill="none" stroke="#fff3d6" stroke-width="1.4" opacity=".5"/><path d="M86 50.5 L196 24.2 Q200.5 23.6 197.6 26.6 L102 56.5 Z" fill="url(#SCs3)" stroke="#8a5a31" stroke-width=".7" stroke-linejoin="round"/><path d="M104 48.6 L194 26" stroke="#ffffff" stroke-width="1.1" opacity=".85"/></g><g class="jaw dn"><g transform="translate(0 100) scale(1 -1)"><path d="M58 65 L92 51" stroke="url(#SCr3)" stroke-width="9" stroke-linecap="round"/><ellipse cx="36" cy="74" rx="25" ry="16" transform="rotate(-20 36 74)" fill="none" stroke="url(#SCr3)" stroke-width="9"/><ellipse cx="35" cy="72.5" rx="20.5" ry="11.5" transform="rotate(-20 35 72.5)" fill="none" stroke="#fff3d6" stroke-width="1.4" opacity=".5"/><path d="M86 50.5 L196 24.2 Q200.5 23.6 197.6 26.6 L102 56.5 Z" fill="url(#SCs3)" stroke="#8a5a31" stroke-width=".7" stroke-linejoin="round"/><path d="M104 48.6 L194 26" stroke="#ffffff" stroke-width="1.1" opacity=".85"/></g></g><circle cx="95" cy="50" r="5.2" fill="url(#SCs3)" stroke="#8a5a31" stroke-width="1.1"/><circle cx="95" cy="50" r="1.5" fill="#8a5a31"/></svg></span>
-        <div><span>C</span>omplacency</div>
-        <div><span>R</span>ed Tape</div>
-        <div><span>A</span>ssumptions</div>
-        <div><span>P</span>olitics</div>
-        <div class="cut">Cut all four.</div>
-      </div>
-    </div>
-    <div class="promo-cards stagger">
-      <div class="promo-card">
-        <div class="pc-num">01</div>
-        <h3>Get the Book</h3>
-        <p>Out now as an e-book on Kindle, Nook, Bookshop.org and more.</p>
-        <a href="#buy">Buy the book &rarr;</a>
-      </div>
-      <div class="promo-card">
-        <div class="pc-num">02</div>
-        <h3>Copies for Your Team</h3>
-        <p>Equip your whole leadership team. Ask about bulk orders for staff, boards, cohorts, and retreats.</p>
-        <a href="bulk-orders.html">See bulk pricing and order &rarr;</a>
-      </div>
-      <div class="promo-card">
-        <div class="pc-num">03</div>
-        <h3>Book Club &amp; Launch Events</h3>
-        <p>Bring Dr. K to your book club, conference, or church leadership event for a live Cut the Crap conversation.</p>
-        <a href="book-clubs.html">Register your club &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="buy" class="buy">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="rule"></div>
-      <div class="eyebrow"><span class="sec-num">05</span><span class="sec-line"></span>Get Your Copy</div>
-      <h2 class="display" style="margin-top:12px;">Now available as an <span style="white-space:nowrap">e-book</span></h2>
-      <p>Choose your favorite store and start reading today.</p>
-    </div>
-    <div class="formats stagger">
-      <div class="format featured">
-        <h3>Buy Direct</h3>
-        <div class="sub">From Karen&rsquo;s own store, the best way to support the author.</div>
-        <div class="stores">
-          <a class="store buy-link" data-key="directEbook" href="#buy">E-book <small>(EPUB + PDF)</small> <span class="soon">Notify me</span></a>
-        </div>
-      </div>
-      <div class="format">
-        <h3>Paperback</h3>
-        <div class="sub">Printed and shipped by Amazon</div>
-        <div class="stores">
-          <a class="store buy-link" data-key="amazonPaperback" href="#buy">Amazon <span class="soon">Notify me</span></a>
-        </div>
-        <p class="isbn">ISBN 9798145453454</p>
-      </div>
-      <div class="format">
-        <h3>E-book</h3>
-        <div class="sub">Read on any device</div>
-        <div class="stores">
-          <a class="store buy-link" data-key="kindle" href="#buy">Kindle <span class="soon">Notify me</span></a>
-          <a class="store buy-link" data-key="appleBooks" href="#buy">Apple Books <span class="soon">Notify me</span></a>
-          <a class="store buy-link" data-key="kobo" href="#buy">Kobo <span class="soon">Notify me</span></a>
-          <a class="store buy-link" data-key="nook" href="#buy">B&amp;N Nook <span class="soon">Notify me</span></a>
-          <a class="store buy-link" data-key="bookshop" href="#buy">Bookshop.org <span class="soon">Notify me</span></a>
-          <a class="store buy-link" data-key="googlePlay" href="#buy">Google Play <span class="soon">Notify me</span></a>
-          <a class="store buy-link" data-key="smashwords" href="#buy">Smashwords <span class="soon">Notify me</span></a>
-          <a class="store buy-link" data-key="moreStores" href="#buy">All stores <small>(Tolino, Vivlio &amp; more)</small> <span class="soon">Notify me</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="work" class="work">
   <div class="wrap">
     <div class="section-head reveal">
       <div class="rule"></div>
-      <div class="eyebrow"><span class="sec-num">06</span><span class="sec-line"></span>Work With Karen</div>
+      <div class="eyebrow"><span class="sec-num">05</span><span class="sec-line"></span>Work With Karen</div>
       <h2 class="display" style="margin-top:12px;">Bring Cut the Crap to your team</h2>
       <p>Take the ideas off the page and into your organization.</p>
     </div>
@@ -1040,7 +1018,7 @@
 <script>
 (function(){var L=(window.SITE_CONFIG||{}).buyLinks||{};
 document.querySelectorAll('.buy-link').forEach(function(a){var u=L[a.dataset.key];if(!u){a.remove();return;}a.href=u;if(u.indexOf(location.host)<0){a.target='_blank';a.rel='noopener';}a.classList.add('live');var s=a.querySelector('.soon');if(s)s.innerHTML='Buy &rarr;';});
-document.querySelectorAll('#buy .format').forEach(function(f){if(!f.querySelector('.buy-link'))f.remove();});})();
+document.querySelectorAll('#buy .format').forEach(function(f){if(!f.querySelector('.store'))f.remove();});})();
 </script>
 <script src="/chat.js?v=2" defer></script>
 </body>
