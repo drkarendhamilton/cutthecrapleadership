@@ -1036,7 +1036,7 @@
   window.addEventListener('resize',function(){ if(started){ var g=geo(); sc.style.transition='none'; sc.style.transform=g.end; } });
 })();
 </script>
-<script src="site-config.js"></script>
+<script src="site-config.js?v=12"></script>
 <script>
 (function(){var L=(window.SITE_CONFIG||{}).buyLinks||{};
 document.querySelectorAll('.buy-link').forEach(function(a){var u=L[a.dataset.key];if(!u){a.remove();return;}a.href=u;if(u.indexOf(location.host)<0){a.target='_blank';a.rel='noopener';}a.classList.add('live');var s=a.querySelector('.soon');if(s)s.innerHTML='Buy &rarr;';});
