@@ -20,7 +20,7 @@ window.SITE_CONFIG = {
   buyLinks: {
     directEbook: '',      // the Academy store (ebook + bundle)
     amazonPaperback: '',
-    kindle: '',
+    kindle: 'https://www.amazon.com/dp/B0HV61H2VM',
     appleBooks: '',
     kobo: '',
     nook: 'https://www.barnesandnoble.com/w/cut-the-crap-leadership-karen-hamilton/1152218950?ean=2940198107793',
