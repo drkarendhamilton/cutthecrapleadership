@@ -25,7 +25,10 @@ window.SITE_CONFIG = {
     kobo: '',
     nook: 'https://www.barnesandnoble.com/w/cut-the-crap-leadership-karen-hamilton/1152218950?ean=2940198107793',
     bookshop: 'https://bookshop.org/p/books/cut-the-crap-leadership-dr-karen-hamilton/52be9ce7074b877e?ean=9798237268249',
-    googlePlay: ''
+    googlePlay: '',
+    smashwords: 'https://www.smashwords.com/books/view/2168518',
+    // Draft2Digital Universal Book Link: one page listing every store the e-book is in
+    moreStores: 'https://books2read.com/u/ZwxdAD'
   },
 
   // MailerLite. Fill these in once the account exists.
