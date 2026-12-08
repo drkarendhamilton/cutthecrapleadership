@@ -160,7 +160,7 @@ def page(fname, title, desc, current, body):
     head = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{esc(desc)}">', head)
     head = re.sub(r'<meta property="og:title"[^>]*>', f'<meta property="og:title" content="{esc(title)} | Cut the Crap Leadership">', head)
     head = re.sub(r'<meta property="og:description"[^>]*>', f'<meta property="og:description" content="{esc(desc)}">', head)
-    doc = (head + PAGE_CSS + '\n<script src="site-config.js"></script>\n</head>\n<body>\n\n<div class="progress" aria-hidden="true"></div>\n'
+    doc = (head + PAGE_CSS + '\n<script src="site-config.js?v=12"></script>\n</head>\n<body>\n\n<div class="progress" aria-hidden="true"></div>\n'
            + nav(current) + '\n' + body + '\n' + FOOTER.replace('href="#', 'href="index.html#') + '\n'
            + REVEAL_JS + '\n<script src="forms.js"></script>\n</body>\n</html>\n')
     open(f'{ROOT}/{fname}', 'w').write(doc)
