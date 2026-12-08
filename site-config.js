@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
   // Back end: web address of the Google Apps Script attached to the "Contacts & Leads" sheet
   sheetUrl: '',
 
-  // Where to buy. Paste each store link as it goes live; empty = "Coming soon".
+  // Where to buy. Paste each store link as it goes live; empty = the button is hidden.
   buyLinks: {
     directEbook: '',      // the Academy store (ebook + bundle)
     amazonPaperback: '',
