@@ -296,7 +296,7 @@ for p in POSTS:
     <article class="prose reveal">{p['body']}</article>
     <div class="post-end">
       <a href="blog.html" class="btn ghost" style="color:var(--espresso)">&larr; More Leadership Notes</a>
-      <a href="early-readers.html" class="btn">Get the Book First</a>
+      <a href="index.html#buy" class="btn">Get the Book</a>
     </div>
   </div>
 </section>

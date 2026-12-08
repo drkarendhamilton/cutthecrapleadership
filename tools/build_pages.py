@@ -478,7 +478,8 @@ page('speaking.html', 'Keynotes & Speaking', 'Book Dr. Karen Hamilton for keynot
 page('workshops.html', 'Team Workshops', 'Hands-on Cut the Crap leadership workshops for teams.', 'workshops.html', workshops)
 page('coaching.html', 'Leadership Coaching', 'One-on-one and small-group leadership coaching with Dr. Karen Hamilton.', 'coaching.html', coaching)
 page('book-clubs.html', 'Book Clubs', 'Register your book club for Cut the Crap Leadership.', 'book-clubs.html', bookclubs)
-page('early-readers.html', 'Early Readers', 'Join the Early Readers list for Cut the Crap Leadership.', 'early-readers.html', early)
+# Early Readers list retired Dec 2026 (book is out); early-readers.html now redirects to the homepage store buttons.
+# page('early-readers.html', 'Early Readers', 'Join the Early Readers list for Cut the Crap Leadership.', 'early-readers.html', early)
 page('book-now.html', 'Book Now', 'Schedule a call or send a request to Dr. Karen Hamilton.', 'book-now.html', booknow)
 
 # ---------------------------------------------------------------- FREE SELF-ASSESSMENT (lead magnet)
