@@ -82,7 +82,7 @@ def page(fname, title, desc, body, schema, og_type='website', image='og-image.jp
 
 AUTHOR = {"@type": "Person", "name": "Dr. Karen Hamilton", "honorificSuffix": "DSL",
           "url": SITE + "about.html", "image": SITE + "karen.jpg",
-          "jobTitle": "Leadership consultant, university chancellor and author"}
+          "jobTitle": "Executive leadership consultant and coach, university chancellor, professor and author"}
 
 # ------------------------------------------------------------------ ABOUT
 about_body = '''
@@ -91,17 +91,17 @@ about_body = '''
     <div>
       <div class="eyebrow">About Dr. K</div>
       <h1 class="display">Dr. Karen Hamilton, <em>DSL</em></h1>
-      <p class="lede">Leadership consultant, university chancellor and author of Cut the Crap Leadership. Direct without being cruel. Accountable without being prideful.</p>
+      <p class="lede">Executive leadership consultant and coach, university chancellor, professor, and author of <em>Cut the Crap Leadership</em>. Helping leaders and their teams cut what slows them down and lead with clarity, candor and care.</p>
       <div class="ctas"><a href="book-now.html" class="btn">Book Dr. K</a><a href="index.html#book" class="btn ghost" style="color:var(--espresso)">See the Book</a></div>
     </div>
     <aside class="side reveal">
       <h3>At a glance</h3>
       <ul>
         <li><strong>Degree:</strong> Doctor of Strategic Leadership (DSL)</li>
-        <li><strong>Today:</strong> university chancellor; director of degree-based programs at a nonprofit; leadership consultant</li>
+        <li><strong>Today:</strong> executive leadership consultant and coach; university chancellor; professor; director of degree-based programs at a nonprofit</li>
         <li><strong>Before:</strong> Vice President of Academic Affairs; Dean of Doctoral Programs; Dean of Business and Online Programs</li>
         <li><strong>Books:</strong> Cut the Crap Leadership; The Christian Millennial</li>
-        <li><strong>Based in:</strong> Nashville, Tennessee, working with teams everywhere</li>
+        <li><strong>Works with:</strong> leaders and teams everywhere</li>
       </ul>
     </aside>
   </div>
@@ -114,7 +114,7 @@ about_body = '''
       <h2 style="margin-top:0">She led her first team at fifteen.</h2>
       <p>Before she had a title, Karen Hamilton had a team. That early start set the pattern for everything since: step in, see what is actually getting in the way, and do something about it.</p>
       <p>She has served as Vice President of Academic Affairs, Dean of Doctoral Programs, and Dean of Business and Online Programs across many institutions. She has turned failing programs around, built a university from zero students, built 36 degree programs from the ground up, and led more than 100 doctoral candidates to their defense.</p>
-      <p>Today she is a university chancellor, a director of degree-based programs at a nonprofit, an executive leader and leadership consultant, an award-winning educator, and a mentor through nonprofit and workforce training programs. People who work with her usually just call her Dr. K.</p>
+      <p>Today she is an executive leadership consultant and coach, a university chancellor, a professor, a director of degree-based programs at a nonprofit, an award-winning educator, and a mentor through nonprofit and workforce training programs. People who work with her usually just call her Dr. K.</p>
       <div class="pq">&ldquo;I have seen leadership from every seat in the room: the seat where the crap gets done to you, and the seat where you decide whether to keep doing it to someone else.&rdquo;</div>
       <h2>Why Cut the Crap Leadership</h2>
       <p>Most leadership advice tells you what to add: another meeting, another policy, another strategy. After years of watching good teams stall, Dr. K saw the same four things standing in the way again and again: <strong>Complacency, Red Tape, Assumptions and Politics</strong>. Cut the Crap Leadership is her framework for removing them, written for every workplace and built so a leader can use it on Monday morning.</p>
@@ -151,11 +151,11 @@ about_body = '''
 </section>
 '''
 about_schema = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "about.html",
-                "mainEntity": dict(AUTHOR, **{"description": "Leadership consultant, university chancellor, nonprofit director of degree-based programs, former Vice President of Academic Affairs and Dean of Doctoral Programs, and author of Cut the Crap Leadership.",
+                "mainEntity": dict(AUTHOR, **{"description": "Executive leadership consultant and coach, university chancellor, professor, nonprofit director of degree-based programs, former Vice President of Academic Affairs and Dean of Doctoral Programs, and author of Cut the Crap Leadership.",
                                       "knowsAbout": ["Leadership", "Organizational culture", "Higher education leadership", "Team development"],
                                       "sameAs": ["https://www.youtube.com/channel/UC2I4Iaj7enA2HZBRs8jnZ7A"]})}
 page('about.html', 'About Dr. Karen Hamilton, DSL | Cut the Crap Leadership',
-     'Meet Dr. Karen Hamilton, DSL: leadership consultant, university chancellor, former VP of Academic Affairs, and author of Cut the Crap Leadership.',
+     'Meet Dr. Karen Hamilton, DSL: executive leadership consultant and coach, university chancellor, professor, former VP of Academic Affairs, and author of Cut the Crap Leadership.',
      about_body, about_schema, og_type='profile', image='karen.jpg')
 
 # ------------------------------------------------------------------ POSTS
