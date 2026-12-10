@@ -153,7 +153,7 @@ about_body = '''
 about_schema = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "about.html",
                 "mainEntity": dict(AUTHOR, **{"description": "Executive leadership consultant and coach, university chancellor, professor, nonprofit director of degree-based programs, former Vice President of Academic Affairs and Dean of Doctoral Programs, and author of Cut the Crap Leadership.",
                                       "knowsAbout": ["Leadership", "Organizational culture", "Higher education leadership", "Team development"],
-                                      "sameAs": ["https://www.youtube.com/channel/UC2I4Iaj7enA2HZBRs8jnZ7A"]})}
+                                      "sameAs": ["https://www.youtube.com/channel/UC2I4Iaj7enA2HZBRs8jnZ7A", "https://www.linkedin.com/in/dr-karen-hamilton-dsl-07b77133/"]})}
 page('about.html', 'About Dr. Karen Hamilton, DSL | Cut the Crap Leadership',
      'Meet Dr. Karen Hamilton, DSL: executive leadership consultant and coach, university chancellor, professor, former VP of Academic Affairs, and author of Cut the Crap Leadership.',
      about_body, about_schema, og_type='profile', image='karen.jpg')
