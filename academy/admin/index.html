@@ -47,6 +47,7 @@
 
       <section class="panel" id="overview">
         <h1>Good to see you, Karen</h1><div class="rule"></div>
+        <div id="orderProblems"></div>
         <div class="grid k4" id="kpis"></div>
         <div class="card" style="margin-top:24px"><h3>Net operating profit by month</h3>
           <p class="muted" style="font-size:14px">Website sales plus royalties and other income you record, minus your expenses. Test payments are never counted. Goal: $3,000 / month.</p>
@@ -456,6 +457,11 @@ const loaders = {
       sb.from('entitlements').select('id').eq('active', true),
       sb.from('monthly_profit').select('*').limit(6)]);
     const paid = (orders || []).filter(o => o.status === 'paid');
+    // Paid orders that could not be finished (or whose email failed) in the last 30 days.
+    const { data: probs } = await sb.from('audit_log').select('action, detail, created_at').in('action', ['order.failed', 'order.email_failed'])
+      .gte('created_at', new Date(Date.now() - 30 * 864e5).toISOString()).order('created_at', { ascending: false });
+    $('#orderProblems').innerHTML = probs?.length ? `<div class="notice error" style="margin-bottom:20px"><strong>A paid order needs your attention.</strong>
+      <ul style="margin:8px 0 0 18px">${probs.map(p => `<li>${esc(new Date(p.created_at).toLocaleString())}: ${esc(p.detail?.email || 'unknown buyer')}${p.detail?.amount_cents ? ' (' + money(p.detail.amount_cents) + ')' : ''}. ${esc(p.action === 'order.failed' ? 'Paid in Stripe but not saved here.' : 'Saved, but their email did not send.')}</li>`).join('')}</ul></div>` : '';
     const thisMonth = (profit || [])[0];
     $('#mode').textContent = paid.length ? 'Live' : 'No live sales yet';
     $('#kpis').innerHTML = [
