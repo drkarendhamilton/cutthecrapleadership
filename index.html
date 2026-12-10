@@ -745,10 +745,10 @@
     </div>
     <div class="formats stagger">
       <div class="format featured">
-        <h3>Buy Direct</h3>
-        <div class="sub">From Karen&rsquo;s own store, the best way to support the author.</div>
+        <h3>Buy Direct from Dr. K</h3>
+        <div class="sub">From Dr. K&rsquo;s own store, the best way to support the author.</div>
         <div class="stores">
-          <a class="store buy-link" data-key="directEbook" href="#buy">E-book <small>(EPUB + PDF)</small> <span class="soon">Notify me</span></a>
+          <a class="store buy-link" data-key="directEbook" data-soon="1" href="#buy">E-book <small>(EPUB + PDF)</small> <span class="soon">Notify me</span></a>
         </div>
       </div>
       <div class="format">
@@ -1016,12 +1016,12 @@
   window.addEventListener('resize',function(){ if(started){ var g=geo(); sc.style.transition='none'; sc.style.transform=g.end; } });
 })();
 </script>
-<script src="site-config.js?v=12"></script>
+<script src="site-config.js?v=13"></script>
 <script>
 (function(){var L=(window.SITE_CONFIG||{}).buyLinks||{};
-document.querySelectorAll('.buy-link').forEach(function(a){var u=L[a.dataset.key];if(!u){a.remove();return;}a.href=u;if(u.indexOf(location.host)<0){a.target='_blank';a.rel='noopener';}a.classList.add('live');var s=a.querySelector('.soon');if(s)s.innerHTML='Buy &rarr;';});
+document.querySelectorAll('.buy-link').forEach(function(a){var u=L[a.dataset.key];if(!u){a.remove();return;}a.href=u;if(u.indexOf(location.host)<0){a.target='_blank';a.rel='noopener';}a.classList.add('live');var s=a.querySelector('.soon');if(s)s.innerHTML=a.dataset.soon?'Coming soon &rarr;':'Buy &rarr;';});
 document.querySelectorAll('#buy .format').forEach(function(f){if(!f.querySelector('.store'))f.remove();});})();
 </script>
-<script src="/chat.js?v=2" defer></script>
+<script src="/chat.js?v=3" defer></script>
 </body>
 </html>

@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
 
   // Where to buy. Paste each store link as it goes live; empty = the button is hidden.
   buyLinks: {
-    directEbook: '',      // the Academy store (ebook + bundle)
+    directEbook: '/academy/store.html?view=store',      // the Academy store (ebook + bundle)
     amazonPaperback: '',
     kindle: 'https://www.amazon.com/dp/B0HV61H2VM',
     appleBooks: '',
