@@ -22,7 +22,6 @@ window.SITE_CONFIG = {
     amazonPaperback: '',
     kindle: 'https://www.amazon.com/dp/B0HV61H2VM',
     appleBooks: '',
-    kobo: '',
     nook: 'https://www.barnesandnoble.com/w/cut-the-crap-leadership-karen-hamilton/1152218950?ean=2940198107793',
     bookshop: 'https://bookshop.org/p/books/cut-the-crap-leadership-dr-karen-hamilton/52be9ce7074b877e?ean=9798237268249',
     googlePlay: '',
