@@ -26,6 +26,20 @@
   </div>
   <div class="grid c3" id="list"></div>
   <div class="card" style="margin-top:28px;max-width:520px"><label for="code">Discount code (optional)</label><input id="code" autocomplete="off"></div>
+  <section id="signed" aria-labelledby="sgh" style="margin-top:56px;max-width:820px">
+    <p class="eyebrow">From Dr. K&rsquo;s desk</p><h2 id="sgh">Signed copies</h2><div class="rule"></div>
+    <article class="card lift" style="display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:start">
+      <img src="../front-cover-v5.jpg" alt="Cover of Cut the Crap Leadership" width="120" height="180" loading="lazy" style="width:120px;height:auto;border-radius:4px;box-shadow:0 6px 18px rgba(42,33,27,.18)">
+      <div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge">Paperback</span><span class="badge">Signed</span><span class="badge draft">Coming soon</span></div>
+        <h3 style="margin-top:12px">Signed Paperback: Cut the Crap Leadership&trade;</h3>
+        <p class="muted" style="margin:8px 0 6px">Signed by Dr. Karen Hamilton and mailed to you. Free shipping in the U.S. by USPS Media Mail.</p>
+        <p class="muted" style="margin:0 0 12px;font-size:14px">Please allow 1 to 1&frac12; weeks for delivery.</p>
+        <p class="display" style="font-size:30px;margin:0 0 12px">$24.99</p>
+        <button class="btn ghost" type="button" data-notify="Signed Paperback">Notify Me</button>
+      </div>
+    </article>
+  </section>
   <section id="more-books" aria-labelledby="mbh" style="margin-top:56px;max-width:820px">
     <p class="eyebrow">Also by Dr. Karen</p><h2 id="mbh">More books</h2><div class="rule"></div>
     <article class="card lift" style="display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:start">
@@ -72,7 +86,7 @@
     $('lede').innerHTML = 'The book, workbooks and tools to help you and your team <em>Cut the CRAP Leadership&trade;</em> and lead with clarity.';
     $('switch').innerHTML = '<a href="store.html">Looking for courses and programs? Visit the Academy &rarr;</a>';
     $('q').placeholder = 'Search books and tools';
-  } else { $('more-books').hidden = true; }
+  } else { $('more-books').hidden = true; $('signed').hidden = true; }
   Array.prototype.slice.call($('kind').options).forEach(function (o) { if (o.value && kinds.indexOf(o.value) < 0) o.remove(); });
 })();
 </script>
