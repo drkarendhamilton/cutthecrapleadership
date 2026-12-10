@@ -13,10 +13,32 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, (Deno.env.get("SUPABASE_S
 async function userIdFor(email: string, name?: string | null): Promise<string> {
   const { data: prof } = await db.from("profiles").select("id").ilike("email", email).maybeSingle();
   if (prof) return prof.id;
-  // Guest checkout: create the account and send a sign-in link.
-  const { data, error } = await db.auth.admin.inviteUserByEmail(email, { data: { full_name: name ?? "" }, redirectTo: `${Deno.env.get("SITE_URL") ?? "https://cutthecrapleadership.com"}/academy/reset.html` });
-  if (error || !data.user) throw new Error("Could not create account: " + error?.message);
-  return data.user.id;
+  // Guest checkout: create the account WITHOUT sending any email, so a paid
+  // order can never be lost because email is down. The "access is ready" email
+  // (sent afterwards by the email function) carries the set-your-password link.
+  const { data, error } = await db.auth.admin.createUser({ email, email_confirm: true, user_metadata: { full_name: name ?? "" } });
+  if (data?.user) return data.user.id;
+  // Already has a sign-in but no profile row: find it.
+  for (let page = 1; page <= 20; page++) {
+    const { data: list } = await db.auth.admin.listUsers({ page, perPage: 200 });
+    const u = list?.users?.find((x) => (x.email ?? "").toLowerCase() === email.toLowerCase());
+    if (u) return u.id;
+    if (!list || list.users.length < 200) break;
+  }
+  throw new Error("Could not create account: " + error?.message);
+}
+
+// Tell Karen right away when a paid order could not be finished.
+async function alertKaren(detail: Record<string, unknown>) {
+  // Stripe retries for days: alert once per checkout, not on every retry.
+  const { data: seen } = await db.from("audit_log").select("id").eq("action", "order.failed")
+    .eq("detail->>stripe_session_id", String(detail.stripe_session_id)).limit(1);
+  if (seen?.length) return;
+  await db.from("audit_log").insert({ action: "order.failed", detail }).then(() => {}, () => {});
+  const key = (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_SECRET_KEY"))!;
+  await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/email`, { method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "order_problem", detail }) }).catch((e) => console.error("alert", e));
 }
 
 async function grantAll(userId: string, productIds: string[], orderId: string, source = "purchase") {
@@ -113,6 +135,11 @@ Deno.serve(async (req) => {
     // Let Stripe retry: remove the idempotency marker.
     await db.from("stripe_events").delete().eq("id", event.id);
     console.error(e);
+    if (event.type === "checkout.session.completed") {
+      const s = event.data.object as Stripe.Checkout.Session;
+      await alertKaren({ problem: String((e as Error)?.message ?? e).slice(0, 300), email: s.customer_details?.email ?? s.customer_email,
+        amount_cents: s.amount_total, stripe_session_id: s.id, stripe_payment_intent: s.payment_intent, livemode: event.livemode });
+    }
     return new Response("Error", { status: 500 });
   }
   return new Response("ok", { status: 200 });

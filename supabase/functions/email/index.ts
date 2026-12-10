@@ -5,7 +5,8 @@
 //   preview      admin   – returns the branded HTML for a draft
 //   test         admin   – sends a draft to Karen only
 //   send         admin   – sends a newsletter to the list in batches (call until remaining = 0)
-//   order        server  – "your course is ready" email, called by stripe-webhook
+//   order        server  – "your course is ready" email (with set-password link for new buyers), called by stripe-webhook
+//   order_problem server – alerts Karen when a paid order fails or its email can't send
 // Deploy with JWT verification OFF. Secrets: SES_SMTP_USER, SES_SMTP_PASS, SES_SMTP_HOST (optional)
 import nodemailer from "npm:nodemailer@6.9.16";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -332,14 +333,33 @@ async function drip() {
 }
 
 async function orderEmail(orderId: string) {
-  const { data: o } = await db.from("orders").select("email, amount_total_cents, order_items(title)").eq("id", orderId).single();
+  const { data: o } = await db.from("orders").select("email, user_id, amount_total_cents, order_items(title)").eq("id", orderId).single();
   if (!o) return { ok: false };
   const c = await cfg();
   const items = (o.order_items ?? []).map((i: { title: string }) => `- ${i.title}`).join("\n");
-  const body = `# Thank you. You're in.\n\nYour order is confirmed and your access is ready. Here is what you now have:\n\n${items}\n\nYour courses and downloads (including any eBook) are waiting in My Academy, and you can download your files again any time.\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nIf this is your first purchase, you'll also get a separate email to set your password. Sign in with this same email address.\n\nQuestions? Just reply to this email.`;
-  await send(c, { to: o.email, subject: "Your Cut the CRAP Leadership access is ready", kind: "order",
+  // New customers (never signed in) get a set-your-password button in this same email.
+  let setup = "";
+  const { data: u } = o.user_id ? await db.auth.admin.getUserById(o.user_id) : { data: null };
+  if (u?.user && !u.user.last_sign_in_at) {
+    const { data: link } = await db.auth.admin.generateLink({ type: "recovery", email: o.email, options: { redirectTo: `${SITE}/academy/reset.html` } });
+    if (link?.properties?.action_link) setup = `\n\nFirst, set your password so you can sign in:\n\n[[Set My Password|${link.properties.action_link}]]`;
+  }
+  const body = `# Thank you. You're in.\n\nYour order is confirmed and your access is ready. Here is what you now have:\n\n${items}${setup}\n\nYour courses and downloads (including any eBook) are waiting in My Academy, and you can download your files again any time.\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nSign in with this same email address. Questions? Just reply to this email.`;
+  const ok = await send(c, { to: o.email, subject: "Your Cut the CRAP Leadership access is ready", kind: "order",
     html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
-  return { ok: true };
+  // The order is saved either way; if the customer's email failed, tell Karen so she can reach them.
+  if (!ok) await orderProblem({ problem: "Order saved and access given, but the customer's email did not send. They may not know how to sign in.", email: o.email, order_id: orderId, amount_cents: o.amount_total_cents });
+  return { ok };
+}
+
+async function orderProblem(d: Record<string, unknown>) {
+  const c = await cfg();
+  if (d.order_id) await db.from("audit_log").insert({ action: "order.email_failed", detail: d });
+  const inner = `<h2 style="margin:0 0 16px;font-family:${SERIF};font-size:28px;font-weight:500;color:${C.head}">A paid order needs your attention</h2>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 22px">${rows(d)}</table>
+${bodyToHtml(`[[Open Business Portal|${SITE}/academy/admin/index.html]]`)}`;
+  return send(c, { to: c.alert_to, subject: `ACTION NEEDED: order problem (${d.email ?? "unknown buyer"})`, kind: "alert",
+    html: layout(c, inner, { closing: false }), text: Object.entries(d).map(([k, v]) => `${k}: ${v}`).join("\n") });
 }
 
 Deno.serve(async (req) => {
@@ -367,6 +387,9 @@ Deno.serve(async (req) => {
       case "order":
         if (!isServer(req)) return json({ error: "forbidden" }, 403);
         return json(await orderEmail(b.order_id));
+      case "order_problem":
+        if (!isServer(req)) return json({ error: "forbidden" }, 403);
+        return json({ ok: await orderProblem(b.detail ?? {}) });
       case "drip": {
         const { data: sec } = await db.from("private_config").select("value").eq("key", "drip_secret").maybeSingle();
         if (!sec?.value || req.headers.get("x-drip-secret") !== sec.value) return json({ error: "forbidden" }, 403);
