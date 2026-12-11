@@ -47,6 +47,12 @@ async function cfg(): Promise<Cfg> {
 
 async function send(c: Cfg, o: { to: string; subject: string; html: string; text: string; kind: string;
   campaign_id?: string; headers?: Record<string, string>; replyTo?: string }) {
+  // Never email an address that hard-bounced or marked us as spam (filled in by the ses-events function).
+  const { data: blocked } = await db.from("email_suppressions").select("reason").eq("email", o.to.trim().toLowerCase()).maybeSingle();
+  if (blocked) {
+    await db.from("email_log").insert({ to_email: o.to, subject: o.subject, kind: o.kind, campaign_id: null, status: "suppressed", error: `Not sent: address is on the suppression list (${blocked.reason}).` });
+    return false;
+  }
   try {
     const info = await mailer().sendMail({
       from: { name: c.from_name, address: c.from_email }, to: o.to, replyTo: o.replyTo ?? c.reply_to,
