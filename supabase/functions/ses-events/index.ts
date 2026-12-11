@@ -63,7 +63,7 @@ export function parseSes(msg: any): { hits: Hit[]; soft: string[]; messageId: st
   return { hits, soft, messageId, type };
 }
 
-if (import.meta.main) Deno.serve(async (req) => {
+Deno.serve(async (req) => {
   if (req.method !== "POST") return ok({ error: "POST only" }, 405);
   let env: any;
   try { env = JSON.parse(await req.text()); } catch { return ok({ error: "bad body" }, 400); }
