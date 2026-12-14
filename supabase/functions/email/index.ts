@@ -342,9 +342,10 @@ async function drip() {
 }
 
 async function orderEmail(orderId: string) {
-  const { data: o } = await db.from("orders").select("email, user_id, amount_total_cents, order_items(title)").eq("id", orderId).single();
+  const { data: o } = await db.from("orders").select("email, user_id, amount_total_cents, shipping, order_items(title)").eq("id", orderId).single();
   if (!o) return { ok: false };
   const c = await cfg();
+  if (o.shipping) return shipEmails(c, orderId, o);
   const items = (o.order_items ?? []).map((i: { title: string }) => `- ${i.title}`).join("\n");
   // New customers (never signed in) get a set-your-password button in this same email.
   let setup = "";
@@ -358,6 +359,25 @@ async function orderEmail(orderId: string) {
     html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
   // The order is saved either way; if the customer's email failed, tell Karen so she can reach them.
   if (!ok) await orderProblem({ problem: "Order saved and access given, but the customer's email did not send. They may not know how to sign in.", email: o.email, order_id: orderId, amount_cents: o.amount_total_cents });
+  return { ok };
+}
+
+// Signed paperback: thank the buyer, and send Karen the mailing label details.
+// deno-lint-ignore no-explicit-any
+async function shipEmails(c: Cfg, orderId: string, o: any) {
+  const a = o.shipping;
+  const addr = [a.name, a.line1, a.line2, `${a.city}, ${a.state} ${a.postal_code}`].filter(Boolean);
+  const items = (o.order_items ?? []).map((i: { title: string }) => `- ${i.title}`).join("\n");
+  const first = String(a.name ?? "").trim().split(/\s+/)[0] || "there";
+  const body = `# Thank you, ${first}.\n\nYour order is confirmed:\n\n${items}\n\nI'll sign your copy and mail it to:\n\n${addr.join("\n")}\n\nShipping is free by USPS Media Mail. Please allow 1 to 1½ weeks for it to arrive. If anything in that address is wrong, just reply to this email.`;
+  const ok = await send(c, { to: o.email, subject: "Your signed copy of Cut the Crap Leadership", kind: "order",
+    html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
+  const inner = `<h2 style="margin:0 0 16px;font-family:${SERIF};font-size:28px;font-weight:500;color:${C.head}">Sign and mail: ${esc((o.order_items ?? []).map((i: { title: string }) => i.title).join(", "))}</h2>
+<p style="${P}">Mail to:<br><strong>${addr.map(esc).join("<br>")}</strong></p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 22px">${rows({ buyer_email: o.email, paid: `$${(o.amount_total_cents / 100).toFixed(2)}`, customer_email_sent: ok ? "Yes" : "NO, it failed. Please email them." })}</table>
+${bodyToHtml(`[[Open Orders in Business Portal|${SITE}/academy/admin/index.html]]`)}`;
+  await send(c, { to: c.alert_to, subject: `New signed paperback order: ${a.name || o.email}`, kind: "alert", replyTo: o.email,
+    html: layout(c, inner, { closing: false }), text: `Sign and mail to:\n${addr.join("\n")}\n\nBuyer: ${o.email}` });
   return { ok };
 }
 

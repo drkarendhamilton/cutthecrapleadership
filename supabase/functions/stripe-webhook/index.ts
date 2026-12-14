@@ -78,8 +78,14 @@ Deno.serve(async (req) => {
       const s = event.data.object as Stripe.Checkout.Session;
       if (s.payment_status !== "paid") return new Response("Not paid yet", { status: 200 });
       const email = s.customer_details?.email ?? s.customer_email!;
-      const userId = s.metadata?.user_id || await userIdFor(email, s.customer_details?.name);
       const productIds = (s.metadata?.product_ids ?? "").split(",").filter(Boolean);
+      // Signed paperback orders are mailed; they need no Academy account.
+      const { data: shipProds } = await db.from("products").select("id").in("id", productIds).eq("ships", true);
+      const shipOnly = productIds.length > 0 && (shipProds?.length ?? 0) === productIds.length;
+      const userId = s.metadata?.user_id || (shipOnly ? null : await userIdFor(email, s.customer_details?.name));
+      // deno-lint-ignore no-explicit-any
+      const sd = (s as any).shipping_details ?? (s as any).collected_information?.shipping_details;
+      const shipping = sd?.address ? { name: sd.name ?? s.customer_details?.name ?? "", ...sd.address } : null;
       const items = await stripe.checkout.sessions.listLineItems(s.id, { limit: 20 });
 
       const { data: order, error } = await db.from("orders").insert({
@@ -87,7 +93,7 @@ Deno.serve(async (req) => {
         amount_total_cents: s.amount_total ?? 0, currency: s.currency ?? "usd",
         stripe_session_id: s.id, stripe_payment_intent: (s.payment_intent as string) ?? null,
         discount_code: s.metadata?.discount_code || null, referral_source: s.metadata?.referral || null,
-        livemode: event.livemode, paid_at: new Date().toISOString(),
+        livemode: event.livemode, paid_at: new Date().toISOString(), shipping,
       }).select("id").single();
       if (error) throw error;
 
@@ -95,10 +101,11 @@ Deno.serve(async (req) => {
         order_id: order.id, product_id: productIds[i] ?? null,
         title: li.description ?? "Item", unit_cents: li.price?.unit_amount ?? 0, quantity: li.quantity ?? 1,
       })));
-      await grantAll(userId, productIds, order.id, s.mode === "subscription" ? "membership" : "purchase");
+      const digital = productIds.filter((id) => !(shipProds ?? []).some((p) => p.id === id));
+      if (userId && digital.length) await grantAll(userId, digital, order.id, s.mode === "subscription" ? "membership" : "purchase");
       // Three-Course Bundle: unlock the three courses the buyer picked.
       const bundle = (s.metadata?.bundle_choices ?? "").split(",").filter(Boolean);
-      if (bundle.length) await grantAll(userId, bundle, order.id, "bundle");
+      if (userId && bundle.length) await grantAll(userId, bundle, order.id, "bundle");
 
       if (s.metadata?.discount_code) {
         const { data: dc } = await db.from("discount_codes").select("id, times_used").ilike("code", s.metadata.discount_code).maybeSingle();
