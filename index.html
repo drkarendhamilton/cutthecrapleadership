@@ -660,6 +660,7 @@
  ]
 }
 </script>
+<style>/* official Amazon badge: unaltered, with clear space around it */ #buy .amz-badge{display:block;align-self:flex-start;padding:14px 0;line-height:0;} #buy .amz-badge img{display:block;width:200px;max-width:100%;height:auto;} #buy .amz-note{margin:-8px 0 10px;font-size:13px;color:var(--muted);}</style>
 <style>/* launch day: out-now line above the hero title */ .out-now{margin:0 0 14px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;} .out-now a{color:#a8703f;text-decoration:none;border-bottom:1px solid rgba(168,112,63,.4);padding-bottom:2px;} .out-now a:hover{color:#2a211b;}</style>
 <style>/* menu fit: keeps every menu label on one line */ nav ul a { white-space: nowrap; } @media (min-width: 901px) { nav ul { gap: 15px !important; } nav ul a { font-size: 11px; letter-spacing: .13em; } nav .nav-cta { padding: 9px 12px; } nav .logo-img { height: 34px; } } @media (max-width: 1040px) and (min-width: 901px) { nav ul { gap: 11px !important; } nav ul a { font-size: 10px; letter-spacing: .08em; } nav .logo-img { height: 30px; } }</style>
 
@@ -758,7 +759,7 @@
         <h3>Paperback</h3>
         <div class="sub">Printed and shipped by Amazon</div>
         <div class="stores">
-          <a class="store buy-link" data-key="amazonPaperback" href="#buy">Amazon <span class="soon">Notify me</span></a>
+          <a class="amz-badge" data-key="amazonPaperback" href="#buy" aria-label="Buy the paperback on Amazon"><img src="media/amazon/available_at_amazon_en_horizontal.png" alt="Available at Amazon" width="200" height="32" loading="lazy"></a>
         </div>
         <p class="isbn">ISBN 9798145453454</p>
       </div>
@@ -766,7 +767,8 @@
         <h3>E-book</h3>
         <div class="sub">Read on any device</div>
         <div class="stores">
-          <a class="store buy-link" data-key="kindle" href="#buy">Kindle <span class="soon">Notify me</span></a>
+          <a class="amz-badge" data-key="kindle" href="#buy" aria-label="Buy the Kindle e-book on Amazon"><img src="media/amazon/available_at_amazon_en_horizontal.png" alt="Available at Amazon" width="200" height="32" loading="lazy"></a>
+          <p class="amz-note">Kindle edition</p>
           <a class="store buy-link" data-key="appleBooks" href="#buy">Apple Books <span class="soon">Notify me</span></a>
           <a class="store buy-link" data-key="nook" href="#buy">B&amp;N Nook <span class="soon">Notify me</span></a>
           <a class="store buy-link" data-key="bookshop" href="#buy">Bookshop.org <span class="soon">Notify me</span></a>
@@ -1022,7 +1024,8 @@
 <script>
 (function(){var L=(window.SITE_CONFIG||{}).buyLinks||{};
 document.querySelectorAll('.buy-link').forEach(function(a){var u=L[a.dataset.key];if(!u){a.remove();return;}a.href=u;if(u.indexOf(location.host)<0){a.target='_blank';a.rel='noopener';}a.classList.add('live');var s=a.querySelector('.soon');if(s)s.innerHTML=a.dataset.soon?'Coming soon &rarr;':'Buy &rarr;';});
-document.querySelectorAll('#buy .format').forEach(function(f){if(!f.querySelector('.store'))f.remove();});})();
+document.querySelectorAll('.amz-badge').forEach(function(a){var u=L[a.dataset.key];if(!u){var n=a.nextElementSibling;if(n&&n.classList.contains('amz-note'))n.remove();a.remove();return;}a.href=u;a.target='_blank';a.rel='noopener';});
+document.querySelectorAll('#buy .format').forEach(function(f){if(!f.querySelector('.store,.amz-badge'))f.remove();});})();
 </script>
 <script src="/chat.js?v=4" defer></script>
 </body>
