@@ -28,11 +28,14 @@ const json = (b: unknown, status = 200) =>
 
 // ---------- sending ----------
 let transport: nodemailer.Transporter | null = null;
+// Provider switch: if the RESEND_API_KEY secret exists, mail goes through Resend's SMTP.
+// Delete that secret to go back to Amazon SES (SES_SMTP_* secrets). No other change needed.
 function mailer() {
-  const user = Deno.env.get("SES_SMTP_USER"), pass = Deno.env.get("SES_SMTP_PASS");
-  if (!user || !pass) throw new Error("Email is not connected yet (SES_SMTP_USER / SES_SMTP_PASS secrets missing).");
+  const resend = Deno.env.get("RESEND_API_KEY");
+  const user = resend ? "resend" : Deno.env.get("SES_SMTP_USER"), pass = resend ?? Deno.env.get("SES_SMTP_PASS");
+  if (!user || !pass) throw new Error("Email is not connected yet (RESEND_API_KEY, or SES_SMTP_USER / SES_SMTP_PASS secrets missing).");
   transport ??= nodemailer.createTransport({
-    host: Deno.env.get("SES_SMTP_HOST") ?? "email-smtp.us-east-2.amazonaws.com",
+    host: resend ? "smtp.resend.com" : (Deno.env.get("SES_SMTP_HOST") ?? "email-smtp.us-east-2.amazonaws.com"),
     port: 465, secure: true, auth: { user, pass }, pool: true, maxConnections: 1,
   });
   return transport;
@@ -452,7 +455,7 @@ Deno.serve(async (req) => {
         return json({ ok: true, sent: ok, failed });
       }
       case "status":
-        return json({ connected: !!(Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS")) });
+        return json({ connected: !!(Deno.env.get("RESEND_API_KEY") || (Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS"))), provider: Deno.env.get("RESEND_API_KEY") ? "resend" : "ses" });
     }
     return json({ error: "unknown action" }, 400);
   } catch (e) {
