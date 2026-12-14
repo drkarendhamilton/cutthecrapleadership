@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
   if (open?.value !== true && !tester) return json({ error: "The store is not open yet." }, 403);
 
   const { data: products, error } = await admin.from("products")
-    .select("id, slug, title, price_cents, currency, billing").in("slug", slugs)
+    .select("id, slug, title, price_cents, currency, billing, ships").in("slug", slugs)
     .in("status", tester ? ["published", "coming_soon"] : ["published"]);
   if (error || !products?.length || products.length !== new Set(slugs).size) return json({ error: "Product not available." }, 400);
 
@@ -78,6 +78,10 @@ Deno.serve(async (req) => {
     return json({ url: `${SITE}/academy/dashboard.html?added=1` });
   }
   if (products.some((p) => p.price_cents > 0 && p.price_cents < 50)) return json({ error: "Price is below the card minimum." }, 400);
+
+  // Signed paperback: mailed by Dr. K, so collect a U.S. shipping address. Bought on its own.
+  const ships = products.some((p) => p.ships);
+  if (ships && products.length > 1) return json({ error: "Please buy the signed paperback on its own." }, 400);
 
   const subscription = products.some((p) => p.billing !== "one_time");
   if (subscription && products.length > 1) return json({ error: "Memberships are purchased on their own." }, 400);
@@ -105,6 +109,12 @@ Deno.serve(async (req) => {
       },
     })),
     discounts,
+    ...(ships ? {
+      shipping_address_collection: { allowed_countries: ["US"] },
+      shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: "Free shipping (USPS Media Mail)",
+        fixed_amount: { amount: 0, currency: "usd" },
+        delivery_estimate: { minimum: { unit: "business_day", value: 5 }, maximum: { unit: "business_day", value: 8 } } } }],
+    } : {}),
     allow_promotion_codes: discounts ? undefined : false,
     metadata: {
       user_id: userId ?? "",

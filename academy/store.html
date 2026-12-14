@@ -31,12 +31,12 @@
     <article class="card lift" style="display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:start">
       <img src="../front-cover-v5.jpg" alt="Cover of Cut the Crap Leadership" width="120" height="180" loading="lazy" style="width:120px;height:auto;border-radius:4px;box-shadow:0 6px 18px rgba(42,33,27,.18)">
       <div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge">Paperback</span><span class="badge">Signed</span><span class="badge draft">Coming soon</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge">Paperback</span><span class="badge">Signed</span><span class="badge draft" id="signedSoon">Coming soon</span></div>
         <h3 style="margin-top:12px">Signed Paperback: Cut the Crap Leadership&trade;</h3>
         <p class="muted" style="margin:8px 0 6px">Signed by Dr. Karen Hamilton and mailed to you. Free shipping in the U.S. by USPS Media Mail.</p>
         <p class="muted" style="margin:0 0 12px;font-size:14px">Please allow 1 to 1&frac12; weeks for delivery.</p>
         <p class="display" style="font-size:30px;margin:0 0 12px">$24.99</p>
-        <button class="btn ghost" type="button" data-notify="Signed Paperback">Notify Me</button>
+        <button class="btn ghost" type="button" id="signedBtn" data-notify="Signed Paperback">Notify Me</button>
       </div>
     </article>
   </section>
@@ -143,7 +143,13 @@ function render() {
 }
 if (!connected) notConnected($('#list')); else {
   const { data } = await sb.from('products').select('*').in('status', ['published', 'coming_soon']).order('sort_order');
-  all = data || []; render();
+  all = (data || []).filter(p => !p.ships);
+  const signed = (data || []).find(p => p.slug === 'signed-paperback');
+  if (signed?.status === 'published') {
+    $('#signedSoon').remove();
+    const sb2 = $('#signedBtn'); sb2.removeAttribute('data-notify'); sb2.className = 'btn'; sb2.textContent = 'Buy a Signed Copy';
+  }
+  render();
   $('#q').oninput = render; $('#kind').onchange = render;
   const checkout = async (b, slugs, extra = {}) => {
     b.disabled = true; const label = b.textContent; b.textContent = 'Opening secure checkout…';
@@ -156,6 +162,7 @@ if (!connected) notConnected($('#list')); else {
     else if (j.signIn) location.href = 'login.html?next=' + encodeURIComponent(location.pathname);
     else { $('#msg').innerHTML = `<div class="notice error">${esc(j.error || 'Checkout is unavailable right now.')}</div>`; $('#msg').scrollIntoView({ behavior: 'smooth' }); b.disabled = false; b.textContent = label; }
   };
+  $('#signedBtn').addEventListener('click', (e) => { if (!e.currentTarget.dataset.notify) checkout(e.currentTarget, ['signed-paperback']); });
   $('#list').onclick = async (e) => {
     const pick = e.target.closest('input[data-pick]');
     if (pick) { const box = pick.closest('.bundle-pick'); const n = box.querySelectorAll('input[data-pick]:checked').length;
