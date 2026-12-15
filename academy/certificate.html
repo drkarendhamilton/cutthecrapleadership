@@ -81,7 +81,7 @@ if (error || !c) {
     <div class="course">${esc(c.course_title)}</div>
     <div class="meta">${c.hours ? `${Number(c.hours).toFixed(1).replace(/\.0$/, '')} instructional hours · ` : ''}All modules completed with a passing score of 80% or higher · ${issued}</div>
     <div class="foot">
-      <div class="sig"><div class="ink">${sig.signature_url ? `<img src="${esc(sig.signature_url)}" alt="Signature">` : `<span class="script">Karen D. Hamilton</span>`}</div>
+      <div class="sig"><div class="ink"><img src="${esc(sig.signature_url || 'assets/signature-certificate.png')}" alt="Signature of Dr. Karen D. Hamilton"></div>
         <div class="line">${esc(signer)}</div><div class="title">${esc(sig.title || 'Founder, Cut the Crap Leadership™ Academy')}</div></div>
       <div class="seal"><span><b>CUT THE CRAP</b>Keep the care.<br>Do the work.</span></div>
       <div class="sig"><div class="ink"><span class="script" style="font-family:'Cormorant Garamond',serif;font-size:22px">${issued}</span></div>
