@@ -303,7 +303,7 @@
   .work .display { color: var(--champagne); }
   .work .eyebrow { color: var(--gold); }
   .work .section-head p { color: #b9a896; }
-  .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .offers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .offer { border: 1px solid rgba(196,154,94,0.3); padding: 38px 32px; }
   .offer h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; color: var(--champagne); margin-bottom: 12px; }
   .offer p { color: #b9a896; font-size: 16px; }
@@ -955,7 +955,7 @@
       <div class="rule"></div>
       <div class="eyebrow"><span class="sec-num">05</span><span class="sec-line"></span>Work With Karen</div>
       <h2 class="display" style="margin-top:12px;">Bring Cut the Crap to your team</h2>
-      <p>Take the ideas off the page and into your organization.</p>
+      <p>Take the ideas off the page and into your organization. Live sessions, coaching, and Academy courses built for individual leaders, for organizations, and for professional development.</p>
     </div>
     </div>
     <div class="offers stagger">
@@ -970,6 +970,10 @@
       <a class="offer" href="coaching.html">
         <h3>Coaching</h3>
         <p>One-on-one and small-group coaching for leaders ready to lead with clarity.</p>
+      <span class="offer-more">Learn more &rarr;</span></a>
+      <a class="offer" href="workshops.html#academy-teams">
+        <h3>Team Training</h3>
+        <p>Self-paced Academy courses for individual leaders, for whole organizations, and as professional development for leaders and staff.</p>
       <span class="offer-more">Learn more &rarr;</span></a>
     </div>
     <div class="ctas">
@@ -1057,6 +1061,6 @@ document.querySelectorAll('.buy-link').forEach(function(a){var u=L[a.dataset.key
 document.querySelectorAll('.amz-badge').forEach(function(a){var u=L[a.dataset.key];if(!u){var n=a.nextElementSibling;if(n&&n.classList.contains('amz-note'))n.remove();a.remove();return;}a.href=u;a.target='_blank';a.rel='noopener';});
 document.querySelectorAll('#buy .format').forEach(function(f){if(!f.querySelector('.store,.amz-badge'))f.remove();});})();
 </script>
-<script src="/chat.js?v=4" defer></script>
+<script src="/chat.js?v=5" defer></script>
 </body>
 </html>
