@@ -15,7 +15,34 @@
 <main class="main" style="margin:0 auto">
   <p class="eyebrow" id="eyebrow">The Academy</p>
   <h1 id="h1">Courses &amp; leadership programs</h1><p class="muted" id="lede" style="margin-top:10px;max-width:680px">Self-paced courses and programs built on <em>Cut the CRAP Leadership&trade;</em>: cut Complacency, Red Tape, Assumptions and Politics, then lead with clarity. Built for <strong>individual leaders</strong>, for <strong>organizations</strong> training their teams, and as <strong>professional development</strong> for leaders and staff.</p>
-  <p id="orgline" style="margin-top:12px;font-size:15px">Training a team? Academy courses work as professional development for your leaders and staff. <a href="../workshops.html#academy-teams">Get team pricing &rarr;</a></p>
+  <p id="orgline" style="margin-top:12px;font-size:15px">Buying for a company or organization? <a href="#organizations">See team pricing and what your organization gets &darr;</a></p>
+  <section id="organizations" class="card" aria-labelledby="orgh" style="margin-top:22px;background:var(--surface-2);border-left:3px solid var(--gold,#c49a5e)">
+    <p class="eyebrow">For companies and organizations</p>
+    <h2 id="orgh" style="margin-top:6px">Professional development for your whole team</h2>
+    <p class="muted" style="max-width:760px">Enroll your leaders, a department or your whole staff. Every team enrollment includes everything in one place:</p>
+    <div class="grid" style="gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0 4px">
+      <ul style="margin:0;padding-left:20px;line-height:1.75">
+        <li>A sign-in for every learner, at their own pace on any device</li>
+        <li>Lessons people actually finish: full videos, check-ins and module quizzes</li>
+        <li>Certificates, LinkedIn badges and a professional development transcript</li>
+      </ul>
+      <ul style="margin:0;padding-left:20px;line-height:1.75">
+        <li>A My Team page for managers</li>
+        <li>Organization Health reports for your leaders (group results only)</li>
+        <li>A results debrief, plus workshops and coaching when you want more</li>
+      </ul>
+    </div>
+    <h3 style="margin-top:18px">The larger your team, the lower the price per person</h3>
+    <div class="grid" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:10px 0 16px">
+      <div class="card" style="padding:14px"><strong>5 to 9 people</strong><div class="muted">10% off every course</div></div>
+      <div class="card" style="padding:14px"><strong>10 to 24 people</strong><div class="muted">15% off every course</div></div>
+      <div class="card" style="padding:14px"><strong>25 to 49 people</strong><div class="muted">20% off every course</div></div>
+      <div class="card" style="padding:14px"><strong>50 to 99 people</strong><div class="muted">25% off every course</div></div>
+      <div class="card" style="padding:14px"><strong>100 or more</strong><div class="muted">A custom quote</div></div>
+    </div>
+    <p class="muted" style="margin-bottom:14px">We prepare a quote for your group and you pay by secure invoice. Ask for team pricing and you get an email right away with what&rsquo;s included and the course prices.</p>
+    <a class="btn small" href="../workshops.html#inquire">Request Team Pricing</a> <a class="btn ghost small" href="../workshops.html#academy-teams">Learn more</a>
+  </section>
   <p id="switch" style="margin-top:12px;font-size:15px"><a href="store.html?view=store">Looking for books and workbooks? Visit the Store &rarr;</a></p><div class="rule"></div>
   <div id="msg"></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px">
@@ -68,7 +95,7 @@
       <div><h3>Lifetime access</h3><p class="muted">Courses, programs and downloads you buy are yours for as long as the Academy exists, including updates to that course. Learn at your own pace, on any device.</p></div>
       <div><h3>Refunds</h3><p class="muted">Courses and programs: a full refund within 14 days of purchase if you have completed less than 25% of the course. Digital downloads are final once downloaded. Email <a href="mailto:info@cutthecrapleadership.com">info@cutthecrapleadership.com</a> to request a refund.</p></div>
       <div><h3>Executive Membership</h3><p class="muted">Billed monthly, with access to every course while your membership is active. Cancel anytime from <strong>My membership</strong> in your dashboard; access continues to the end of the period you have paid for. Partial months are not refunded.</p></div>
-      <div><h3>Teams and organizations</h3><p class="muted">Academy courses and programs can be used as professional development training for your staff. Buying for 5 or more people? Request a quote and pay by secure invoice. Churches and ministries, nonprofits, and schools and educators receive 5% off courses, programs and team purchases. <a href="../workshops.html#academy-teams">Request team pricing</a>.</p></div>
+      <div><h3>Teams and organizations</h3><p class="muted">Academy courses and programs can be used as professional development training for your staff. Buying for 5 or more people? Team pricing runs from 10% to 25% off by team size (custom quote for 100 or more); request a quote and pay by secure invoice. Churches and ministries, nonprofits, and schools and educators receive 5% off courses, programs and team purchases. <a href="../workshops.html#academy-teams">Request team pricing</a>.</p></div>
       <div><h3>Certificates</h3><p class="muted">Finish every lesson and pass every module quiz to earn a verified certificate of completion. Courses do not award formal CEUs or recertification credits.</p></div>
       <div><h3>Secure checkout and privacy</h3><p class="muted">Payments are processed by Stripe; your card details never touch our site. We never sell your information. Read our <a href="../privacy.html">Privacy &amp; Data Statement</a>.</p></div>
     </div>
@@ -88,7 +115,6 @@
     $('lede').innerHTML = 'The book, workbooks and tools to help you and your team <em>Cut the CRAP Leadership&trade;</em> and lead with clarity.';
     $('switch').innerHTML = '<a href="store.html">Looking for courses and programs? Visit the Academy &rarr;</a>';
     $('q').placeholder = 'Search books and tools';
-  $('orgline').hidden = true;
   } else { $('more-books').hidden = true; $('signed').hidden = true; }
   Array.prototype.slice.call($('kind').options).forEach(function (o) { if (o.value && kinds.indexOf(o.value) < 0) o.remove(); });
 })();
@@ -138,7 +164,7 @@ function render() {
   const html = GROUPS.map(([kind, label]) => { const g = rows.filter(p => p.kind === kind); return g.length ? `<h2 style="grid-column:1/-1;margin-top:28px">${label}</h2>${g.map(card).join('')}` : ''; }).join('');
   $('#list').innerHTML = (html || '<p class="muted">Nothing matches that search.</p>') + `
     <div class="card" style="grid-column:1/-1;margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;background:var(--surface-2)">
-      <div><h3>Professional development for your organization</h3><p class="muted" style="margin:8px 0 14px">Enroll your leaders or whole staff in Academy courses as self-paced professional development, or pair them with a live workshop. Group pricing for 5 or more people, paid by secure invoice.</p><a class="btn ghost small" href="../workshops.html#academy-teams">Request Team Pricing</a></div>
+      <div><h3>Professional development for your organization</h3><p class="muted" style="margin:8px 0 14px">Enroll your leaders or whole staff in Academy courses as self-paced professional development, or pair them with a live workshop. Team pricing from 10% to 25% off for 5 or more people, paid by secure invoice.</p><a class="btn ghost small" href="#organizations">See Team Pricing</a></div>
       <div><h3>Books for your whole team</h3><p class="muted" style="margin:8px 0 14px">10 or more paperbacks, up to 30% off, shipped to your door.</p><a class="btn ghost small" href="../bulk-orders.html">See Bulk Pricing</a></div>
     </div>`;
   const anyLive = all.some(p => p.status === 'published');
