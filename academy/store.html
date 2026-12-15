@@ -17,6 +17,13 @@
   <h1 id="h1">Courses &amp; leadership programs</h1><p class="muted" id="lede" style="margin-top:10px;max-width:680px">Self-paced courses and programs built on <em>Cut the CRAP Leadership&trade;</em>: cut Complacency, Red Tape, Assumptions and Politics, then lead with clarity. Built for <strong>individual leaders</strong>, for <strong>organizations</strong> training their teams, and as <strong>professional development</strong> for leaders and staff.</p>
   <p id="orgline" style="margin-top:12px;font-size:15px">Training a team? Academy courses work as professional development for your leaders and staff. <a href="../workshops.html#academy-teams">Get team pricing &rarr;</a></p>
   <p id="switch" style="margin-top:12px;font-size:15px"><a href="store.html?view=store">Looking for books and workbooks? Visit the Store &rarr;</a></p><div class="rule"></div>
+  <section id="peek" aria-labelledby="peekh" style="margin:6px 0 40px;max-width:900px">
+    <p class="eyebrow">Take a look inside</p><h2 id="peekh" style="margin-top:6px">See a lesson in the Academy</h2>
+    <p class="muted" style="margin:8px 0 16px;max-width:680px">A short look at the course page, its modules, and Lesson 1.2 from <em>Cut the CRAP Essentials</em>.</p>
+    <video controls playsinline preload="none" poster="../media/academy/academy-sneak-peek-poster.jpg" style="width:100%;height:auto;display:block;border:1px solid rgba(168,112,63,.3);background:#f4ece0" aria-label="Sneak peek of Lesson 1.2 in the Cut the Crap Leadership Academy">
+      <source src="../media/academy/academy-sneak-peek.mp4" type="video/mp4">
+    </video>
+  </section>
   <div id="msg"></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px">
     <input id="q" type="search" placeholder="Search courses and tools" aria-label="Search" style="max-width:320px">
@@ -88,7 +95,7 @@
     $('lede').innerHTML = 'The book, workbooks and tools to help you and your team <em>Cut the CRAP Leadership&trade;</em> and lead with clarity.';
     $('switch').innerHTML = '<a href="store.html">Looking for courses and programs? Visit the Academy &rarr;</a>';
     $('q').placeholder = 'Search books and tools';
-  $('orgline').hidden = true;
+  $('orgline').hidden = true; $('peek').hidden = true;
   } else { $('more-books').hidden = true; $('signed').hidden = true; }
   Array.prototype.slice.call($('kind').options).forEach(function (o) { if (o.value && kinds.indexOf(o.value) < 0) o.remove(); });
 })();
