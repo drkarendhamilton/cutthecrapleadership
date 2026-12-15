@@ -96,6 +96,10 @@ Deno.serve(async (req) => {
     discounts = [{ coupon: dc.stripe_coupon_id }];
   }
 
+  // Sales tax: once Tennessee registration is done and the Portal switch is on, Stripe Tax adds tax on top of the price.
+  const { data: taxSetting } = await admin.from("settings").select("value").eq("key", "sales_tax").maybeSingle();
+  const collectTax = taxSetting?.value?.collect_at_checkout === true;
+
   const session = await stripe.checkout.sessions.create({
     mode: subscription ? "subscription" : "payment",
     customer_email: email,
@@ -104,11 +108,15 @@ Deno.serve(async (req) => {
       price_data: {
         currency: p.currency,
         unit_amount: p.price_cents,
+        ...(collectTax ? { tax_behavior: "exclusive" as const } : {}),
         product_data: { name: p.title, metadata: { product_id: p.id } },
         ...(p.billing !== "one_time" ? { recurring: { interval: p.billing === "yearly" ? "year" : "month" } } : {}),
       },
     })),
     discounts,
+    // Billing address tells us (and Stripe Tax) the buyer's state.
+    billing_address_collection: "required",
+    ...(collectTax ? { automatic_tax: { enabled: true } } : {}),
     ...(ships ? {
       shipping_address_collection: { allowed_countries: ["US"] },
       shipping_options: [{ shipping_rate_data: { type: "fixed_amount", display_name: "Free shipping (USPS Media Mail)",
