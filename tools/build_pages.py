@@ -587,6 +587,8 @@ media = f'''
       <h2 class="display" style="margin-top:12px;">High-resolution downloads.</h2>
       <p>Click any image to download the full-size file.</p></div>
     <div class="mk-grid stagger">
+      {dl('Karen-Hamilton-White-Blazer-Portrait.jpg','White blazer &middot; Portrait')}
+      {dl('Karen-Hamilton-White-Blazer-Wide.jpg','White blazer &middot; Wide')}
       {dl('Karen-Hamilton-Headshot-Classic.jpg','Headshot &middot; Classic')}
       {dl('Karen-Hamilton-Headshot-Film.jpg','Headshot &middot; Film')}
       {dl('Karen-Hamilton-Headshot-BlackWhite.jpg','Headshot &middot; B&amp;W')}
@@ -597,8 +599,10 @@ media = f'''
       {dl('Cut-the-Crap-Leadership-Front-Cover.jpg','Book cover')}
     </div>
     <h3 class="display reveal" style="margin:72px 0 8px;font-size:clamp(28px,3vw,36px);">More photos</h3>
-    <p class="reveal" style="margin-bottom:28px;">Earlier photos of Dr. K.</p>
+    <p class="reveal" style="margin-bottom:28px;">More looks and earlier photos of Dr. K.</p>
     <div class="mk-grid stagger">
+      {dl('Karen-Hamilton-Navy-Dress-Portrait.jpg','Navy dress &middot; Portrait')}
+      {dl('Karen-Hamilton-Navy-Dress-Wide.jpg','Navy dress &middot; Wide')}
       {dl('Karen-Hamilton-Ivory-Headshot.jpg','Ivory &middot; Classic')}
       {dl('Karen-Hamilton-Ivory-Closeup.jpg','Ivory &middot; Close-up')}
       {dl('Karen-Hamilton-Ivory-Headshot-BlackWhite.jpg','Ivory &middot; B&amp;W')}
