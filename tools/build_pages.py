@@ -592,6 +592,10 @@ media = f'''
       {dl('Karen-Hamilton-Headshot-BlackWhite.jpg','Headshot &middot; B&amp;W')}
       {dl('Karen-Hamilton-Headshot-Square.jpg','Square &middot; Color')}
       {dl('Karen-Hamilton-Headshot-Square-BlackWhite.jpg','Square &middot; B&amp;W')}
+      {dl('Karen-Hamilton-Ivory-Headshot.jpg','Ivory &middot; Classic')}
+      {dl('Karen-Hamilton-Ivory-Closeup.jpg','Ivory &middot; Close-up')}
+      {dl('Karen-Hamilton-Ivory-Headshot-BlackWhite.jpg','Ivory &middot; B&amp;W')}
+      {dl('Karen-Hamilton-Full-Length.jpg','Full length')}
       {dl('Karen-Hamilton-Speaker-Card.jpg','Speaker card')}
       {dl('Karen-Hamilton-Author-and-Book-Feature.jpg','Author &amp; book')}
       {dl('Cut-the-Crap-Leadership-Front-Cover.jpg','Book cover')}
