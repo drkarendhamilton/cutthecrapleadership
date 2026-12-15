@@ -86,6 +86,9 @@ Deno.serve(async (req) => {
       // deno-lint-ignore no-explicit-any
       const sd = (s as any).shipping_details ?? (s as any).collected_information?.shipping_details;
       const shipping = sd?.address ? { name: sd.name ?? s.customer_details?.name ?? "", ...sd.address } : null;
+      // Sales tax: what Stripe Tax added (0 when it's off) and where the buyer is, for the Portal's TN tax tracker.
+      const addr = s.customer_details?.address ?? sd?.address;
+      const buyerState = (addr?.country ?? "US") === "US" && addr?.state ? String(addr.state).toUpperCase().slice(0, 2) : (addr?.country && addr.country !== "US" ? "XX" : null);
       const items = await stripe.checkout.sessions.listLineItems(s.id, { limit: 20 });
 
       const { data: order, error } = await db.from("orders").insert({
@@ -94,6 +97,7 @@ Deno.serve(async (req) => {
         stripe_session_id: s.id, stripe_payment_intent: (s.payment_intent as string) ?? null,
         discount_code: s.metadata?.discount_code || null, referral_source: s.metadata?.referral || null,
         livemode: event.livemode, paid_at: new Date().toISOString(), shipping,
+        tax_cents: s.total_details?.amount_tax ?? 0, buyer_state: buyerState, buyer_postal: addr?.postal_code ?? null,
       }).select("id").single();
       if (error) throw error;
 

@@ -370,6 +370,24 @@
           <div><button class="btn">Add Income</button></div>
         </form></div>
 
+        <div class="card" style="margin-top:24px" id="taxCard"><h3>Tennessee sales tax</h3>
+          <p class="muted" style="font-size:14px;margin:4px 0 14px">Stripe pays the tax out to your bank with everything else, so this shows what to move into your tax savings and what you owe Tennessee. Only website sales to Tennessee buyers count. Amazon and the other stores collect and pay the tax on their own sales. <span id="taxMode"></span></p>
+          <div class="grid k4" id="taxKpis"></div>
+          <div id="taxUnknown" style="margin-top:16px"></div>
+          <h4 style="margin:22px 0 8px">Month by month</h4>
+          <div id="taxTable"></div>
+          <h4 style="margin:22px 0 8px">Record money moved or paid</h4>
+          <form class="row" id="txForm">
+            <div><label for="txDate">Date</label><input id="txDate" type="date" required></div>
+            <div><label for="txKind">What happened</label><select id="txKind"><option value="set_aside">Moved to my tax savings</option><option value="paid_state">Paid to Tennessee (TNTAP)</option></select></div>
+            <div><label for="txAmt">Amount ($)</label><input id="txAmt" type="number" min="0" step="0.01" required></div>
+            <div><label for="txPeriod">For which month</label><input id="txPeriod" placeholder="December 2026"></div>
+            <div style="flex-basis:100%"><label for="txNotes">Notes</label><input id="txNotes" placeholder="Confirmation number, account, etc."></div>
+            <div><button class="btn">Record</button></div>
+          </form>
+          <div id="txTable" style="margin-top:14px"></div>
+        </div>
+
         <h3 style="margin-top:30px">Month by month</h3>
         <div id="profitTable" style="margin-top:10px"></div>
         <h3 style="margin-top:30px">Expenses by category</h3>
@@ -388,6 +406,11 @@
           <select id="storeOpen"><option value="false">Closed (no checkout)</option><option value="true">Open for orders</option></select>
           <label for="passScore">Default passing score for quizzes (%)</label>
           <input id="passScore" type="number" min="0" max="100">
+          <label for="taxCollect">Sales tax at checkout (Stripe Tax)</label>
+          <select id="taxCollect"><option value="false">Off: prices only, no tax added</option><option value="true">On: Stripe adds tax for states where you're registered</option></select>
+          <p class="muted" style="font-size:13px;margin:6px 0 0">Turn this on only after Tennessee sends your sales tax account number and Tennessee is added in Stripe (Tax &gt; Registrations).</p>
+          <label for="taxRate">Tennessee sales tax rate for estimates (%)</label>
+          <input id="taxRate" type="number" min="0" max="20" step="0.01">
           <button class="btn" style="margin-top:20px" id="saveSettings">Save Settings</button>
         </div>
       </section>
@@ -606,11 +629,14 @@ const loaders = {
     const [{ data: ex }, { data: inc }, { data: ord }, { data: pr }] = await Promise.all([
       sb.from('expenses').select('*').gte('spent_on', from).lt('spent_on', to).order('spent_on', { ascending: false }),
       sb.from('other_income').select('*').gte('received_on', from).lt('received_on', to).order('received_on', { ascending: false }),
-      sb.from('orders').select('id, email, amount_total_cents, status, paid_at, stripe_payment_intent').eq('livemode', true).in('status', ['paid', 'partially_refunded']).gte('paid_at', from).lt('paid_at', to).order('paid_at'),
+      sb.from('orders').select('id, email, amount_total_cents, tax_cents, buyer_state, status, paid_at, stripe_payment_intent').eq('livemode', true).in('status', ['paid', 'partially_refunded']).gte('paid_at', from).lt('paid_at', to).order('paid_at'),
       sb.from('monthly_profit').select('*').gte('month', from).lt('month', to)]);
-    bk = { y, ex: ex || [], inc: inc || [], ord: ord || [] };
+    const [{ data: tset }, { data: tx }] = await Promise.all([
+      sb.from('settings').select('value').eq('key', 'sales_tax').maybeSingle(),
+      sb.from('sales_tax_transfers').select('*').gte('moved_on', from).lt('moved_on', to).order('moved_on', { ascending: false })]);
+    bk = { y, ex: ex || [], inc: inc || [], ord: ord || [], tx: tx || [], tax: tset?.value || { state: 'TN', rate_percent: 9.75, collect_at_checkout: false } };
     const sum = (a, k = 'amount_cents') => a.reduce((s, r) => s + (r[k] || 0), 0);
-    const web = sum(bk.ord, 'amount_total_cents'), oth = sum(bk.inc), exp = sum(bk.ex);
+    const web = sum(bk.ord, 'amount_total_cents') - sum(bk.ord, 'tax_cents'), oth = sum(bk.inc), exp = sum(bk.ex);
     $('#bkKpis').innerHTML = [[`Website sales ${y}`, money(web)], [`Royalties & other income`, money(oth)], [`Expenses ${y}`, money(exp)], [`Net profit ${y}`, money(web + oth - exp)]]
       .map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('');
     const mname = (m) => new Date(m + 'T12:00').toLocaleString('en-US', { month: 'long', year: 'numeric' });
@@ -625,11 +651,14 @@ const loaders = {
       <td>${date(x.received_on + 'T12:00')}</td><td>${esc(x.source)}</td><td>${esc(x.category)}</td><td>${money(x.amount_cents)}</td><td>${esc(x.notes || '')}</td><td>${rcpt(x)}</td><td><button class="btn small danger" data-delin="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No royalties or other income recorded for this year. Website sales are counted automatically.</p>';
     $('#exTable').innerHTML = bk.ex.length ? `<table><thead><tr><th>Date</th><th>Paid to</th><th>Category</th><th>Amount</th><th>For</th><th>Receipt</th><th></th></tr></thead><tbody>${bk.ex.map(x => `<tr>
       <td>${date(x.spent_on + 'T12:00')}</td><td>${esc(x.vendor)}${x.paid_with ? `<br><span class="muted" style="font-size:12px">${esc(x.paid_with)}</span>` : ''}</td><td>${esc(x.category)}</td><td>${money(x.amount_cents)}</td><td>${esc(x.notes || '')}</td><td>${rcpt(x)}</td><td><button class="btn small danger" data-del="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '';
+    renderTax(mname);
   },
   async settings() {
     const { data } = await sb.from('settings').select('*');
     const s = Object.fromEntries((data || []).map(r => [r.key, r.value]));
     $('#storeOpen').value = String(s.store_open === true); $('#passScore').value = s.default_passing_score ?? 80;
+    taxSetting = s.sales_tax || { state: 'TN', rate_percent: 9.75, collect_at_checkout: false };
+    $('#taxCollect').value = String(taxSetting.collect_at_checkout === true); $('#taxRate').value = taxSetting.rate_percent ?? 9.75;
   }
 };
 
@@ -655,7 +684,40 @@ $('#dcForm').onsubmit = async (e) => { e.preventDefault(); if (!connected) retur
   const { error } = await sb.from('discount_codes').insert({ code: $('#dcCode').value.trim().toUpperCase(), percent_off: parseInt($('#dcPct').value, 10) || null,
     max_uses: parseInt($('#dcMax').value, 10) || null, stripe_coupon_id: $('#dcCoupon').value.trim() || null });
   error ? flash(error.message, 'error') : (e.target.reset(), flash('Code added.'), loaders.discounts()); };
-let bk = { y: 0, ex: [], inc: [], ord: [] };
+let bk = { y: 0, ex: [], inc: [], ord: [], tx: [], tax: {} };
+// Tennessee sales tax: tax Stripe added at checkout, or (before tax was added) an estimate at the TN rate.
+function taxOwed(o) {
+  if (o.tax_cents > 0) return { cents: o.tax_cents, estimated: false };
+  return { cents: Math.round((o.amount_total_cents || 0) * (Number(bk.tax.rate_percent) || 0) / 100), estimated: true };
+}
+function renderTax(mname) {
+  const st = bk.tax.state || 'TN', sum = (a, f) => a.reduce((s, r) => s + f(r), 0);
+  const tn = bk.ord.filter(o => o.buyer_state === st), unknown = bk.ord.filter(o => !o.buyer_state);
+  const owed = sum(tn, o => taxOwed(o).cents);
+  const moved = sum(bk.tx.filter(t => t.kind === 'set_aside'), t => t.amount_cents);
+  const paid = sum(bk.tx.filter(t => t.kind === 'paid_state'), t => t.amount_cents);
+  $('#taxMode').textContent = bk.tax.collect_at_checkout ? 'Stripe is adding tax at checkout.' : `Tax is not being added at checkout yet, so these amounts are estimates at ${bk.tax.rate_percent}% of each Tennessee sale.`;
+  $('#taxKpis').innerHTML = [[`Tennessee tax owed ${bk.y}`, money(owed)], ['Moved to tax savings', money(moved)], ['Still to set aside', money(Math.max(owed - moved, 0))], ['Paid to Tennessee', money(paid)]]
+    .map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('');
+  $('#taxUnknown').innerHTML = unknown.length ? `<div class="notice">${unknown.length} sale${unknown.length > 1 ? 's' : ''} without a buyer's state (bought before addresses were collected). Mark each one so the total is right.</div>
+    <table style="margin-top:8px"><thead><tr><th>Date</th><th>Buyer</th><th>Amount</th><th>Buyer's state</th></tr></thead><tbody>${unknown.map(o => `<tr>
+    <td>${date(o.paid_at)}</td><td>${esc(o.email)}</td><td>${money(o.amount_total_cents)}</td>
+    <td><button class="btn small" data-state="${st}" data-ord="${o.id}">Tennessee</button> <button class="btn small ghost" data-state="XX" data-ord="${o.id}">Another state</button></td></tr>`).join('')}</tbody></table>` : '';
+  const months = {};
+  tn.forEach(o => { const m = o.paid_at.slice(0, 7) + '-01', t = taxOwed(o); const r = months[m] ||= { sales: 0, added: 0, est: 0 };
+    r.sales += o.amount_total_cents - (o.tax_cents || 0); t.estimated ? r.est += t.cents : r.added += t.cents; });
+  const me = Object.entries(months).sort((a, b) => a[0] < b[0] ? 1 : -1);
+  $('#taxTable').innerHTML = me.length ? `<table><thead><tr><th>Month</th><th>Tennessee sales</th><th>Tax added at checkout</th><th>Estimated tax (none added)</th><th>To set aside</th></tr></thead><tbody>${me.map(([m, r]) => `<tr>
+    <td>${mname(m)}</td><td>${money(r.sales)}</td><td>${money(r.added)}</td><td>${money(r.est)}</td><td><strong>${money(r.added + r.est)}</strong></td></tr>`).join('')}</tbody></table>`
+    : '<p class="muted">No website sales to Tennessee buyers recorded for this year.</p>';
+  $('#txTable').innerHTML = bk.tx.length ? `<table><thead><tr><th>Date</th><th>What</th><th>Amount</th><th>For</th><th>Notes</th><th></th></tr></thead><tbody>${bk.tx.map(t => `<tr>
+    <td>${date(t.moved_on + 'T12:00')}</td><td>${t.kind === 'set_aside' ? 'Moved to tax savings' : 'Paid to Tennessee'}</td><td>${money(t.amount_cents)}</td><td>${esc(t.period || '')}</td><td>${esc(t.notes || '')}</td>
+    <td><button class="btn small danger" data-deltx="${t.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '';
+}
+$('#txForm').onsubmit = async (e) => { e.preventDefault(); if (!connected) return;
+  const { error } = await sb.from('sales_tax_transfers').insert({ moved_on: $('#txDate').value, kind: $('#txKind').value,
+    amount_cents: Math.round(parseFloat($('#txAmt').value) * 100), period: $('#txPeriod').value.trim() || null, notes: $('#txNotes').value.trim() || null });
+  error ? flash(error.message, 'error') : (e.target.reset(), flash('Recorded.'), loaders.finance()); };
 async function uploadReceipt(input, kind) {
   const f = input.files?.[0]; if (!f) return null;
   if (f.size > 20 * 1024 * 1024) throw new Error('That file is over 20 MB.');
@@ -681,20 +743,29 @@ $('#finance').addEventListener('click', async (e) => {
   const t = e.target;
   if (t.dataset.rcpt) { const { data, error } = await sb.storage.from('receipts').createSignedUrl(t.dataset.rcpt, 300); error ? flash(error.message, 'error') : window.open(data.signedUrl, '_blank', 'noopener'); }
   else if (t.dataset.del && confirm('Remove this expense?')) { await sb.from('expenses').delete().eq('id', t.dataset.del); loaders.finance(); }
+  else if (t.dataset.ord && t.dataset.state) { const { error } = await sb.from('orders').update({ buyer_state: t.dataset.state }).eq('id', t.dataset.ord); error ? flash(error.message, 'error') : loaders.finance(); }
+  else if (t.dataset.deltx && confirm('Remove this entry?')) { await sb.from('sales_tax_transfers').delete().eq('id', t.dataset.deltx); loaders.finance(); }
   else if (t.dataset.delin && confirm('Remove this income entry?')) { await sb.from('other_income').delete().eq('id', t.dataset.delin); loaders.finance(); }
 });
 $('#bkExport').onclick = () => {
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`, d = (c) => (c / 100).toFixed(2);
   const rows = [['Date', 'Type', 'Category', 'Payee or source', 'Amount', 'Notes', 'Receipt on file']];
-  bk.ord.forEach(o => rows.push([o.paid_at.slice(0, 10), 'Income', 'Website sales (Stripe)', o.email, d(o.amount_total_cents), o.status === 'partially_refunded' ? 'Partially refunded' : (o.stripe_payment_intent || ''), 'Stripe']));
+  bk.ord.forEach(o => rows.push([o.paid_at.slice(0, 10), 'Income', 'Website sales (Stripe)', o.email, d(o.amount_total_cents - (o.tax_cents || 0)),
+    [o.status === 'partially_refunded' ? 'Partially refunded' : (o.stripe_payment_intent || ''), o.tax_cents ? `Plus ${d(o.tax_cents)} sales tax collected` : '', o.buyer_state ? 'Buyer state ' + o.buyer_state : ''].filter(Boolean).join('; '), 'Stripe']));
+  bk.tx.forEach(t => rows.push([t.moved_on, 'Sales tax (not income or expense)', t.kind === 'set_aside' ? 'Moved to tax savings' : 'Paid to Tennessee', 'Tennessee Dept. of Revenue', d(t.amount_cents), [t.period, t.notes].filter(Boolean).join('; '), '']));
   bk.inc.forEach(x => rows.push([x.received_on, 'Income', x.category, x.source, d(x.amount_cents), x.notes, x.receipt_path ? 'Yes' : 'No']));
   bk.ex.forEach(x => rows.push([x.spent_on, 'Expense', x.category, x.vendor, d(x.amount_cents), [x.notes, x.paid_with && ('Paid with ' + x.paid_with)].filter(Boolean).join('; '), x.receipt_path ? 'Yes' : 'No']));
   const body = [rows[0]].concat(rows.slice(1).sort((a, b) => a[0] < b[0] ? -1 : 1));
   const blob = new Blob([body.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Bookkeeping ${bk.y}.csv`; a.click(); URL.revokeObjectURL(a.href);
 };
+let taxSetting = null;
 $('#saveSettings').onclick = async () => { if (!connected) return;
-  const { error } = await sb.from('settings').upsert([{ key: 'store_open', value: $('#storeOpen').value === 'true' }, { key: 'default_passing_score', value: parseInt($('#passScore').value, 10) }]);
+  if ($('#taxCollect').value === 'true' && taxSetting?.collect_at_checkout !== true
+      && !confirm('Turn on sales tax at checkout? Do this only after Tennessee is added in Stripe under Tax > Registrations.')) return;
+  const tax = { ...(taxSetting || { state: 'TN' }), collect_at_checkout: $('#taxCollect').value === 'true', rate_percent: parseFloat($('#taxRate').value) || 9.75 };
+  const { error } = await sb.from('settings').upsert([{ key: 'store_open', value: $('#storeOpen').value === 'true' }, { key: 'default_passing_score', value: parseInt($('#passScore').value, 10) }, { key: 'sales_tax', value: tax }]);
+  if (!error) taxSetting = tax;
   error ? flash(error.message, 'error') : flash('Settings saved.'); };
 
 $('#bulkFilter').onchange = () => loaders.bulk();
