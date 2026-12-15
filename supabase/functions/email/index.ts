@@ -73,6 +73,8 @@ async function send(c: Cfg, o: { to: string; subject: string; html: string; text
 // ---------- branded template ----------
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]!));
 const C = { ivory: "#FBF7F1", satin: "#F4ECE0", line: "#EAD9C4", camel: "#A8703F", camelDark: "#8A5A31", text: "#3B302A", muted: "#7D6E62", head: "#2A211B" };
+const YOUTUBE = "https://www.youtube.com/channel/UC2I4Iaj7enA2HZBRs8jnZ7A?sub_confirmation=1";
+const LINKEDIN = "https://www.linkedin.com/in/dr-karen-hamilton-dsl-07b77133/";
 const SERIF = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
 const SANS = "Jost, 'Helvetica Neue', Arial, sans-serif";
 
@@ -95,7 +97,7 @@ export function bodyToHtml(body: string) {
     return `<p style="${P}">${lines.map(inline).join("<br>")}</p>`;
   }).join("\n");
 }
-const SIGN_TXT = "\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership";
+const SIGN_TXT = "\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nYouTube: " + YOUTUBE + "\nLinkedIn: " + LINKEDIN;
 export function bodyToText(body: string) {
   return body.replace(/\[\[(.+?)\|(\S+?)\]\]/g, "$1: $2").replace(/\[([^\]]+)\]\((\S+?)\)/g, "$1 ($2)").replace(/\*\*|^#+ /gm, "");
 }
@@ -116,7 +118,8 @@ function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?:
 ${o.closing === false ? "" : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care. Do the work.</p>
 <p style="${P};margin:0">Sincerely,</p>
 <p style="margin:6px 0 0;font-family:${SERIF};font-size:22px;color:${C.head}">Dr. Karen Hamilton</p>
-<p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Founder, Cut the Crap Leadership&trade;</p></td></tr>`}
+<p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Founder, Cut the Crap Leadership&trade;</p>
+<p style="margin:14px 0 0;font-family:${SANS};font-size:13px;color:${C.muted}"><a href="${YOUTUBE}" style="color:${C.camelDark};text-decoration:underline">Watch on YouTube</a> &nbsp;&middot;&nbsp; <a href="${LINKEDIN}" style="color:${C.camelDark};text-decoration:underline">Connect on LinkedIn</a></p></td></tr>`}
 <tr><td style="padding:20px 40px 26px;background:${C.satin};border-top:1px solid ${C.line};font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted}">${foot}</td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -281,7 +284,7 @@ async function campaignEmail(c: Cfg, camp: { subject: string; preheader?: string
   const unsub = token ? `${SITE}/unsubscribe.html?t=${token}` : `${SITE}/unsubscribe.html`;
   return {
     html: layout(c, bodyToHtml(camp.body), { preheader: camp.preheader ?? "", unsubscribeUrl: unsub }),
-    text: `${bodyToText(camp.body)}\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\n\n--\n${c.address}\nUnsubscribe: ${unsub}`,
+    text: `${bodyToText(camp.body)}\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nYouTube: ${YOUTUBE}\nLinkedIn: ${LINKEDIN}\n\n--\n${c.address}\nUnsubscribe: ${unsub}`,
     headers: token ? { "List-Unsubscribe": `<${FN}?action=unsubscribe&t=${token}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined,
   };
 }
