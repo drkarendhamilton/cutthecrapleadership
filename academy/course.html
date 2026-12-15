@@ -279,6 +279,15 @@ function checkHtml(qs, name) {
     `<label class="opt"><input type="radio" name="${name}${qi}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}<div class="fb"></div></div>`).join('');
 }
 
+// Lesson videos in the private lesson-videos bucket: body.video_path / body.captions_path
+// become short-lived signed links (only students with access to the course can make them).
+async function withVideo(l) {
+  const b = l.body || {}; const paths = [b.video_path, b.captions_path].filter(Boolean);
+  if (!paths.length) return;
+  const { data } = await sb.storage.from('lesson-videos').createSignedUrls(paths, 6 * 3600);
+  (data || []).forEach(d => { if (!d.signedUrl) return; if (d.path === b.video_path) b.video_url = d.signedUrl; else b.captions_url = d.signedUrl; });
+}
+
 function render(l) {
   const b = l.body || {}; let html = `<p class="eyebrow">Module ${l.module.position} · ${kindLabel(l.kind)} · ${l.minutes} min</p><h2>${esc(l.title)}</h2>`;
   if (b.summary) html += `<p class="muted" style="font-size:18px">${esc(b.summary)}</p>`;
@@ -438,7 +447,7 @@ if (me && await load()) {
     }
     l = l || firstOpen;
     drawOutline(l?.id);
-    if (l) render(l); else $('#lesson').innerHTML = '<p class="muted">Lessons are on the way.</p>';
+    if (l) { await withVideo(l); render(l); } else $('#lesson').innerHTML = '<p class="muted">Lessons are on the way.</p>';
   }
 }
 </script>
