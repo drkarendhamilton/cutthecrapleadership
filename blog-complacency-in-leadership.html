@@ -568,7 +568,7 @@
     .menu-btn { display: block; order: 3; }
     nav .wrap { position: relative; }
     nav ul { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0 !important; background: var(--ivory); border-bottom: 1px solid var(--line); box-shadow: 0 20px 40px rgba(74,48,26,.12); max-height: 0; overflow: hidden; transition: max-height .4s ease; }
-    nav.open ul { max-height: 420px; }
+    nav.open ul { max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); overflow-y: auto; }
     nav ul li:not(:last-child) { display: block !important; }
     nav ul li a { display: block; padding: 15px 28px; border-top: 1px solid var(--line); }
     nav ul li:last-child { padding: 14px 28px 20px; }
