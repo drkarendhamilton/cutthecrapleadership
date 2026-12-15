@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organization Health | Cut the CRAP Leadership™</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="assets/brand.css?v=20261204">
+<script src="config.js"></script>
+<style>
+  .oh h2 { margin-top: 34px; }
+  .privacy { border-left: 3px solid var(--camel); background: var(--surface-2); padding: 14px 18px; font-size: 15px; margin: 18px 0; }
+  .bars { display: grid; gap: 14px; margin-top: 12px; }
+  .barrow { display: grid; grid-template-columns: 170px 1fr; gap: 14px; align-items: center; }
+  .barrow .lbl { font-size: 15px; }
+  .barrow .lbl small { display: block; color: var(--muted); font-size: 12px; }
+  .track { display: grid; gap: 4px; }
+  .bar { height: 14px; border-radius: 0 4px 4px 0; min-width: 2px; position: relative; }
+  .bar.start { background: var(--gold); } .bar.now { background: var(--camel-dark); } .bar.one { background: var(--camel); }
+  .barline { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .barline .val { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .scale { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .hidden-note { color: var(--muted); font-style: italic; }
+  .steps li { margin-bottom: 10px; line-height: 1.6; }
+  .debrief textarea { width: 100%; min-height: 160px; font: inherit; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 860px) { .cols2 { grid-template-columns: 1fr; } .barrow { grid-template-columns: 1fr; } }
+  @media print { .side, .topbar, .noprint { display: none !important; } .shell { display: block; } .card { break-inside: avoid; } .debrief textarea { border: 0; min-height: 0; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Academy menu">
+    <a class="brand" href="../index.html"><img src="../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
+    <a href="dashboard.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg><span class="txt">My Dashboard</span></a>
+    <a href="store.html"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13z M8 7a4 4 0 018 0"/></svg><span class="txt">Courses &amp; Store</span></a>
+    <a href="transcript.html"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z M9 9h6 M9 13h6 M9 17h4"/></svg><span class="txt">My Transcript</span></a>
+    <a href="team.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6 M17 11a3 3 0 100-6 M22 21c0-3-2-5-5-5"/></svg><span class="txt">My Team</span></a>
+    <a href="org-health.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z M7 12h3l1.5-3 2 6 1.5-3h2"/></svg><span class="txt">Organization Health</span></a>
+    <a href="dashboard.html#orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span class="txt">My Purchases</span></a>
+    <button class="navlink" id="out"><svg viewBox="0 0 24 24"><path d="M15 12H4 M8 8l-4 4 4 4 M14 4h6v16h-6"/></svg><span class="txt">Sign Out</span></button>
+  </aside>
+  <div>
+    <header class="topbar">
+      <button class="iconbtn" id="toggleSide" aria-label="Toggle menu">☰</button>
+      <span class="eyebrow">The Academy</span>
+      <button class="iconbtn" id="theme" aria-label="Switch light or dark mode">◐</button>
+    </header>
+    <main class="main oh" id="main">
+      <p class="eyebrow">Organizational Health</p>
+      <h1 id="h1">Organization Health Report</h1><div class="rule"></div>
+      <div class="row noprint" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:10px">
+        <div style="flex:0 1 380px"><label for="scope">Organization or team</label><select id="scope"></select></div>
+        <div style="flex:0 1 220px" id="modeWrap" hidden><label for="mode">Version</label><select id="mode"><option value="client">Client report</option><option value="debrief">Consultant debrief</option></select></div>
+        <button class="btn ghost" type="button" onclick="window.print()">Print or Save as PDF</button>
+      </div>
+      <p class="muted" id="sub" style="margin-top:10px"></p>
+      <div class="privacy"><strong>This report is for organizational health, not for evaluating individuals.</strong> It shows group results only. No one's self-assessment answers, check-in answers, quiz answers or written reflections are ever shown. A result appears only when at least <span class="mg">5</span> people contributed to it.</div>
+      <div id="report"><p class="muted">Loading…</p></div>
+    <p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; 2026 Dr. Karen Hamilton. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton. Prepared by the Cut the Crap Leadership&trade; Academy, cutthecrapleadership.com.</p>
+</main>
+  </div>
+</div>
+<script type="module">
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, date, esc, $ } from './assets/app.js?v=20261204';
+initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
+const LETTERS = { C: 'Complacency', R: 'Red Tape', A: 'Assumptions', P: 'Politics' };
+const ITEMS = {"C1": "We keep doing work because it is familiar even when its results are unclear.", "C2": "Problems are allowed to repeat because no one wants to challenge the current approach.", "C3": "Our leaders celebrate prior achievements more often than they review present outcomes.", "R1": "Decisions or services stall in approval steps whose purpose is unclear.", "R2": "People complete the same forms or provide the same information more than once.", "R3": "We cannot clearly distinguish required safeguards from inherited habits.", "A1": "Decisions are made about employees or customers without checking their perspective.", "A2": "We treat titles, age, tenure or first impressions as substitutes for evidence.", "A3": "Team members are reluctant to ask, “How do we know?” before acting.", "P1": "People avoid raising concerns because they fear the reaction.", "P2": "Decisions depend more on relationships or appearances than on published criteria.", "P3": "Bad news is softened, hidden or delayed before it reaches decision-makers."};
+const THEMES = { complacency: 'Cutting complacency', red_tape: 'Cutting red tape', assumptions: 'Checking assumptions', politics: 'Fair decisions', real_thing: 'Saying the real thing', coaching: 'Coaching and listening', standards: 'Guarding the standard', boundaries: 'Boundaries and handing work back' };
+// What to suggest for each pattern. Only offerings that exist on the site; no prices, no promises.
+const NEXT = {
+  C: { why: 'Complacency scored highest: familiar work may be continuing without clear results.', do: 'Run a Coasting Audit on one program or habit: keep and improve, repair, or retire, with an owner and a review date.', offer: 'The CRAP Audit workshop, or Module 1 of The Art of Leading with Clarity.' },
+  R: { why: 'Red tape scored highest: approval steps or duplicate work may be slowing people down.', do: 'Use the One-Sentence Rule Test on one process with the people who use it. Keep the safeguard, test removing the duplication.', offer: 'The CRAP Audit workshop, or Module 2 of The Art of Leading with Clarity.' },
+  A: { why: 'Assumptions scored highest: decisions may be made about people before checking their perspective.', do: 'Before the next decision that affects someone’s opportunity, run an Assumption Check and ask the person.', offer: 'Module 3 of The Art of Leading with Clarity, or executive coaching for the leadership team.' },
+  P: { why: 'Politics scored highest: people may hesitate to raise concerns, or decisions may lean on relationships over criteria.', do: 'Write the criteria before you know who benefits, run the swap test, and make one safe route for raising concerns.', offer: 'The Fair by Design course, or a Leadership Team Retreat.' } };
+const band = (x) => x == null ? '' : x < 2 ? 'Low observed obstruction' : x < 3 ? 'Emerging concern' : x < 4 ? 'Needs attention' : 'Urgent review';
+const pct = (n, d) => d ? Math.round(100 * n / d) : 0;
+
+if (!connected) notConnected($('#report')); else {
+  const me = await requireUser();
+  const isAdmin = me?.profile?.role === 'admin';
+  const { data: scopes, error } = me ? await sb.rpc('my_health_scopes') : { data: [] };
+  if (error || !scopes?.length) $('#report').innerHTML = '<div class="card"><p>This page is for organization leaders and team managers whose organization enrolled people in the Academy. To set it up, contact info@cutthecrapleadership.com.</p></div>';
+  else {
+    $('#scope').innerHTML = scopes.map((s, i) => `<option value="${i}">${esc(s.org_name)}${s.team_name ? ' · ' + esc(s.team_name) : ' · Whole organization'}</option>`).join('');
+    if (isAdmin) $('#modeWrap').hidden = false;
+    const draw = async () => {
+      const s = scopes[+$('#scope').value];
+      $('#report').innerHTML = '<p class="muted">Loading…</p>';
+      const { data: r, error } = await sb.rpc('org_health', { p_org: s.org_id, p_team: s.team_id });
+      if (error) { $('#report').innerHTML = `<div class="notice error">${esc(error.message)}</div>`; return; }
+      render(r, isAdmin && $('#mode').value === 'debrief');
+    };
+    $('#scope').onchange = draw; $('#mode').onchange = draw; draw();
+  }
+}
+
+function bars(rows) { // rows: [{label, sub, start, now}] values on 1..5
+  const w = (x) => x == null ? 0 : Math.max(2, 100 * (x - 1) / 4);
+  return `<div class="bars" role="table" aria-label="CRAP averages">${rows.map(r => `<div class="barrow" role="row">
+    <div class="lbl" role="rowheader"><strong>${r.label}</strong><small>${band(r.now ?? r.start)}</small></div>
+    <div class="track" role="cell">
+      ${r.start != null ? `<div class="barline" title="At the start: ${r.start}"><div class="bar start" style="width:${w(r.start)}%"></div><span class="val">${r.start.toFixed(1)}</span></div>` : ''}
+      ${r.now != null ? `<div class="barline" title="Now: ${r.now}"><div class="bar now" style="width:${w(r.now)}%"></div><span class="val">${r.now.toFixed(1)}</span></div>` : ''}
+    </div></div>`).join('')}</div>`;
+}
+function hbars(rows, max) { // single-series counts
+  return `<div class="bars">${rows.map(r => `<div class="barrow"><div class="lbl">${r.label}</div><div class="barline" title="${r.label}: ${r.value}"><div class="bar one" style="width:${max ? Math.max(2, 100 * r.value / max) : 2}%"></div><span class="val">${r.text ?? r.value}</span></div></div>`).join('')}</div>`;
+}
+
+function render(r, debrief) {
+  const mg = r.min_group; document.querySelectorAll('.mg').forEach(e => e.textContent = mg);
+  const scope = r.team ? `${r.organization} · ${r.team}` : r.organization;
+  $('#h1').textContent = debrief ? 'Consultant Debrief' : 'Organization Health Report';
+  $('#sub').textContent = `${scope} · as of ${date(r.generated_at)}`;
+  const base = r.crap?.baseline || {}, fin = r.crap?.final || {};
+  const crapOk = !base.hidden && base.n >= mg;
+  const top = crapOk ? Object.keys(LETTERS).reduce((a, k) => (base[k] ?? 0) > (base[a] ?? 0) ? k : a, 'C') : null;
+  const themeOk = r.reflection_themes && r.reflection_count >= mg;
+  const weakMods = (r.modules || []).filter(m => m.checkin_first_try_pct != null && m.checkin_first_try_pct < 70);
+  const startRate = pct(r.started, r.learners), doneRate = pct(r.completions, r.enrollments);
+
+  let h = `<div class="grid" style="margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[
+    ['People in scope', r.people], ['Started a course', r.learners ? `${r.started} of ${r.learners}` : '0'],
+    ['Courses completed', `${r.completions} of ${r.enrollments}`], ['Hours of learning', r.hours], ['Active in last 30 days', r.active_30d]
+  ].map(([k, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${k}</div></div>`).join('')}</div>`;
+
+  // 1. CRAP pattern
+  h += `<h2>Where the team says the crap is</h2><div class="card">
+    <p style="margin-top:0">From the CRAP self-assessment in the courses. Each person rates statements about how the team works from 1 (rarely true) to 5 (almost always true). <strong>Lower is healthier.</strong> These are discussion guides, not scientific cutoffs.</p>`;
+  if (!crapOk) h += `<p class="hidden-note">Not enough people yet. ${base.n || 0} of ${mg} needed have completed the self-assessment.</p>`;
+  else {
+    const showFinal = !fin.hidden && fin.n >= mg;
+    h += bars(Object.entries(LETTERS).map(([k, n]) => ({ label: `${k} · ${n}`, start: base[k], now: showFinal ? fin[k] : null })));
+    h += `<div class="legend"><span><i style="background:var(--gold)"></i>At the start (${base.n} people)</span>${showFinal ? `<span><i style="background:var(--camel-dark)"></i>At the end (${fin.n} people)</span>` : `<span>End-of-course results appear once ${mg} people finish.</span>`}</div>`;
+    if (r.crap_items?.length) h += `<h3 style="margin-top:22px">The three statements the group rated highest</h3><ol>${r.crap_items.slice(0, 3).map(i => `<li>“${esc(ITEMS[i.item] || i.item)}” <span class="muted">(${LETTERS[i.item[0]]}, average ${Number(i.avg).toFixed(1)})</span></li>`).join('')}</ol>`;
+  }
+  h += `</div>`;
+
+  // 2. learning by theme
+  h += `<h2>What is sticking</h2><div class="card"><p style="margin-top:0">How often people answered the check-in questions right on the first try, by module. A lower number points to an idea worth discussing together, not a person who is behind.</p>`;
+  const mods = (r.modules || []).filter(m => m.checkin_first_try_pct != null);
+  h += mods.length ? `<table><thead><tr><th>Course and module</th><th>Learners</th><th>Check-ins right first try</th><th>Module quiz passed first try</th></tr></thead><tbody>${mods.map(m => `<tr><td>${esc(m.course.split(':')[0])} · Module ${m.module}: ${esc(m.title)}</td><td>${m.learners}</td><td>${m.checkin_first_try_pct}%</td><td>${m.quiz_first_try_pass_pct == null ? '<span class="muted">Not enough yet</span>' : m.quiz_first_try_pass_pct + '%'}</td></tr>`).join('')}</tbody></table>`
+    : `<p class="hidden-note">Not enough people yet. Results show for a module once ${mg} people have answered its check-ins.</p>`;
+  h += `</div>`;
+
+  // 3. reflections (counts only)
+  h += `<h2>What leaders committed to</h2><div class="card"><p style="margin-top:0">Before each certificate, every learner writes the one thing they will do differently. We never show what anyone wrote. This counts how many commitments touch each theme.</p>`;
+  if (!themeOk) h += `<p class="hidden-note">Not enough commitments yet. ${r.reflection_count || 0} of ${mg} needed.</p>`;
+  else { const t = Object.entries(r.reflection_themes).map(([k, v]) => ({ label: THEMES[k], value: v, text: `${v} of ${r.reflection_count}` })).sort((a, b) => b.value - a.value);
+    h += hbars(t, r.reflection_count) + `<p class="scale">One commitment can touch more than one theme.</p>`; }
+  h += `</div>`;
+
+  // 4. engagement trend
+  const allMo = r.monthly || [], firstIdx = allMo.findIndex(m => m.lessons_completed > 0), mo = firstIdx < 0 ? allMo.slice(-3) : allMo.slice(Math.min(firstIdx, Math.max(0, allMo.length - 3))), maxL = Math.max(1, ...mo.map(m => m.lessons_completed));
+  h += `<h2>Learning month by month</h2><div class="card"><p style="margin-top:0">Lessons completed each month across the group, from the first month of activity (up to 12 months).</p>${hbars(mo.map(m => ({ label: new Date(m.month + '-01T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }), value: m.lessons_completed, text: `${m.lessons_completed} lessons · ${m.active_learners} active` })), maxL)}</div>`;
+
+  // 5. suggested next steps
+  const steps = [];
+  if (r.learners && startRate < 50) steps.push(['Make room for the learning.', `Fewer than half of enrolled people have started. Protect time on the calendar, and have leaders go first by finishing the first module themselves.`]);
+  if (top) steps.push([`Start with ${LETTERS[top].toLowerCase()}.`, `${NEXT[top].why} ${NEXT[top].do} Support: ${NEXT[top].offer}`]);
+  weakMods.slice(0, 2).forEach(m => steps.push([`Revisit “${m.title}.”`, `Check-ins in this module were right on the first try ${m.checkin_first_try_pct}% of the time. Discuss its main idea together at your next team meeting.`]));
+  if (themeOk) { const t = Object.entries(r.reflection_themes).sort((a, b) => b[1] - a[1])[0];
+    if (t && t[1]) steps.push(['Back the commitments people made.', `The most common commitment theme is “${THEMES[t[0]]}.” Ask each leader what support they need to follow through, and check back in 30 days.`]); }
+  if (r.enrollments && doneRate >= 50) steps.push(['Measure again.', 'Many people have finished. Repeat the CRAP Audit with the same review period and compare the pattern with your real results.']);
+  h += `<h2>Suggested next steps</h2><div class="card"><ol class="steps">${steps.length ? steps.map(([a, b]) => `<li><strong>${a}</strong> ${esc(b)}</li>`).join('') : '<li>Keep going. Suggestions appear as more people take part.</li>'}</ol>
+    <p class="muted" style="font-size:13px;margin-bottom:0">To talk through these results with Dr. Karen Hamilton, visit cutthecrapleadership.com/workshops.html.</p></div>`;
+
+  // 6. consultant debrief (Karen only)
+  if (debrief) {
+    const key = `ctc-debrief-${r.organization}-${r.team || 'all'}`;
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch {}
+    const draftFind = [crapOk ? `The group's highest-rated obstruction at the start was ${LETTERS[top]} (${base[top].toFixed(1)} of 5, ${band(base[top]).toLowerCase()}).` : '',
+      r.learners ? `${r.started} of ${r.learners} enrolled people have started; ${r.completions} of ${r.enrollments} course enrollments are complete.` : '',
+      weakMods.length ? `Ideas to revisit: ${weakMods.map(m => m.title).join('; ')}.` : ''].filter(Boolean).join('\n');
+    h += `<h2>Consultant debrief</h2><div class="card debrief"><p class="muted noprint" style="margin-top:0">Only you see this version. Edit the draft below in your own words before you share it. It saves in this browser.</p>
+      <div class="cols2"><div><label for="dbF">Findings</label><textarea id="dbF">${esc(saved.f ?? draftFind)}</textarea></div>
+      <div><label for="dbR">Recommendations</label><textarea id="dbR">${esc(saved.r ?? steps.map(([a]) => '• ' + a).join('\n'))}</textarea></div></div>
+      <label for="dbN" style="margin-top:12px;display:block">Proposed engagement and next meeting</label><textarea id="dbN" style="min-height:90px">${esc(saved.n ?? '')}</textarea></div>`;
+    setTimeout(() => ['dbF', 'dbR', 'dbN'].forEach(id => $('#' + id).addEventListener('input', () => localStorage.setItem(key, JSON.stringify({ f: $('#dbF').value, r: $('#dbR').value, n: $('#dbN').value })))));
+  }
+
+  // 7. roster
+  h += `<h2>Professional development record</h2><div class="card"><p style="margin-top:0">Course progress and completion for each person, for professional development tracking.</p>${(r.roster || []).length ? `<table><thead><tr><th>Name</th><th>Course</th><th>Progress</th><th>Hours</th><th>Completed</th></tr></thead><tbody>${r.roster.map(x => `<tr><td>${esc(x.name || "Name not set")}</td><td>${esc(x.course)}</td><td>${x.progress}%</td><td>${x.hours}</td><td>${x.completed ? date(x.completed) : '—'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No one has enrolled yet.</p>'}</div>`;
+  $('#report').innerHTML = h;
+}
+</script>
+</body>
+</html>
