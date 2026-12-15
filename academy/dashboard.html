@@ -14,6 +14,7 @@
     <a class="brand" href="../index.html"><img src="../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
     <a href="dashboard.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg><span class="txt">My Dashboard</span></a>
     <a href="store.html"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13z M8 7a4 4 0 018 0"/></svg><span class="txt">Courses &amp; Store</span></a>
+    <a href="org-health.html" id="healthLink" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z M7 12h3l1.5-3 2 6 1.5-3h2"/></svg><span class="txt">Organization Health</span></a>
     <a href="team.html" id="teamLink" style="display:none"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6 M17 11a3 3 0 100-6 M22 21c0-3-2-5-5-5"/></svg><span class="txt">My Team</span></a>
     <a href="transcript.html"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z M9 9h6 M9 13h6 M9 17h4"/></svg><span class="txt">My Transcript</span></a>
     <a href="#orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span class="txt">My Purchases</span></a>
@@ -41,6 +42,11 @@ initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 if (!connected) { notConnected($('#courses')); } else {
   const me = await requireUser();
   if (me) sb.rpc('my_managed_teams').then(({ data }) => { if (data?.length) $('#teamLink').style.display = ''; });
+  if (me) sb.rpc('my_health_scopes').then(({ data }) => { if (data?.length) $('#healthLink').style.display = ''; });
+  // Learners enrolled through an organization: say plainly what the organization can see.
+  if (me) sb.from('team_members').select('team_id').eq('user_id', me.user.id).then(({ data }) => {
+    if (data?.length) $('#hello').nextElementSibling.insertAdjacentHTML('afterend', '<div class="notice" style="margin-top:14px">You are enrolled through your organization. Your organization can see your course progress, hours and completion for professional development records. Your self-assessment answers, check-in answers and written reflections stay private. Your organization only sees them as part of group results, and only when at least 5 people contributed.</div>');
+  });
   if (me) {
     $('#hello').textContent = 'Welcome, ' + (() => {
       const parts = (me.profile?.full_name || '').trim().split(/\s+/).filter(Boolean);
