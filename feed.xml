@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Leadership Notes | Cut the Crap Leadership</title>
+    <link>https://cutthecrapleadership.com/blog.html</link>
+    <atom:link href="https://cutthecrapleadership.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Leadership notes from Dr. Karen Hamilton: practical ways to cut complacency, red tape, assumptions and office politics from your team.</description>
+    <language>en-us</language>
+    <copyright>Dr. Karen Hamilton</copyright>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <image>
+      <url>https://cutthecrapleadership.com/apple-touch-icon.png</url>
+      <title>Leadership Notes | Cut the Crap Leadership</title>
+      <link>https://cutthecrapleadership.com/blog.html</link>
+    </image>
+    <!-- New posts go at the top of this list, newest first. -->
+    <item>
+      <title>Office Politics: How Leaders Stop Favoritism Before It Spreads</title>
+      <link>https://cutthecrapleadership.com/blog-office-politics-favoritism.html</link>
+      <guid isPermaLink="true">https://cutthecrapleadership.com/blog-office-politics-favoritism.html</guid>
+      <pubDate>Sun, 06 Dec 2026 12:02:00 GMT</pubDate>
+      <category>Politics</category>
+      <description>Office politics grow wherever decisions feel unfair or unclear. How leaders can spot favoritism and personal agendas, and replace them with clear, fair decisions.</description>
+    </item>
+    <item>
+      <title>How to Cut Red Tape Without Losing Accountability</title>
+      <link>https://cutthecrapleadership.com/blog-cut-red-tape.html</link>
+      <guid isPermaLink="true">https://cutthecrapleadership.com/blog-cut-red-tape.html</guid>
+      <pubDate>Sun, 06 Dec 2026 12:01:00 GMT</pubDate>
+      <category>Red Tape</category>
+      <description>Not every rule is red tape, and not every approval is waste. A practical way for leaders to remove bureaucracy while keeping the accountability that matters.</description>
+    </item>
+    <item>
+      <title>Complacency in Leadership: 6 Signs Your Team Is Coasting</title>
+      <link>https://cutthecrapleadership.com/blog-complacency-in-leadership.html</link>
+      <guid isPermaLink="true">https://cutthecrapleadership.com/blog-complacency-in-leadership.html</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Complacency</category>
+      <description>Complacency rarely looks like laziness. Six warning signs that your team is coasting on yesterday’s success, and what a leader can cut this week.</description>
+    </item>
+  </channel>
+</rss>
