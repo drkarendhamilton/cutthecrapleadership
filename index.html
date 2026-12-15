@@ -108,6 +108,8 @@
   .watch .eyebrow { color: var(--gold); }
   .watch h2 { color: #fbf7f1; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 46px); margin: 14px 0 34px; }
   .watch h2 em { color: var(--gold); }
+  .watch-embed { position: relative; aspect-ratio: 16 / 9; width: 100%; }
+  .watch-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
   .watch-frame { max-width: 960px; margin: 0 auto; border: 1px solid rgba(196,154,94,.45); padding: 10px; background: rgba(255,255,255,.03); box-shadow: 0 30px 70px rgba(0,0,0,.35); }
   .watch-sub { margin-top: 34px; }
   .watch-sub p { color: #d9cfc2; font-size: 15px; margin-bottom: 18px; letter-spacing: .02em; }
@@ -817,15 +819,14 @@
   </div>
 </section>
 
-<section id="watch" class="watch" aria-label="Watch the book commercial">
+<section id="watch" class="watch" aria-label="Watch the Academy commercial">
   <div class="wrap">
-    <div class="eyebrow">Watch the Commercial</div>
+    <div class="eyebrow">Watch: The Cut the Crap Leadership Academy</div>
     <h2>Cut the crap. Keep the care. <em>Do the work.</em></h2>
     <div class="watch-frame reveal">
-      <video controls playsinline preload="none" poster="media/video/commercial-poster.jpg">
-        <source src="media/video/cut-the-crap-commercial.mp4" type="video/mp4">
-        Your browser does not support video. <a href="media/video/cut-the-crap-commercial.mp4">Download the commercial</a>.
-      </video>
+      <div class="watch-embed">
+        <iframe src="https://app.heygen.com/embeds/cf11b68a954940ff9ee3162044e90ed9" title="Cut the Crap Leadership Academy with Dr. Karen Hamilton" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
     </div>
     <div class="watch-sub">
       <p>New leadership videos every week. Follow along so you never miss one.</p>
