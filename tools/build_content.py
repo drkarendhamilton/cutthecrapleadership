@@ -109,7 +109,7 @@ about_body = '''
 
 <section class="block">
   <div class="wrap about-grid">
-    <img class="reveal" src="karen.jpg?v=7" alt="Dr. Karen Hamilton, author of Cut the Crap Leadership" loading="lazy">
+    <img class="reveal" src="karen.jpg?v=8" alt="Dr. Karen Hamilton, author of Cut the Crap Leadership" loading="lazy">
     <div class="prose reveal" style="margin:0">
       <h2 style="margin-top:0">She led her first team at fifteen.</h2>
       <p>Before she had a title, Karen Hamilton had a team. That early start set the pattern for everything since: step in, see what is actually getting in the way, and do something about it.</p>

@@ -587,6 +587,8 @@ media = f'''
       <h2 class="display" style="margin-top:12px;">High-resolution downloads.</h2>
       <p>Click any image to download the full-size file.</p></div>
     <div class="mk-grid stagger">
+      {dl('Karen-Hamilton-White-Blazer-Portrait.jpg','White blazer &middot; Portrait')}
+      {dl('Karen-Hamilton-White-Blazer-Wide.jpg','White blazer &middot; Wide')}
       {dl('Karen-Hamilton-Headshot-Classic.jpg','Headshot &middot; Classic')}
       {dl('Karen-Hamilton-Headshot-Film.jpg','Headshot &middot; Film')}
       {dl('Karen-Hamilton-Headshot-BlackWhite.jpg','Headshot &middot; B&amp;W')}
