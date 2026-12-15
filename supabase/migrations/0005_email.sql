@@ -10,7 +10,7 @@ insert into public.settings (key, value) values
      'from_email', 'info@cutthecrapleadership.com',
      'reply_to',   'info@cutthecrapleadership.com',
      'alert_to',   'info@cutthecrapleadership.com',
-     'address',    'Cut the CRAP Leadership, Nashville, TN 37210'))
+     'address',    'Cut the Crap Leadership, 6339 Charlotte Pike, Unit #D387, Nashville, TN 37209'))
 on conflict (key) do nothing;
 
 -- Every form on the website lands here (speaking, coaching, book clubs, ...)
