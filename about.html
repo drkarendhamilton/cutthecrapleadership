@@ -461,7 +461,7 @@
   nav .logo .lt1 em { color: var(--camel); font-style: italic; }
 
   /* 2. satin texture + sheen */
-  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .05; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .05; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .hero, .author, #book, .promos, .work, .cutline { background-image: linear-gradient(115deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.38) 38%, rgba(255,255,255,0) 52%, rgba(255,255,255,.22) 70%, rgba(255,255,255,0) 85%), var(--sheen-base, none); }
   .hero { --sheen-base: linear-gradient(180deg, var(--champagne) 0%, var(--satin) 100%); }
   .author { --sheen-base: linear-gradient(180deg, var(--champagne), var(--sand)); }
@@ -789,7 +789,7 @@
 
 <section class="block">
   <div class="wrap about-grid">
-    <img class="reveal" src="karen.jpg?v=8" alt="Dr. Karen Hamilton, author of Cut the Crap Leadership" loading="lazy">
+    <img class="reveal" src="karen.jpg?v=9" alt="Dr. Karen Hamilton, author of Cut the Crap Leadership" loading="lazy">
     <div class="prose reveal" style="margin:0">
       <h2 style="margin-top:0">She led her first team at fifteen.</h2>
       <p>Before she had a title, Karen Hamilton had a team. That early start set the pattern for everything since: step in, see what is actually getting in the way, and do something about it.</p>
