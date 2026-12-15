@@ -117,7 +117,7 @@ function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?:
 <tr><td style="padding:34px 40px 18px">${inner}</td></tr>
 ${o.closing === false ? "" : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care. Do the work.</p>
 <p style="${P};margin:0">Sincerely,</p>
-<p style="margin:6px 0 0;font-family:${SERIF};font-size:22px;color:${C.head}">Dr. Karen Hamilton</p>
+<img src="${SITE}/academy/assets/signature.png" width="280" alt="Dr. Karen Hamilton" style="display:block;width:280px;max-width:80%;height:auto;border:0;margin:8px 0 2px">
 <p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Founder, Cut the Crap Leadership&trade;</p>
 <p style="margin:14px 0 0;font-family:${SANS};font-size:13px;color:${C.muted}"><a href="${YOUTUBE}" style="color:${C.camelDark};text-decoration:underline">Watch on YouTube</a> &nbsp;&middot;&nbsp; <a href="${LINKEDIN}" style="color:${C.camelDark};text-decoration:underline">Connect on LinkedIn</a></p></td></tr>`}
 <tr><td style="padding:20px 40px 26px;background:${C.satin};border-top:1px solid ${C.line};font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted}">${foot}</td></tr>
