@@ -31,6 +31,7 @@
     <button class="navlink" data-tab="learning"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z M6 10v5c3 2 9 2 12 0v-5 M22 8v6"/></svg><span class="txt">Course Progress</span></button>
     <button class="navlink" data-tab="reports"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z M8 16v-4 M12 16V8 M16 16v-6"/></svg><span class="txt">Learning Reports</span></button>
     <button class="navlink" data-tab="slides"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3z M12 16v4 M8 20h8 M10 8l5 2-5 2z"/></svg><span class="txt">Video Slides</span></button>
+    <button class="navlink" data-tab="videos"><svg viewBox="0 0 24 24"><path d="M3 6h13v12H3z M16 10l5-3v10l-5-3"/></svg><span class="txt">Lesson Videos</span></button>
     <button class="navlink" data-tab="people"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6 M17 11a3 3 0 100-6 M22 21c0-3-2-5-5-5"/></svg><span class="txt">Students &amp; Customers</span></button>
     <button class="navlink" data-tab="discounts"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h9v9l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="txt">Discount Codes</span></button>
     <button class="navlink" data-tab="finance"><svg viewBox="0 0 24 24"><path d="M12 2v20 M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span class="txt">Bookkeeping</span></button>
@@ -205,6 +206,15 @@
           <div class="row" style="margin-top:10px"><div><label for="teamOrg">Organization</label><select id="teamOrg"></select></div><div><label for="teamName">New team</label><input id="teamName" placeholder="e.g. Leadership Team"></div><div style="flex:0 0 auto"><button class="btn small" id="teamAdd" type="button">Add Team</button></div></div>
           <div class="row" style="margin-top:10px"><div><label for="memTeam">Team</label><select id="memTeam"></select></div><div><label for="memEmail">Student email</label><input id="memEmail" type="email" placeholder="name@company.com"></div><div style="flex:0 0 160px"><label for="memRole">Role</label><select id="memRole"><option value="member">Member</option><option value="manager">Manager</option></select></div><div style="flex:0 0 auto"><button class="btn small" id="memAdd" type="button">Add to Team</button></div></div>
           <div id="orgList" style="margin-top:16px"></div></div>
+      </section>
+
+      <section class="panel" id="videos" hidden>
+        <h1>Lesson videos</h1><div class="rule"></div>
+        <p class="muted" style="max-width:760px">Upload each finished lesson video (MP4) and its caption file (VTT) here. They are kept in private storage: only students enrolled in the course can play them, through links that expire after a few hours. Students turn captions on or off in the player. Keep a copy of every video in Google Drive too.</p>
+        <div class="row" style="margin-top:16px;max-width:520px"><div><label for="vidCourse">Course</label><select id="vidCourse"></select></div></div>
+        <input id="vidFile" type="file" accept="video/mp4" hidden><input id="capFile" type="file" accept=".vtt,text/vtt" hidden>
+        <div id="vidMsg" class="muted" style="margin-top:12px"></div>
+        <div class="card" style="margin-top:12px;overflow-x:auto"><table><thead><tr><th>Lesson</th><th>Video</th><th>Captions</th><th></th></tr></thead><tbody id="vidRows"></tbody></table></div>
       </section>
 
       <section class="panel" id="slides" hidden>
@@ -898,6 +908,49 @@ const callEmail = async (body) => {
     body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({})); if (!r.ok || j.error) throw new Error(j.error || ('Email service error ' + r.status)); return j;
 };
+// Lesson videos: private lesson-videos bucket, <lesson id>/video.mp4 and <lesson id>/captions.vtt.
+let vidLessons = [], vidTarget = null;
+loaders.videos = async () => {
+  if (!connected) return;
+  if (!$('#vidCourse').options.length) {
+    const { data: cs } = await sb.from('courses').select('id, title').order('created_at');
+    $('#vidCourse').innerHTML = (cs || []).map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('');
+    const ess = (cs || []).find(c => /essentials/i.test(c.title)); if (ess) $('#vidCourse').value = ess.id;
+  }
+  const { data: mods } = await sb.from('modules').select('position, lessons(id, title, kind, position, body)').eq('course_id', $('#vidCourse').value).order('position');
+  vidLessons = (mods || []).flatMap(m => m.lessons.filter(l => l.kind === 'video').sort((a, b) => a.position - b.position).map(l => ({ ...l, mpos: m.position })));
+  $('#vidRows').innerHTML = vidLessons.map((l, i) => { const b = l.body || {};
+    return `<tr><td>Module ${l.mpos} &middot; ${esc(l.title)}</td>
+      <td>${b.video_path ? '<span class="badge">Uploaded</span>' : '<span class="muted">None yet</span>'}</td>
+      <td>${b.captions_path ? '<span class="badge">Uploaded</span>' : '<span class="muted">None yet</span>'}</td>
+      <td style="white-space:nowrap"><button class="btn small ghost" data-vup="video" data-i="${i}">${b.video_path ? 'Replace' : 'Upload'} Video</button>
+        <button class="btn small ghost" data-vup="captions" data-i="${i}">${b.captions_path ? 'Replace' : 'Upload'} Captions</button>
+        ${b.video_path ? `<button class="btn small ghost" data-vplay="${i}">Watch</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="4" class="muted">This course has no video lessons.</td></tr>';
+};
+$('#vidCourse').onchange = () => loaders.videos();
+$('#vidRows').onclick = async (e) => { const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.vup) { vidTarget = { kind: t.dataset.vup, l: vidLessons[+t.dataset.i] }; const inp = t.dataset.vup === 'video' ? $('#vidFile') : $('#capFile'); inp.value = ''; inp.click(); }
+  if (t.dataset.vplay) { const l = vidLessons[+t.dataset.vplay]; const { data, error } = await sb.storage.from('lesson-videos').createSignedUrl(l.body.video_path, 3600);
+    if (error) return flash(esc(error.message), 'error'); open(data.signedUrl, '_blank', 'noopener'); }
+};
+async function uploadLessonFile(input) {
+  const f = input.files?.[0]; if (!f || !vidTarget) return; const { kind, l } = vidTarget; vidTarget = null;
+  const isVideo = kind === 'video';
+  if (isVideo && !/\.mp4$/i.test(f.name)) return flash('Please choose an MP4 video file.', 'error');
+  if (!isVideo && !/\.vtt$/i.test(f.name)) return flash('Please choose a .vtt caption file.', 'error');
+  const path = `${l.id}/${isVideo ? 'video.mp4' : 'captions.vtt'}`;
+  $('#vidMsg').textContent = `Uploading ${f.name} (${(f.size / 1048576).toFixed(1)} MB) to “${l.title}”. Please keep this page open…`;
+  try {
+    const { error } = await sb.storage.from('lesson-videos').upload(path, f, { upsert: true, contentType: isVideo ? 'video/mp4' : 'text/vtt', cacheControl: '3600' });
+    if (error) throw error;
+    const body = { ...(l.body || {}), [isVideo ? 'video_path' : 'captions_path']: path };
+    const { error: e2 } = await sb.from('lessons').update({ body }).eq('id', l.id); if (e2) throw e2;
+    $('#vidMsg').textContent = ''; flash(`${isVideo ? 'Video' : 'Captions'} saved for “${esc(l.title)}”.`); loaders.videos();
+  } catch (err) { $('#vidMsg').textContent = ''; flash(esc(err.message), 'error'); }
+}
+$('#vidFile').onchange = () => uploadLessonFile($('#vidFile'));
+$('#capFile').onchange = () => uploadLessonFile($('#capFile'));
+
 loaders.leads = async () => {
   const f = $('#leadFilter').value; let q = sb.from('leads').select('*').order('created_at', { ascending: false }).limit(300);
   if (f !== 'all') q = q.eq('status', f);
@@ -1167,6 +1220,7 @@ if (location.hash === '#reports') document.querySelector('[data-tab="reports"]')
 if (location.hash === '#learning') document.querySelector('[data-tab="learning"]').click();
 if (location.hash === '#email') document.querySelector('[data-tab="email"]').click();
 if (location.hash === '#leads') document.querySelector('[data-tab="leads"]').click();
+if (location.hash === '#videos') document.querySelector('[data-tab="videos"]').click();
 if (location.hash === '#slides') document.querySelector('[data-tab="slides"]').click();
 if (location.hash === '#bookkeeping') document.querySelector('[data-tab="finance"]').click();
 if (location.hash === '#bulk') document.querySelector('[data-tab="bulk"]').click();
