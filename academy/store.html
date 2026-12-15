@@ -14,7 +14,8 @@
 </header>
 <main class="main" style="margin:0 auto">
   <p class="eyebrow" id="eyebrow">The Academy</p>
-  <h1 id="h1">Courses &amp; leadership programs</h1><p class="muted" id="lede" style="margin-top:10px;max-width:680px">Self-paced courses and programs built on <em>Cut the CRAP Leadership&trade;</em>: cut Complacency, Red Tape, Assumptions and Politics, then lead with clarity.</p>
+  <h1 id="h1">Courses &amp; leadership programs</h1><p class="muted" id="lede" style="margin-top:10px;max-width:680px">Self-paced courses and programs built on <em>Cut the CRAP Leadership&trade;</em>: cut Complacency, Red Tape, Assumptions and Politics, then lead with clarity. Built for <strong>individual leaders</strong>, for <strong>organizations</strong> training their teams, and as <strong>professional development</strong> for leaders and staff.</p>
+  <p id="orgline" style="margin-top:12px;font-size:15px">Training a team? Academy courses work as professional development for your leaders and staff. <a href="../workshops.html#academy-teams">Get team pricing &rarr;</a></p>
   <p id="switch" style="margin-top:12px;font-size:15px"><a href="store.html?view=store">Looking for books and workbooks? Visit the Store &rarr;</a></p><div class="rule"></div>
   <div id="msg"></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px">
@@ -67,7 +68,7 @@
       <div><h3>Lifetime access</h3><p class="muted">Courses, programs and downloads you buy are yours for as long as the Academy exists, including updates to that course. Learn at your own pace, on any device.</p></div>
       <div><h3>Refunds</h3><p class="muted">Courses and programs: a full refund within 14 days of purchase if you have completed less than 25% of the course. Digital downloads are final once downloaded. Email <a href="mailto:info@cutthecrapleadership.com">info@cutthecrapleadership.com</a> to request a refund.</p></div>
       <div><h3>Executive Membership</h3><p class="muted">Billed monthly, with access to every course while your membership is active. Cancel anytime from <strong>My membership</strong> in your dashboard; access continues to the end of the period you have paid for. Partial months are not refunded.</p></div>
-      <div><h3>Teams and organizations</h3><p class="muted">Buying for 5 or more people? Request a quote and pay by secure invoice. Churches and ministries, nonprofits, and schools and educators receive 5% off courses, programs and team purchases. <a href="../book-now.html">Send a request</a>.</p></div>
+      <div><h3>Teams and organizations</h3><p class="muted">Academy courses and programs can be used as professional development training for your staff. Buying for 5 or more people? Request a quote and pay by secure invoice. Churches and ministries, nonprofits, and schools and educators receive 5% off courses, programs and team purchases. <a href="../workshops.html#academy-teams">Request team pricing</a>.</p></div>
       <div><h3>Certificates</h3><p class="muted">Finish every lesson and pass every module quiz to earn a verified certificate of completion. Courses do not award formal CEUs or recertification credits.</p></div>
       <div><h3>Secure checkout and privacy</h3><p class="muted">Payments are processed by Stripe; your card details never touch our site. We never sell your information. Read our <a href="../privacy.html">Privacy &amp; Data Statement</a>.</p></div>
     </div>
@@ -86,6 +87,7 @@
     $('lede').innerHTML = 'The book, workbooks and tools to help you and your team <em>Cut the CRAP Leadership&trade;</em> and lead with clarity.';
     $('switch').innerHTML = '<a href="store.html">Looking for courses and programs? Visit the Academy &rarr;</a>';
     $('q').placeholder = 'Search books and tools';
+  $('orgline').hidden = true;
   } else { $('more-books').hidden = true; $('signed').hidden = true; }
   Array.prototype.slice.call($('kind').options).forEach(function (o) { if (o.value && kinds.indexOf(o.value) < 0) o.remove(); });
 })();
@@ -135,7 +137,7 @@ function render() {
   const html = GROUPS.map(([kind, label]) => { const g = rows.filter(p => p.kind === kind); return g.length ? `<h2 style="grid-column:1/-1;margin-top:28px">${label}</h2>${g.map(card).join('')}` : ''; }).join('');
   $('#list').innerHTML = (html || '<p class="muted">Nothing matches that search.</p>') + `
     <div class="card" style="grid-column:1/-1;margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;background:var(--surface-2)">
-      <div><h3>Training for your organization</h3><p class="muted" style="margin:8px 0 14px">Workshops and leadership programs for teams, boards and cohorts, priced by group size.</p><a class="btn ghost small" href="../book-now.html#request">Request a Proposal</a></div>
+      <div><h3>Professional development for your organization</h3><p class="muted" style="margin:8px 0 14px">Enroll your leaders or whole staff in Academy courses as self-paced professional development, or pair them with a live workshop. Group pricing for 5 or more people, paid by secure invoice.</p><a class="btn ghost small" href="../workshops.html#academy-teams">Request Team Pricing</a></div>
       <div><h3>Books for your whole team</h3><p class="muted" style="margin:8px 0 14px">10 or more paperbacks, up to 30% off, shipped to your door.</p><a class="btn ghost small" href="../bulk-orders.html">See Bulk Pricing</a></div>
     </div>`;
   const anyLive = all.some(p => p.status === 'published');
@@ -197,6 +199,6 @@ if (!connected) notConnected($('#list')); else {
     <div style="display:flex;gap:10px;margin-top:8px"><button class="btn" id="nfSend" type="submit">Notify Me</button><button class="btn ghost" type="button" id="nfClose">Close</button></div>
   </form>
 </dialog>
-<script src="/chat.js?v=4" defer></script>
+<script src="/chat.js?v=5" defer></script>
 </body>
 </html>
