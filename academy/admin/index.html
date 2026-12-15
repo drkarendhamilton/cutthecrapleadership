@@ -29,6 +29,7 @@
     <button class="navlink" data-tab="leads"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg><span class="txt">Website Leads</span><span class="badge" id="leadsNew" hidden style="margin-left:auto"></span></button>
     <button class="navlink" data-tab="email"><svg viewBox="0 0 24 24"><path d="M22 3L11 13 M22 3l-7 19-4-9-9-4z"/></svg><span class="txt">Email Marketing</span></button>
     <button class="navlink" data-tab="learning"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z M6 10v5c3 2 9 2 12 0v-5 M22 8v6"/></svg><span class="txt">Course Progress</span></button>
+    <button class="navlink" data-tab="reports"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z M8 16v-4 M12 16V8 M16 16v-6"/></svg><span class="txt">Learning Reports</span></button>
     <button class="navlink" data-tab="slides"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3z M12 16v4 M8 20h8 M10 8l5 2-5 2z"/></svg><span class="txt">Video Slides</span></button>
     <button class="navlink" data-tab="people"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6 M17 11a3 3 0 100-6 M22 21c0-3-2-5-5-5"/></svg><span class="txt">Students &amp; Customers</span></button>
     <button class="navlink" data-tab="discounts"><svg viewBox="0 0 24 24"><path d="M3 12l9-9h9v9l-9 9z"/><circle cx="16" cy="8" r="1.5"/></svg><span class="txt">Discount Codes</span></button>
@@ -183,6 +184,27 @@
           <label style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="lrnShareOnly" style="width:auto"> Show only those I may quote</label>
           <button class="btn small ghost" id="lrnCsv" style="margin-left:12px">Download CSV</button>
           <div id="lrnEvals" style="margin-top:14px"></div></div>
+      </section>
+
+      <section class="panel" id="reports" hidden>
+        <h1>Learning reports</h1><div class="rule"></div>
+        <p class="muted" style="margin-top:0">Who enrolled, time actually spent, check-in and quiz results, completion and certificates, for each person, team and organization. Time counts only while the lesson is open in front of the student and they are active. These records are detailed enough for a continuing-education audit trail, but the Academy does not offer CEUs today, so don't promise them anywhere.</p>
+        <div class="row" style="margin:14px 0">
+          <div><label for="rpOrg">Organization</label><select id="rpOrg"><option value="">All organizations</option></select></div>
+          <div><label for="rpTeam">Team</label><select id="rpTeam"><option value="">All teams</option></select></div>
+          <div><label for="rpCourse">Course</label><select id="rpCourse"><option value="">All courses</option></select></div>
+          <div><label for="rpView">View by</label><select id="rpView"><option value="person">Individual</option><option value="team">Team</option><option value="org">Organization</option><option value="course">Course</option></select></div>
+          <div style="flex:0 0 auto"><button class="btn ghost" id="rpCsv" type="button">Download CSV</button></div>
+        </div>
+        <div class="grid k4" id="rpKpis"></div>
+        <div class="card" style="margin-top:20px"><div id="rpTable"></div></div>
+        <div class="card" style="margin-top:20px" id="rpDetailCard" hidden><h3 id="rpDetailH">Lesson-by-lesson record</h3><div id="rpDetail"></div><button class="btn small ghost" id="rpDetailCsv" type="button" style="margin-top:10px">Download this record (CSV)</button></div>
+        <div class="card" style="margin-top:24px"><h3>Organizations &amp; teams</h3>
+          <p class="muted" style="margin-top:0">Group students by organization and team. A team <strong>manager</strong> sees their own team's progress on the My Team page in the Academy. Members must have an Academy account first.</p>
+          <div class="row"><div><label for="orgName">New organization</label><input id="orgName" placeholder="Organization name"></div><div style="flex:0 0 auto"><button class="btn small" id="orgAdd" type="button">Add Organization</button></div></div>
+          <div class="row" style="margin-top:10px"><div><label for="teamOrg">Organization</label><select id="teamOrg"></select></div><div><label for="teamName">New team</label><input id="teamName" placeholder="e.g. Leadership Team"></div><div style="flex:0 0 auto"><button class="btn small" id="teamAdd" type="button">Add Team</button></div></div>
+          <div class="row" style="margin-top:10px"><div><label for="memTeam">Team</label><select id="memTeam"></select></div><div><label for="memEmail">Student email</label><input id="memEmail" type="email" placeholder="name@company.com"></div><div style="flex:0 0 160px"><label for="memRole">Role</label><select id="memRole"><option value="member">Member</option><option value="manager">Manager</option></select></div><div style="flex:0 0 auto"><button class="btn small" id="memAdd" type="button">Add to Team</button></div></div>
+          <div id="orgList" style="margin-top:16px"></div></div>
       </section>
 
       <section class="panel" id="slides" hidden>
@@ -606,6 +628,85 @@ const loaders = {
       const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
       const csv = [cols.join(','), ...evals.map(e => [e.updated_at, who[e.user_id]?.full_name, who[e.user_id]?.email, ...cols.slice(3).map(c => e.data?.[c])].map(q).join(','))].join('\n');
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `course-evaluations-${course.slug}.csv`; a.click(); };
+  },
+  async reports() {
+    const [{ data: orgs }, { data: teams }, { data: mems }, { data: courses }, { data: people }] = await Promise.all([
+      sb.from('organizations').select('id, name').order('name'),
+      sb.from('teams').select('id, name, org_id').order('name'),
+      sb.from('team_members').select('team_id, user_id, role'),
+      sb.from('courses').select('id, title').order('created_at'),
+      sb.from('profiles').select('id, email, full_name')]);
+    const who = Object.fromEntries((people || []).map(p => [p.id, p]));
+    const keep = (sel, html) => { const v = sel.value; sel.innerHTML = html; if ([...sel.options].some(o => o.value === v)) sel.value = v; };
+    keep($('#rpOrg'), '<option value="">All organizations</option>' + (orgs || []).map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join(''));
+    const teamOpts = (orgId) => (teams || []).filter(t => !orgId || t.org_id === orgId).map(t => `<option value="${t.id}">${esc((orgs || []).find(o => o.id === t.org_id)?.name || '')} · ${esc(t.name)}</option>`).join('');
+    keep($('#rpTeam'), '<option value="">All teams</option>' + teamOpts($('#rpOrg').value));
+    keep($('#rpCourse'), '<option value="">All courses</option>' + (courses || []).map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join(''));
+    keep($('#teamOrg'), (orgs || []).map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join(''));
+    keep($('#memTeam'), teamOpts(''));
+    $('#orgList').innerHTML = (orgs || []).length ? (orgs || []).map(o => `<div style="border-top:1px solid var(--line,#e8ded2);padding:10px 0"><strong>${esc(o.name)}</strong>
+      ${(teams || []).filter(t => t.org_id === o.id).map(t => `<div style="margin:6px 0 0 14px"><em>${esc(t.name)}</em>: ${(mems || []).filter(m => m.team_id === t.id).map(m => `<span class="badge ${m.role === 'manager' ? 'live' : ''}" style="margin:2px">${esc(who[m.user_id]?.full_name || who[m.user_id]?.email || 'Student')}${m.role === 'manager' ? ' (manager)' : ''} <a href="#" data-rm="${t.id}|${m.user_id}" title="Remove from team" style="text-decoration:none">×</a></span>`).join('') || '<span class="muted">No members yet</span>'}</div>`).join('') || '<div class="muted" style="margin-left:14px">No teams yet</div>'}</div>`).join('') : '<p class="muted">No organizations yet.</p>';
+    $('#orgList').querySelectorAll('[data-rm]').forEach(a => a.onclick = async (e) => { e.preventDefault(); const [t, u] = a.dataset.rm.split('|');
+      const { error } = await sb.from('team_members').delete().eq('team_id', t).eq('user_id', u); if (error) return flash(esc(error.message), 'error'); loaders.reports(); });
+    $('#orgAdd').onclick = async () => { const n = $('#orgName').value.trim(); if (!n) return; const { error } = await sb.from('organizations').insert({ name: n }); if (error) return flash(esc(error.message), 'error'); $('#orgName').value = ''; flash('Organization added.'); loaders.reports(); };
+    $('#teamAdd').onclick = async () => { const n = $('#teamName').value.trim(); if (!n || !$('#teamOrg').value) return flash('Add an organization first, then name the team.', 'error');
+      const { error } = await sb.from('teams').insert({ name: n, org_id: $('#teamOrg').value }); if (error) return flash(esc(error.message), 'error'); $('#teamName').value = ''; flash('Team added.'); loaders.reports(); };
+    $('#memAdd').onclick = async () => { const em = $('#memEmail').value.trim().toLowerCase(); const p = (people || []).find(x => (x.email || '').toLowerCase() === em);
+      if (!p) return flash('No Academy account uses that email yet. Ask them to create one first.', 'error'); if (!$('#memTeam').value) return flash('Choose a team.', 'error');
+      const { error } = await sb.from('team_members').upsert({ team_id: $('#memTeam').value, user_id: p.id, role: $('#memRole').value }); if (error) return flash(esc(error.message), 'error'); $('#memEmail').value = ''; flash('Added to team.'); loaders.reports(); };
+    $('#rpOrg').onchange = () => { $('#rpTeam').value = ''; loaders.reports(); };
+    ['#rpTeam', '#rpCourse', '#rpView'].forEach(id => $(id).onchange = () => drawReport());
+
+    let rows = [];
+    async function drawReport() {
+      const { data, error } = await sb.rpc('learning_report', { p_org: $('#rpOrg').value || null, p_team: $('#rpTeam').value || null });
+      if (error) { $('#rpTable').innerHTML = `<div class="notice error">${esc(error.message)}</div>`; return; }
+      rows = (data || []).filter(r => !$('#rpCourse').value || r.course_id === $('#rpCourse').value);
+      const sum = (f) => rows.reduce((a, r) => a + (Number(r[f]) || 0), 0);
+      const done = rows.filter(r => r.completed_at).length, ppl = new Set(rows.map(r => r.user_id)).size;
+      const ci = rows.filter(r => r.checkins_first_try_pct != null);
+      $('#rpKpis').innerHTML = [['Learners', ppl], ['Course enrollments', rows.length], ['Completed', rows.length ? `${done} (${Math.round(100 * done / rows.length)}%)` : '0'],
+        ['Hours of active learning', (sum('active_minutes') / 60).toFixed(1)], ['Check-ins right first try', ci.length ? Math.round(ci.reduce((a, r) => a + r.checkins_first_try_pct, 0) / ci.length) + '%' : '—']]
+        .map(([k, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${k}</div></div>`).join('');
+      const view = $('#rpView').value, hrs = (m) => (Number(m || 0) / 60).toFixed(1);
+      if (!rows.length) { $('#rpTable').innerHTML = '<p class="muted">No learning activity matches these filters yet.</p>'; return; }
+      if (view === 'person') {
+        $('#rpTable').innerHTML = `<table><thead><tr><th>Student</th><th>Organization / team</th><th>Course</th><th>Progress</th><th>Active hours</th><th>Video watched</th><th>Check-ins (1st try)</th><th>Quizzes</th><th>Started</th><th>Completed</th><th></th></tr></thead><tbody>${rows.map((r, i) => `<tr>
+          <td>${esc(r.full_name || '—')}<br><span class="muted">${esc(r.email || '')}</span></td><td>${esc(r.organization || '—')}<br><span class="muted">${esc(r.team || '')}</span></td>
+          <td>${esc(r.course_title)}</td><td>${r.lessons_done} / ${r.lessons_total}</td><td>${hrs(r.active_minutes)}</td><td>${hrs(r.video_minutes)} h</td>
+          <td>${r.checkins_first_try_pct == null ? '—' : r.checkins_first_try_pct + '%'}</td><td>${r.quizzes_passed} / ${r.quizzes_total}${r.quiz_avg_best != null ? ` <span class="muted">(${r.quiz_avg_best}%)</span>` : ''}</td>
+          <td>${r.started_at ? date(r.started_at) : '—'}</td><td>${r.completed_at ? date(r.completed_at) : '—'}${r.certificate_id ? `<br><a href="../certificate.html?id=${r.certificate_id}" target="_blank">Certificate</a>` : ''}</td>
+          <td><button class="btn small ghost" data-detail="${i}" type="button">Details</button></td></tr>`).join('')}</tbody></table>`;
+        $('#rpTable').querySelectorAll('[data-detail]').forEach(b => b.onclick = () => showDetail(rows[+b.dataset.detail]));
+      } else {
+        const keyOf = { team: r => r.team || 'No team', org: r => r.organization || 'No organization', course: r => r.course_title }[view];
+        const groups = {}; rows.forEach(r => (groups[keyOf(r)] ||= []).push(r));
+        $('#rpTable').innerHTML = `<table><thead><tr><th>${{ team: 'Team', org: 'Organization', course: 'Course' }[view]}</th><th>Learners</th><th>Enrollments</th><th>Completed</th><th>Avg progress</th><th>Active hours</th><th>Check-ins (1st try)</th><th>Avg best quiz</th><th>Certificates</th></tr></thead><tbody>${Object.entries(groups).sort().map(([k, g]) => {
+          const avg = (f) => { const v = g.map(r => r[f]).filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+          const c = g.filter(r => r.completed_at).length;
+          return `<tr><td><strong>${esc(k)}</strong></td><td>${new Set(g.map(r => r.user_id)).size}</td><td>${g.length}</td><td>${c} (${Math.round(100 * c / g.length)}%)</td>
+            <td>${Math.round(100 * g.reduce((a, r) => a + r.lessons_done / Math.max(r.lessons_total, 1), 0) / g.length)}%</td><td>${(g.reduce((a, r) => a + Number(r.active_minutes || 0), 0) / 60).toFixed(1)}</td>
+            <td>${avg('checkins_first_try_pct') == null ? '—' : avg('checkins_first_try_pct') + '%'}</td><td>${avg('quiz_avg_best') == null ? '—' : avg('quiz_avg_best') + '%'}</td><td>${g.filter(r => r.certificate_id).length}</td></tr>`; }).join('')}</tbody></table>`;
+      }
+    }
+    const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const dl = (name, lines) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })); a.download = name; a.click(); };
+    $('#rpCsv').onclick = () => {
+      const cols = ['full_name', 'email', 'organization', 'team', 'course_title', 'lessons_done', 'lessons_total', 'started_at', 'last_activity', 'completed_at', 'active_minutes', 'video_minutes', 'idle_prompts', 'checkins_answered', 'checkins_first_try_pct', 'quiz_avg_best', 'quizzes_passed', 'quizzes_total', 'certificate_id', 'certificate_issued_at', 'reflection'];
+      dl(`learning-report-${new Date().toISOString().slice(0, 10)}.csv`, [cols.join(','), ...rows.map(r => cols.map(c => q(r[c])).join(','))]);
+    };
+    async function showDetail(r) {
+      const { data, error } = await sb.rpc('learning_detail', { p_user: r.user_id, p_course: r.course_id });
+      if (error) return flash(esc(error.message), 'error');
+      $('#rpDetailCard').hidden = false; $('#rpDetailH').textContent = `Lesson-by-lesson record: ${r.full_name || r.email} · ${r.course_title}`;
+      $('#rpDetail').innerHTML = `${r.reflection ? `<p><strong>Final reflection:</strong> ${esc(r.reflection)}</p>` : ''}<table><thead><tr><th>Lesson</th><th>Type</th><th>First opened</th><th>Completed</th><th>Active min</th><th>Video watched / length (min)</th><th>Check-in tries</th><th>Quiz best</th></tr></thead><tbody>${(data || []).map(d => `<tr>
+        <td>${d.module}.${d.lesson} ${esc(d.lesson_title)}</td><td>${esc(d.kind)}</td><td>${d.first_opened_at ? new Date(d.first_opened_at).toLocaleString() : '—'}</td><td>${d.completed_at ? new Date(d.completed_at).toLocaleString() : '—'}</td>
+        <td>${d.active_minutes ?? 0}</td><td>${d.video_length_minutes != null ? `${d.video_watched_minutes} / ${d.video_length_minutes}` : '—'}</td><td>${d.checkin_tries || '—'}</td><td>${d.quiz_best != null ? d.quiz_best + '%' : '—'}</td></tr>`).join('')}</tbody></table>`;
+      $('#rpDetailCsv').onclick = () => { const cols = ['module', 'lesson', 'lesson_title', 'kind', 'first_opened_at', 'completed_at', 'active_minutes', 'video_watched_minutes', 'video_length_minutes', 'checkin_tries', 'quiz_best'];
+        dl(`learning-record-${(r.full_name || r.email || 'student').replace(/[^A-Za-z0-9]+/g, '-')}.csv`, [`"Student",${q(r.full_name)}`, `"Email",${q(r.email)}`, `"Course",${q(r.course_title)}`, `"Certificate",${q(r.certificate_id)}`, '', cols.join(','), ...(data || []).map(d => cols.map(c => q(d[c])).join(','))]); };
+      $('#rpDetailCard').scrollIntoView({ behavior: 'smooth' });
+    }
+    drawReport();
   },
   async people() {
     const { data } = await sb.from('profiles').select('id, email, full_name, role, created_at, entitlements(products(title))').order('created_at', { ascending: false });
@@ -1062,6 +1163,7 @@ $('#claraCsv').onclick = () => {
 };
 const _leadsLoaderClara = loaders.leads; loaders.leads = async () => { await _leadsLoaderClara(); loadClara(); };
 if (me) { sb.from('leads').select('id', { count: 'exact', head: true }).eq('status', 'new').then(({ count }) => { if (count) { $('#leadsNew').hidden = false; $('#leadsNew').textContent = count + ' new'; } }); }
+if (location.hash === '#reports') document.querySelector('[data-tab="reports"]').click();
 if (location.hash === '#learning') document.querySelector('[data-tab="learning"]').click();
 if (location.hash === '#email') document.querySelector('[data-tab="email"]').click();
 if (location.hash === '#leads') document.querySelector('[data-tab="leads"]').click();

@@ -18,7 +18,17 @@
   .outline a.on { border-left-color: var(--camel); background: var(--satin); font-weight: 500; }
   .outline .dot { flex: 0 0 16px; height: 16px; border: 1.5px solid var(--sand); border-radius: 50%; margin-top: 1px; font-size: 10px; display: grid; place-items: center; color: #fff; }
   .outline .done .dot { background: var(--camel); border-color: var(--camel); }
-  .outline .locked { opacity: .55; }
+  .outline .locked { opacity: .55; cursor: not-allowed; }
+  .outline .locked:hover { background: none; }
+  .outline .dot.lock { border-color: var(--sand); color: var(--muted); }
+  .gate { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); margin: -10px 0 18px; }
+  .gate .bar { flex: 1; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; max-width: 260px; }
+  .gate .bar span { display: block; height: 100%; width: 0; background: var(--camel); transition: width .4s; }
+  .gate.ok { color: var(--camel-dark); }
+  .needs { font-size: 13px; color: var(--muted); align-self: center; }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; }
+  .idle { position: fixed; inset: 0; background: rgba(42,33,27,.55); display: grid; place-items: center; z-index: 50; padding: 20px; }
+  .idle .card { max-width: 440px; text-align: center; background: var(--surface, #FBF7F1); }
   .lesson-body { max-width: 760px; }
   .lesson-body h2 { margin-top: 0; }
   .lesson-body h3 { margin: 26px 0 8px; }
@@ -80,6 +90,16 @@ const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice $
 if (!connected) notConnected($('#lesson'));
 const me = connected ? await requireUser() : null;
 let course, flat = [], done = new Set();
+// Admins can open any lesson with &preview=1 to review content. Everyone else goes in order.
+const adminPreview = params.get('preview') === '1' && me?.profile?.role === 'admin';
+// A lesson opens only when every lesson before it is complete (or it is already complete).
+const isOpen = (id) => {
+  if (adminPreview || done.has(id)) return true;
+  const i = flat.findIndex(x => x.id === id), first = flat.findIndex(x => !done.has(x.id));
+  return i !== -1 && (first === -1 || i <= first);
+};
+const allDone = () => flat.length > 0 && flat.every(l => done.has(l.id));
+const lessonHref = (id) => `?c=${encodeURIComponent(slug)}&l=${id}${adminPreview ? '&preview=1' : ''}`;
 
 async function load() {
   const { data, error } = await sb.from('courses').select('id, title, summary, passing_score, product_id, modules(id, position, title, objectives, lessons(id, position, title, kind, minutes, body, is_preview))').eq('slug', slug).maybeSingle();
@@ -97,27 +117,162 @@ function drawOutline(current) {
   const total = flat.length, n = flat.filter(l => done.has(l.id)).length, pct = total ? Math.round(100 * n / total) : 0;
   $('#outline').innerHTML = `<p style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.2;margin:0 0 10px">${esc(course.title)}</p>
     <div class="progress" aria-label="${pct}% complete"><span style="width:${pct}%"></span></div><p class="muted" style="font-size:13px;margin:6px 0 16px">${n} of ${total} lessons · ${pct}%</p>` +
-    course.modules.map(m => `<h3>Module ${m.position}: ${esc(m.title)}</h3>` + (m.lessons.length ? m.lessons.map(l =>
-      `<a href="?c=${encodeURIComponent(slug)}&l=${l.id}" class="${l.id === current ? 'on' : ''} ${done.has(l.id) ? 'done' : ''}"><span class="dot">${done.has(l.id) ? '✓' : ''}</span><span>${esc(l.title)}<br><span class="muted" style="font-size:12px">${kindLabel(l.kind)} · ${l.minutes} min</span></span></a>`).join('')
+    (adminPreview ? `<p class="notice" style="font-size:13px">Admin preview: every lesson is unlocked for you. Students must go in order.</p>` : '') +
+    course.modules.map(m => `<h3>Module ${m.position}: ${esc(m.title)}</h3>` + (m.lessons.length ? m.lessons.map(l => {
+      const meta = `<span>${esc(l.title)}<br><span class="muted" style="font-size:12px">${kindLabel(l.kind)} · ${l.minutes} min</span></span>`;
+      if (!isOpen(l.id)) return `<a class="locked" aria-disabled="true" title="Finish the lessons before this one to unlock it"><span class="dot lock" aria-hidden="true">${LOCK}</span>${meta}</a>`;
+      return `<a href="${lessonHref(l.id)}" class="${l.id === current ? 'on' : ''} ${done.has(l.id) ? 'done' : ''}"><span class="dot">${done.has(l.id) ? '✓' : ''}</span>${meta}</a>`;
+    }).join('')
       : `<p class="muted" style="font-size:13px;padding:4px 8px">Coming soon</p>`)).join('') +
-    `<h3>Certificate</h3><a href="?c=${encodeURIComponent(slug)}&l=certificate" class="${current === 'certificate' ? 'on' : ''}"><span class="dot"></span><span>Your certificate</span></a>`;
+    `<h3>Certificate</h3>` + (allDone() || adminPreview
+      ? `<a href="${lessonHref('certificate')}" class="${current === 'certificate' ? 'on' : ''}"><span class="dot"></span><span>Your certificate</span></a>`
+      : `<a class="locked" aria-disabled="true" title="Finish every lesson to unlock your certificate"><span class="dot lock" aria-hidden="true">${LOCK}</span><span>Your certificate</span></a>`);
 }
+const LOCK = '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>';
 const kindLabel = (k) => ({ video: 'Video', reading: 'Reading', scenario: 'Scenario', activity: 'Your turn', quiz: 'Quiz', self_check: 'Check yourself', download: 'Download' }[k] || 'Lesson');
 
 async function markDone(l) {
-  if (done.has(l.id)) return;
+  if (done.has(l.id)) return true;
   const { error } = await sb.from('lesson_progress').insert({ user_id: me.user.id, lesson_id: l.id });
-  if (!error || error.code === '23505') { done.add(l.id); drawOutline(l.id); }
-  else flash(esc(error.message), 'error');
+  if (!error || error.code === '23505') { done.add(l.id); drawOutline(l.id); return true; }
+  flash(error.code === '42501' ? 'Please finish the lessons before this one first.' : esc(error.message), 'error');
+  return false;
 }
 
-function navRow(l, canFinish = true) {
+function navRow(l) {
   const i = flat.findIndex(x => x.id === l.id), prev = flat[i - 1], next = flat[i + 1];
-  return `<div class="navrow">${prev ? `<a class="btn ghost" href="?c=${encodeURIComponent(slug)}&l=${prev.id}">← Previous</a>` : '<span></span>'}
-    ${l.kind === 'quiz' ? '' : `<button class="btn" id="finish" ${canFinish ? '' : 'disabled'}>${done.has(l.id) ? 'Completed ✓ · Next' : 'Mark Complete & Continue'}</button>`}
-    ${l.kind === 'quiz' && done.has(l.id) && next ? `<a class="btn" href="?c=${encodeURIComponent(slug)}&l=${next.id}">Next →</a>` : ''}</div>`;
+  return `<div class="navrow">${prev ? `<a class="btn ghost" href="${lessonHref(prev.id)}">← Previous</a>` : '<span></span>'}
+    ${l.kind === 'quiz' ? '' : `<span class="needs" id="needs"></span><button class="btn" id="finish" disabled>${done.has(l.id) ? 'Completed ✓ · Next' : 'Mark Complete & Continue'}</button>`}
+    ${l.kind === 'quiz' && done.has(l.id) && next ? `<a class="btn" href="${lessonHref(next.id)}">Next →</a>` : ''}</div>`;
 }
-function goNext(l) { const i = flat.findIndex(x => x.id === l.id); const next = flat[i + 1]; location.search = `?c=${encodeURIComponent(slug)}&l=${next ? next.id : 'certificate'}`; }
+function goNext(l) { seat?.flush(); const i = flat.findIndex(x => x.id === l.id); const next = flat[i + 1]; location.search = lessonHref(next ? next.id : 'certificate'); }
+
+/* ---------- Completion rules ----------
+   "Mark Complete" stays off until every requirement for the section is met:
+   video  = watched to the end (no skipping ahead past what has been watched)
+   read   = scrolled to the end of the lesson
+   check  = "Check yourself" answered correctly
+   steps  = every scenario step worked through
+   fields = every activity answer filled in
+   Lessons already completed are always open for review. */
+const NEED_TEXT = { video: 'Watch the full video', read: 'Read to the end of the lesson', check: 'Answer the check question', steps: 'Work through every step', fields: 'Fill in every answer' };
+function makeGate(l) {
+  const need = {};
+  const gate = {
+    require(k) { need[k] = false; },
+    met(k) { if (k in need && !need[k]) { need[k] = true; gate.refresh(); } },
+    ok() { return done.has(l.id) || adminPreview || Object.values(need).every(Boolean); },
+    refresh() {
+      const btn = $('#finish'); if (!btn) return;
+      btn.disabled = !gate.ok();
+      const left = Object.keys(need).filter(k => !need[k]);
+      $('#needs').textContent = gate.ok() ? '' : 'To continue: ' + left.map(k => NEED_TEXT[k]).join(' · ');
+    }
+  };
+  return gate;
+}
+
+/* Watch tracking. Remembers the furthest point watched (per student, per lesson)
+   and sends the viewer back if they try to jump past it. Done = within 3 seconds of the end. */
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function trackWatch(l, gate) {
+  const key = `ctc-watch-${me.user.id}-${l.id}`;
+  let maxT = 0, dur = 0, finished = false;
+  const ctl = { playing: false, pause() {}, get watched() { return Math.floor(maxT); }, get length() { return dur ? Math.round(dur) : null; } };
+  try { maxT = +localStorage.getItem(key) || 0; } catch {}
+  const show = () => {
+    const el = $('#gate'); if (!el) return;
+    if (done.has(l.id) || finished) { el.className = 'gate ok'; el.innerHTML = '✓ Video watched'; return; }
+    const pct = dur ? Math.min(100, 100 * maxT / dur) : 0;
+    el.innerHTML = `<span>Watch the full video to continue.</span><span class="bar"><span style="width:${pct}%"></span></span><span>${dur ? `${fmt(maxT)} of ${fmt(dur)}` : ''}</span>`;
+  };
+  const progress = (t, d) => {
+    if (d) dur = d;
+    // Count normal playback only (small forward steps), not jumps.
+    if (t > maxT && t - maxT < 2.5) { maxT = t; try { localStorage.setItem(key, String(Math.floor(maxT))); } catch {} }
+    if (!finished && dur && maxT >= dur - 3) { finished = true; gate.met('video'); }
+    show();
+  };
+  const tooFar = (t) => !done.has(l.id) && !adminPreview && t > maxT + 1.5;
+  show();
+
+  const v = $('#lesson video');
+  if (v) {
+    v.addEventListener('loadedmetadata', () => { dur = v.duration; if (maxT > 1 && maxT < dur - 3) v.currentTime = maxT; progress(v.currentTime, dur); });
+    v.addEventListener('timeupdate', () => { if (!v.seeking) progress(v.currentTime, v.duration); });
+    v.addEventListener('seeking', () => { if (tooFar(v.currentTime)) v.currentTime = maxT; });
+    v.addEventListener('ended', () => progress(v.duration, v.duration));
+    v.addEventListener('play', () => ctl.playing = true); v.addEventListener('pause', () => ctl.playing = false); v.addEventListener('ended', () => ctl.playing = false);
+    ctl.pause = () => v.pause();
+    return ctl;
+  }
+  const f = $('#lesson .video iframe'); if (!f) return ctl;
+  const load = (src) => new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = res; document.head.appendChild(s); });
+  if (/vimeo/.test(f.src)) {
+    load('https://player.vimeo.com/api/player.js').then(() => {
+      const p = new window.Vimeo.Player(f);
+      p.getDuration().then(d => { dur = d; if (maxT > 1 && maxT < d - 3) p.setCurrentTime(maxT); show(); });
+      p.on('timeupdate', (e) => progress(e.seconds, e.duration));
+      p.on('seeked', (e) => { if (tooFar(e.seconds)) p.setCurrentTime(maxT); });
+      p.on('ended', (e) => { ctl.playing = false; progress(e.duration || dur, e.duration || dur); });
+      p.on('play', () => ctl.playing = true); p.on('pause', () => ctl.playing = false);
+      ctl.pause = () => p.pause();
+    });
+  } else if (/youtube/.test(f.src)) {
+    const ready = () => {
+      const p = new window.YT.Player(f, { events: { onReady: () => { if (maxT > 1) p.seekTo(maxT, true); }, onStateChange: (e) => { ctl.playing = e.data === 1; } } });
+      ctl.pause = () => p.pauseVideo?.();
+      setInterval(() => {
+        if (!p.getCurrentTime) return;
+        const t = p.getCurrentTime(), d = p.getDuration();
+        if (tooFar(t)) { p.seekTo(maxT, true); return; }
+        progress(t, d);
+      }, 1000);
+    };
+    if (window.YT?.Player) ready(); else { window.onYouTubeIframeAPIReady = ready; load('https://www.youtube.com/iframe_api'); }
+  }
+  return ctl;
+}
+
+/* Seat time + "Still with us?"
+   Counts seconds only while the tab is open in front of the student and they are active
+   (or a video is playing). Pauses the video when the tab is hidden. After a quiet stretch
+   (5 minutes, or 15 while a video plays) it stops counting and asks if they are still there. */
+let seat = null;
+function startSeatClock(l, watch) {
+  if (adminPreview) return;
+  const IDLE_READING = 5 * 60e3, IDLE_VIDEO = 15 * 60e3;
+  let pending = 0, lastInput = Date.now(), asking = false, idleFlag = false;
+  const poke = () => { lastInput = Date.now(); };
+  ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => addEventListener(ev, poke, { passive: true }));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { watch?.pause(); flush(); } else poke(); });
+  const flush = () => {
+    if (!pending && !idleFlag && !watch) return;
+    const secs = Math.min(pending, 65); pending -= secs;
+    sb.rpc('log_lesson_time', { p_lesson: l.id, p_seconds: secs, p_video: watch ? watch.watched : null, p_length: watch ? watch.length : null, p_idle: idleFlag });
+    idleFlag = false;
+  };
+  const ask = () => {
+    asking = true; idleFlag = true; watch?.pause(); flush();
+    document.body.insertAdjacentHTML('beforeend', `<div class="idle" id="idle" role="dialog" aria-modal="true" aria-labelledby="idleT"><div class="card">
+      <p class="eyebrow">Still with us?</p><h3 id="idleT" style="margin-top:4px">Your time in this lesson is paused.</h3>
+      <p>We only count the time you are here, so your training record stays accurate. Press the button to pick up where you left off.</p>
+      <button class="btn" id="idleBtn">I'm Here, Keep Going</button></div></div>`);
+    $('#idleBtn').focus();
+    $('#idleBtn').onclick = () => { $('#idle').remove(); asking = false; poke(); };
+  };
+  setInterval(() => {
+    if (document.hidden || asking) return;
+    const quiet = Date.now() - lastInput;
+    if (quiet > (watch?.playing ? IDLE_VIDEO : IDLE_READING)) return ask();
+    pending++;
+  }, 1000);
+  setInterval(() => { if (pending >= 30 || watch) flush(); }, 30e3);
+  addEventListener('pagehide', flush);
+  seat = { flush };
+  flush();
+}
+const withJsApi = (u) => /youtube/.test(u) && !/enablejsapi/.test(u) ? u + (u.includes('?') ? '&' : '?') + 'enablejsapi=1' : u;
 
 function checkHtml(qs, name) {
   return (qs || []).map((q, qi) => `<div class="q" data-q="${qi}"><div class="stem">${esc(q.q)}</div>${q.options.map((o, oi) =>
@@ -127,14 +282,17 @@ function checkHtml(qs, name) {
 function render(l) {
   const b = l.body || {}; let html = `<p class="eyebrow">Module ${l.module.position} · ${kindLabel(l.kind)} · ${l.minutes} min</p><h2>${esc(l.title)}</h2>`;
   if (b.summary) html += `<p class="muted" style="font-size:18px">${esc(b.summary)}</p>`;
-  let needsCheck = false;
+  const gate = makeGate(l); let needsCheck = false;
   if (l.kind === 'video' || l.kind === 'reading') {
-    if (l.kind === 'video') html += `<div class="video">${b.video_url ? (/youtube|vimeo/.test(b.video_url) ? `<iframe src="${esc(b.video_url)}" allow="autoplay; fullscreen" allowfullscreen title="${esc(l.title)}"></iframe>` : `<video src="${esc(b.video_url)}" controls controlslist="nodownload" playsinline></video>`)
+    // Captions: put a WebVTT file's link in body.captions_url. Students turn CC on or off in the player.
+    const cc = b.captions_url ? `<track kind="captions" src="${esc(b.captions_url)}" srclang="en" label="English">` : '';
+    if (l.kind === 'video') html += `<div class="video">${b.video_url ? (/youtube|vimeo/.test(b.video_url) ? `<iframe src="${esc(withJsApi(b.video_url))}" allow="autoplay; fullscreen" allowfullscreen title="${esc(l.title)}"></iframe>` : `<video src="${esc(b.video_url)}" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline${cc ? ' crossorigin="anonymous"' : ''}>${cc}</video>`)
       : `<div class="soon"><strong>Video coming soon</strong>Read the full lesson below in the meantime.</div>`}</div>`;
+    if (l.kind === 'video' && b.video_url) { gate.require('video'); html += `<div class="gate" id="gate"></div>`; }
     if (b.transcript) html += b.video_url ? `<details class="transcript"><summary>Read the transcript</summary>${b.transcript}</details>` : `<h3>The lesson</h3>${b.transcript}`;
     if (b.html) html += b.html;
     if (b.after) html += b.after;
-    if (b.check?.length) { needsCheck = true; html += `<div class="card" style="margin-top:28px"><p class="eyebrow">Check yourself</p>${checkHtml(b.check, 'c')}<p class="muted" style="font-size:13px;margin:0">This doesn't count toward your grade.</p></div>`; }
+    if (b.check?.length) { needsCheck = true; html += `<div class="card" style="margin-top:28px"><p class="eyebrow">Check yourself</p>${checkHtml(b.check, 'c')}<p class="muted" style="font-size:13px;margin:0">Answer correctly to continue. This doesn't count toward your grade.</p></div>`; gate.require('check'); }
   }
   if (l.kind === 'scenario') {
     html += `<div class="card">${b.setup || ''}</div><div id="steps"></div>`;
@@ -147,21 +305,35 @@ function render(l) {
     html += `<div class="notice">You need ${course.passing_score || 80}% to pass. You can retake this quiz as many times as you need.${done.has(l.id) ? ' <strong>You have already passed this quiz.</strong>' : ''}</div>
       <form id="quiz">${checkHtml(b.questions, 'q')}<button class="btn" type="submit">Submit My Answers</button></form><div id="quizResult"></div>`;
   }
-  html += navRow(l, !needsCheck || done.has(l.id));
+  if (l.kind !== 'quiz') gate.require('read');
+  if (l.kind === 'scenario') gate.require('steps');
+  if (l.kind === 'activity' && (b.fields || []).length) gate.require('fields');
+  html += navRow(l);
   $('#lesson').innerHTML = html;
+  if (l.kind !== 'quiz') {
+    // "Read to the end": the button row has to come into view.
+    const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { gate.met('read'); io.disconnect(); } });
+    io.observe($('#lesson .navrow'));
+  }
+  const watch = l.kind === 'video' && b.video_url ? trackWatch(l, gate) : null;
+  startSeatClock(l, watch);
+  gate.refresh();
 
   // self-check
+  const rightSet = new Set();
   if (needsCheck) $('#lesson').querySelectorAll('.card .q').forEach((qd, qi) => qd.addEventListener('change', (e) => {
     const q = b.check[qi], pick = +e.target.value;
     qd.querySelectorAll('.opt').forEach((o, oi) => { o.classList.remove('right', 'wrong'); if (oi === pick) o.classList.add(pick === q.answer ? 'right' : 'wrong'); });
     qd.querySelector('.fb').textContent = pick === q.answer ? q.right : q.wrong;
-    if (pick === q.answer && $('#finish')) $('#finish').disabled = false;
+    if (pick === q.answer) rightSet.add(qi); else rightSet.delete(qi);
+    sb.from('checkin_attempts').insert({ user_id: me.user.id, lesson_id: l.id, question: qi, choice: pick, correct: pick === q.answer }).then(() => {});
+    if (rightSet.size === b.check.length) gate.met('check');
   }));
   // scenario
   if (l.kind === 'scenario') {
     let step = 0; const steps = b.steps || [];
     const show = () => {
-      const s = steps[step]; if (!s) { $('#steps').insertAdjacentHTML('beforeend', `<div class="card" style="margin-top:18px">${b.close || ''}</div>`); $('#finish').disabled = false; return; }
+      const s = steps[step]; if (!s) { $('#steps').insertAdjacentHTML('beforeend', `<div class="card" style="margin-top:18px">${b.close || ''}</div>`); gate.met('steps'); return; }
       $('#steps').insertAdjacentHTML('beforeend', `<div class="q card" style="margin-top:18px" id="st${step}"><div class="stem">${esc(s.q)}</div>${s.options.map((o, oi) => `<label class="opt"><input type="radio" name="s${step}" value="${oi}"> <span>${esc(o.text)}</span></label>`).join('')}<div class="fb"></div></div>`);
       const box = $('#st' + step);
       box.addEventListener('change', (e) => {
@@ -171,13 +343,13 @@ function render(l) {
         if (o.ok && !box.dataset.done) { box.dataset.done = 1; step++; setTimeout(show, 400); }
       });
     };
-    $('#finish').disabled = !done.has(l.id); show();
+    show();
   }
   // activity
   if (l.kind === 'activity') {
     sb.from('activity_responses').select('data').eq('lesson_id', l.id).maybeSingle().then(({ data }) => {
       Object.entries(data?.data || {}).forEach(([k, v]) => { const el = $('#f_' + k); if (el) el.value = v; });
-      showScores();
+      showScores(); filled();
     });
     const showScores = async () => {
       if (!b.assessment) return;
@@ -202,7 +374,9 @@ function render(l) {
       $('#actMsg').textContent = error ? error.message : 'Saved.'; if (!error) showScores(); return !error;
     };
     $('#saveAct').onclick = save;
-    $('#finish').onclick = async () => { if (await save()) { await markDone(l); goNext(l); } };
+    const filled = () => { if ((b.fields || []).every(f => $('#f_' + f.id).value.trim())) gate.met('fields'); };
+    $('#act').addEventListener('input', filled); $('#act').addEventListener('change', filled);
+    $('#finish').onclick = async () => { if (!gate.ok()) return; if (await save() && await markDone(l)) goNext(l); };
   }
   // quiz
   if (l.kind === 'quiz') $('#quiz').onsubmit = async (e) => {
@@ -226,7 +400,7 @@ function render(l) {
     $('#quizResult').scrollIntoView({ behavior: 'smooth' });
   };
   // finish (non-activity)
-  if (l.kind !== 'activity' && l.kind !== 'quiz') $('#finish').onclick = async () => { await markDone(l); goNext(l); };
+  if (l.kind !== 'activity' && l.kind !== 'quiz') $('#finish').onclick = async () => { if (!gate.ok()) return; if (await markDone(l)) goNext(l); };
   window.scrollTo(0, 0);
 }
 
@@ -236,11 +410,17 @@ async function renderCertificate() {
   let html = `<p class="eyebrow">Certificate</p><h2>Your certificate of completion</h2>`;
   if (existing) html += `<p>You've earned your certificate. Congratulations.</p><a class="btn" href="certificate.html?id=${existing.id}" target="_blank">View &amp; Print My Certificate</a><p class="muted" style="margin-top:14px">Share the certificate link with your employer. It shows that your certificate is verified.</p>`;
   else if (n < total) html += `<p>Finish every lesson and pass every module quiz to earn your certificate.</p><div class="progress" style="max-width:420px"><span style="width:${Math.round(100 * n / Math.max(total, 1))}%"></span></div><p class="muted">${n} of ${total} lessons complete.</p>`;
-  else html += `<p>You've completed every lesson. Enter your name exactly as it should appear on your certificate.</p>
-    <form id="certForm" style="max-width:460px"><label for="certName">Full name</label><input id="certName" required value="${esc(me.profile?.full_name || '')}"><button class="btn" style="margin-top:16px">Issue My Certificate</button></form>`;
+  else html += `<p>You've completed every lesson. One last step before your certificate.</p>
+    <form id="certForm" style="max-width:560px">
+      <div class="card" style="margin:18px 0"><p class="eyebrow">Final reflection</p>
+        <label for="certRefl" style="text-transform:none;letter-spacing:0;font-size:17px">What is the one thing you will do differently, starting this week, because of this course?</label>
+        <textarea id="certRefl" rows="4" required minlength="15" placeholder="Name it plainly: what you'll cut, who it affects, and when you'll start."></textarea>
+        <p class="muted" style="font-size:13px;margin:6px 0 0">Saved with your certificate record. Only you and the Academy can see it.</p></div>
+      <label for="certName">Full name, exactly as it should appear on your certificate</label><input id="certName" required value="${esc(me.profile?.full_name || '')}">
+      <button class="btn" style="margin-top:16px">Issue My Certificate</button></form>`;
   $('#lesson').innerHTML = html;
   $('#certForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault(); const { data, error } = await sb.rpc('claim_certificate', { p_course: course.id, p_name: $('#certName').value });
+    e.preventDefault(); const { data, error } = await sb.rpc('claim_certificate', { p_course: course.id, p_name: $('#certName').value, p_reflection: $('#certRefl').value });
     if (error) return flash(esc(error.message), 'error');
     location.href = 'certificate.html?id=' + data;
   });
@@ -248,9 +428,15 @@ async function renderCertificate() {
 
 if (me && await load()) {
   const want = params.get('l');
-  if (want === 'certificate') { drawOutline('certificate'); renderCertificate(); }
+  const firstOpen = flat.find(x => !done.has(x.id)) || flat[0];
+  if (want === 'certificate' && (allDone() || adminPreview)) { drawOutline('certificate'); renderCertificate(); }
   else {
-    const l = flat.find(x => x.id === want) || flat.find(x => !done.has(x.id)) || flat[0];
+    let l = flat.find(x => x.id === want);
+    if (want && (!l || !isOpen(l.id))) {
+      if (firstOpen) flash(want === 'certificate' ? 'Finish every lesson to unlock your certificate. Here is where you left off.' : `Lessons open in order. Please finish “${esc(firstOpen.title)}” first.`);
+      l = null;
+    }
+    l = l || firstOpen;
     drawOutline(l?.id);
     if (l) render(l); else $('#lesson').innerHTML = '<p class="muted">Lessons are on the way.</p>';
   }
