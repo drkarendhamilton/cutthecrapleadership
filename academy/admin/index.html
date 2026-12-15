@@ -356,6 +356,7 @@
           <div><label for="exPaid">Paid with</label><input id="exPaid" placeholder="Business card"></div>
           <div style="flex-basis:100%"><label for="exNotes">What it was for</label><input id="exNotes" placeholder="Monthly database hosting for the Academy"></div>
           <div><label for="exFile">Receipt (photo or PDF)</label><input id="exFile" type="file" accept="image/*,application/pdf"></div>
+          <input id="attachFile" type="file" accept="image/*,application/pdf,.csv,.xlsx" hidden>
           <div><button class="btn">Add Expense</button></div>
         </form></div>
 
@@ -646,11 +647,12 @@ const loaders = {
     const cats = {}; bk.ex.forEach(x => cats[x.category] = (cats[x.category] || 0) + x.amount_cents);
     const ce = Object.entries(cats).sort((a, b) => b[1] - a[1]);
     $('#catTable').innerHTML = ce.length ? `<table><thead><tr><th>Category</th><th>Total</th></tr></thead><tbody>${ce.map(([c, v]) => `<tr><td>${esc(c)}</td><td>${money(v)}</td></tr>`).join('')}<tr><td><strong>Total expenses</strong></td><td><strong>${money(exp)}</strong></td></tr></tbody></table>` : '<p class="muted">No expenses recorded for this year.</p>';
-    const rcpt = (r) => r.receipt_path ? `<button class="btn small ghost" data-rcpt="${esc(r.receipt_path)}">View</button>` : '<span class="muted" style="font-size:12px">none</span>';
+    const rcpt = (r, table) => (r.receipt_path ? `<button class="btn small ghost" data-rcpt="${esc(r.receipt_path)}">View</button> ` : '<span class="muted" style="font-size:12px">none</span> ')
+      + `<button class="btn small ghost" data-attach="${table}" data-id="${r.id}">${r.receipt_path ? 'Replace' : 'Attach'}</button>`;
     $('#inTable').innerHTML = bk.inc.length ? `<table><thead><tr><th>Date</th><th>From</th><th>Category</th><th>Amount</th><th>Notes</th><th>Statement</th><th></th></tr></thead><tbody>${bk.inc.map(x => `<tr>
-      <td>${date(x.received_on + 'T12:00')}</td><td>${esc(x.source)}</td><td>${esc(x.category)}</td><td>${money(x.amount_cents)}</td><td>${esc(x.notes || '')}</td><td>${rcpt(x)}</td><td><button class="btn small danger" data-delin="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No royalties or other income recorded for this year. Website sales are counted automatically.</p>';
+      <td>${date(x.received_on + 'T12:00')}</td><td>${esc(x.source)}</td><td>${esc(x.category)}</td><td>${money(x.amount_cents)}</td><td>${esc(x.notes || '')}</td><td>${rcpt(x, 'other_income')}</td><td><button class="btn small danger" data-delin="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No royalties or other income recorded for this year. Website sales are counted automatically.</p>';
     $('#exTable').innerHTML = bk.ex.length ? `<table><thead><tr><th>Date</th><th>Paid to</th><th>Category</th><th>Amount</th><th>For</th><th>Receipt</th><th></th></tr></thead><tbody>${bk.ex.map(x => `<tr>
-      <td>${date(x.spent_on + 'T12:00')}</td><td>${esc(x.vendor)}${x.paid_with ? `<br><span class="muted" style="font-size:12px">${esc(x.paid_with)}</span>` : ''}</td><td>${esc(x.category)}</td><td>${money(x.amount_cents)}</td><td>${esc(x.notes || '')}</td><td>${rcpt(x)}</td><td><button class="btn small danger" data-del="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '';
+      <td>${date(x.spent_on + 'T12:00')}</td><td>${esc(x.vendor)}${x.paid_with ? `<br><span class="muted" style="font-size:12px">${esc(x.paid_with)}</span>` : ''}</td><td>${esc(x.category)}</td><td>${money(x.amount_cents)}</td><td>${esc(x.notes || '')}</td><td>${rcpt(x, 'expenses')}</td><td><button class="btn small danger" data-del="${x.id}">Remove</button></td></tr>`).join('')}</tbody></table>` : '';
     renderTax(mname);
   },
   async settings() {
@@ -741,12 +743,21 @@ $('#inForm').onsubmit = async (e) => { e.preventDefault(); if (!connected) retur
   } catch (err) { flash(err.message, 'error'); } };
 $('#finance').addEventListener('click', async (e) => {
   const t = e.target;
-  if (t.dataset.rcpt) { const { data, error } = await sb.storage.from('receipts').createSignedUrl(t.dataset.rcpt, 300); error ? flash(error.message, 'error') : window.open(data.signedUrl, '_blank', 'noopener'); }
+  if (t.dataset.attach) { attachTarget = { table: t.dataset.attach, id: t.dataset.id }; $('#attachFile').value = ''; $('#attachFile').click(); }
+  else if (t.dataset.rcpt) { const { data, error } = await sb.storage.from('receipts').createSignedUrl(t.dataset.rcpt, 300); error ? flash(error.message, 'error') : window.open(data.signedUrl, '_blank', 'noopener'); }
   else if (t.dataset.del && confirm('Remove this expense?')) { await sb.from('expenses').delete().eq('id', t.dataset.del); loaders.finance(); }
   else if (t.dataset.ord && t.dataset.state) { const { error } = await sb.from('orders').update({ buyer_state: t.dataset.state }).eq('id', t.dataset.ord); error ? flash(error.message, 'error') : loaders.finance(); }
   else if (t.dataset.deltx && confirm('Remove this entry?')) { await sb.from('sales_tax_transfers').delete().eq('id', t.dataset.deltx); loaders.finance(); }
   else if (t.dataset.delin && confirm('Remove this income entry?')) { await sb.from('other_income').delete().eq('id', t.dataset.delin); loaders.finance(); }
 });
+let attachTarget = null;
+$('#attachFile').onchange = async () => { if (!attachTarget || !connected) return;
+  try {
+    const receipt_path = await uploadReceipt($('#attachFile'), attachTarget.table === 'expenses' ? 'expenses' : 'income');
+    if (!receipt_path) return;
+    const { error } = await sb.from(attachTarget.table).update({ receipt_path }).eq('id', attachTarget.id);
+    if (error) throw error; flash('Receipt attached.'); loaders.finance();
+  } catch (err) { flash(err.message, 'error'); } finally { attachTarget = null; } };
 $('#bkExport').onclick = () => {
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`, d = (c) => (c / 100).toFixed(2);
   const rows = [['Date', 'Type', 'Category', 'Payee or source', 'Amount', 'Notes', 'Receipt on file']];
