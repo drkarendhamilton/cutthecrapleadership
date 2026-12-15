@@ -308,6 +308,10 @@
   .offer h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; color: var(--champagne); margin-bottom: 12px; }
   .offer p { color: #b9a896; font-size: 16px; }
   .work .ctas { margin-top: 50px; }
+  .work-intro { display: grid; grid-template-columns: 260px 1fr; gap: 64px; align-items: center; margin-bottom: 60px; }
+  .work-intro .section-head { margin-bottom: 0; }
+  .work-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px; box-shadow: 0 18px 40px rgba(42,33,27,.18); }
+  @media (max-width: 760px) { .work-intro { grid-template-columns: 1fr; gap: 36px; } .work-photo { max-width: 240px; } }
   .work .btn { background: var(--gold); border-color: var(--gold); color: var(--espresso); }
   .work .btn:hover { background: var(--champagne); border-color: var(--champagne); }
 
@@ -945,11 +949,14 @@
 
 <section id="work" class="work">
   <div class="wrap">
+    <div class="work-intro">
+    <div class="work-photo reveal"><img src="media/thumb-Karen-Hamilton-Ivory-Headshot.jpg" alt="Dr. Karen Hamilton" width="560" height="700" loading="lazy"></div>
     <div class="section-head reveal">
       <div class="rule"></div>
       <div class="eyebrow"><span class="sec-num">05</span><span class="sec-line"></span>Work With Karen</div>
       <h2 class="display" style="margin-top:12px;">Bring Cut the Crap to your team</h2>
       <p>Take the ideas off the page and into your organization.</p>
+    </div>
     </div>
     <div class="offers stagger">
       <a class="offer" href="speaking.html">

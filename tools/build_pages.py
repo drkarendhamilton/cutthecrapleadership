@@ -596,6 +596,14 @@ media = f'''
       {dl('Karen-Hamilton-Author-and-Book-Feature.jpg','Author &amp; book')}
       {dl('Cut-the-Crap-Leadership-Front-Cover.jpg','Book cover')}
     </div>
+    <h3 class="display reveal" style="margin:72px 0 8px;font-size:clamp(28px,3vw,36px);">More photos</h3>
+    <p class="reveal" style="margin-bottom:28px;">Earlier photos of Dr. K.</p>
+    <div class="mk-grid stagger">
+      {dl('Karen-Hamilton-Ivory-Headshot.jpg','Ivory &middot; Classic')}
+      {dl('Karen-Hamilton-Ivory-Closeup.jpg','Ivory &middot; Close-up')}
+      {dl('Karen-Hamilton-Ivory-Headshot-BlackWhite.jpg','Ivory &middot; B&amp;W')}
+      {dl('Karen-Hamilton-Full-Length.jpg','Full length')}
+    </div>
   </div>
 </section>
 '''
