@@ -37,6 +37,16 @@
   .seal { width: 1.15in; height: 1.15in; border-radius: 50%; border: 1.5px solid #C49A5E; display: grid; place-items: center; text-align: center; color: #8A5A31; font-family: 'Cormorant Garamond', serif; font-size: 13px; line-height: 1.15; padding: 10px; background: radial-gradient(circle, #F4ECE0 60%, #FBF7F1); }
   .seal b { display: block; font-size: 15px; letter-spacing: .08em; }
   .verify { font-size: 9.5px; color: #7D6E62; margin-top: .16in; letter-spacing: .03em; }
+  .share { max-width: 11in; margin: 0 auto 40px; background: #FBF7F1; padding: 30px 36px; display: grid; grid-template-columns: 260px 1fr; gap: 34px; align-items: center; box-shadow: 0 10px 40px rgba(42,33,27,.10); }
+  .share canvas { width: 260px; height: 260px; }
+  .share h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 32px; margin: 0 0 6px; color: #2A211B; }
+  .share p { margin: 0 0 16px; line-height: 1.6; }
+  .share .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .share .btns a, .share .btns button { font: 500 12px Jost, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 11px 16px; border: 1px solid #A8703F; background: #A8703F; color: #fff; text-decoration: none; cursor: pointer; }
+  .share .btns .ghost { background: transparent; color: #8A5A31; }
+  .share small { display: block; margin-top: 12px; color: #7D6E62; }
+  @media (max-width: 760px) { .share { grid-template-columns: 1fr; justify-items: center; text-align: center; } .share .btns { justify-content: center; } }
+  @media print { .share { display: none; } }
   .msg { max-width: 560px; margin: 60px auto; text-align: center; font-size: 17px; }
   @media screen and (max-width: 11.4in) { .cert { transform-origin: top center; } }
   @media print { body { background: #fff; } .bar { display: none; } .cert { margin: 0; box-shadow: none; } }
@@ -71,7 +81,7 @@ if (error || !c) {
     <div class="course">${esc(c.course_title)}</div>
     <div class="meta">${c.hours ? `${Number(c.hours).toFixed(1).replace(/\.0$/, '')} instructional hours · ` : ''}All modules completed with a passing score of 80% or higher · ${issued}</div>
     <div class="foot">
-      <div class="sig"><div class="ink">${sig.signature_url ? `<img src="${esc(sig.signature_url)}" alt="Signature">` : `<span class="script">Karen D. Hamilton</span>`}</div>
+      <div class="sig"><div class="ink"><img src="${esc(sig.signature_url || 'assets/signature-certificate.png')}" alt="Signature of Dr. Karen D. Hamilton"></div>
         <div class="line">${esc(signer)}</div><div class="title">${esc(sig.title || 'Founder, Cut the Crap Leadership™ Academy')}</div></div>
       <div class="seal"><span><b>CUT THE CRAP</b>Keep the care.<br>Do the work.</span></div>
       <div class="sig"><div class="ink"><span class="script" style="font-family:'Cormorant Garamond',serif;font-size:22px">${issued}</span></div>
@@ -79,6 +89,31 @@ if (error || !c) {
     </div>
     <div class="verify">Certificate ID ${esc(id)} · Verify at cutthecrapleadership.com/academy/certificate.html?id=${esc(id)}</div>
   </div></section>`;
+  // Badge + sharing tools: only for the person who earned it (or Karen).
+  const { data: { session } } = await sb.auth.getSession();
+  const { data: mine } = session ? await sb.from('certificates').select('id').eq('id', id).maybeSingle() : { data: null };
+  if (mine) {
+    const { drawBadge, shortTitle } = await import('./assets/badge.js');
+    const d = new Date(c.issued_at), verifyUrl = `https://cutthecrapleadership.com/academy/certificate.html?id=${id}`;
+    const li = new URL('https://www.linkedin.com/profile/add');
+    Object.entries({ startTask: 'CERTIFICATION_NAME', name: c.course_title, organizationName: 'Cut the Crap Leadership Academy', issueYear: d.getFullYear(), issueMonth: d.getMonth() + 1, certUrl: verifyUrl, certId: id }).forEach(([k, v]) => li.searchParams.set(k, v));
+    const post = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(verifyUrl);
+    document.getElementById('out').insertAdjacentHTML('beforeend', `<section class="share" aria-label="Your badge">
+      <canvas id="badge" width="1000" height="1000" role="img" aria-label="Completion badge for ${esc(shortTitle(c.course_title))}"></canvas>
+      <div><h2>Share your badge</h2>
+        <p>You did the work. Add this certificate to your LinkedIn profile, post about it, or use the badge in your email signature, résumé or website.</p>
+        <div class="btns">
+          <a href="${li}" target="_blank" rel="noopener">Add to LinkedIn Profile</a>
+          <a class="ghost" href="${post}" target="_blank" rel="noopener">Post on LinkedIn</a>
+          <button class="ghost" id="dl" type="button">Download Badge</button>
+          <button class="ghost" id="cp" type="button">Copy Verification Link</button>
+        </div>
+        <small id="shareMsg">Anyone with the verification link can confirm your certificate is real.</small></div></section>`);
+    const cv = document.getElementById('badge');
+    await drawBadge(cv, { title: c.course_title, year: d.getFullYear() });
+    document.getElementById('dl').onclick = () => { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `Cut-the-Crap-Leadership-Badge-${shortTitle(c.course_title).replace(/[^A-Za-z0-9]+/g, '-')}.png`; a.click(); };
+    document.getElementById('cp').onclick = async () => { try { await navigator.clipboard.writeText(verifyUrl); document.getElementById('shareMsg').textContent = 'Link copied.'; } catch { document.getElementById('shareMsg').textContent = verifyUrl; } };
+  }
 }
 </script>
 </body>

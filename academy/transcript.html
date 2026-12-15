@@ -46,7 +46,7 @@ if (!connected) { notConnected($('#tx')); } else {
     const { data: certs } = await sb.from('certificates').select('id, full_name, hours, issued_at, courses(title)').eq('user_id', me.user.id).order('issued_at');
     const total = (certs || []).reduce((s, c) => s + Number(c.hours || 0), 0);
     $('#tx').innerHTML = certs?.length ? `<table><thead><tr><th>Completed</th><th>Course or program</th><th>Hours</th><th>Verify</th></tr></thead><tbody>${
-      certs.map(c => `<tr><td>${date(c.issued_at)}</td><td>${esc(c.courses?.title || '')}</td><td>${Number(c.hours || 0).toFixed(1)}</td><td><a href="certificate.html?id=${c.id}" target="_blank">View certificate</a></td></tr>`).join('')
+      certs.map(c => `<tr><td>${date(c.issued_at)}</td><td>${esc(c.courses?.title || '')}</td><td>${Number(c.hours || 0).toFixed(1)}</td><td><a href="certificate.html?id=${c.id}" target="_blank">Certificate &amp; badge</a></td></tr>`).join('')
     }</tbody><tfoot><tr><th colspan="2" style="text-align:right">Total instructional hours</th><th>${total.toFixed(1)}</th><th></th></tr></tfoot></table>`
     : '<div class="card"><p>Your transcript will list each course you complete, with its hours and a link to verify the certificate.</p><a class="btn" style="margin-top:14px" href="dashboard.html">Go to My Courses</a></div>';
   }

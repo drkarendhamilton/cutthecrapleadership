@@ -24,6 +24,7 @@ def assessment_fields():
     return [dict(id=k, label=f"{k}. {t}", choices=["1","2","3","4","5","N/O"]) for k, t in AUDIT_FIELDS]
 
 DIR = HERE
+CHECKINS = json.loads((HERE / "checkins.json").read_text()) if (HERE / "checkins.json").exists() else {}
 
 def load(n, d=None):
     d = d or DIR
@@ -55,6 +56,10 @@ def module_sql(n):
            f"delete from public.lessons where module_id = m and position > {len(m.LESSONS)};"]
     for i, L in enumerate(m.LESSONS, 1):
         body = dict(L["body"]); key = None
+        # Approved check-in questions for lessons written without one (checkins.json, Dec 15 2026).
+        if L["kind"] in ("video", "reading") and not body.get("check"):
+            extra = CHECKINS.get(f"{COURSE}|{n}|{L['title']}")
+            if extra: body["check"] = extra
         if L["kind"] == "quiz":
             assert len(body["questions"]) >= 5
             key = dict(answers=[q["answer"] for q in body["questions"]], explain=[q["explain"] for q in body["questions"]])

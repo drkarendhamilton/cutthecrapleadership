@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Team | Cut the CRAP Leadership™</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="assets/brand.css?v=20261204">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Academy menu">
+    <a class="brand" href="../index.html"><img src="../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
+    <a href="dashboard.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg><span class="txt">My Dashboard</span></a>
+    <a href="store.html"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13z M8 7a4 4 0 018 0"/></svg><span class="txt">Courses &amp; Store</span></a>
+    <a href="transcript.html"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z M9 9h6 M9 13h6 M9 17h4"/></svg><span class="txt">My Transcript</span></a>
+    <a href="team.html" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6 M17 11a3 3 0 100-6 M22 21c0-3-2-5-5-5"/></svg><span class="txt">My Team</span></a>
+    <a href="dashboard.html#orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span class="txt">My Purchases</span></a>
+    <button class="navlink" id="out"><svg viewBox="0 0 24 24"><path d="M15 12H4 M8 8l-4 4 4 4 M14 4h6v16h-6"/></svg><span class="txt">Sign Out</span></button>
+  </aside>
+  <div>
+    <header class="topbar">
+      <button class="iconbtn" id="toggleSide" aria-label="Toggle menu">☰</button>
+      <span class="eyebrow">The Academy</span>
+      <button class="iconbtn" id="theme" aria-label="Switch light or dark mode">◐</button>
+    </header>
+    <main class="main" id="main">
+      <p class="eyebrow">Team Progress</p>
+      <h1>My Team</h1><div class="rule"></div>
+      <div class="row" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:10px"><div style="flex:0 1 360px"><label for="team">Team</label><select id="team"></select></div>
+        <button class="btn ghost" id="csv" type="button">Download CSV</button><button class="btn ghost" type="button" onclick="window.print()">Print or Save as PDF</button></div>
+      <div class="grid k4" id="kpis" style="margin-top:18px"></div>
+      <div class="card" style="margin-top:20px"><div id="tbl"><p class="muted">Loading…</p></div></div>
+      <p class="muted" style="font-size:13px;margin-top:18px">Hours count only the time each person spent with the lesson open and active. Final reflections stay private to each learner.</p>
+    <p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; 2026 Dr. Karen Hamilton. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton.</p>
+</main>
+  </div>
+</div>
+<style>@media print{.side,.topbar,.btn,select,label{display:none!important}.shell{display:block}}</style>
+<script type="module">
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, date, esc, $ } from './assets/app.js?v=20261204';
+initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
+if (!connected) notConnected($('#tbl')); else {
+  const me = await requireUser();
+  const { data: teams } = me ? await sb.rpc('my_managed_teams') : { data: [] };
+  if (!teams?.length) $('#tbl').innerHTML = '<p>This page is for team managers. If your organization enrolled your team, ask them to contact info@cutthecrapleadership.com to set you up as the manager.</p>';
+  else {
+    $('#team').innerHTML = teams.map(t => `<option value="${t.team_id}">${esc(t.org_name)} · ${esc(t.team_name)}</option>`).join('');
+    let rows = [];
+    const draw = async () => {
+      const { data, error } = await sb.rpc('learning_report', { p_org: null, p_team: $('#team').value });
+      if (error) { $('#tbl').innerHTML = `<div class="notice error">${esc(error.message)}</div>`; return; }
+      rows = data || [];
+      const ppl = new Set(rows.map(r => r.user_id)).size, done = rows.filter(r => r.completed_at).length, hrs = rows.reduce((a, r) => a + Number(r.active_minutes || 0), 0) / 60;
+      $('#kpis').innerHTML = [['People', ppl], ['Course enrollments', rows.length], ['Completed', done], ['Hours of learning', hrs.toFixed(1)]]
+        .map(([k, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${k}</div></div>`).join('');
+      $('#tbl').innerHTML = rows.length ? `<table><thead><tr><th>Name</th><th>Course</th><th>Progress</th><th>Hours</th><th>Quizzes passed</th><th>Last active</th><th>Completed</th></tr></thead><tbody>${rows.map(r => `<tr>
+        <td>${esc(r.full_name || r.email)}</td><td>${esc(r.course_title)}</td>
+        <td><div class="progress" style="max-width:120px"><span style="width:${Math.round(100 * r.lessons_done / Math.max(r.lessons_total, 1))}%"></span></div><span class="muted" style="font-size:13px">${r.lessons_done} of ${r.lessons_total}</span></td>
+        <td>${(Number(r.active_minutes || 0) / 60).toFixed(1)}</td><td>${r.quizzes_passed} / ${r.quizzes_total}</td><td>${r.last_activity ? date(r.last_activity) : '—'}</td>
+        <td>${r.certificate_id ? `<a href="certificate.html?id=${r.certificate_id}" target="_blank">${date(r.certificate_issued_at)}</a>` : (r.completed_at ? date(r.completed_at) : '—')}</td></tr>`).join('')}</tbody></table>`
+        : '<p class="muted">No one on this team has started a course yet.</p>';
+    };
+    $('#team').onchange = draw; draw();
+    $('#csv').onclick = () => {
+      const cols = ['full_name', 'email', 'course_title', 'lessons_done', 'lessons_total', 'started_at', 'last_activity', 'completed_at', 'active_minutes', 'quizzes_passed', 'quizzes_total', 'certificate_id'];
+      const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[cols.join(','), ...rows.map(r => cols.map(c => q(r[c])).join(','))].join('\n')], { type: 'text/csv' })); a.download = 'team-progress.csv'; a.click();
+    };
+  }
+}
+</script>
+</body>
+</html>
