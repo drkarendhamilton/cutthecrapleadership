@@ -37,10 +37,11 @@
   </div>
 </div>
 <script type="module">
-import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, fnUrl, $ } from './assets/app.js?v=20261204';
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, fnUrl, $, academyGuard } from './assets/app.js?v=20261216';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 if (!connected) { notConnected($('#courses')); } else {
   const me = await requireUser();
+  await academyGuard(me);
   if (me) sb.rpc('my_managed_teams').then(({ data }) => { if (data?.length) $('#teamLink').style.display = ''; });
   if (me) sb.rpc('my_health_scopes').then(({ data }) => { if (data?.length) $('#healthLink').style.display = ''; });
   // Learners enrolled through an organization: say plainly what the organization can see.

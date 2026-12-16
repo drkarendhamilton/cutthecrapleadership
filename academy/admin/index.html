@@ -213,11 +213,14 @@
 
       <section class="panel" id="videos" hidden>
         <h1>Lesson videos</h1><div class="rule"></div>
-        <p class="muted" style="max-width:760px">Upload each finished lesson video (MP4) and its caption file (VTT) here. They are kept in private storage: only students enrolled in the course can play them, through links that expire after a few hours. Students turn captions on or off in the player. Keep a copy of every video in Google Drive too.</p>
+        <p class="muted" style="max-width:760px">Upload each finished lesson video (MP4) and its caption file (VTT) here. They are kept in private storage: only students enrolled in the course can play them, on one device at a time, through links that expire after 15 minutes. There is no download button, and each student's name and email drift faintly along the top of the picture. Students turn captions on or off in the player. Keep a copy of every video in Google Drive too.</p>
         <div class="row" style="margin-top:16px;max-width:520px"><div><label for="vidCourse">Course</label><select id="vidCourse"></select></div></div>
         <input id="vidFile" type="file" accept="video/mp4" hidden><input id="capFile" type="file" accept=".vtt,text/vtt" hidden>
         <div id="vidMsg" class="muted" style="margin-top:12px"></div>
         <div class="card" style="margin-top:12px;overflow-x:auto"><table><thead><tr><th>Lesson</th><th>Video</th><th>Captions</th><th></th></tr></thead><tbody id="vidRows"></tbody></table></div>
+        <h2 style="margin-top:36px">Sign-in watch</h2>
+        <p class="muted" style="max-width:760px">Each Academy account works on one device at a time; signing in on a new device signs the old one out. Accounts below opened the Academy from a new sign-in 3 or more times in the last 30 days, which can mean a shared login. It can also be one person with a phone, a laptop and a work computer, so reach out kindly before acting.</p>
+        <div class="card" style="margin-top:12px;overflow-x:auto"><table><thead><tr><th>Student</th><th>New sign-ins</th><th>Devices</th><th>Latest device</th><th>Last</th></tr></thead><tbody id="watchRows"></tbody></table></div>
       </section>
 
       <section class="panel" id="slides" hidden>
@@ -922,6 +925,11 @@ const callEmail = async (body) => {
 let vidLessons = [], vidTarget = null;
 loaders.videos = async () => {
   if (!connected) return;
+  sb.rpc('admin_signin_watch', { p_days: 30 }).then(({ data, error }) => {
+    $('#watchRows').innerHTML = error ? `<tr><td colspan="5" class="muted">Sign-in watch starts once the protection update is installed.</td></tr>`
+      : (data || []).length ? data.map(r => `<tr><td>${esc(r.full_name || '')}<br><span class="muted" style="font-size:13px">${esc(r.email || '')}</span></td><td>${r.sign_ins}</td><td>${r.devices}</td><td>${esc(r.last_device || '')}</td><td>${date(r.last_at)}</td></tr>`).join('')
+      : `<tr><td colspan="5" class="muted">No accounts to watch. Nobody has signed in from 3 or more new sessions in the last 30 days.</td></tr>`;
+  });
   if (!$('#vidCourse').options.length) {
     const { data: cs } = await sb.from('courses').select('id, title').order('created_at');
     $('#vidCourse').innerHTML = (cs || []).map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('');
