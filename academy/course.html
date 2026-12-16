@@ -27,6 +27,9 @@
   .gate.ok { color: var(--camel-dark); }
   .needs { font-size: 13px; color: var(--muted); align-self: center; }
   .btn[disabled] { opacity: .5; cursor: not-allowed; }
+  .coach { margin-top: 22px; border-left: 3px solid var(--gold, #c49a5e); }
+  .coachfb { margin-top: 14px; padding: 14px 18px; background: var(--satin); }
+  .coachfb p:first-child { font-size: 16.5px; line-height: 1.65; }
   .ahint { font-size: 13px !important; color: var(--danger, #9b3b2a); margin: 4px 0 0 !important; }
   .idle { position: fixed; inset: 0; background: rgba(42,33,27,.55); display: grid; place-items: center; z-index: 50; padding: 20px; }
   .idle .card { max-width: 440px; text-align: center; background: var(--surface, #FBF7F1); }
@@ -94,7 +97,7 @@
   </div>
 </div>
 <script type="module">
-import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, esc, $, academyGuard } from './assets/app.js?v=20261216';
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, esc, $, academyGuard, fnUrl } from './assets/app.js?v=20261216';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const params = new URLSearchParams(location.search);
 const slug = params.get('c') || 'art-of-leading-with-clarity';
@@ -174,6 +177,9 @@ const NEED_TEXT = { video: 'Watch the full video', read: 'Read to the end of the
 /* Real answers (mirrors answer_is_real() in 0032_activity_answers_and_scenarios.sql, which the
    database also enforces). Short prompts (owner, date, role, number) need a real word or number;
    other prompts need at least two different words. Blank, filler and keyboard mashing don't count. */
+// When coaching feedback can't run, point the student to the people around them (Karen, Dec 16).
+const talkItThrough = (why) => `<div class="coachfb"><p><strong>${why && /used all/.test(why) ? esc(why) : 'Coaching feedback isn’t available right now.'}</strong> Your answers are saved, and you can still complete this worksheet.</p>
+  <p>Don’t keep this to yourself. Talk your answers through with your team, your manager or a colleague you trust, and ask them one question: <em>“What am I missing?”</em> Then listen. The leader goes first.</p></div>`;
 const FILLER = new Set(['na', 'n/a', 'n a', 'none', 'nothing', 'no', 'yes', 'ok', 'okay', 'idk', 'i dont know', 'dont know', 'not sure', 'unsure', 'test', 'testing', 'asdf', 'asdfg', 'asdfgh', 'qwerty', 'qwer', 'jkl', 'hjkl', 'blah', 'blah blah', 'xxx', 'xx', 'x', 'tbd', 'same', 'same as above', 'see above', 'whatever', 'nil', 'null', 'abc', 'aaa', 'lol']);
 const isShort = (label) => /(owner|deadline|date|number of|responsible person|who i asked|team or workstream|\(role\)|your name|name and title|title)/i.test(label);
 const isOptional = (label) => /(optional|if you'd like)/i.test(label);
@@ -384,7 +390,11 @@ function render(l) {
   }
   if (l.kind === 'activity') {
     html += (b.intro || '') + `<form id="act">${(b.fields || []).map(f => `<label for="f_${f.id}">${esc(f.label)}</label>` + (f.choices ? `<select id="f_${f.id}"><option value="">Choose…</option>${f.choices.map(c => `<option>${esc(c)}</option>`).join('')}</select>` : `<textarea id="f_${f.id}" rows="3"></textarea>`)).join('')}</form>
-      <div class="noprint" style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn ghost" id="saveAct" type="button">Save My Answers</button><button class="btn ghost" type="button" onclick="print()">Print / Save as PDF</button><span class="muted" id="actMsg" style="align-self:center"></span></div><div id="assessOut"></div>`;
+      <div class="noprint" style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn ghost" id="saveAct" type="button">Save My Answers</button><button class="btn ghost" type="button" onclick="print()">Print / Save as PDF</button><span class="muted" id="actMsg" style="align-self:center"></span></div><div id="assessOut"></div>${!b.assessment && (b.fields || []).some(f => !f.choices && !isOptional(f.label)) ? `
+      <div class="card coach noprint" id="coachBox"><p class="eyebrow" style="margin:0 0 6px">Coaching feedback</p>
+        <p class="muted" style="font-size:14px;margin:0 0 12px">When your answers are in, get short coaching on them: one strength, one sharper question and one thing to do this week. Written by AI in Dr. K&rsquo;s style, from your answers only. Your answers aren&rsquo;t shown to anyone.</p>
+        <button class="btn ghost small" id="coachBtn" type="button" disabled>Get Feedback on My Answers</button> <span class="muted" id="coachMsg" style="font-size:14px"></span>
+        <div id="coachOut"></div></div>` : ''}`;
   }
   if (l.kind === 'quiz') {
     html += `<div class="notice">You need ${course.passing_score || 80}% to pass. You can retake this quiz as many times as you need.${done.has(l.id) ? ' <strong>You have already passed this quiz.</strong>' : ''}</div>
@@ -481,6 +491,21 @@ function render(l) {
         if (!good) ok = false;
       });
       ok ? gate.met('fields') : gate.unmet('fields');
+      if ($('#coachBtn')) $('#coachBtn').disabled = !ok;
+    };
+    if ($('#coachBtn')) $('#coachBtn').onclick = async () => {
+      const btn = $('#coachBtn'); btn.disabled = true; $('#coachMsg').textContent = 'Reading your answers…';
+      await save();
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        const answers = Object.fromEntries((b.fields || []).map(f => [f.id, $('#f_' + f.id).value]));
+        const r = await fetch(fnUrl('coach'), { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token}` }, body: JSON.stringify({ lesson_id: l.id, answers }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.feedback) { $('#coachMsg').textContent = ''; $('#coachOut').innerHTML = talkItThrough(j.error); btn.disabled = r.status === 429; return; }
+        $('#coachMsg').textContent = j.left > 0 ? `You can ask ${j.left} more time${j.left === 1 ? '' : 's'} on this worksheet.` : '';
+        $('#coachOut').innerHTML = `<div class="coachfb"><p>${esc(j.feedback)}</p><p class="muted" style="font-size:12.5px;margin:10px 0 0">AI coaching on your answer, in Dr. K&rsquo;s style. It&rsquo;s not legal, HR, medical or financial advice.</p></div>`;
+        btn.textContent = 'Revise My Answers, Then Ask Again'; btn.disabled = !(j.left > 0);
+      } catch { $('#coachMsg').textContent = ''; $('#coachOut').innerHTML = talkItThrough(); btn.disabled = false; }
     };
     $('#act').addEventListener('input', filled); $('#act').addEventListener('change', filled);
     $('#finish').onclick = async () => { if (!gate.ok()) return; if (await save() && await markDone(l)) goNext(l); };
