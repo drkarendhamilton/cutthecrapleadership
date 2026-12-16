@@ -1352,7 +1352,7 @@ if (me) { sb.from('leads').select('id', { count: 'exact', head: true }).eq('stat
 const MB_FREQ = { weekly: 'Weekly', biweekly: 'Every 2 weeks', monthly: 'Monthly', quarterly: 'Every quarter', yearly: 'Yearly', varies: 'Varies' };
 const MB_PER_MONTH = { weekly: 52 / 12, biweekly: 26 / 12, monthly: 1, quarterly: 1 / 3, yearly: 1 / 12 };
 const MB_STATUS = { active: 'Active', review: 'Review', cancel: 'Cancel this', ended: 'Ended' };
-const mbMonthly = (r) => r.amount_cents == null ? null : r.frequency === 'varies' ? r.amount_cents : Math.round(r.amount_cents * (MB_PER_MONTH[r.frequency] || 1));
+const mbMonthly = (r) => r.amount_cents == null || r.frequency === 'varies' ? null : Math.round(r.amount_cents * (MB_PER_MONTH[r.frequency] || 1));
 let mbRows = [];
 loaders.bills = async () => {
   const { data, error } = await sb.from('monthly_bills').select('*').order('kind').order('category').order('name');
@@ -1365,17 +1365,18 @@ loaders.bills = async () => {
   const live = inBook.filter(r => r.status !== 'ended');
   const sum = (rows) => rows.reduce((t, r) => t + (mbMonthly(r) || 0), 0);
   const billsM = sum(live.filter(r => r.kind === 'bill')), incM = sum(live.filter(r => r.kind === 'income'));
-  const blanks = live.filter(r => r.amount_cents == null).length;
+  const blanks = live.filter(r => mbMonthly(r) == null).length;
   const cancelSave = sum(live.filter(r => r.kind === 'bill' && (r.status === 'cancel')));
   $('#mbKpis').innerHTML = [
     ['Bills, per month', money(billsM)], ['Income, per month', money(incM)], ['Left over, per month', money(incM - billsM)],
-    [cancelSave ? 'Saved by cancelling' : 'Rows without an amount', cancelSave ? money(cancelSave) : blanks]]
+    [cancelSave ? 'Saved by cancelling' : 'Not in totals (varies)', cancelSave ? money(cancelSave) : blanks]]
     .map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('');
-  const accts = [...new Set(live.map(r => r.account).filter(Boolean))].filter(a => !/ and /.test(a)).sort();
-  $('#mbAccounts').innerHTML = accts.length ? `<div class="card" style="margin-top:16px;overflow-x:auto"><h3 style="margin-top:0">By bank account, per month</h3><table><thead><tr><th>Account</th><th>Money in</th><th>Bills out</th><th>Left to spend</th></tr></thead><tbody>${accts.map(a => {
-    const rows = live.filter(r => r.account === a), i = sum(rows.filter(r => r.kind === 'income')), b = sum(rows.filter(r => r.kind === 'bill'));
+  const allLive = mbRows.filter(r => r.status !== 'ended');
+  const accts = [...new Set(allLive.map(r => r.account).filter(Boolean))].filter(a => !/ and /.test(a)).sort();
+  $('#mbAccounts').innerHTML = accts.length ? `<div class="card" style="margin-top:16px;overflow-x:auto"><h3 style="margin-top:0">By bank account, per month (business and personal together)</h3><table><thead><tr><th>Account</th><th>Money in</th><th>Bills out</th><th>Left to spend</th></tr></thead><tbody>${accts.map(a => {
+    const rows = allLive.filter(r => r.account === a), i = sum(rows.filter(r => r.kind === 'income')), b = sum(rows.filter(r => r.kind === 'bill'));
     return `<tr><td><strong>${esc(a)}</strong></td><td>${money(i)}</td><td>${money(b)}</td><td><strong>${money(i - b)}</strong></td></tr>`; }).join('')}</tbody></table>
-    <p class="muted" style="font-size:13px;margin:8px 0 0">Only rows with an amount and an account count here. Rows that vary or say "both accounts" are left out.</p></div>` : '';
+    <p class="muted" style="font-size:13px;margin:8px 0 0">Only rows with a set amount and an account count here. Pay that varies (like extra adjunct checks) is on top of this.</p></div>` : '';
   const table = (rows, isInc) => rows.length ? `<table><thead><tr>${book === 'all' ? '<th></th>' : ''}<th>What</th><th>Amount</th><th>How often</th><th>${isInc ? 'Paid on' : 'Due'}</th><th>Account</th><th>Per month</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(r => `<tr>
     ${book === 'all' ? `<td><span class="badge">${r.book === 'business' ? 'Business' : 'Personal'}</span></td>` : ''}
     <td><strong>${esc(r.name)}</strong><br><span class="muted" style="font-size:12px">${esc(r.category)}</span>${r.notes ? `<br><span class="muted" style="font-size:13px">${esc(r.notes)}</span>` : ''}</td>
