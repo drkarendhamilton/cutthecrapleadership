@@ -448,6 +448,7 @@
         <div class="card" style="margin-top:24px" id="taxCard"><h3>Tennessee sales tax</h3>
           <p class="muted" style="font-size:14px;margin:4px 0 14px">Stripe pays the tax out to your bank with everything else, so this shows what to move into your tax savings and what you owe Tennessee. Only website sales to Tennessee buyers count. Amazon and the other stores collect and pay the tax on their own sales. <span id="taxMode"></span></p>
           <div class="grid k4" id="taxKpis"></div>
+          <div class="notice" id="taxDue" style="margin-top:14px"></div>
           <div id="taxUnknown" style="margin-top:16px"></div>
           <h4 style="margin:22px 0 8px">Month by month</h4>
           <div id="taxTable"></div>
@@ -499,6 +500,9 @@
         <div class="row" style="justify-content:space-between;margin-top:36px"><h2 style="margin:0">Compliance calendar</h2><button class="btn small" id="ciNew" type="button">Add Item</button></div>
         <div class="row" style="margin:10px 0"><div style="flex:0 1 220px"><label for="ciFilter">Show</label><select id="ciFilter"><option value="active">Open and waiting</option><option value="done">Done</option><option value="all">All</option></select></div></div>
         <div class="card" style="overflow-x:auto"><div id="ciTable"></div></div>
+        <div class="row" style="justify-content:space-between;margin-top:36px"><h2 style="margin:0">Business documents</h2><label class="btn small" style="cursor:pointer;margin:0">Upload Document<input type="file" id="bdFile" accept=".pdf,image/*" multiple hidden></label></div>
+        <p class="muted" style="max-width:760px">Licenses, tax registrations, certificates and other official letters. Kept in private storage that only you can open; each View link lasts 5 minutes. Keep a copy in Google Drive &gt; Codes &amp; Credentials (private) too.</p>
+        <div class="card" style="overflow-x:auto"><div id="bdTable"></div></div>
         <p class="muted" style="font-size:13px;margin-top:24px">A tracking tool, not legal or tax advice. Your tax preparer and the state have the final word on dates and amounts.</p>
       </section>
 
@@ -921,6 +925,8 @@ function renderTax(mname) {
   const moved = sum(bk.tx.filter(t => t.kind === 'set_aside'), t => t.amount_cents);
   const paid = sum(bk.tx.filter(t => t.kind === 'paid_state'), t => t.amount_cents);
   $('#taxMode').textContent = bk.tax.collect_at_checkout ? 'Stripe is adding tax at checkout.' : `Tax is not being added at checkout yet, so these amounts are estimates at ${bk.tax.rate_percent}% of each Tennessee sale.`;
+  { const now = new Date(), y = now.getMonth() === 0 && now.getDate() <= 20 ? now.getFullYear() : now.getFullYear() + 1;
+    $('#taxDue').innerHTML = `<strong>Next Tennessee return due: January 20, ${y}</strong> (you file once a year, for January to December ${y - 1}). File and pay on <a href="https://tntap.tn.gov/eservices/" target="_blank" rel="noopener">TNTAP</a>, even if there were no Tennessee sales. Pay the "Tennessee tax owed" for ${y - 1}.`; }
   $('#taxKpis').innerHTML = [[`Tennessee tax owed ${bk.y}`, money(owed)], ['Moved to tax savings', money(moved)], ['Still to set aside', money(Math.max(owed - moved, 0))], ['Paid to Tennessee', money(paid)]]
     .map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('');
   $('#taxUnknown').innerHTML = unknown.length ? `<div class="notice">${unknown.length} sale${unknown.length > 1 ? 's' : ''} without a buyer's state (bought before addresses were collected). Mark each one so the total is right.</div>
@@ -1577,6 +1583,37 @@ $('#ciTable').addEventListener('click', async (e) => {
     error ? flash(esc(error.message), 'error') : flash('Marked done.'); loaders.compliance();
   }
 });
+// Business documents: private receipts bucket (admin only), folder business-documents/.
+const BD = 'business-documents';
+async function loadBizDocs() {
+  const { data, error } = await sb.storage.from('receipts').list(BD, { limit: 200, sortBy: { column: 'name', order: 'desc' } });
+  if (error) { $('#bdTable').innerHTML = `<p class="muted">${esc(error.message)}</p>`; return; }
+  const files = (data || []).filter(f => f.id && !f.name.startsWith('.'));
+  $('#bdTable').innerHTML = files.length ? `<table><thead><tr><th>Document</th><th>Added</th><th></th></tr></thead><tbody>${files.map(f => `<tr>
+    <td><strong>${esc(f.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/_/g, ' '))}</strong></td>
+    <td style="white-space:nowrap">${f.created_at ? date(f.created_at) : ''}</td>
+    <td style="white-space:nowrap"><button class="btn small" data-bdview="${esc(f.name)}" type="button">View</button> <button class="btn small ghost" data-bddel="${esc(f.name)}" type="button">Remove</button></td></tr>`).join('')}</tbody></table>`
+    : '<p class="muted">No documents yet.</p>';
+}
+$('#bdFile').onchange = async () => {
+  const fs = [...$('#bdFile').files]; let ok = 0;
+  for (const f of fs) {
+    if (f.size > 20 * 1024 * 1024) { flash(`${esc(f.name)} is over 20 MB.`, 'error'); continue; }
+    const path = `${BD}/${new Date().toLocaleDateString('en-CA')}-${f.name.replace(/[^\w.\-]+/g, '_')}`;
+    const { error } = await sb.storage.from('receipts').upload(path, f, { upsert: true, contentType: f.type || 'application/octet-stream' });
+    error ? flash(esc(error.message), 'error') : ok++;
+  }
+  $('#bdFile').value = ''; if (ok) flash(`${ok} document${ok === 1 ? '' : 's'} saved.`); loadBizDocs();
+};
+$('#bdTable').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.bdview) { const { data, error } = await sb.storage.from('receipts').createSignedUrl(`${BD}/${b.dataset.bdview}`, 300); error ? flash(esc(error.message), 'error') : window.open(data.signedUrl, '_blank', 'noopener'); }
+  if (b.dataset.bddel && window.confirm('Remove this document from the Portal? (Your Google Drive copy stays.)')) {
+    const { error } = await sb.storage.from('receipts').remove([`${BD}/${b.dataset.bddel}`]);
+    error ? flash(esc(error.message), 'error') : flash('Removed.'); loadBizDocs();
+  }
+});
+{ const base = loaders.compliance; loaders.compliance = async () => { await base(); loadBizDocs(); }; }
 if (me) Promise.all([sb.from('compliance_items').select('status, due_on').in('status', ['open', 'waiting']), sb.from('daily_updates').select('report_date, needs_attention').order('created_at', { ascending: false }).limit(1)])
   .then(([a, u]) => { if (!a.error && !u.error) compBadge(a.data || [], u.data || []); });
 if (location.hash === '#compliance') document.querySelector('[data-tab="compliance"]').click();
