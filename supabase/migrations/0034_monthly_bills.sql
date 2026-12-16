@@ -12,8 +12,8 @@ create table if not exists public.monthly_bills (
   amount_cents integer,                          -- null = varies or not known yet
   amount_note  text,                             -- e.g. "about", "varies", "fill in"
   frequency    text not null default 'monthly' check (frequency in ('weekly','biweekly','monthly','quarterly','yearly','varies')),
-  due          text,
-  account      text,                             -- which bank account it comes out of / goes into, e.g. Langley, Navy Federal                             -- plain words: "1st", "24th", "Jan 15, Apr 15, Jun 15, Sep 15"
+  due          text,                             -- plain words: "1st", "24th", "every other Friday"
+  account      text,                             -- bank name only, never an account number
   status       text not null default 'active' check (status in ('active','review','cancel','ended')),
   notes        text,
   created_at   timestamptz not null default now(),
