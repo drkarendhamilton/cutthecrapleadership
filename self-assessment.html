@@ -847,7 +847,7 @@
     </div>
     <div class="gf-bottom">
       <div>&copy; 2026 Dr. Karen Hamilton. All rights reserved. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton.</div>
-      <div><a href="privacy.html">Privacy &amp; Data Statement</a> &nbsp;&middot;&nbsp; <a href="tel:+16159140086">(615) 914-0086</a> &nbsp;&middot;&nbsp; <a href="mailto:info@cutthecrapleadership.com">info@cutthecrapleadership.com</a></div>
+      <div><a href="privacy.html">Privacy &amp; Data Statement</a> &nbsp;&middot;&nbsp; <a href="disclaimer.html">Disclaimer</a> &nbsp;&middot;&nbsp; <a href="tel:+16159140086">(615) 914-0086</a> &nbsp;&middot;&nbsp; <a href="mailto:info@cutthecrapleadership.com">info@cutthecrapleadership.com</a></div>
     </div>
     <div class="gf-legal">Calls may be monitored. Spam, robocalls, and harassing calls will be blocked and reported.</div>
   </div>
@@ -934,7 +934,7 @@
     var low=have.length&&mx<2?'<p style="text-align:center;color:var(--muted)">Your scores are low across the board. Keep an eye on your highest letter so it stays that way.</p>':'';
     document.getElementById('results').innerHTML='<div class="res-head"><div class="eyebrow">Your results</div><h3>'+(name?esc(name)+', here’s':'Here’s')+' where the crap is.</h3><p>'+(hi.length?'Your highest score is <strong>'+hi.map(function(l){return L[l];}).join(' and ')+'</strong> ('+mx.toFixed(1)+', '+band(mx).toLowerCase()+'). That’s where to focus first.':'Higher scores mean more obstruction.')+'</p></div>'+rows+low+explain+moves+
       '<div class="res-q"><h4>The four questions to keep asking</h4><ol><li>What are we tolerating?</li><li>What is it costing the people we serve?</li><li>What must we stop, repair or protect?</li><li>Who will own the change and report back?</li></ol><p><strong>The leader goes first.</strong> Before you ask your team to change, name one thing you have done that made their work harder, and what you will do about it.</p>'+
-      '<p style="font-size:14px;color:var(--muted)">These are practical discussion bands, not research cutoffs. A single serious concern about ethics, safety, money or retaliation deserves prompt attention through the proper channel, whatever the average says.</p></div>'+
+      '<p style="font-size:14px;color:var(--muted)">These are practical discussion bands, not research cutoffs. A single serious concern about ethics, safety, money or retaliation deserves prompt attention through the proper channel, whatever the average says. This is a self-reflection tool for leadership education. It is not a psychological test or a diagnosis, it is not professional advice, and it should not be used to make decisions about any individual&rsquo;s job. <a href="disclaimer.html">Disclaimer</a>.</p></div>'+
       '<div class="res-ctas"><a class="btn" href="downloads/crap-leadership-self-assessment.pdf" download>Download the Printable Version</a><a class="btn ghost" href="academy/store.html?view=store">Get the Book</a><a class="btn ghost" href="workshops.html">Run It With Your Team</a></div>';
   }
   new MutationObserver(function(){if(form.classList.contains('sent'))render();}).observe(form,{attributes:true,attributeFilter:['class']});
@@ -942,6 +942,6 @@
 </script>
 <script src="academy/config.js"></script>
 <script src="forms.js"></script>
-<script src="/chat.js?v=5" defer></script>
+<script src="/chat.js?v=6" defer></script>
 </body>
 </html>

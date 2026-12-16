@@ -93,7 +93,7 @@ function askTerms() {
   return new Promise((resolve) => {
     const box = blocker(`<p class="eyebrow">Before you begin</p><h3 style="margin-top:4px">The Academy Terms of Use</h3>
       <p>Your Academy access is for you. Please read the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>. In short:</p>
-      <ul style="margin:0 0 14px 18px;line-height:1.6"><li>Your login is yours alone. Don't share your password or account.</li><li>Your account works on one device at a time.</li><li>Lesson videos and materials are for your own learning. Don't download, record, copy or share them.</li><li>Your certificate shows your own name and the date you finished, and can't be edited.</li></ul>
+      <ul style="margin:0 0 14px 18px;line-height:1.6"><li>Your login is yours alone. Don't share your password or account.</li><li>Your account works on one device at a time.</li><li>Lesson videos and materials are for your own learning. Don't download, record, copy or share them.</li><li>Your certificate shows your own name and the date you finished, and can't be edited.</li><li>Courses are leadership education, not professional advice or a diagnosis, and results aren't guaranteed.</li></ul>
       <label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:15px;cursor:pointer"><input type="checkbox" id="ctcAgree" style="width:auto;margin-top:4px"> <span>I have read and agree to the Academy Terms of Use.</span></label>
       <button class="btn" id="ctcAgreeBtn" style="margin-top:16px" disabled>Agree and Continue</button>`);
     const cb = box.querySelector('#ctcAgree'), btn = box.querySelector('#ctcAgreeBtn');
