@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Discount | Cut the CRAP Leadership™ Academy</title>
+<meta name="description" content="Churches and ministries, nonprofits, and schools and educators receive 15% off Academy courses, programs and team purchases once verified.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="assets/brand.css?v=20261204">
+<script src="config.js"></script>
+<style>
+  .md-form label { display:block; margin:14px 0 6px; font-size:14px; }
+  .md-form .two { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+  @media (max-width:640px) { .md-form .two { grid-template-columns:1fr; } }
+  .md-steps { counter-reset:s; list-style:none; padding:0; margin:16px 0 0; }
+  .md-steps li { counter-increment:s; position:relative; padding-left:42px; margin:0 0 14px; line-height:1.6; }
+  .md-steps li::before { content:counter(s); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%; border:1px solid var(--gold,#c49a5e); color:var(--camel,#a8703f); display:grid; place-items:center; font-size:14px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="../index.html"><img src="../logo-flat.png" alt="Cut the CRAP Leadership™" style="height:40px;width:auto"></a>
+  <span><a class="btn small ghost" href="store.html">The Academy</a> <button class="iconbtn" id="theme" aria-label="Switch light or dark mode">◐</button></span>
+</header>
+<main class="main" style="margin:0 auto;max-width:900px">
+  <p class="eyebrow">Mission discount</p>
+  <h1>15% off for mission-based organizations</h1>
+  <p class="muted" style="max-width:720px;margin-top:10px">Churches and ministries, nonprofits, and schools and educators receive <strong>15% off</strong> Academy courses, programs and team purchases. To keep it fair, we verify each organization first.</p>
+  <ol class="md-steps">
+    <li><strong>Upload your proof below.</strong> A nonprofit&rsquo;s IRS 501(c)(3) determination letter, a church or ministry letter on letterhead (or proof of tax-exempt status), or a school or district document. A PDF or a clear photo works.</li>
+    <li><strong>We review it</strong>, usually within two business days.</li>
+    <li><strong>You get your code by email.</strong> Use it at checkout for 12 months. For team purchases of 5 or more people, we apply it to your quote, on top of team pricing.</li>
+  </ol>
+
+  <section class="card" style="margin-top:26px">
+    <form id="mdForm" class="md-form" novalidate>
+      <div class="two">
+        <div><label for="mdName">Your name *</label><input id="mdName" required maxlength="120" autocomplete="name"></div>
+        <div><label for="mdEmail">Email *</label><input id="mdEmail" type="email" required maxlength="160" autocomplete="email"></div>
+      </div>
+      <div class="two">
+        <div><label for="mdOrg">Organization name *</label><input id="mdOrg" required maxlength="200" autocomplete="organization"></div>
+        <div><label for="mdType">Type of organization *</label><select id="mdType" required><option value="">Select…</option><option>Nonprofit 501(c)(3)</option><option>Church or ministry</option><option>School or educator</option></select></div>
+      </div>
+      <div class="two">
+        <div><label for="mdEin">Organization EIN (optional)</label><input id="mdEin" maxlength="20" placeholder="12-3456789" inputmode="numeric"></div>
+        <div><label for="mdWeb">Website (optional)</label><input id="mdWeb" maxlength="200" placeholder="example.org"></div>
+      </div>
+      <label for="mdFile">Proof document * <span class="muted">(PDF, JPG or PNG, up to 10 MB)</span></label>
+      <input id="mdFile" type="file" required accept=".pdf,.jpg,.jpeg,.png,.heic,.webp,application/pdf,image/*">
+      <label for="mdNotes">Anything we should know? (optional)</label>
+      <textarea id="mdNotes" maxlength="1500" rows="3" placeholder="For example, which course or how many people"></textarea>
+      <p class="muted" style="font-size:13px;margin-top:12px">Please send organization documents only, never anyone&rsquo;s Social Security number or personal tax return. Your document is stored privately, seen only by Dr. Karen Hamilton&rsquo;s team, and kept on record to support the discount. See our <a href="../privacy.html">Privacy &amp; Data Statement</a>.</p>
+      <div id="mdMsg" role="status" aria-live="polite"></div>
+      <button class="btn" id="mdSend" type="submit" style="margin-top:8px">Send for Review</button>
+    </form>
+  </section>
+  <p style="margin-top:22px"><a href="store.html">&larr; Back to the Academy</a> &nbsp;&middot;&nbsp; <a href="../workshops.html#academy-teams">Team pricing</a></p>
+  <p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; 2026 Dr. Karen Hamilton. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton.</p>
+</main>
+<script type="module">
+import { connected, initTheme, esc, $ } from './assets/app.js?v=20261204';
+initTheme($('#theme'));
+const cfg = window.ACADEMY_CONFIG || {};
+const msg = (t, err) => { $('#mdMsg').innerHTML = `<p class="notice${err ? ' error' : ''}" style="margin:12px 0">${t}</p>`; };
+$('#mdForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const v = (id) => $(id).value.trim(), f = $('#mdFile').files[0];
+  if (!v('#mdName') || !/^\S+@\S+\.\S+$/.test(v('#mdEmail')) || !v('#mdOrg') || !v('#mdType')) return msg('Please fill in your name, email, organization and type.', true);
+  if (!f) return msg('Please attach your proof document.', true);
+  if (f.size > 10 * 1024 * 1024) return msg('That file is over 10 MB. Please send a smaller PDF or photo.', true);
+  if (!connected) return msg('Uploads are not available right now. Please email info@cutthecrapleadership.com.', true);
+  $('#mdSend').disabled = true; msg('Uploading…');
+  const id = crypto.randomUUID();
+  const safe = f.name.replace(/[^A-Za-z0-9._-]+/g, '-').slice(-80) || 'document';
+  const path = `${id}/${safe}`;
+  const h = { apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey };
+  try {
+    const up = await fetch(`${cfg.supabaseUrl}/storage/v1/object/verification-docs/${path}`, { method: 'POST', headers: { ...h, 'Content-Type': f.type || 'application/octet-stream', 'x-upsert': 'false' }, body: f });
+    if (!up.ok) throw new Error('upload ' + up.status);
+    const row = { id, name: v('#mdName'), email: v('#mdEmail'), organization: v('#mdOrg'), org_type: v('#mdType'), ein: v('#mdEin') || null,
+      website: v('#mdWeb') || null, notes: v('#mdNotes') || null, file_path: path, file_name: f.name.slice(0, 200) };
+    const ins = await fetch(`${cfg.supabaseUrl}/rest/v1/mission_verifications`, { method: 'POST', headers: { ...h, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+    if (!ins.ok) throw new Error('save ' + ins.status);
+    fetch(`${cfg.supabaseUrl}/functions/v1/email`, { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'notify', type: 'mission', id }) }).catch(() => {});
+    $('#mdForm').innerHTML = `<h2 style="margin-top:0">Thank you.</h2><p>We received the proof for <strong>${esc(row.organization)}</strong>. We&rsquo;ll review it within two business days and email your discount code to <strong>${esc(row.email)}</strong>.</p>`;
+  } catch (err) {
+    console.error(err); $('#mdSend').disabled = false;
+    msg('Something went wrong sending your document. Please try again, or email it to info@cutthecrapleadership.com.', true);
+  }
+});
+</script>
+</body>
+</html>

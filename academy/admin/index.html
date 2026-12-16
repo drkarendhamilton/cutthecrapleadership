@@ -92,6 +92,18 @@
         <p class="muted">Every form on your website (speaking, workshops, coaching, book clubs, early readers, booking requests). You also get an email for each one.</p>
         <div class="row" style="margin:14px 0"><div style="flex:0 1 220px"><label for="leadFilter">Show</label><select id="leadFilter"><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option><option value="all">All</option></select></div></div>
         <div id="leadTable"></div>
+        <h2 style="margin-top:40px" id="mission">Mission discount requests</h2>
+        <p class="muted">Churches and ministries, nonprofits, and schools and educators upload proof on the <a href="../mission-discount.html" target="_blank" rel="noopener">mission discount page</a>. You get an email for each one. Open the document, check the list, then approve (they get a 15% code by email, good for 12 months) or decline with a short reason. Documents stay here on record.</p>
+        <details class="card" style="margin:12px 0"><summary><strong>What to check</strong></summary><ul style="margin:10px 0 0;line-height:1.7">
+          <li>The organization name on the document matches the request.</li>
+          <li>Nonprofit: an IRS 501(c)(3) determination letter (the EIN can be looked up in the IRS Tax Exempt Organization Search).</li>
+          <li>Church or ministry: a letter on letterhead or proof of tax-exempt status. Churches don&rsquo;t need an IRS letter.</li>
+          <li>School or educator: a school or district document, or an educator ID for an individual.</li>
+          <li>Nothing personal like a Social Security number. If one was sent, decline and ask for an organization document instead.</li></ul>
+          <p class="muted" style="margin-bottom:0">Want a second look? Ask Claude in your project to review the pending requests; the notes go in Review notes.</p></details>
+        <div class="row" style="margin:10px 0"><div style="flex:0 1 200px"><label for="mvFilter">Show</label><select id="mvFilter"><option value="pending">Waiting for review</option><option value="approved">Approved</option><option value="declined">Declined</option><option value="all">All</option></select></div>
+          <div style="flex:0 1 320px"><label for="mvCoupon">Stripe coupon ID for the 15% discount</label><input id="mvCoupon" placeholder="from Stripe > Product catalog > Coupons"></div><div style="flex:0 0 auto"><button class="btn small ghost" id="mvCouponSave" type="button">Save</button></div></div>
+        <div id="mvTable"></div>
         <h2 style="margin-top:40px">Clara&rsquo;s questions</h2>
         <p class="muted">Everything visitors ask Clara, the website helper. Unanswered questions also arrive above as leads when the visitor leaves an email. Use the most-asked topics for newsletter and social post ideas.</p>
         <div class="row" style="margin:14px 0;gap:12px;align-items:end"><div style="flex:0 1 200px"><label for="claraDays">Period</label><select id="claraDays"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div><div style="flex:0 1 220px"><label for="claraShow">Show</label><select id="claraShow"><option value="all">All questions</option><option value="no">Only ones she couldn&rsquo;t answer</option></select></div><button class="btn small ghost" id="claraCsv" type="button">Download CSV</button></div>
@@ -974,6 +986,7 @@ $('#vidFile').onchange = () => uploadLessonFile($('#vidFile'));
 $('#capFile').onchange = () => uploadLessonFile($('#capFile'));
 
 loaders.leads = async () => {
+  loadMission();
   const f = $('#leadFilter').value; let q = sb.from('leads').select('*').order('created_at', { ascending: false }).limit(300);
   if (f !== 'all') q = q.eq('status', f);
   const { data } = await q;
@@ -986,6 +999,42 @@ loaders.leads = async () => {
     const { error } = await sb.from('leads').update({ status: e.target.value }).eq('id', id); error ? flash(error.message, 'error') : flash('Updated.'); };
 };
 $('#leadFilter').onchange = () => loaders.leads();
+
+// ---------- Mission discount requests ----------
+async function loadMission() {
+  const f = $('#mvFilter').value; let q = sb.from('mission_verifications').select('*').order('created_at', { ascending: false }).limit(200);
+  if (f !== 'all') q = q.eq('status', f);
+  const [{ data }, { data: st }] = await Promise.all([q, sb.from('settings').select('value').eq('key', 'mission_discount').maybeSingle()]);
+  if (document.activeElement !== $('#mvCoupon')) $('#mvCoupon').value = st?.value?.stripe_coupon_id || '';
+  $('#mvTable').innerHTML = data?.length ? `<table><thead><tr><th>Received</th><th>Organization</th><th>Proof</th><th>Review notes</th><th>Decision</th></tr></thead><tbody>${data.map(v => `<tr>
+    <td>${date(v.created_at)}</td>
+    <td><strong>${esc(v.organization)}</strong><br>${esc(v.org_type)}${v.ein ? '<br>EIN ' + esc(v.ein) : ''}${v.website ? '<br>' + esc(v.website) : ''}<br>${esc(v.name)} &middot; <a href="mailto:${esc(v.email)}">${esc(v.email)}</a>${v.notes ? `<br><span class="muted" style="font-size:13px">${esc(v.notes)}</span>` : ''}</td>
+    <td>${v.file_path ? `<button class="btn small ghost" data-mvdoc="${esc(v.file_path)}" type="button">View document</button><br><span class="muted" style="font-size:12px">${esc(v.file_name || '')}</span>` : '<span class="muted">None</span>'}</td>
+    <td><textarea data-mvnotes="${v.id}" rows="3" style="min-width:200px" placeholder="What you checked">${esc(v.review_notes || '')}</textarea></td>
+    <td>${v.status === 'pending' ? `<button class="btn small" data-mvok="${v.id}" type="button">Approve + email code</button><br><button class="btn small ghost" data-mvno="${v.id}" type="button" style="margin-top:6px">Decline</button>`
+      : `<span class="badge ${v.status === 'approved' ? 'live' : ''}">${esc(v.status)}</span>${v.discount_code ? '<br><code>' + esc(v.discount_code) + '</code>' : ''}<br><span class="muted" style="font-size:12px">${date(v.decided_at)}</span>`}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nothing here yet.</p>';
+}
+$('#mvFilter').onchange = loadMission;
+$('#mvCouponSave').onclick = async () => {
+  const { data: st } = await sb.from('settings').select('value').eq('key', 'mission_discount').maybeSingle();
+  const value = { percent: 15, months: 12, ...(st?.value || {}), stripe_coupon_id: $('#mvCoupon').value.trim() || null };
+  const { error } = await sb.from('settings').upsert({ key: 'mission_discount', value }); error ? flash(esc(error.message), 'error') : flash('Saved.'); };
+$('#mvTable').addEventListener('change', async (e) => { const id = e.target.dataset.mvnotes; if (!id) return;
+  const { error } = await sb.from('mission_verifications').update({ review_notes: e.target.value.trim() || null }).eq('id', id); error ? flash(esc(error.message), 'error') : flash('Notes saved.'); });
+$('#mvTable').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.mvdoc) { const { data, error } = await sb.storage.from('verification-docs').createSignedUrl(b.dataset.mvdoc, 300);
+    return error ? flash(esc(error.message), 'error') : window.open(data.signedUrl, '_blank', 'noopener'); }
+  const id = b.dataset.mvok || b.dataset.mvno; if (!id) return;
+  const approve = !!b.dataset.mvok; let reason;
+  if (!approve) { reason = window.prompt('What do they need to send? (This goes in the email.)', 'A copy of your IRS 501(c)(3) determination letter, or a letter on your organization\u2019s letterhead.'); if (reason === null) return; }
+  else if (!window.confirm('Approve and email a 15% code?')) return;
+  b.disabled = true;
+  try { const r = await callEmail({ action: 'mission_decision', id, decision: approve ? 'approve' : 'decline', reason });
+    flash(approve ? `Approved. Code ${esc(r.code)} ${r.emailed ? 'emailed to ' + esc(r.to) : 'created, but the email did not send. Send it yourself.'}` : 'Declined and emailed.');
+  } catch (err) { flash(esc(err.message), 'error'); b.disabled = false; }
+  loadMission();
+});
 
 let subs = [];
 loaders.email = async () => {

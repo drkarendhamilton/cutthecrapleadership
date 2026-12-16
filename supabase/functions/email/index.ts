@@ -7,6 +7,7 @@
 //   send         admin   – sends a newsletter to the list in batches (call until remaining = 0)
 //   order        server  – "your course is ready" email (with set-password link for new buyers), called by stripe-webhook
 //   order_problem server – alerts Karen when a paid order fails or its email can't send
+//   mission_decision admin – approve (emails a 15% code) or decline a mission discount request
 //   org_welcome  admin   – welcome email to an organization leader or team manager (Portal > Learning Reports)
 // Deploy with JWT verification OFF. Secrets: SES_SMTP_USER, SES_SMTP_PASS, SES_SMTP_HOST (optional)
 import nodemailer from "npm:nodemailer@6.9.16";
@@ -144,7 +145,7 @@ function rows(obj: Record<string, unknown>) {
 }
 
 async function notify(type: string, id: string) {
-  const table = type === "bulk" ? "bulk_requests" : "leads";
+  const table = type === "bulk" ? "bulk_requests" : type === "mission" ? "mission_verifications" : "leads";
   const since = new Date(Date.now() - 3600_000).toISOString();
   // Claim the row first, so each submission is announced only once.
   const { data: row } = await db.from(table).update({ notified_at: new Date().toISOString() })
@@ -159,6 +160,12 @@ async function notify(type: string, id: string) {
       ship_to: `${row.ship_name}, ${row.ship_line1}${row.ship_line2 ? " " + row.ship_line2 : ""}, ${row.ship_city}, ${row.ship_state} ${row.ship_zip}`,
       needed_by: row.needed_by, tax_exempt: row.tax_exempt ? "Yes" : "No", notes: row.notes };
     link = `${SITE}/academy/admin/quote.html?id=${row.id}`;
+  } else if (type === "mission") {
+    subject = `Mission discount proof to review: ${row.organization} (${row.org_type})`;
+    heading = "New mission discount request";
+    details = { name: row.name, email: row.email, organization: row.organization, type: row.org_type, ein: row.ein,
+      website: row.website, document: row.file_name, notes: row.notes };
+    link = `${SITE}/academy/admin/index.html#leads`;
   } else {
     subject = `New ${row.kind}: ${row.name || row.email}${row.organization ? " (" + row.organization + ")" : ""}`;
     heading = `New ${row.kind}`;
@@ -170,6 +177,14 @@ async function notify(type: string, id: string) {
 ${bodyToHtml(`[[Open in Business Portal|${link}]]`)}<p style="${P};font-size:13px;color:${C.muted}">Reply to this email to answer ${esc(row.name || "them")} directly.</p>`;
   await send(c, { to: c.alert_to, subject, kind: "alert", replyTo: row.email,
     html: layout(c, inner, { closing: false }), text: `${heading}\n\n${Object.entries(details).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${link}` });
+  if (type === "mission") {
+    const first = String(row.name ?? "").trim().split(/\s+/)[0] || "there";
+    const body = [`# Thank you, ${first}.`,
+      `We received the proof for **${row.organization}**. We'll review it within two business days and email your 15% discount code to this address.`,
+      "Questions in the meantime? Just reply to this email."].join("\n\n");
+    await send(c, { to: row.email, subject: "We received your mission discount request | Cut the Crap Leadership", kind: "auto-reply",
+      html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
+  }
   if (type === "lead") {
     await inquiryReply(c, row);
     if (/book club/i.test(row.kind)) await sendKit(c, "bookclub", row.email, row.name, true);
@@ -330,6 +345,43 @@ async function orgWelcome(c: Cfg, userId: string, orgId: string, teamId?: string
   return ok ? { ok, to: p.email } : { ok: false, error: "The email did not send. See the send log." };
 }
 
+// Mission discount: approve (creates a 15% code tied to the Stripe coupon in settings) or decline, and email the organization.
+async function missionDecision(c: Cfg, id: string, approve: boolean, reason?: string) {
+  const { data: v } = await db.from("mission_verifications").select("*").eq("id", id).maybeSingle();
+  if (!v) return { ok: false, error: "Request not found." };
+  if (v.status !== "pending") return { ok: false, error: `This request was already ${v.status}.` };
+  const first = String(v.name ?? "").trim().split(/\s+/)[0] || "there";
+  let body: string, subject: string, code: string | null = null;
+  if (approve) {
+    const { data: s } = await db.from("settings").select("value").eq("key", "mission_discount").maybeSingle();
+    const m = s?.value ?? {};
+    if (!m.stripe_coupon_id) return { ok: false, error: "Add the Stripe coupon ID for the mission discount in Settings first." };
+    const pct = Number(m.percent) || 15, months = Number(m.months) || 12;
+    const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", rnd = crypto.getRandomValues(new Uint8Array(6));
+    code = "MISSION-" + Array.from(rnd, (x) => abc[x % abc.length]).join("");
+    const expires = new Date(); expires.setMonth(expires.getMonth() + months);
+    const { error } = await db.from("discount_codes").insert({ code, percent_off: pct, expires_at: expires.toISOString(), stripe_coupon_id: m.stripe_coupon_id });
+    if (error) return { ok: false, error: error.message };
+    subject = "Your mission discount code | Cut the Crap Leadership";
+    body = [`# Welcome, ${first}.`,
+      `Thank you for the work **${v.organization}** does. Your organization is verified for **${pct}% off** Academy courses, programs and team purchases.`,
+      `## Your code: ${code}`,
+      `Enter it at checkout in the Academy. It's good until ${expires.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}. For a team of 5 or more people, reply to this email and we'll apply it to your quote, on top of team pricing.`,
+      `[[Visit the Academy|${SITE}/academy/store.html]]`,
+      "Please keep this code within your organization. Questions? Just reply to this email."].join("\n\n");
+  } else {
+    subject = "About your mission discount request | Cut the Crap Leadership";
+    body = [`# Thank you, ${first}.`,
+      `Thank you for sending the information for **${v.organization}**. We weren't able to verify it for the mission discount yet.`,
+      reason ? `**What we need:** ${reason}` : "",
+      `You can send a new document anytime at [the mission discount page](${SITE}/academy/mission-discount.html), or just reply to this email with questions.`].filter(Boolean).join("\n\n");
+  }
+  const sent = await send(c, { to: v.email, subject, kind: "mission", html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
+  await db.from("mission_verifications").update({ status: approve ? "approved" : "declined", discount_code: code,
+    decided_at: new Date().toISOString(), review_notes: [v.review_notes, reason ? "Reason sent: " + reason : ""].filter(Boolean).join("\n") || null }).eq("id", id);
+  return { ok: true, code, emailed: sent, to: v.email };
+}
+
 async function campaignEmail(c: Cfg, camp: { subject: string; preheader?: string | null; body: string }, token?: string) {
   const unsub = token ? `${SITE}/unsubscribe.html?t=${token}` : `${SITE}/unsubscribe.html`;
   return {
@@ -458,7 +510,7 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
     switch (b.action) {
       case "notify":
-        if (!["lead", "bulk"].includes(b.type) || !/^[0-9a-f-]{36}$/i.test(b.id ?? "")) return json({ error: "bad request" }, 400);
+        if (!["lead", "bulk", "mission"].includes(b.type) || !/^[0-9a-f-]{36}$/i.test(b.id ?? "")) return json({ error: "bad request" }, 400);
         return json(await notify(b.type, b.id));
       case "unsubscribe": {
         if (!/^[0-9a-f-]{36}$/i.test(b.token ?? "")) return json({ error: "bad link" }, 400);
@@ -537,6 +589,11 @@ Deno.serve(async (req) => {
         const body = String((b.manager ? t?.value?.manager_body : t?.value?.body) ?? "").replace(/\{first\}/g, "Jordan")
           .replace(/\{org\}/g, "Sample Organization").replace(/\{team\}/g, "Leadership Team").replace(/\{site\}/g, SITE);
         return json({ html: layout(c, bodyToHtml(body)) });
+      }
+      case "mission_decision": {
+        if (!/^[0-9a-f-]{36}$/i.test(b.id ?? "")) return json({ error: "bad request" }, 400);
+        const r = await missionDecision(c, b.id, b.decision === "approve", b.reason ? String(b.reason).slice(0, 600) : undefined);
+        return r.ok ? json(r) : json(r, 400);
       }
       case "status":
         return json({ connected: !!(Deno.env.get("RESEND_API_KEY") || (Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS"))), provider: Deno.env.get("RESEND_API_KEY") ? "resend" : "ses" });
