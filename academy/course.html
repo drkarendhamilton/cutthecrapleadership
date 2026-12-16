@@ -27,12 +27,17 @@
   .gate.ok { color: var(--camel-dark); }
   .needs { font-size: 13px; color: var(--muted); align-self: center; }
   .btn[disabled] { opacity: .5; cursor: not-allowed; }
+  .ahint { font-size: 13px !important; color: var(--danger, #9b3b2a); margin: 4px 0 0 !important; }
   .idle { position: fixed; inset: 0; background: rgba(42,33,27,.55); display: grid; place-items: center; z-index: 50; padding: 20px; }
   .idle .card { max-width: 440px; text-align: center; background: var(--surface, #FBF7F1); }
   .lesson-body { max-width: 760px; }
   .lesson-body h2 { margin-top: 0; }
   .lesson-body h3 { margin: 26px 0 8px; }
   .lesson-body p, .lesson-body li { font-size: 17px; line-height: 1.7; }
+  .lesson-body p { margin: 0 0 1em; }
+  .lesson-body li { margin: 0 0 .45em; }
+  .lesson-body ul, .lesson-body ol { margin: 0 0 1.1em; }
+  .lesson-body .card p:last-child, .lesson-body .q p:last-child { margin-bottom: 0; }
   .lesson-body blockquote { margin: 18px 0; padding: 14px 20px; border-left: 3px solid var(--camel); background: var(--satin); font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; }
   .lesson-body table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
   .lesson-body th, .lesson-body td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
@@ -144,7 +149,7 @@ async function markDone(l) {
   if (done.has(l.id)) return true;
   const { error } = await sb.from('lesson_progress').insert({ user_id: me.user.id, lesson_id: l.id });
   if (!error || error.code === '23505') { done.add(l.id); drawOutline(l.id); return true; }
-  flash(error.code === '42501' ? 'Please finish the lessons before this one first.' : esc(error.message), 'error');
+  flash(error.code === '42501' ? (l.kind === 'activity' ? 'Please write a real answer to every prompt, then try again. (If you have, finish the lessons before this one first.)' : 'Please finish the lessons before this one first.') : esc(error.message), 'error');
   return false;
 }
 
@@ -164,12 +169,31 @@ function goNext(l) { seat?.flush(); const i = flat.findIndex(x => x.id === l.id)
    steps  = every scenario step worked through
    fields = every activity answer filled in
    Lessons already completed are always open for review. */
-const NEED_TEXT = { video: 'Watch the full video', read: 'Read to the end of the lesson', check: 'Answer the check question', steps: 'Work through every step', fields: 'Fill in every answer' };
+const NEED_TEXT = { video: 'Watch the full video', read: 'Read to the end of the lesson', check: 'Answer the check question', steps: 'Work through every step', fields: 'Give a real answer to every prompt' };
+
+/* Real answers (mirrors answer_is_real() in 0032_activity_answers_and_scenarios.sql, which the
+   database also enforces). Short prompts (owner, date, role, number) need a real word or number;
+   other prompts need at least two different words. Blank, filler and keyboard mashing don't count. */
+const FILLER = new Set(['na', 'n/a', 'n a', 'none', 'nothing', 'no', 'yes', 'ok', 'okay', 'idk', 'i dont know', 'dont know', 'not sure', 'unsure', 'test', 'testing', 'asdf', 'asdfg', 'asdfgh', 'qwerty', 'qwer', 'jkl', 'hjkl', 'blah', 'blah blah', 'xxx', 'xx', 'x', 'tbd', 'same', 'same as above', 'see above', 'whatever', 'nil', 'null', 'abc', 'aaa', 'lol']);
+const isShort = (label) => /(owner|deadline|date|number of|responsible person|who i asked|team or workstream|\(role\)|your name|name and title|title)/i.test(label);
+const isOptional = (label) => /(optional|if you'd like)/i.test(label);
+function answerIsReal(text, short) {
+  const t = String(text || '').toLowerCase().trim().replace(/\s+/g, ' ');
+  if (!t || FILLER.has(t.replace(/[^a-z0-9/ ]/g, ''))) return false;
+  const letters = t.replace(/[^a-z]/g, '').length;
+  if (/^(.)\1*$/.test(t) || /^(.)\1*$/.test(t.replace(/[^a-z0-9]/g, ''))) return false;
+  const words = t.replace(/[^a-z0-9' ]/g, ' ').split(/ +/).filter(Boolean);
+  if (short) { if (letters < 2 && !/[0-9]/.test(t)) return false; }
+  else { if (words.length < 2 || letters < 10 || new Set(words).size < 2) return false; }
+  const mash = words.filter(w => w.length >= 4 && !/[aeiouy0-9]/.test(w)).length;
+  return !(mash > 0 && mash * 2 >= words.length);
+}
 function makeGate(l) {
   const need = {};
   const gate = {
     require(k) { need[k] = false; },
     met(k) { if (k in need && !need[k]) { need[k] = true; gate.refresh(); } },
+    unmet(k) { if (k in need && need[k]) { need[k] = false; gate.refresh(); } },
     ok() { return done.has(l.id) || adminPreview || Object.values(need).every(Boolean); },
     refresh() {
       const btn = $('#finish'); if (!btn) return;
@@ -397,10 +421,11 @@ function render(l) {
     const show = () => {
       const s = steps[step]; if (!s) { $('#steps').insertAdjacentHTML('beforeend', `<div class="card" style="margin-top:18px">${b.close || ''}</div>`); gate.met('steps'); return; }
       $('#steps').insertAdjacentHTML('beforeend', `<div class="q card" style="margin-top:18px" id="st${step}"><div class="stem">${esc(s.q)}</div>${s.options.map((o, oi) => `<label class="opt"><input type="radio" name="s${step}" value="${oi}"> <span>${esc(o.text)}</span></label>`).join('')}<div class="fb"></div></div>`);
-      const box = $('#st' + step);
+      const box = $('#st' + step), si = step;
       box.addEventListener('change', (e) => {
         const o = s.options[+e.target.value]; const labels = box.querySelectorAll('.opt'); labels.forEach(x => x.classList.remove('right', 'wrong'));
         labels[+e.target.value].classList.add(o.ok ? 'right' : 'wrong');
+        if (!done.has(l.id) && !adminPreview) sb.from('scenario_attempts').insert({ user_id: me.user.id, lesson_id: l.id, step: si, choice: +e.target.value, correct: !!o.ok }).then(() => {});
         box.querySelector('.fb').textContent = o.feedback + (o.ok ? '' : ' Try another response.');
         if (o.ok && !box.dataset.done) { box.dataset.done = 1; step++; setTimeout(show, 400); }
       });
@@ -436,7 +461,27 @@ function render(l) {
       $('#actMsg').textContent = error ? error.message : 'Saved.'; if (!error) showScores(); return !error;
     };
     $('#saveAct').onclick = save;
-    const filled = () => { if ((b.fields || []).every(f => $('#f_' + f.id).value.trim())) gate.met('fields'); };
+    const filled = () => {
+      const seen = new Set(); let ok = true;
+      (b.fields || []).forEach(f => {
+        const el = $('#f_' + f.id), v = el.value.trim(); let good;
+        if (isOptional(f.label)) good = true;
+        else if (f.choices) good = !!v;
+        else {
+          good = answerIsReal(v, isShort(f.label));
+          const norm = v.toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (good && !isShort(f.label)) { if (seen.has(norm)) good = false; seen.add(norm); }
+        }
+        // Gentle hint once they've typed something that doesn't count yet.
+        let hint = el.nextElementSibling?.classList?.contains('ahint') ? el.nextElementSibling : null;
+        if (!good && v && !f.choices) {
+          if (!hint) { hint = document.createElement('p'); hint.className = 'ahint'; el.after(hint); }
+          hint.textContent = isShort(f.label) ? 'Please enter a real name, role, date or number.' : 'Please write a real answer in your own words (a few words at least, not copied from another box).';
+        } else if (hint) hint.remove();
+        if (!good) ok = false;
+      });
+      ok ? gate.met('fields') : gate.unmet('fields');
+    };
     $('#act').addEventListener('input', filled); $('#act').addEventListener('change', filled);
     $('#finish').onclick = async () => { if (!gate.ok()) return; if (await save() && await markDone(l)) goNext(l); };
   }
