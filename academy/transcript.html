@@ -25,30 +25,127 @@
       <button class="iconbtn" id="theme" aria-label="Switch light or dark mode">◐</button>
     </header>
     <main class="main" id="main">
-      <p class="eyebrow">Professional Development</p>
-      <h1>My Transcript</h1><div class="rule"></div>
-      <p class="muted" id="who" style="margin-top:6px"></p>
-      <div id="tx" style="margin-top:22px"></div>
-      <p style="margin-top:22px"><button class="btn" onclick="window.print()">Print or Save as PDF</button></p>
-      <p class="muted" style="font-size:13px;margin-top:18px">Each certificate can be verified by following its link. Issued by the Cut the Crap Leadership™ Academy, cutthecrapleadership.com.</p>
-    <p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; 2026 Dr. Karen Hamilton. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton.</p>
+      <p class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin:0 0 14px"><button class="btn" id="print">Print or Save as PDF</button></p>
+      <article class="doc" id="doc">
+        <header class="doc-head">
+          <div>
+            <p class="eyebrow" style="margin:0">Cut the Crap Leadership&trade; Academy</p>
+            <h1 style="margin:4px 0 0">Professional Development Transcript</h1>
+          </div>
+          <img class="doc-logo" src="../logo-3d.png" alt="Cut the CRAP Leadership™">
+        </header>
+        <div class="rule"></div>
+        <dl class="who" id="who"></dl>
+        <div id="tx" style="margin-top:8px"><p class="muted">Loading your record…</p></div>
+        <section class="doc-foot">
+          <p class="muted small" id="gradeNote">Quizzes are scored automatically the moment they are submitted. Each module quiz shows the learner’s best score; the course grade is the average of those scores.</p>
+          <div class="sigrow">
+            <div class="sig"><div class="ink"><img id="sigImg" src="assets/signature-certificate.png" alt="Signature of Dr. Karen D. Hamilton"></div>
+              <div class="line" id="signer">Dr. Karen D. Hamilton, DSL</div><div class="title" id="sigTitle">Founder, Cut the Crap Leadership™ Academy</div></div>
+          </div>
+          <p class="muted small">Each certificate can be verified at its link. Issued by the Cut the Crap Leadership™ Academy, cutthecrapleadership.com.</p>
+        </section>
+      </article>
+    <p class="tm-note" style="margin:40px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; 2026 Dr. Karen Hamilton. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton.</p>
 </main>
   </div>
 </div>
-<style>@media print{.side,.topbar,.btn{display:none!important}.shell{display:block}}</style>
+<style>
+.doc { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 34px 38px; max-width: 980px; }
+.doc-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap-reverse; }
+.doc-logo { width: 230px; height: auto; flex: none; }
+.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 24px; margin: 0 0 22px; }
+.who dt { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.who dd { margin: 2px 0 0; font-size: 15px; }
+.sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 6px 0 26px; }
+.sum div { border: 1px solid var(--line); padding: 14px 16px; background: var(--surface-2); }
+.sum b { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--heading, var(--espresso)); line-height: 1.1; }
+.sum span { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.doc h2 { font-size: 22px; margin: 26px 0 8px; }
+.doc h3 { font-size: 17px; margin: 0 0 6px; }
+.course { border: 1px solid var(--line); padding: 16px 18px; margin: 12px 0; break-inside: avoid; }
+.course .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.course .meta b { color: var(--text); font-weight: 500; }
+.course table { font-size: 14px; }
+.course td, .course th { padding: 8px 10px; }
+.grade { font-weight: 600; color: var(--text); }
+.pass { color: var(--success); } .notyet { color: var(--muted); }
+.small { font-size: 13px; }
+.doc-foot { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 18px; }
+.sigrow { display: flex; justify-content: flex-end; margin: 16px 0 8px; }
+.sig { width: 3in; text-align: center; }
+.sig .ink { height: .62in; display: flex; align-items: flex-end; justify-content: center; }
+.sig .ink img { max-height: .62in; max-width: 2.6in; }
+.sig .line { border-top: 1px solid var(--text); margin-top: 4px; padding-top: 6px; font-size: 13px; font-weight: 500; }
+.sig .title { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+@media (max-width: 640px) { .doc { padding: 22px 18px; } .doc-logo { width: 170px; } .course table th:nth-child(4), .course table td:nth-child(4) { display: none; } }
+@media print {
+  @page { margin: .55in; }
+  .side, .topbar, .noprint, .tm-note { display: none !important; }
+  .shell { display: block; } .main { padding: 0 !important; }
+  html, body { background: #fff !important; }
+  .doc { border: 0; border-top: 3px solid #c49a5e; padding: 18px 0 0; max-width: none; background: #fff; color: #2a211b; }
+  .sum { grid-template-columns: repeat(4, 1fr); } .sum div { background: #fbf7f1; padding: 10px 12px; } .sum b { font-size: 24px; }
+  .doc h2 { break-after: avoid; } .doc-foot { break-inside: avoid; } .course td, .course th { padding: 6px 10px; }
+  a { color: #2a211b; text-decoration: none; }
+}
+</style>
 <script type="module">
-import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, date, esc, $ } from './assets/app.js?v=20261204';
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, esc, $ } from './assets/app.js?v=20261204';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
+$('#print').onclick = () => window.print();
+// Dates from the database are calendar days; read them at noon so they never slip a day in US time zones.
+const day = (d) => !d ? '' : new Date(String(d).length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const pct = (n) => n == null ? '—' : n + '%';
 if (!connected) { notConnected($('#tx')); } else {
   const me = await requireUser();
   if (me) {
-    $('#who').textContent = (me.profile?.full_name || me.user.email || '') + ' \u00b7 as of ' + date(new Date().toISOString());
-    const { data: certs } = await sb.from('certificates').select('id, full_name, hours, issued_at, courses(title)').eq('user_id', me.user.id).order('issued_at');
-    const total = (certs || []).reduce((s, c) => s + Number(c.hours || 0), 0);
-    $('#tx').innerHTML = certs?.length ? `<table><thead><tr><th>Completed</th><th>Course or program</th><th>Hours</th><th>Verify</th></tr></thead><tbody>${
-      certs.map(c => `<tr><td>${date(c.issued_at)}</td><td>${esc(c.courses?.title || '')}</td><td>${Number(c.hours || 0).toFixed(1)}</td><td><a href="certificate.html?id=${c.id}" target="_blank">Certificate &amp; badge</a></td></tr>`).join('')
-    }</tbody><tfoot><tr><th colspan="2" style="text-align:right">Total instructional hours</th><th>${total.toFixed(1)}</th><th></th></tr></tfoot></table>`
-    : '<div class="card"><p>Your transcript will list each course you complete, with its hours and a link to verify the certificate.</p><a class="btn" style="margin-top:14px" href="dashboard.html">Go to My Courses</a></div>';
+    const [{ data: rows, error }, { data: s }] = await Promise.all([
+      sb.rpc('my_transcript'),
+      sb.from('settings').select('value').eq('key', 'certificate').maybeSingle()]);
+    const sig = s?.value || {};
+    if (sig.signature_url) $('#sigImg').src = sig.signature_url;
+    if (sig.signer) $('#signer').textContent = sig.signer;
+    if (sig.title) $('#sigTitle').textContent = sig.title;
+    const all = rows || [];
+    const done = all.filter(r => r.certificate_id);
+    const going = all.filter(r => !r.certificate_id);
+    const hours = done.reduce((t, r) => t + Number(r.hours || 0), 0);
+    const graded = done.filter(r => r.average != null);
+    const overall = graded.length ? Math.round(graded.reduce((t, r) => t + r.average, 0) / graded.length) : null;
+    $('#who').innerHTML = [
+      ['Learner', me.profile?.full_name || ''], ['Email', me.user.email || ''],
+      ['Transcript date', day(new Date().toISOString())]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+    if (error) { $('#tx').innerHTML = '<p class="notice">We couldn’t load your transcript just now. Please refresh the page.</p>'; }
+    else if (!all.length) {
+      $('#tx').innerHTML = '<div class="card"><p>Your transcript will list each course you take, with the dates, instructional hours, quiz grades and a link to verify your certificate.</p><a class="btn" style="margin-top:14px" href="dashboard.html">Go to My Courses</a></div>';
+    } else {
+      const quizTable = (r) => r.quizzes?.length ? `<table><thead><tr><th>Module</th><th>Quiz</th><th>Grade</th><th>Attempts</th><th>Passed</th></tr></thead><tbody>${
+        r.quizzes.map(q => `<tr><td>${q.module}</td><td>${esc(q.title)}</td><td class="grade">${pct(q.best)}</td><td>${q.tries || 0}</td><td>${q.passed ? `<span class="pass">${day(q.passed_on)}</span>` : '<span class="notyet">Not yet</span>'}</td></tr>`).join('')
+      }</tbody></table>` : '<p class="muted small">This course has no graded quizzes.</p>';
+      const block = (r) => `<div class="course">
+        <h3>${esc(r.title)}</h3>
+        <p class="meta">
+          <span>Started <b>${day(r.started_on) || '—'}</b></span>
+          ${r.certificate_id ? `<span>Completed <b>${day(r.completed_on)}</b></span><span>Hours <b>${Number(r.hours || 0).toFixed(1)}</b></span>` : `<span>Progress <b>${r.lessons_done} of ${r.lessons_total} lessons</b></span>`}
+          <span>Course grade <b>${pct(r.average)}</b></span>
+          <span>Passing score <b>${r.passing_score}%</b></span>
+          ${r.certificate_id ? `<span class="noprint"><a href="certificate.html?id=${r.certificate_id}" target="_blank">Certificate &amp; badge</a></span><span class="small">Certificate ID ${r.certificate_id.slice(0, 8).toUpperCase()}</span>` : ''}
+        </p>${quizTable(r)}</div>`;
+      $('#tx').innerHTML = `
+        <div class="sum">
+          <div><b>${done.length}</b><span>Courses completed</span></div>
+          <div><b>${hours.toFixed(1)}</b><span>Instructional hours</span></div>
+          <div><b>${pct(overall)}</b><span>Overall average</span></div>
+          <div><b>${going.length}</b><span>In progress</span></div>
+        </div>
+        ${done.length ? `<h2>Completed courses</h2>
+        <table><thead><tr><th>Course or program</th><th>Started</th><th>Completed</th><th>Hours</th><th>Grade</th></tr></thead><tbody>${
+          done.map(r => `<tr><td>${esc(r.title)}</td><td>${day(r.started_on)}</td><td>${day(r.completed_on)}</td><td>${Number(r.hours || 0).toFixed(1)}</td><td class="grade">${pct(r.average)}</td></tr>`).join('')
+        }</tbody><tfoot><tr><th style="text-align:right" colspan="3">Total instructional hours</th><th>${hours.toFixed(1)}</th><th>${pct(overall)}</th></tr></tfoot></table>
+        <h2>Quiz grades by course</h2>${done.map(block).join('')}` : ''}
+        ${going.length ? `<h2>In progress</h2>${going.map(block).join('')}` : ''}`;
+    }
   }
 }
 </script>
