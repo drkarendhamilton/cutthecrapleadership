@@ -112,7 +112,7 @@
       a: '<p>Courses, programs and downloads you buy come with <strong>lifetime access</strong>. They&rsquo;re yours for as long as the Academy exists, including any updates to that course.</p><p>The <strong>Executive Membership</strong> works differently: you have every course while your membership is active.</p>' },
     { id: 'refundpolicy', label: 'Refund policy', topic: 'Billing support', k: ['refund', 'refunds', 'refund policy', 'money back', 'guarantee', 'return', 'returns', 'charged twice', 'double charged', 'charged me twice', 'overcharged'],
       a: '<p>Our refund policy:</p><ul>' +
-        '<li><strong>Courses and programs:</strong> a full refund within <strong>14 days</strong> of purchase if you&rsquo;ve completed less than 25% of the course.</li>' +
+        '<li><strong>Courses and programs:</strong> a full refund within <strong>7 days</strong> of purchase if you&rsquo;ve completed less than 25% of the course. No refunds after 7 days.</li>' +
         '<li><strong>Digital downloads:</strong> final once downloaded.</li>' +
         '<li><strong>Executive Membership:</strong> cancel anytime from <strong>My membership</strong> in your dashboard. Access continues to the end of the period you&rsquo;ve paid for; partial months aren&rsquo;t refunded.</li></ul>' +
         '<p>To request a refund, or if you were charged twice, tap <strong>Talk to a person</strong>. Dr. K reviews every request personally. See all ' + a('academy/store.html#policies', 'Academy policies') + '.</p>' },
