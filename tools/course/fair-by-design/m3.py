@@ -40,8 +40,8 @@ LESSONS.append(dict(title="Lesson 3.2: Conflicts of Interest and Entrusted Money
 LESSONS.append(dict(title="Lesson 3.3: When the Seat at the Table Costs Too Much", kind="video", minutes=5, body=dict(
     summary="Stay and challenge, or step away? Dr. K's story, and the questions to ask first.",
     transcript=P(
-        "I served as co-chair of a local political party because I believed civic leadership mattered. I wanted committee members to use their own judgment and do the work they'd been trusted with.",
-        "Over time, I saw and heard things that troubled me. In my opinion, some elected officials appeared to be trying to influence the committee and its members. I heard about promises and arrangements that raised ethical concerns for me. I'm describing my own observations and concerns, not claiming anything was independently proved.",
+        "I once held a volunteer leadership seat in a civic organization because I believed community leadership mattered. I wanted the members to exercise their own judgment and do the work they were entrusted to do.",
+        "Over time, I saw and heard things that troubled me. In my opinion, outside pressure was being placed on the group and its members, and I also heard about arrangements that raised ethical concerns for me. I'm describing my own observations and concerns, not claiming anything was independently proved.",
         "I had an uncomfortable choice. I could keep the position and the access, and tell myself the influence was worth the price. Or I could admit that the title meant little if I couldn't serve with the independence the role required. I stepped down. Not as a verdict against everyone involved, but as a decision about what I could responsibly put my name behind.",
         "Before you stay or leave, ask yourself some questions. Have I raised the concern through the right channel? Have I recorded what I know accurately? Have I listened to the response? Would leaving put someone at risk, or abandon a duty I still owe?",
         "Sometimes the right answer is to stay and work for change. Sometimes it's an independent review. Sometimes it's stepping away. And if you have to say no, you can do it without theatrics: “I respect the people involved, but I can't support this decision as it stands. My concerns are about the process and the criteria.”",
@@ -102,7 +102,7 @@ LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=6, body=dict(
              explain="Consensual relationships can still create conflicts that must be managed."),
         dict(q="A financial discrepancy involves a respected person. What should you avoid?", options=["Preserving records", "Independent review", "Ignoring it because of who they are", "Following reporting procedures"], answer=2,
              explain="And don't announce fraud just because a discrepancy exists."),
-        dict(q="Why did Dr. K step down as co-chair?", options=["She was asked to leave", "She couldn't serve with the independence she believed the role required", "She was too busy", "She lost an election"], answer=1,
+        dict(q="Why did Dr. K step away from her volunteer leadership seat?", options=["She was asked to leave", "She couldn't serve with the independence she believed the role required", "She was too busy", "Her term ended"], answer=1,
              explain="A seat at the table isn't worth selling your judgment."),
         dict(q="Before stepping away from a role, what should you check?", options=["Whether anyone will notice", "Whether you've used the right channels, kept an accurate record, and fulfilled duties you still owe", "Whether it will hurt your reputation", "Nothing"], answer=1,
              explain="Stepping away doesn't erase duties. It clarifies which remain."),
