@@ -127,6 +127,27 @@
           <div id="wsList" style="margin-top:14px"></div>
           <div id="wsMsg" style="margin-top:10px"></div>
         </div>
+        <div class="card" style="margin-top:30px;max-width:860px" id="crCard">
+          <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Course reminders</h3><span id="crBadge"></span></div>
+          <p class="muted" style="font-size:14px">A short "come back" email for students who haven't been in an unfinished course for a while: one after each number of days below (counted from their last visit), then nothing more until they come back. Coming back or finishing the course stops them. Every reminder has a one-click "Turn off course reminders" link, and students can also switch them off on My Dashboard. Sent once a day at 9:05 AM Central, at most the daily limit below. Fill-ins: {first} {course} {done} {total} {next} {minutes} {link}.</p>
+          <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="crOn" style="width:auto"> Send course reminders</label>
+          <div class="row" style="margin-top:10px"><div style="flex:0 0 220px"><label>Most reminders per day</label><input type="number" min="1" max="60" id="crMax"></div></div>
+          <div id="crList" style="margin-top:14px"></div>
+          <div class="row" style="margin-top:12px;gap:10px"><button class="btn small" id="crSave">Save Reminders</button></div>
+          <div id="crMsg" style="margin-top:10px"></div>
+          <h4 style="margin:22px 0 6px">Students away from a course</h4>
+          <div id="crAway" class="muted" style="font-size:14px">Loading…</div>
+        </div>
+        <div class="card" style="margin-top:30px;max-width:860px" id="trCard">
+          <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Team progress reports</h3><span id="trBadge"></span></div>
+          <p class="muted" style="font-size:14px">An email to each team manager with every team member's course progress, time in lessons and status. Never answers, check-ins, quiz answers or reflections. Sent on Mondays at 8:30 AM Central, every number of days below. Managers can stop them from the email or on My Team.</p>
+          <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="trOnA" style="width:auto"> Send team progress reports to managers</label>
+          <div class="row" style="margin-top:10px"><div style="flex:0 0 220px"><label>Every (days)</label><input type="number" min="7" step="7" id="trEvery"></div></div>
+          <label>Opening line</label><textarea id="trIntro" rows="3"></textarea>
+          <label>Closing line</label><textarea id="trClose" rows="3"></textarea>
+          <div class="row" style="margin-top:10px;gap:10px"><button class="btn small" id="trSave">Save</button><button class="btn small ghost" id="trTest">Send Me a Test</button><button class="btn small ghost" id="trPrev">Preview</button></div>
+          <div id="trMsg" style="margin-top:10px"></div>
+        </div>
         <h3 style="margin-top:34px">Subscribers</h3>
         <div class="row" style="margin:10px 0">
           <div style="flex:1 1 260px"><input id="subQ" type="search" placeholder="Search subscribers" aria-label="Search subscribers"></div>
@@ -1240,6 +1261,68 @@ $('#wsList').addEventListener('click', async (e) => {
   if (e.target.classList.contains('wPrev')) { try { const r = await callEmail({ action: 'preview_welcome', position: pos }); const w = open('', '_blank'); w.document.write(r.html); w.document.close(); } catch (err) { say(err.message, true); } }
 });
 const _emailLoaderWS = loaders.email; loaders.email = async () => { await _emailLoaderWS(); loadWS(); };
+
+// ---------- Course reminders ("come back" emails) ----------
+let crVal = null;
+async function loadCR() {
+  const { data } = await sb.from('settings').select('value').eq('key', 'course_reminders').maybeSingle();
+  crVal = data?.value || { enabled: false, daily_max: 20, emails: [] };
+  $('#crOn').checked = !!crVal.enabled; $('#crMax').value = crVal.daily_max ?? 20;
+  $('#crBadge').innerHTML = crVal.enabled ? '<span class="badge live">On</span>' : '<span class="badge">Off</span>';
+  $('#crList').innerHTML = (crVal.emails || []).map((r, i) => `<details style="border-top:1px solid var(--line);padding:12px 0" data-i="${i}">
+    <summary style="cursor:pointer"><strong>Reminder ${i + 1}</strong> &middot; after ${r.days} days away &middot; ${esc(r.subject)}</summary>
+    <div class="row" style="margin-top:10px"><div style="flex:0 0 160px"><label>Days away</label><input type="number" min="1" class="crDays" value="${r.days}"></div><div><label>Subject</label><input class="crSubj" value="${esc(r.subject)}"></div></div>
+    <label>Preview line (shows next to the subject in the inbox)</label><input class="crPre" value="${esc(r.preheader || '')}">
+    <label>Message (same formatting as newsletters)</label><textarea class="crBody" rows="14">${esc(r.body)}</textarea>
+    <div class="row" style="margin-top:10px;gap:10px"><button class="btn small ghost crTest">Send Me a Test</button><button class="btn small ghost crPrev">Preview</button></div>
+  </details>`).join('') || '<p class="muted">No reminder emails yet.</p>';
+  const [{ data: away, error }, { data: optouts }] = await Promise.all([sb.rpc('course_reminder_report'), sb.rpc('course_reminder_optouts')]);
+  $('#crAway').innerHTML = error ? `<div class="notice error">${esc(error.message)}</div>` :
+    ((away || []).length ? `<div style="overflow-x:auto"><table><thead><tr><th>Student</th><th>Course</th><th>Progress</th><th>Days away</th><th>Reminders sent</th></tr></thead><tbody>${away.map(r => `<tr><td>${esc(r.full_name || r.email)}<div class="muted" style="font-size:12px">${esc(r.email)}</div></td><td>${esc(r.course_title)}</td><td>${r.lessons_done} of ${r.lessons_total}</td><td>${r.days_away}</td><td>${r.reminder_step}${r.reminder_last_at ? ' &middot; last ' + date(r.reminder_last_at) : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">No one has been away from an unfinished course for 5 days or more.</p>')
+    + `<p class="muted" style="font-size:13px;margin-top:8px">${optouts ?? 0} student${optouts === 1 ? ' has' : 's have'} turned reminders off.</p>`;
+}
+function crRead() {
+  const emails = [...document.querySelectorAll('#crList details')].map(d => ({ days: Math.max(1, +d.querySelector('.crDays').value || 1),
+    subject: d.querySelector('.crSubj').value.trim(), preheader: d.querySelector('.crPre').value.trim(), body: d.querySelector('.crBody').value }));
+  return { ...crVal, enabled: $('#crOn').checked, daily_max: Math.min(60, Math.max(1, +$('#crMax').value || 20)), emails };
+}
+const crSay = (m, bad) => $('#crMsg').innerHTML = `<div class="notice${bad ? ' error' : ''}">${esc(m)}</div>`;
+async function crSave(msg) {
+  const value = crRead();
+  if (value.emails.some(r => !r.subject || !r.body.trim())) return crSay('Each reminder needs a subject and a message.', true);
+  const { error } = await sb.from('settings').upsert({ key: 'course_reminders', value });
+  error ? crSay(error.message, true) : (crSay(msg), loadCR());
+}
+$('#crSave').onclick = () => crSave('Course reminders saved.');
+$('#crOn').addEventListener('change', (e) => {
+  if (e.target.checked && !confirm('Turn on course reminders? Students who have been away from an unfinished course will start getting these emails at the next daily run.')) { e.target.checked = false; return; }
+  crSave(e.target.checked ? 'Course reminders are on.' : 'Course reminders are off. No more reminders will go out.');
+});
+$('#crList').addEventListener('click', async (e) => {
+  const d = e.target.closest('details'); if (!d) return;
+  const r = crRead().emails[+d.dataset.i];
+  if (e.target.classList.contains('crTest')) { try { const x = await callEmail({ action: 'test_reminder', email: r }); crSay(`Test sent to ${x.to} (with sample student details).`); } catch (err) { crSay(err.message, true); } }
+  if (e.target.classList.contains('crPrev')) { try { const x = await callEmail({ action: 'preview_reminder', email: r }); const w = open('', '_blank'); w.document.write(x.html); w.document.close(); } catch (err) { crSay(err.message, true); } }
+});
+const _emailLoaderCR = loaders.email; loaders.email = async () => { await _emailLoaderCR(); loadCR(); };
+
+// ---------- Team progress reports (managers) ----------
+let trVal = null;
+async function loadTR() {
+  const { data } = await sb.from('settings').select('value').eq('key', 'team_reports').maybeSingle();
+  trVal = data?.value || { enabled: false, every_days: 14, intro: '', closing: '' };
+  $('#trOnA').checked = !!trVal.enabled; $('#trEvery').value = trVal.every_days ?? 14;
+  $('#trIntro').value = trVal.intro || ''; $('#trClose').value = trVal.closing || '';
+  $('#trBadge').innerHTML = trVal.enabled ? '<span class="badge live">On</span>' : '<span class="badge">Off</span>';
+}
+const trRead = () => ({ ...trVal, enabled: $('#trOnA').checked, every_days: Math.max(7, +$('#trEvery').value || 14), intro: $('#trIntro').value.trim(), closing: $('#trClose').value.trim() });
+const trSay = (m, bad) => $('#trMsg').innerHTML = `<div class="notice${bad ? ' error' : ''}">${esc(m)}</div>`;
+async function trSave(msg) { const value = trRead(); const { error } = await sb.from('settings').upsert({ key: 'team_reports', value }); error ? trSay(error.message, true) : (trSay(msg), loadTR()); }
+$('#trSave').onclick = () => trSave('Team reports saved.');
+$('#trOnA').addEventListener('change', (e) => trSave(e.target.checked ? 'Team progress reports are on.' : 'Team progress reports are off.'));
+$('#trTest').onclick = async () => { try { const x = await callEmail({ action: 'test_team_report', settings: trRead() }); trSay(`Test sent to ${x.to} (with a sample team).`); } catch (err) { trSay(err.message, true); } };
+$('#trPrev').onclick = async () => { try { const x = await callEmail({ action: 'preview_team_report', settings: trRead() }); const w = open('', '_blank'); w.document.write(x.html); w.document.close(); } catch (err) { trSay(err.message, true); } };
+const _emailLoaderTR = loaders.email; loaders.email = async () => { await _emailLoaderTR(); loadTR(); };
 
 // ---------- Store download files (products/...) ----------
 const pfKey = (n) => n.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9.]+/g, '-');

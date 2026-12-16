@@ -48,6 +48,11 @@ if (!connected) notConnected($('#tbl')); else {
   if (!teams?.length) $('#tbl').innerHTML = '<p>This page is for team managers. If your organization enrolled your team, ask them to contact info@cutthecrapleadership.com to set you up as the manager.</p>';
   else {
     $('#team').innerHTML = teams.map(t => `<option value="${t.team_id}">${esc(t.org_name)} · ${esc(t.team_name)}</option>`).join('');
+    sb.rpc('my_team_report').then(({ data, error }) => {
+      if (error) return;
+      $('#tbl').insertAdjacentHTML('beforebegin', `<label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;margin:0 0 14px;cursor:pointer"><input type="checkbox" id="trOn" style="width:auto"${data !== false ? ' checked' : ''}> Email me my team's progress every two weeks (progress and time only)</label>`);
+      $('#trOn').onchange = async (e) => { const { error: err } = await sb.rpc('set_my_team_report', { p_on: e.target.checked }); if (err) e.target.checked = !e.target.checked; };
+    });
     let rows = [];
     const draw = async () => {
       const { data, error } = await sb.rpc('learning_report', { p_org: null, p_team: $('#team').value });

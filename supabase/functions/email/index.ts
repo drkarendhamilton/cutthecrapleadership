@@ -8,6 +8,8 @@
 //   order        server  – "your course is ready" email (with set-password link for new buyers), called by stripe-webhook
 //   order_problem server – alerts Karen when a paid order fails or its email can't send
 //   mission_decision admin – approve (emails a 15% code) or decline a mission discount request
+//   course_reminders cron  - daily 'come back' reminders (settings course_reminders); reminders_off public (token link)
+//   preview_reminder / test_reminder admin - Portal > Email Marketing > Course reminders
 //   org_welcome  admin   – welcome email to an organization leader or team manager (Portal > Learning Reports)
 // Deploy with JWT verification OFF. Secrets: SES_SMTP_USER, SES_SMTP_PASS, SES_SMTP_HOST (optional)
 import nodemailer from "npm:nodemailer@6.9.16";
@@ -104,11 +106,11 @@ export function bodyToText(body: string) {
   return body.replace(/\[\[(.+?)\|(\S+?)\]\]/g, "$1: $2").replace(/\[([^\]]+)\]\((\S+?)\)/g, "$1 ($2)").replace(/\*\*|^#+ /gm, "");
 }
 
-function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean } = {}) {
+function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean; reason?: string; unsubscribeLabel?: string } = {}) {
   const foot = [
-    `You are receiving this because you asked to hear from Dr. Karen Hamilton at cutthecrapleadership.com.`,
+    esc(o.reason ?? `You are receiving this because you asked to hear from Dr. Karen Hamilton at cutthecrapleadership.com.`),
     c.address ? esc(c.address) : "",
-    o.unsubscribeUrl ? `<a href="${esc(o.unsubscribeUrl)}" style="color:${C.muted};text-decoration:underline">Unsubscribe</a>` : "",
+    o.unsubscribeUrl ? `<a href="${esc(o.unsubscribeUrl)}" style="color:${C.muted};text-decoration:underline">${esc(o.unsubscribeLabel ?? "Unsubscribe")}</a>` : "",
   ].filter(Boolean).join("<br>");
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title></title></head>
 <body style="margin:0;padding:0;background:${C.satin}">
@@ -446,6 +448,149 @@ async function drip() {
   return { ok: true, sent };
 }
 
+// Course reminders ("come back" emails): students away from an unfinished course get up to three
+// reminders (days set in settings course_reminders), then nothing until they come back. Run daily.
+type Reminder = { days: number; subject: string; preheader?: string; body: string };
+type Cand = { user_id: string; email: string; full_name: string | null; course_title: string; course_slug: string;
+  lessons_done: number; lessons_total: number; next_lesson: string; next_minutes: number | null; last_active: string | null;
+  days_away: number; reminder_step: number; reminder_last_at: string | null; token: string };
+// First name for a greeting, keeping a title like "Dr." (same rule as My Dashboard).
+function firstName(full: string | null | undefined) {
+  const parts = String(full ?? "").trim().split(/\s+/).filter(Boolean), lead: string[] = [];
+  const titles = /^(dr|mr|mrs|ms|miss|mx|rev|prof|pastor|bishop|apostle|elder|minister|sir|dame)\.?$/i;
+  while (parts.length > 1 && titles.test(parts[0])) lead.push(parts.shift()!);
+  return parts[0] ? [...lead, parts[0]].join(" ") : "there";
+}
+const fillReminder = (t: string, k: Partial<Cand>) => t
+  .replace(/\{first\}/g, firstName(k.full_name))
+  .replace(/\{course\}/g, k.course_title ?? "").replace(/\{done\}/g, String(k.lessons_done ?? 0))
+  .replace(/\{total\}/g, String(k.lessons_total ?? 0)).replace(/\{next\}/g, k.next_lesson ?? "your next lesson")
+  .replace(/\{minutes\}/g, String(k.next_minutes || 10))
+  .replace(/\{link\}/g, `${SITE}/academy/course.html?c=${encodeURIComponent(k.course_slug ?? "")}`);
+function reminderEmail(c: Cfg, r: Reminder, k: Partial<Cand>) {
+  const off = `${SITE}/academy/reminders.html?t=${k.token ?? ""}`;
+  const body = fillReminder(r.body, k), pre = fillReminder(r.preheader ?? "", k);
+  return {
+    subject: fillReminder(r.subject, k),
+    html: layout(c, bodyToHtml(body), { preheader: pre, unsubscribeUrl: off, unsubscribeLabel: "Turn off course reminders",
+      reason: "You are receiving this because you're enrolled in a Cut the CRAP Leadership Academy course. Receipts and certificates still arrive if you turn reminders off." }),
+    text: `${bodyToText(body)}${SIGN_TXT}\n\n--\n${c.address}\nTurn off course reminders: ${off}`,
+    headers: k.token ? { "List-Unsubscribe": `<${FN}?action=reminders_off&t=${k.token}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined,
+  };
+}
+const SAMPLE: Partial<Cand> = { full_name: "Jordan Lee", course_title: "Cut the CRAP Essentials: The Job Is Subtraction", course_slug: "cut-the-crap-essentials",
+  lessons_done: 6, lessons_total: 27, next_lesson: "Module 1 Quiz", next_minutes: 6, token: "" };
+async function reminderSettings() {
+  const { data } = await db.from("settings").select("value").eq("key", "course_reminders").maybeSingle();
+  return (data?.value ?? { enabled: false, emails: [] }) as { enabled: boolean; daily_max?: number; emails: Reminder[] };
+}
+async function courseReminders() {
+  const st = await reminderSettings();
+  if (!st.enabled) return { ok: true, off: true };
+  const emails = [...(st.emails ?? [])].sort((a, b) => a.days - b.days);
+  if (!emails.length) return { ok: true, sent: 0 };
+  const max = Math.min(Math.max(1, st.daily_max ?? 20), 60);
+  const { data: rows, error } = await db.rpc("course_reminder_candidates");
+  if (error) throw error;
+  const c = await cfg(); const now = Date.now(); let sent = 0, reset = 0;
+  for (const k of (rows ?? []) as Cand[]) {
+    let step = k.reminder_step;
+    // They came back since the last reminder: start over, so if they drift away again they get the first one again.
+    if (step > 0 && k.reminder_last_at && k.last_active && new Date(k.last_active) > new Date(k.reminder_last_at)) {
+      await db.from("profiles").update({ reminder_step: 0 }).eq("id", k.user_id); step = 0; reset++;
+    }
+    const next = emails[step];
+    if (!next || k.days_away < next.days) continue;
+    // Keep the same spacing as the schedule (e.g. 5 -> 14 days = at least 9 days apart), so someone who
+    // was already away a long time when reminders were turned on never gets them on back-to-back days.
+    const gapDays = step > 0 ? Math.max(1, next.days - emails[step - 1].days) : 1;
+    if (k.reminder_last_at && now - new Date(k.reminder_last_at).getTime() < gapDays * 86400_000 - 4 * 3600_000) continue;
+    if (sent >= max) break;
+    const m = reminderEmail(c, next, k);
+    if (await send(c, { to: k.email, subject: m.subject, html: m.html, text: m.text, headers: m.headers, kind: "course_reminder" })) {
+      await db.from("profiles").update({ reminder_step: step + 1, reminder_last_at: new Date().toISOString() }).eq("id", k.user_id);
+      sent++;
+    } else break; // provider refused (e.g. daily limit): try again tomorrow
+  }
+  return { ok: true, sent, reset };
+}
+
+// Team progress report: one email per manager (every_days in settings team_reports), a section per team.
+// Progress and time only. Never answers, check-ins or reflections.
+type Digest = { full_name: string | null; email: string; course_title: string | null; lessons_done: number; lessons_total: number;
+  active_minutes: number; last_activity: string | null; completed_at: string | null };
+const fmtDate = (d: string | null) => d ? new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Chicago" }) : "";
+const fmtTime = (m: number) => m >= 60 ? `${Math.floor(m / 60)} hr ${m % 60} min` : `${m} min`;
+function teamTable(rows: Digest[]) {
+  const now = Date.now();
+  const status = (r: Digest) => r.completed_at ? `Finished ${fmtDate(r.completed_at)}` : !r.course_title ? "No course yet"
+    : r.lessons_done === 0 ? "Not started" : r.last_activity && now - new Date(r.last_activity).getTime() > 14 * 86400_000
+    ? `In progress, away ${Math.floor((now - new Date(r.last_activity).getTime()) / 86400_000)} days` : "In progress";
+  const td = `padding:9px 8px;border-bottom:1px solid ${C.line};font-family:${SANS};font-size:13px;line-height:1.45;color:${C.text};vertical-align:top`;
+  const th = `padding:8px;border-bottom:2px solid ${C.camel};font-family:${SANS};font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${C.muted};text-align:left`;
+  const html = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 22px"><tr><th style="${th}">Person</th><th style="${th}">Course</th><th style="${th}">Progress</th><th style="${th}">Time</th><th style="${th}">Status</th></tr>${
+    rows.map((r) => `<tr><td style="${td}"><strong>${esc(r.full_name || r.email)}</strong></td><td style="${td}">${esc(r.course_title ?? "")}</td><td style="${td}">${r.lessons_total ? `${r.lessons_done} of ${r.lessons_total} (${Math.round(100 * r.lessons_done / r.lessons_total)}%)` : ""}</td><td style="${td}">${r.course_title ? fmtTime(r.active_minutes) : ""}</td><td style="${td}">${esc(status(r))}</td></tr>`).join("")}</table>`;
+  const text = rows.map((r) => `- ${r.full_name || r.email}: ${r.course_title ?? "no course yet"}${r.lessons_total ? `, ${r.lessons_done} of ${r.lessons_total} lessons` : ""}${r.course_title ? `, ${fmtTime(r.active_minutes)}` : ""}, ${status(r)}`).join("\n");
+  const people = new Set(rows.map((r) => r.email)).size, done = rows.filter((r) => r.completed_at).length;
+  const active = new Set(rows.filter((r) => r.last_activity && now - new Date(r.last_activity).getTime() < 14 * 86400_000).map((r) => r.email)).size;
+  return { html, text, summary: `${people} ${people === 1 ? "person" : "people"} · ${active} active in the last two weeks · ${done} course${done === 1 ? "" : "s"} finished` };
+}
+async function teamReportEmail(c: Cfg, st: Record<string, any>, mgr: { full_name: string | null; token: string },
+  teams: { team_name: string; org_name: string; rows: Digest[] }[]) {
+  const off = `${SITE}/academy/reminders.html?kind=team&t=${mgr.token}`;
+  const parts = teams.map((t) => ({ t, x: teamTable(t.rows) }));
+  const inner = `<h2 style="margin:0 0 14px;font-family:${SERIF};font-size:30px;font-weight:500;line-height:1.2;color:${C.head}">Your team's progress</h2>
+<p style="${P}">Hi ${esc(firstName(mgr.full_name))},</p>${bodyToHtml(String(st.intro ?? ""))}
+${parts.map(({ t, x }) => `<h3 style="margin:26px 0 4px;font-family:${SERIF};font-size:22px;font-weight:600;color:${C.head}">${esc(t.team_name)} &middot; ${esc(t.org_name)}</h3><p style="margin:0 0 10px;font-family:${SANS};font-size:13px;color:${C.muted}">${esc(x.summary)}</p>${x.html}`).join("")}
+${bodyToHtml(`[[See My Team|${SITE}/academy/team.html]]`)}${bodyToHtml(String(st.closing ?? ""))}`;
+  const text = `Your team's progress\n\nHi ${firstName(mgr.full_name)},\n\n${bodyToText(String(st.intro ?? ""))}\n\n${parts.map(({ t, x }) => `${t.team_name} (${t.org_name})\n${x.summary}\n${x.text}`).join("\n\n")}\n\nSee My Team: ${SITE}/academy/team.html\n\n${bodyToText(String(st.closing ?? ""))}${SIGN_TXT}\n\n--\n${c.address}\nStop these reports: ${off}`;
+  return {
+    subject: teams.length === 1 ? `Team progress: ${teams[0].team_name}` : "Your teams' progress",
+    html: layout(c, inner, { preheader: parts.map(({ t, x }) => `${t.team_name}: ${x.summary}`).join(" | "), unsubscribeUrl: off, unsubscribeLabel: "Stop these team reports",
+      reason: "You are receiving this because you manage a team enrolled in the Cut the CRAP Leadership Academy." }),
+    text,
+    headers: { "List-Unsubscribe": `<${FN}?action=team_report_off&t=${mgr.token}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+  };
+}
+async function teamSettings() {
+  const { data } = await db.from("settings").select("value").eq("key", "team_reports").maybeSingle();
+  return (data?.value ?? { enabled: false, every_days: 14 }) as Record<string, any>;
+}
+async function teamReports(force = false) {
+  const st = await teamSettings();
+  if (!st.enabled && !force) return { ok: true, off: true };
+  const { data: rec, error } = await db.rpc("team_report_recipients");
+  if (error) throw error;
+  const every = Math.max(1, Number(st.every_days) || 14), now = Date.now(); const c = await cfg();
+  const byMgr = new Map<string, any[]>();
+  for (const r of rec ?? []) byMgr.set(r.user_id, [...(byMgr.get(r.user_id) ?? []), r]);
+  let sent = 0;
+  for (const [uid, list] of byMgr) {
+    const m0 = list[0];
+    if (m0.last_at && now - new Date(m0.last_at).getTime() < every * 86400_000 - 12 * 3600_000) continue;
+    if (sent >= 40) break;
+    const teams = [];
+    for (const t of list) {
+      const { data: rows, error: e2 } = await db.rpc("team_progress_digest", { p_team: t.team_id });
+      if (e2) throw e2;
+      if (rows?.length) teams.push({ team_name: t.team_name, org_name: t.org_name, rows: rows as Digest[] });
+    }
+    if (!teams.length) continue;
+    const m = await teamReportEmail(c, st, { full_name: m0.full_name, token: m0.token }, teams);
+    if (await send(c, { to: m0.email, subject: m.subject, html: m.html, text: m.text, headers: m.headers, kind: "team_report" })) {
+      await db.from("profiles").update({ team_report_last_at: new Date().toISOString() }).eq("id", uid);
+      sent++;
+    } else break;
+  }
+  return { ok: true, sent };
+}
+const SAMPLE_TEAM: Digest[] = [
+  { full_name: "Jordan Lee", email: "j@example.com", course_title: "Cut the CRAP Essentials: The Job Is Subtraction", lessons_done: 27, lessons_total: 27, active_minutes: 171, last_activity: new Date(Date.now() - 3 * 86400_000).toISOString(), completed_at: new Date(Date.now() - 3 * 86400_000).toISOString() },
+  { full_name: "Sam Rivera", email: "s@example.com", course_title: "Cut the CRAP Essentials: The Job Is Subtraction", lessons_done: 11, lessons_total: 27, active_minutes: 64, last_activity: new Date(Date.now() - 2 * 86400_000).toISOString(), completed_at: null },
+  { full_name: "Taylor Brooks", email: "t@example.com", course_title: "Cut the CRAP Essentials: The Job Is Subtraction", lessons_done: 4, lessons_total: 27, active_minutes: 22, last_activity: new Date(Date.now() - 19 * 86400_000).toISOString(), completed_at: null },
+  { full_name: "Morgan Chen", email: "m@example.com", course_title: "Cut the CRAP Essentials: The Job Is Subtraction", lessons_done: 0, lessons_total: 27, active_minutes: 0, last_activity: null, completed_at: null },
+];
+
 async function orderEmail(orderId: string) {
   const { data: o } = await db.from("orders").select("email, user_id, amount_total_cents, shipping, order_items(title)").eq("id", orderId).single();
   if (!o) return { ok: false };
@@ -506,6 +651,16 @@ Deno.serve(async (req) => {
       if (t) await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: new Date().toISOString() }).eq("token", t).eq("status", "subscribed");
       return json({ ok: true });
     }
+    if (url.searchParams.get("action") === "team_report_off") {
+      const t = url.searchParams.get("t");
+      if (t && /^[0-9a-f-]{36}$/i.test(t)) await db.from("profiles").update({ team_report_off: true }).eq("reminder_token", t);
+      return json({ ok: true });
+    }
+    if (url.searchParams.get("action") === "reminders_off") {
+      const t = url.searchParams.get("t");
+      if (t && /^[0-9a-f-]{36}$/i.test(t)) await db.from("profiles").update({ reminders_off: true, reminders_off_at: new Date().toISOString() }).eq("reminder_token", t);
+      return json({ ok: true });
+    }
     if (req.method !== "POST") return json({ error: "POST only" }, 405);
     const b = await req.json().catch(() => ({}));
     switch (b.action) {
@@ -517,6 +672,23 @@ Deno.serve(async (req) => {
         const { data } = await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: new Date().toISOString() })
           .eq("token", b.token).select("email").maybeSingle();
         return json({ ok: !!data });
+      }
+      case "reminders_off": {
+        if (!/^[0-9a-f-]{36}$/i.test(b.token ?? "")) return json({ error: "bad link" }, 400);
+        const on = b.on === true;
+        const patch = b.kind === "team" ? { team_report_off: !on } : { reminders_off: !on, reminders_off_at: on ? null : new Date().toISOString() };
+        const { data } = await db.from("profiles").update(patch).eq("reminder_token", b.token).select("id").maybeSingle();
+        return json({ ok: !!data, on });
+      }
+      case "team_reports": {
+        const { data: sec } = await db.from("private_config").select("value").eq("key", "drip_secret").maybeSingle();
+        if (!sec?.value || req.headers.get("x-drip-secret") !== sec.value) return json({ error: "forbidden" }, 403);
+        return json(await teamReports());
+      }
+      case "course_reminders": {
+        const { data: sec } = await db.from("private_config").select("value").eq("key", "drip_secret").maybeSingle();
+        if (!sec?.value || req.headers.get("x-drip-secret") !== sec.value) return json({ error: "forbidden" }, 403);
+        return json(await courseReminders());
       }
       case "order":
         if (!isServer(req)) return json({ error: "forbidden" }, 403);
@@ -559,6 +731,26 @@ Deno.serve(async (req) => {
         const { data: w } = await db.from("welcome_emails").select("*").eq("position", b.position).single();
         if (!w) return json({ error: "Save the email first." }, 400);
         return json({ html: (await welcomeEmail(c, w)).html });
+      }
+      case "preview_team_report":
+      case "test_team_report": {
+        const st = { ...(await teamSettings()), ...(b.settings ?? {}) };
+        const m = await teamReportEmail(c, st, { full_name: "Alex Morgan", token: "" }, [{ team_name: "Operations Leadership Team", org_name: "Sample Organization", rows: SAMPLE_TEAM }]);
+        if (b.action === "preview_team_report") return json({ html: m.html, subject: m.subject });
+        const to = b.to || c.alert_to;
+        const ok = await send(c, { to, subject: "[TEST] " + m.subject, html: m.html, text: m.text, kind: "test" });
+        return ok ? json({ ok, to }) : json({ error: "The email didn't go out. See the send log." }, 502);
+      }
+      case "preview_reminder":
+      case "test_reminder": {
+        const st = await reminderSettings();
+        const r: Reminder | undefined = b.email ?? [...(st.emails ?? [])].sort((x, y) => x.days - y.days)[b.n ?? 0];
+        if (!r?.subject || !r?.body) return json({ error: "Add a subject and a message first." }, 400);
+        const m = reminderEmail(c, r, SAMPLE);
+        if (b.action === "preview_reminder") return json({ html: m.html, subject: m.subject });
+        const to = b.to || c.alert_to;
+        const ok = await send(c, { to, subject: "[TEST] " + m.subject, html: m.html, text: m.text, kind: "test" });
+        return ok ? json({ ok, to }) : json({ error: "The email didn't go out. See the send log." }, 502);
       }
       case "kit": {
         if (!/^\S+@\S+\.\S+$/.test(b.to ?? "")) return json({ error: "Enter a valid email address." }, 400);

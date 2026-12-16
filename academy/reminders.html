@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Reminders | Cut the CRAP Leadership™ Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="assets/brand.css">
+<script src="config.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+  .box { max-width: 540px; text-align: center; }
+  .box img { width: 240px; max-width: 70%; margin: 0 auto 26px; display: block; }
+</style>
+</head>
+<body>
+<main class="card box">
+  <a href="../index.html"><img src="../logo-flat.png" alt="Cut the CRAP Leadership"></a>
+  <h1 id="h">Course reminders</h1><div class="rule" style="margin:14px auto"></div>
+  <p id="msg" class="muted">If you haven't been in your course for a while, Dr. Karen Hamilton sends a short reminder (no more than three, then they stop). Turn them off below. Your course, receipts and certificates aren't affected.</p>
+  <button class="btn" id="go">Turn Off Course Reminders</button>
+  <p style="margin-top:22px"><a href="dashboard.html">Go to My Dashboard</a></p>
+  <p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; 2026 Dr. Karen Hamilton. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton.</p>
+</main>
+<script>
+  var q = new URLSearchParams(location.search), t = q.get('t'), team = q.get('kind') === 'team', a = window.ACADEMY_CONFIG || {};
+  var go = document.getElementById('go'), msg = document.getElementById('msg'), h = document.getElementById('h'), on = false;
+  if (team) {
+    document.title = 'Team Progress Reports | Cut the CRAP Leadership\u2122 Academy';
+    h.textContent = 'Team progress reports';
+    msg.textContent = 'Every two weeks, managers get a short email showing their team\u2019s course progress and time (never anyone\u2019s answers). Turn these reports off below. You can still see your team any time on My Team.';
+    go.textContent = 'Stop Team Reports';
+  }
+  if (!t) { go.hidden = true; msg.textContent = 'You can turn course reminders on or off on My Dashboard, or use the link at the bottom of any reminder email.'; }
+  go.onclick = function () {
+    go.disabled = true; var want = on; go.textContent = 'One moment…';
+    fetch(a.supabaseUrl + '/functions/v1/email', { method: 'POST',
+      headers: { apikey: a.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'reminders_off', token: t, on: want, kind: team ? 'team' : 'course' }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw 0;
+        go.disabled = false;
+        if (team) { h.textContent = want ? 'Team reports are back on' : 'Team reports are off'; msg.textContent = want ? 'You\u2019ll get your team\u2019s progress every two weeks.' : 'You won\u2019t get team progress emails anymore. You can still see your team on My Team. Changed your mind?'; go.textContent = want ? 'Stop Team Reports' : 'Turn Team Reports Back On'; on = !want; }
+        else if (want) { h.textContent = 'Reminders are back on'; msg.textContent = 'Thank you. You’ll get a short note if you’ve been away from your course for a while.'; go.textContent = 'Turn Off Course Reminders'; on = false; }
+        else { h.textContent = 'Reminders are off'; msg.textContent = 'You won’t get any more course reminders. Your course, receipts and certificates aren’t affected. Changed your mind?'; go.textContent = 'Turn Reminders Back On'; on = true; }
+      })
+      .catch(function () { go.disabled = false; go.textContent = 'Try Again';
+        msg.textContent = 'That didn’t go through. Please try again, or email info@cutthecrapleadership.com.'; });
+  };
+</script>
+</body>
+</html>
