@@ -63,3 +63,59 @@ export function initShell() {
     else shell.classList.toggle('collapsed');
   });
 }
+
+/* ---------- Academy protection: Terms of Use + one device at a time ----------
+   Call academyGuard(me) on Academy pages after requireUser(). Admins are never limited.
+   1. Students agree to the Academy Terms of Use once (kept on their profile).
+   2. Each account holds one "seat": the newest sign-in that opened the Academy. When the
+      account is opened on another device, this page pauses its videos and signs out here. */
+export const TERMS_VERSION = '2026-12-16';
+const deviceLabel = () => {
+  const ua = navigator.userAgent;
+  const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : /CrOS/.test(ua) ? 'Chromebook' : /Linux/.test(ua) ? 'Linux' : 'Other';
+  const br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+  return `${br} on ${os}`;
+};
+function blocker(html) {
+  document.querySelectorAll('video').forEach(v => { try { v.pause(); v.removeAttribute('src'); v.load(); } catch {} });
+  document.getElementById('ctcGuard')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div id="ctcGuard" role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:1000;background:rgba(42,33,27,.55);display:grid;place-items:center;padding:20px"><div class="card" style="max-width:560px;width:100%;max-height:90vh;overflow:auto">${html}</div></div>`);
+  return document.getElementById('ctcGuard');
+}
+async function bumped() {
+  const box = blocker(`<p class="eyebrow">Signed in somewhere else</p><h3 style="margin-top:4px">Your account was just opened on another device.</h3>
+    <p>Academy accounts are for one person, on one device at a time, so we signed you out here. If that was you, sign in again to keep going on this device. If it wasn't you, sign in and change your password right away.</p>
+    <a class="btn" href="${location.pathname.includes('/admin/') ? '../' : ''}login.html?bumped=1&next=${encodeURIComponent(location.pathname + location.search)}">Sign In Again</a>`);
+  box.querySelector('a').focus();
+  try { await sb.auth.signOut({ scope: 'local' }); } catch {}
+}
+function askTerms() {
+  return new Promise((resolve) => {
+    const box = blocker(`<p class="eyebrow">Before you begin</p><h3 style="margin-top:4px">The Academy Terms of Use</h3>
+      <p>Your Academy access is for you. Please read the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>. In short:</p>
+      <ul style="margin:0 0 14px 18px;line-height:1.6"><li>Your login is yours alone. Don't share your password or account.</li><li>Your account works on one device at a time.</li><li>Lesson videos and materials are for your own learning. Don't download, record, copy or share them.</li><li>Your certificate shows your own name and the date you finished, and can't be edited.</li></ul>
+      <label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:15px;cursor:pointer"><input type="checkbox" id="ctcAgree" style="width:auto;margin-top:4px"> <span>I have read and agree to the Academy Terms of Use.</span></label>
+      <button class="btn" id="ctcAgreeBtn" style="margin-top:16px" disabled>Agree and Continue</button>`);
+    const cb = box.querySelector('#ctcAgree'), btn = box.querySelector('#ctcAgreeBtn');
+    cb.onchange = () => btn.disabled = !cb.checked;
+    btn.onclick = async () => { btn.disabled = true; await sb.rpc('accept_academy_terms', { p_version: TERMS_VERSION }); box.remove(); resolve(); };
+    cb.focus();
+  });
+}
+export async function academyGuard(me) {
+  if (!connected || !me || me.profile?.role === 'admin') return;
+  const { data: r } = await sb.rpc('claim_academy_seat', { p_device: deviceLabel() });
+  if (r === 'replaced') { await bumped(); return new Promise(() => {}); }
+  if (me.profile?.academy_terms_version !== TERMS_VERSION) {
+    if (me.user.user_metadata?.academy_terms === TERMS_VERSION) await sb.rpc('accept_academy_terms', { p_version: TERMS_VERSION });
+    else await askTerms();
+  }
+  let busy = false;
+  const check = async () => {
+    if (busy || document.getElementById('ctcGuard')) return; busy = true;
+    const { data: ok, error } = await sb.rpc('academy_seat_ok'); busy = false;
+    if (!error && ok === false) bumped();
+  };
+  setInterval(check, 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+}

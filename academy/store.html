@@ -44,6 +44,13 @@
     <a class="btn small" href="../workshops.html#inquire">Request Team Pricing</a> <a class="btn ghost small" href="../workshops.html#academy-teams">Learn more</a>
   </section>
   <p id="switch" style="margin-top:12px;font-size:15px"><a href="store.html?view=store">Looking for books and workbooks? Visit the Store &rarr;</a></p><div class="rule"></div>
+  <section id="peek" aria-labelledby="peekh" style="margin:6px 0 40px;max-width:900px">
+    <p class="eyebrow">Take a look inside</p><h2 id="peekh" style="margin-top:6px">See a lesson in the Academy</h2>
+    <p class="muted" style="margin:8px 0 16px;max-width:680px">A short look at the course page, its modules, and Lesson 1.2 from <em>Cut the CRAP Essentials</em>.</p>
+    <video controls playsinline preload="none" poster="../media/academy/academy-sneak-peek-poster.jpg" style="width:100%;height:auto;display:block;border:1px solid rgba(168,112,63,.3);background:#f4ece0" aria-label="Sneak peek of Lesson 1.2 in the Cut the Crap Leadership Academy">
+      <source src="../media/academy/academy-sneak-peek.mp4" type="video/mp4">
+    </video>
+  </section>
   <div id="msg"></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px">
     <input id="q" type="search" placeholder="Search courses and tools" aria-label="Search" style="max-width:320px">
@@ -96,8 +103,9 @@
       <div><h3>Refunds</h3><p class="muted">Courses and programs: a full refund within 14 days of purchase if you have completed less than 25% of the course. Digital downloads are final once downloaded. Email <a href="mailto:info@cutthecrapleadership.com">info@cutthecrapleadership.com</a> to request a refund.</p></div>
       <div><h3>Executive Membership</h3><p class="muted">Billed monthly, with access to every course while your membership is active. Cancel anytime from <strong>My membership</strong> in your dashboard; access continues to the end of the period you have paid for. Partial months are not refunded.</p></div>
       <div><h3>Teams and organizations</h3><p class="muted">Academy courses and programs can be used as professional development training for your staff. Buying for 5 or more people? Team pricing runs from 10% to 25% off by team size (custom quote for 100 or more); request a quote and pay by secure invoice. Churches and ministries, nonprofits, and schools and educators receive 5% off courses, programs and team purchases. <a href="../workshops.html#academy-teams">Request team pricing</a>.</p></div>
-      <div><h3>Certificates</h3><p class="muted">Finish every lesson and pass every module quiz to earn a verified certificate of completion. Courses do not award formal CEUs or recertification credits.</p></div>
+      <div><h3>Certificates</h3><p class="muted">Finish every lesson and pass every module quiz to earn a verified certificate of completion. It shows your name and the date you completed the course, and it can&rsquo;t be edited. Courses do not award formal CEUs or recertification credits.</p></div>
       <div><h3>Secure checkout and privacy</h3><p class="muted">Payments are processed by Stripe; your card details never touch our site. We never sell your information. Read our <a href="../privacy.html">Privacy &amp; Data Statement</a>.</p></div>
+      <div><h3>One person, one login</h3><p class="muted">Each Academy seat is for one person, on one device at a time. Lesson videos stream inside the Academy and can&rsquo;t be downloaded or shared. By buying, you agree to the <a href="terms.html">Academy Terms of Use</a>.</p></div>
     </div>
   </section>
 <p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; 2026 Dr. Karen Hamilton. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton.</p>
@@ -115,6 +123,7 @@
     $('lede').innerHTML = 'The book, workbooks and tools to help you and your team <em>Cut the CRAP Leadership&trade;</em> and lead with clarity.';
     $('switch').innerHTML = '<a href="store.html">Looking for courses and programs? Visit the Academy &rarr;</a>';
     $('q').placeholder = 'Search books and tools';
+  $('peek').hidden = true;
   } else { $('more-books').hidden = true; $('signed').hidden = true; }
   Array.prototype.slice.call($('kind').options).forEach(function (o) { if (o.value && kinds.indexOf(o.value) < 0) o.remove(); });
 })();

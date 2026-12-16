@@ -453,7 +453,7 @@
   nav .logo .lt1 em { color: var(--camel); font-style: italic; }
 
   /* 2. satin texture + sheen */
-  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .05; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .05; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .hero, .author, #book, .promos, .work, .cutline { background-image: linear-gradient(115deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.38) 38%, rgba(255,255,255,0) 52%, rgba(255,255,255,.22) 70%, rgba(255,255,255,0) 85%), var(--sheen-base, none); }
   .hero { --sheen-base: linear-gradient(180deg, var(--champagne) 0%, var(--satin) 100%); }
   .author { --sheen-base: linear-gradient(180deg, var(--champagne), var(--sand)); }
@@ -525,7 +525,7 @@
     .menu-btn { display: block; order: 3; }
     nav .wrap { position: relative; }
     nav ul { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0 !important; background: var(--ivory); border-bottom: 1px solid var(--line); box-shadow: 0 20px 40px rgba(74,48,26,.12); max-height: 0; overflow: hidden; transition: max-height .4s ease; }
-    nav.open ul { max-height: 420px; }
+    nav.open ul { max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); overflow-y: auto; }
     nav ul li:not(:last-child) { display: block !important; }
     nav ul li a { display: block; padding: 15px 28px; border-top: 1px solid var(--line); }
     nav ul li:last-child { padding: 14px 28px 20px; }
@@ -574,7 +574,7 @@
     <div class="rule" style="width:56px"></div>
     <div class="eyebrow">Legal</div>
     <h1 class="display">Privacy &amp; Data Statement</h1>
-    <p class="updated">Last updated: December 15, 2026</p>
+    <p class="updated">Last updated: December 16, 2026</p>
 
     <p>This website, <strong>Cut the Crap Leadership</strong> (cutthecrapleadership.com), including the Cut the CRAP Leadership Academy, is operated by Dr. Karen Hamilton (&ldquo;we,&rdquo; &ldquo;us&rdquo;). This statement explains what information we collect, why, where it is kept, how long we keep it, and the choices you have. The short version: we collect only what we need to serve you, we keep it secure, and we never sell it.</p>
 
@@ -582,7 +582,7 @@
     <ul>
       <li><strong>Forms and requests.</strong> When you use a form on this site (speaking, workshops, coaching, book clubs, bulk orders, booking requests, the Early Readers list or the free Self-Assessment), we receive your name, email address and anything you choose to include, such as your organization, phone number, role or shipping address.</li>
       <li><strong>Email list.</strong> If you choose to receive Dr. K&rsquo;s leadership notes, we keep your email address, your name if given, and whether you are subscribed or unsubscribed.</li>
-      <li><strong>Academy accounts.</strong> When you create an account or buy from the Academy, we keep your name, email address, what you purchased, your course progress, your quiz and check-in results, the answers you save in course activities, the time you spend in each lesson (counted only while the lesson is open and you are active), the final reflection you write before a certificate, course evaluations you submit, and any certificates you earn.</li>
+      <li><strong>Academy accounts.</strong> When you create an account or buy from the Academy, we keep your name, email address, what you purchased, your course progress, your quiz and check-in results, the answers you save in course activities, the time you spend in each lesson (counted only while the lesson is open and you are active), the final reflection you write before a certificate, course evaluations you submit, and any certificates you earn. Because each account works on one device at a time, we also keep a short record of the sign-ins that opened the Academy: the date and a general device name such as &ldquo;Chrome on Windows&rdquo; (not your IP address or location). We use it only to protect your account and to spot shared logins. See the <a href="academy/terms.html">Academy Terms of Use</a>.</li>
       <li><strong>Payments.</strong> Payments are processed by Stripe. Your card number goes directly to Stripe and never touches our website or our records. We receive the order details, the amount, and the email and name on the order.</li>
       <li><strong>Questions you ask Clara.</strong> Clara, our automated website helper, records the questions typed into her, the topic she answered, and the page you were on, so we can improve our answers. These questions are not linked to your name unless you choose to leave your email so we can reply.</li>
       <li><strong>Basic technical information.</strong> Like most websites, our hosting and service providers automatically record standard technical data such as your IP address, browser type and the pages you request, for security and to keep the site running.</li>
