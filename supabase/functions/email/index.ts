@@ -239,7 +239,7 @@ export function assessResults(d: Record<string, unknown> | null | undefined): st
   for (const l of hi) parts.push(`## Your first move: ${AS_L[l]}`, AS_MOVE[l]);
   parts.push("## The four questions to keep asking", "- What are we tolerating?\n- What is it costing the people we serve?\n- What must we stop, repair or protect?\n- Who will own the change and report back?",
     "**The leader goes first.** Before you ask your team to change, name one thing you have done that made their work harder, and what you will do about it.",
-    "*These are practical discussion bands, not research cutoffs. A single serious concern about ethics, safety, money or retaliation deserves prompt attention through the proper channel, whatever the average says.*",
+    "*These are practical discussion bands, not research cutoffs. A single serious concern about ethics, safety, money or retaliation deserves prompt attention through the proper channel, whatever the average says. This is a self-reflection tool for leadership education. It is not a psychological test or a diagnosis, it is not professional advice, and it should not be used to make decisions about any individual's job. Read our [Disclaimer](https://cutthecrapleadership.com/disclaimer.html).*",
     "---");
   return parts.join("\n\n");
 }
