@@ -448,6 +448,7 @@
         <div class="card" style="margin-top:24px" id="taxCard"><h3>Tennessee sales tax</h3>
           <p class="muted" style="font-size:14px;margin:4px 0 14px">Stripe pays the tax out to your bank with everything else, so this shows what to move into your tax savings and what you owe Tennessee. Only website sales to Tennessee buyers count. Amazon and the other stores collect and pay the tax on their own sales. <span id="taxMode"></span></p>
           <div class="grid k4" id="taxKpis"></div>
+          <div class="notice" id="taxDue" style="margin-top:14px"></div>
           <div id="taxUnknown" style="margin-top:16px"></div>
           <h4 style="margin:22px 0 8px">Month by month</h4>
           <div id="taxTable"></div>
@@ -924,6 +925,8 @@ function renderTax(mname) {
   const moved = sum(bk.tx.filter(t => t.kind === 'set_aside'), t => t.amount_cents);
   const paid = sum(bk.tx.filter(t => t.kind === 'paid_state'), t => t.amount_cents);
   $('#taxMode').textContent = bk.tax.collect_at_checkout ? 'Stripe is adding tax at checkout.' : `Tax is not being added at checkout yet, so these amounts are estimates at ${bk.tax.rate_percent}% of each Tennessee sale.`;
+  { const now = new Date(), y = now.getMonth() === 0 && now.getDate() <= 20 ? now.getFullYear() : now.getFullYear() + 1;
+    $('#taxDue').innerHTML = `<strong>Next Tennessee return due: January 20, ${y}</strong> (you file once a year, for January to December ${y - 1}). File and pay on <a href="https://tntap.tn.gov/eservices/" target="_blank" rel="noopener">TNTAP</a>, even if there were no Tennessee sales. Pay the "Tennessee tax owed" for ${y - 1}.`; }
   $('#taxKpis').innerHTML = [[`Tennessee tax owed ${bk.y}`, money(owed)], ['Moved to tax savings', money(moved)], ['Still to set aside', money(Math.max(owed - moved, 0))], ['Paid to Tennessee', money(paid)]]
     .map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('');
   $('#taxUnknown').innerHTML = unknown.length ? `<div class="notice">${unknown.length} sale${unknown.length > 1 ? 's' : ''} without a buyer's state (bought before addresses were collected). Mark each one so the total is right.</div>
