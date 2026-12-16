@@ -1,4 +1,4 @@
--- 0028 MISSION DISCOUNT (verified)
+-- 0029 MISSION DISCOUNT (verified)
 -- Churches and ministries, nonprofits, and schools and educators get 15% off Academy courses,
 -- programs and team purchases AFTER they upload proof and Karen approves it (Karen, Dec 15 2026).
 -- * Public page academy/mission-discount.html uploads the proof to a PRIVATE bucket and saves a request.
