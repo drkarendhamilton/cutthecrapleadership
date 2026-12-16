@@ -39,6 +39,14 @@
   .lesson-body th { background: var(--champagne, #EAD9C4); }
   .video { aspect-ratio: 16/9; background: linear-gradient(135deg, var(--satin), var(--ivory)); border: 1px solid var(--line); display: grid; place-items: center; text-align: center; margin: 8px 0 22px; }
   .video video, .video iframe { width: 100%; height: 100%; border: 0; }
+  /* Protected player: the student's own name/email drifts faintly over the video (also in full screen). */
+  .video.guarded { position: relative; overflow: hidden; background: #000; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .video .wm { position: absolute; pointer-events: none; color: rgba(255,255,255,.42); text-shadow: 0 0 2px rgba(0,0,0,.45); font: 500 12px Jost, sans-serif; letter-spacing: .04em; white-space: nowrap; transition: top 1.2s ease, left 1.2s ease; z-index: 2; }
+  .video .fs { position: absolute; top: 10px; right: 10px; z-index: 3; background: rgba(42,33,27,.6); color: #fff; border: 0; border-radius: 4px; padding: 6px 10px; font: 500 11px Jost, sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: opacity .2s; }
+  .video.guarded:hover .fs, .video .fs:focus { opacity: 1; }
+  .video.guarded video::-webkit-media-controls-fullscreen-button { display: none; }
+  .video.guarded:fullscreen { aspect-ratio: auto; border: 0; }
+  .video.guarded:fullscreen .wm { font-size: 16px; }
   .video .soon { padding: 24px; color: var(--muted); }
   .video .soon strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--text); font-weight: 500; margin-bottom: 6px; }
   details.transcript { margin: 4px 0 18px; }
@@ -81,7 +89,7 @@
   </div>
 </div>
 <script type="module">
-import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, esc, $ } from './assets/app.js?v=20261204';
+import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, esc, $, academyGuard } from './assets/app.js?v=20261216';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const params = new URLSearchParams(location.search);
 const slug = params.get('c') || 'art-of-leading-with-clarity';
@@ -89,6 +97,7 @@ const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice $
 
 if (!connected) notConnected($('#lesson'));
 const me = connected ? await requireUser() : null;
+await academyGuard(me);
 let course, flat = [], done = new Set();
 // Admins can open any lesson with &preview=1 to review content. Everyone else goes in order.
 const adminPreview = params.get('preview') === '1' && me?.profile?.role === 'admin';
@@ -272,6 +281,46 @@ function startSeatClock(l, watch) {
   seat = { flush };
   flush();
 }
+/* Protected player for the Academy's own videos:
+   - no download button, no right-click "Save video as", no picture-in-picture or casting
+   - the student's name and email drift faintly across the picture, so a screen recording
+     shows whose account it came from (this stays on in full screen)
+   - when the 15-minute link runs out, a fresh one is made and the video carries on */
+function guardPlayer(l) {
+  const v = $('#lesson video'), box = v.closest('.video'); box.classList.add('guarded');
+  ['contextmenu', 'dragstart'].forEach(ev => box.addEventListener(ev, (e) => e.preventDefault()));
+  const who = [me.profile?.full_name, me.user.email].filter(Boolean).join(' · ');
+  box.insertAdjacentHTML('beforeend', `<div class="wm" aria-hidden="true">${esc(who)} · cutthecrapleadership.com</div>`);
+  const wm = box.querySelector('.wm');
+  const move = () => { wm.style.top = (8 + Math.random() * 74) + '%'; wm.style.left = (4 + Math.random() * Math.max(4, 92 - 100 * wm.offsetWidth / Math.max(box.offsetWidth, 1))) + '%'; };
+  move(); setInterval(move, 20e3);
+  // Full screen on the frame (not the bare video) so the name stays on screen.
+  const fs = document.createElement('button'); fs.type = 'button'; fs.className = 'fs'; fs.textContent = 'Full Screen';
+  fs.onclick = () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (box.requestFullscreen) return box.requestFullscreen();
+    if (box.webkitRequestFullscreen) return box.webkitRequestFullscreen();
+    if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); // iPhone: the system player only
+  };
+  document.addEventListener('fullscreenchange', () => {
+    // If a browser still offers its own full-screen button, move full screen to the frame.
+    if (document.fullscreenElement === v) document.exitFullscreen().then(() => box.requestFullscreen?.().catch(() => {}));
+    fs.textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen';
+  });
+  box.appendChild(fs);
+  v.addEventListener('dblclick', (e) => { e.preventDefault(); fs.click(); });
+  // Renew the link when it expires, and pick up at the same spot.
+  let renewing = false;
+  v.addEventListener('error', async () => {
+    if (renewing || !v.error) return; renewing = true;
+    const at = v.currentTime, wasPlaying = !v.paused;
+    const { data } = await sb.storage.from('lesson-videos').createSignedUrl(l.body.video_path, SIGN_SECS);
+    renewing = false;
+    if (!data?.signedUrl) return; // seat lost or access ended; the guard explains
+    v.src = data.signedUrl;
+    v.addEventListener('loadedmetadata', () => { v.currentTime = at; if (wasPlaying) v.play().catch(() => {}); }, { once: true });
+  });
+}
 const withJsApi = (u) => /youtube/.test(u) && !/enablejsapi/.test(u) ? u + (u.includes('?') ? '&' : '?') + 'enablejsapi=1' : u;
 
 function checkHtml(qs, name) {
@@ -280,11 +329,13 @@ function checkHtml(qs, name) {
 }
 
 // Lesson videos in the private lesson-videos bucket: body.video_path / body.captions_path
-// become short-lived signed links (only students with access to the course can make them).
+// become short-lived signed links (only students with access to the course, on the device that
+// holds their seat, can make them). Links last 15 minutes; the player quietly renews them.
+const SIGN_SECS = 15 * 60;
 async function withVideo(l) {
   const b = l.body || {}; const paths = [b.video_path, b.captions_path].filter(Boolean);
   if (!paths.length) return;
-  const { data } = await sb.storage.from('lesson-videos').createSignedUrls(paths, 6 * 3600);
+  const { data } = await sb.storage.from('lesson-videos').createSignedUrls(paths, SIGN_SECS);
   (data || []).forEach(d => { if (!d.signedUrl) return; if (d.path === b.video_path) b.video_url = d.signedUrl; else b.captions_url = d.signedUrl; });
 }
 
@@ -295,7 +346,7 @@ function render(l) {
   if (l.kind === 'video' || l.kind === 'reading') {
     // Captions: put a WebVTT file's link in body.captions_url. Students turn CC on or off in the player.
     const cc = b.captions_url ? `<track kind="captions" src="${esc(b.captions_url)}" srclang="en" label="English">` : '';
-    if (l.kind === 'video') html += `<div class="video">${b.video_url ? (/youtube|vimeo/.test(b.video_url) ? `<iframe src="${esc(withJsApi(b.video_url))}" allow="autoplay; fullscreen" allowfullscreen title="${esc(l.title)}"></iframe>` : `<video src="${esc(b.video_url)}" controls controlslist="nodownload noplaybackrate" disablepictureinpicture playsinline${cc ? ' crossorigin="anonymous"' : ''}>${cc}</video>`)
+    if (l.kind === 'video') html += `<div class="video">${b.video_url ? (/youtube|vimeo/.test(b.video_url) ? `<iframe src="${esc(withJsApi(b.video_url))}" allow="autoplay; fullscreen" allowfullscreen title="${esc(l.title)}"></iframe>` : `<video src="${esc(b.video_url)}" controls controlslist="nodownload noplaybackrate noremoteplayback nofullscreen" disablepictureinpicture disableremoteplayback playsinline${cc ? ' crossorigin="anonymous"' : ''}>${cc}</video>`)
       : `<div class="soon"><strong>Video coming soon</strong>Read the full lesson below in the meantime.</div>`}</div>`;
     if (l.kind === 'video' && b.video_url) { gate.require('video'); html += `<div class="gate" id="gate"></div>`; }
     if (b.transcript) html += b.video_url ? `<details class="transcript"><summary>Read the transcript</summary>${b.transcript}</details>` : `<h3>The lesson</h3>${b.transcript}`;
@@ -324,6 +375,7 @@ function render(l) {
     const io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { gate.met('read'); io.disconnect(); } });
     io.observe($('#lesson .navrow'));
   }
+  if (b.video_path && $('#lesson video')) guardPlayer(l);
   const watch = l.kind === 'video' && b.video_url ? trackWatch(l, gate) : null;
   startSeatClock(l, watch);
   gate.refresh();
@@ -425,7 +477,8 @@ async function renderCertificate() {
         <label for="certRefl" style="text-transform:none;letter-spacing:0;font-size:17px">What is the one thing you will do differently, starting this week, because of this course?</label>
         <textarea id="certRefl" rows="4" required minlength="15" placeholder="Name it plainly: what you'll cut, who it affects, and when you'll start."></textarea>
         <p class="muted" style="font-size:13px;margin:6px 0 0">Saved with your certificate record. Only you and the Academy can see it.</p></div>
-      <label for="certName">Full name, exactly as it should appear on your certificate</label><input id="certName" required value="${esc(me.profile?.full_name || '')}">
+      <label for="certName">Your full name, exactly as it should appear on your certificate</label><input id="certName" required minlength="2" autocomplete="name" value="${esc(me.profile?.full_name || '')}">
+      <label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:15px;margin-top:14px;cursor:pointer"><input type="checkbox" id="certOk" required style="width:auto;margin-top:4px"> <span>This is my own name, spelled correctly. I understand my certificate can't be edited once it is issued, and that it shows the date I completed the course.</span></label>
       <button class="btn" style="margin-top:16px">Issue My Certificate</button></form>`;
   $('#lesson').innerHTML = html;
   $('#certForm')?.addEventListener('submit', async (e) => {

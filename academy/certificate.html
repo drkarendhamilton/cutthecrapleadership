@@ -68,7 +68,9 @@ if (error || !c) {
   document.getElementById('out').innerHTML = '<p class="msg">We couldn’t find this certificate. Please check the link, or contact info@cutthecrapleadership.com to verify a certificate.</p>';
 } else {
   const sig = s?.value || {}; const signer = sig.signer || 'Dr. Karen D. Hamilton, DSL';
-  const issued = new Date(c.issued_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  // Date of completion = the day the student finished the course's last lesson (official record).
+  const doneDay = c.completed_on ? new Date(c.completed_on + 'T12:00:00') : new Date(c.issued_at);
+  const issued = doneDay.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   document.title = `${c.full_name} · Certificate of Completion`;
   document.getElementById('bar').hidden = false;
   document.getElementById('out').innerHTML = `<section class="cert" aria-label="Certificate of completion"><div class="inner">
@@ -79,7 +81,7 @@ if (error || !c) {
     <div class="name">${esc(c.full_name)}</div>
     <div class="completed">has successfully completed</div>
     <div class="course">${esc(c.course_title)}</div>
-    <div class="meta">${c.hours ? `${Number(c.hours).toFixed(1).replace(/\.0$/, '')} instructional hours · ` : ''}All modules completed with a passing score of 80% or higher · ${issued}</div>
+    <div class="meta">${c.hours ? `${Number(c.hours).toFixed(1).replace(/\.0$/, '')} instructional hours · ` : ''}All modules completed with a passing score of 80% or higher · Completed ${issued}</div>
     <div class="foot">
       <div class="sig"><div class="ink"><img src="${esc(sig.signature_url || 'assets/signature-certificate.png')}" alt="Signature of Dr. Karen D. Hamilton"></div>
         <div class="line">${esc(signer)}</div><div class="title">${esc(sig.title || 'Founder, Cut the Crap Leadership™ Academy')}</div></div>
@@ -87,7 +89,7 @@ if (error || !c) {
       <div class="sig"><div class="ink"><span class="script" style="font-family:'Cormorant Garamond',serif;font-size:22px">${issued}</span></div>
         <div class="line">Date of completion</div><div class="title">cutthecrapleadership.com</div></div>
     </div>
-    <div class="verify">Certificate ID ${esc(id)} · Verify at cutthecrapleadership.com/academy/certificate.html?id=${esc(id)}</div>
+    <div class="verify">Certificate ID ${esc(id)} · Verify at cutthecrapleadership.com/academy/certificate.html?id=${esc(id)}<br>The official record is kept by the Academy at this link. A copy that does not match it is not valid.</div>
   </div></section>`;
   // Badge + sharing tools: only for the person who earned it (or Karen).
   const { data: { session } } = await sb.auth.getSession();
