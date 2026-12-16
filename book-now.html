@@ -707,6 +707,27 @@
 </style>
 <script src="site-config.js?v=14"></script>
 <style>/* menu fit: keeps every menu label on one line */ nav ul a { white-space: nowrap; } @media (min-width: 901px) { nav ul { gap: 15px !important; } nav ul a { font-size: 11px; letter-spacing: .13em; } nav .nav-cta { padding: 9px 12px; } nav .logo-img { height: 34px; } } @media (max-width: 1040px) and (min-width: 901px) { nav ul { gap: 11px !important; } nav ul a { font-size: 10px; letter-spacing: .08em; } nav .logo-img { height: 30px; } }</style>
+<style>/* Work With Me menu: Speaking, Workshops, Coaching, Book Clubs grouped under the button */
+  nav .has-sub { position: relative; }
+  nav .has-sub > .nav-cta::after { content: '\25BE'; margin-left: 7px; font-size: 9px; position: relative; top: -1px; }
+  nav ul.nav-sub { position: absolute; top: 100%; right: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0 !important; min-width: 230px; padding: 10px 0; margin-top: 12px; list-style: none; background: var(--ivory); border: 1px solid var(--line); border-top: 2px solid var(--gold); box-shadow: 0 24px 48px rgba(74,48,26,.14); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s; z-index: 60; }
+  nav ul.nav-sub::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+  nav .has-sub:hover > .nav-sub, nav .has-sub:focus-within > .nav-sub, nav .has-sub.preview-open > .nav-sub { opacity: 1; visibility: visible; transform: none; }
+  nav ul.nav-sub li { display: block; }
+  nav ul.nav-sub a { display: block; padding: 11px 24px; white-space: nowrap; }
+  nav ul.nav-sub a::after { display: none; }
+  nav ul.nav-sub a.is-current { color: var(--camel); }
+  @media (min-width: 901px) { nav ul { gap: 22px !important; } nav ul a { font-size: 11.5px; letter-spacing: .16em; } }
+  @media (max-width: 1040px) and (min-width: 901px) { nav ul { gap: 16px !important; } nav ul a { font-size: 10.5px; letter-spacing: .1em; } }
+  @media (max-width: 900px) {
+    nav .has-sub { display: flex; flex-direction: column; }
+    nav .has-sub > .nav-cta::after { content: none; }
+    nav ul.nav-sub { position: static; order: -1; opacity: 1; visibility: visible; transform: none; max-height: none; overflow: visible; box-shadow: none; border: 0; background: none; padding: 0; margin: -14px -28px 14px; min-width: 0; transition: none; }
+    nav ul.nav-sub::before { content: none; }
+    nav .wrap ul.nav-sub li { display: block !important; padding: 0; }
+    nav .wrap ul.nav-sub li a { text-align: left; padding: 15px 28px; border-top: 1px solid var(--line); }
+  }
+</style>
 </head>
 <body>
 
@@ -717,11 +738,11 @@
     <button class="menu-btn" type="button" aria-label="Open menu" onclick="this.closest('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
     <ul>
       <li><a href="index.html#book">The Book</a></li>
-      <li><a href="about.html">About</a></li><li><a href="speaking.html">Speaking</a></li><li><a href="workshops.html">Workshops</a></li><li><a href="coaching.html">Coaching</a></li><li><a href="book-clubs.html">Book Clubs</a></li><li><a href="blog.html">Blog</a></li>
+      <li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li>
       <li><a href="academy/store.html?view=store">Store</a></li>
       <li><a href="academy/store.html">Academy</a></li>
       <li><a href="academy/login.html">Student Sign In</a></li>
-      <li><a href="book-now.html" class="nav-cta">Work With Me</a></li>
+      <li class="has-sub"><a href="book-now.html" class="nav-cta" aria-haspopup="true">Work With Me</a><ul class="nav-sub" aria-label="Work with Dr. K"><li><a href="speaking.html">Speaking</a></li><li><a href="workshops.html">Workshops</a></li><li><a href="coaching.html">Coaching</a></li><li><a href="book-clubs.html">Book Clubs</a></li><li><a href="book-now.html">Book a Call</a></li></ul></li>
     </ul>
   </div>
 </nav>
@@ -787,7 +808,7 @@
       <div>&copy; 2026 Dr. Karen Hamilton. All rights reserved. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton.</div>
       <div><a href="privacy.html">Privacy &amp; Data Statement</a> &nbsp;&middot;&nbsp; <a href="disclaimer.html">Disclaimer</a> &nbsp;&middot;&nbsp; <a href="tel:+16159140086">(615) 914-0086</a> &nbsp;&middot;&nbsp; <a href="mailto:info@cutthecrapleadership.com">info@cutthecrapleadership.com</a></div>
     </div>
-    <div class="gf-legal">Calls may be monitored. Spam, robocalls, and harassing calls will be blocked and reported.</div>
+    <div class="gf-legal">Leave a message and you&rsquo;ll hear back soon. Spam and robocalls are blocked.</div>
   </div>
 </footer>
 <script>
