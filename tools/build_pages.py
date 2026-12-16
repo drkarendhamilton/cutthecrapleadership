@@ -14,14 +14,19 @@ FOOTER = re.search(r'<footer class="grand-footer">.*?</footer>', idx, re.S).grou
 REVEAL_JS = idx[idx.index('<script>\n(function(){\n  var reduce'):]
 REVEAL_JS = REVEAL_JS[:REVEAL_JS.index('</script>') + 9]
 
-NAV_LINKS = [('about.html', 'About'), ('speaking.html', 'Speaking'), ('workshops.html', 'Workshops'),
-             ('coaching.html', 'Coaching'), ('book-clubs.html', 'Book Clubs'), ('blog.html', 'Blog')]
+NAV_LINKS = [('about.html', 'About'), ('blog.html', 'Blog')]
+# grouped under the Work With Me button (dropdown on desktop, listed in the phone menu)
+SUB_LINKS = [('speaking.html', 'Speaking'), ('workshops.html', 'Workshops'), ('coaching.html', 'Coaching'),
+             ('book-clubs.html', 'Book Clubs'), ('book-now.html', 'Book a Call')]
 
 
 def nav(current, home='index.html'):
     items = ''.join(
         f'<li><a href="{h}"{" aria-current=\"page\" class=\"is-current\"" if h == current else ""}>{t}</a></li>'
         for h, t in NAV_LINKS)
+    subs = ''.join(
+        f'<li><a href="{h}"{" aria-current=\"page\" class=\"is-current\"" if h == current and h != 'book-now.html' else ""}>{t}</a></li>'
+        for h, t in SUB_LINKS)
     return f'''<nav>
   <div class="wrap">
     <a href="{home}" class="logo" aria-label="Cut the Crap Leadership home"><img class="logo-img" src="logo-flat.png" alt="Cut the Crap Leadership" width="640" height="167"></a>
@@ -32,7 +37,7 @@ def nav(current, home='index.html'):
       <li><a href="academy/store.html?view=store">Store</a></li>
       <li><a href="academy/store.html">Academy</a></li>
       <li><a href="academy/login.html">Student Sign In</a></li>
-      <li><a href="book-now.html" class="nav-cta">Work With Me</a></li>
+      <li class="has-sub"><a href="book-now.html" class="nav-cta" aria-haspopup="true">Work With Me</a><ul class="nav-sub" aria-label="Work with Dr. K">{subs}</ul></li>
     </ul>
   </div>
 </nav>'''
