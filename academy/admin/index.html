@@ -1349,7 +1349,7 @@ loaders.compliance = async () => {
 };
 function compBadge(active, ups) {
   const latest = (ups || [])[0], n = active.filter(i => i.due_on && daysTo(i.due_on) <= 7).length + (latest && daysTo(latest.report_date) >= -1 ? latest.needs_attention : 0);
-  $('#compNew').hidden = !n; $('#compNew').textContent = n;
+  $('#compNew').style.display = n ? '' : 'none'; $('#compNew').textContent = n || '';
 }
 $('#updFilter').onchange = () => loaders.compliance();
 $('#ciFilter').onchange = () => loaders.compliance();
