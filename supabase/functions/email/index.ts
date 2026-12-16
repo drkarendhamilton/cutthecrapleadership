@@ -7,6 +7,7 @@
 //   send         admin   – sends a newsletter to the list in batches (call until remaining = 0)
 //   order        server  – "your course is ready" email (with set-password link for new buyers), called by stripe-webhook
 //   order_problem server – alerts Karen when a paid order fails or its email can't send
+//   org_welcome  admin   – welcome email to an organization leader or team manager (Portal > Learning Reports)
 // Deploy with JWT verification OFF. Secrets: SES_SMTP_USER, SES_SMTP_PASS, SES_SMTP_HOST (optional)
 import nodemailer from "npm:nodemailer@6.9.16";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -250,16 +251,46 @@ async function sendKit(c: Cfg, key: string, to: string, name?: string | null, au
 }
 
 // Thank-you email with prices for speaking, workshop and coaching inquiries.
-type Svc = { label: string; intro: string; items: [string, string, string][]; note?: string };
+type Svc = { label: string; intro: string; items: [string, string, string][]; note?: string; includes?: string[]; prices_heading?: string };
+
+// Academy courses for a team: what the organization gets, list prices per person (live from Products & Pricing),
+// and the team discount for their size.
+async function academyTeamsSection(s: Svc, row: Record<string, any>) {
+  const out = [`## What your organization gets`, s.intro];
+  if (s.includes?.length) out.push(s.includes.map((x) => `- ${x}`).join("\n"));
+  const { data: prods } = await db.from("products").select("title, price_cents, kind, status, sort_order")
+    .in("kind", ["course", "program", "bundle"]).neq("status", "archived").order("sort_order");
+  const list = (prods ?? []).filter((p) => p.price_cents > 0 && !/ebook|book/i.test(p.title));
+  if (list.length) out.push(`## ${s.prices_heading || "Course prices per person"}`,
+    list.map((p) => `- **${p.title}:** $${(p.price_cents / 100).toFixed(p.price_cents % 100 ? 2 : 0)}`).join("\n"));
+  out.push("## Team pricing", "The larger your team, the lower the price per person.",
+    s.items.map(([l, p, n]) => `- **${l}:** ${p}${n ? ` (${n})` : ""}`).join("\n"));
+  const size = parseInt(String(row.details?.team_size ?? ""), 10);
+  if (size > 0) {
+    const tier = size >= 100 ? "a custom quote, built around your organization" : size >= 50 ? "25% off every course" : size >= 25 ? "20% off every course"
+      : size >= 10 ? "15% off every course" : size >= 5 ? "10% off every course" : null;
+    out.push(tier ? `For a team of ${size}, that means **${tier}**.`
+      : `Team pricing starts at 5 people. For a smaller group, each person can enroll at the list price in the Academy store.`);
+  }
+  if (s.note) out.push(`*${s.note}*`);
+  return out;
+}
 async function inquiryReply(c: Cfg, row: Record<string, any>) {
   const { data } = await db.from("settings").select("value").eq("key", "inquiry_replies").maybeSingle();
   const r = data?.value;
   if (!r?.enabled) return;
   const all = [row.kind, ...Object.values(row.details ?? {})].join(" ").toLowerCase();
+  const fmt = String(row.details?.format ?? "").toLowerCase();
   const keys: string[] = [];
-  if (/speak|keynote/.test(all)) keys.push("speaking");
-  if (/workshop|retreat|audit|30-day|series/.test(all)) keys.push("workshops");
-  if (/coach/.test(all)) keys.push("coaching");
+  if (/academy|professional development|courses for our team/.test(fmt)) {
+    // Team training through the Academy. "Workshop + Academy courses" gets both sections.
+    if (/workshop/.test(fmt)) keys.push("workshops");
+    keys.push("academy_teams");
+  } else {
+    if (/speak|keynote/.test(all)) keys.push("speaking");
+    if (/workshop|retreat|audit|30-day|series/.test(all)) keys.push("workshops");
+    if (/coach/.test(all)) keys.push("coaching");
+  }
   const svcs = keys.map((k) => r[k] as Svc).filter(Boolean);
   if (!svcs.length) return;
   const first = String(row.name ?? "").trim().split(/\s+/)[0] || "there";
@@ -267,6 +298,7 @@ async function inquiryReply(c: Cfg, row: Record<string, any>) {
   const parts = [`# Thank you, ${first}.`,
     `Thank you for reaching out about ${what}. I read every inquiry personally, and I will follow up within two business days to learn more about your people and your goals.`];
   for (const s of svcs) {
+    if (s === r.academy_teams) { parts.push(...(await academyTeamsSection(s, row))); continue; }
     parts.push(`## ${s.label.charAt(0).toUpperCase() + s.label.slice(1)}: investment`, s.intro,
       s.items.map(([l, p, n]) => `- **${l}:** ${p}${n ? ` (${n})` : ""}`).join("\n"));
     if (s.note) parts.push(`*${s.note}*`);
@@ -278,6 +310,24 @@ async function inquiryReply(c: Cfg, row: Record<string, any>) {
   const body = parts.join("\n\n");
   await send(c, { to: row.email, subject: `Thank you for your ${what} inquiry | Cut the Crap Leadership`, kind: "auto-reply",
     html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
+}
+
+// Welcome email for an organization leader or team manager, sent from Portal > Learning Reports.
+// Text lives in settings key "org_welcome" (editable); {first}, {org}, {team} and {site} are filled in.
+async function orgWelcome(c: Cfg, userId: string, orgId: string, teamId?: string | null) {
+  const [{ data: p }, { data: org }, { data: team }, { data: tpl }] = await Promise.all([
+    db.from("profiles").select("email, full_name").eq("id", userId).maybeSingle(),
+    db.from("organizations").select("name").eq("id", orgId).maybeSingle(),
+    teamId ? db.from("teams").select("name").eq("id", teamId).maybeSingle() : Promise.resolve({ data: null }),
+    db.from("settings").select("value").eq("key", "org_welcome").maybeSingle()]);
+  if (!p?.email || !org) return { ok: false, error: "Leader or organization not found." };
+  const t = tpl?.value; if (!t?.body) return { ok: false, error: "The organization welcome email has not been set up." };
+  const fill = (x: string) => x.replace(/\{first\}/g, String(p.full_name ?? "").trim().split(/\s+/)[0] || "there")
+    .replace(/\{org\}/g, org.name).replace(/\{team\}/g, team?.name ?? org.name).replace(/\{site\}/g, SITE);
+  const body = fill(teamId && t.manager_body ? t.manager_body : t.body);
+  const subject = fill(teamId && t.manager_subject ? t.manager_subject : t.subject);
+  const ok = await send(c, { to: p.email, subject, kind: "org-welcome", html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
+  return ok ? { ok, to: p.email } : { ok: false, error: "The email did not send. See the send log." };
 }
 
 async function campaignEmail(c: Cfg, camp: { subject: string; preheader?: string | null; body: string }, token?: string) {
@@ -476,6 +526,17 @@ Deno.serve(async (req) => {
           if (r.ok) { ok++; done.add(em); } else failed++;
         }
         return json({ ok: true, sent: ok, failed });
+      }
+      case "org_welcome": {
+        if (!/^[0-9a-f-]{36}$/i.test(b.user_id ?? "") || !/^[0-9a-f-]{36}$/i.test(b.org_id ?? "")) return json({ error: "bad request" }, 400);
+        const r = await orgWelcome(c, b.user_id, b.org_id, b.team_id);
+        return r.ok ? json(r) : json(r, 400);
+      }
+      case "preview_org_welcome": {
+        const { data: t } = await db.from("settings").select("value").eq("key", "org_welcome").maybeSingle();
+        const body = String((b.manager ? t?.value?.manager_body : t?.value?.body) ?? "").replace(/\{first\}/g, "Jordan")
+          .replace(/\{org\}/g, "Sample Organization").replace(/\{team\}/g, "Leadership Team").replace(/\{site\}/g, SITE);
+        return json({ html: layout(c, bodyToHtml(body)) });
       }
       case "status":
         return json({ connected: !!(Deno.env.get("RESEND_API_KEY") || (Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS"))), provider: Deno.env.get("RESEND_API_KEY") ? "resend" : "ses" });
