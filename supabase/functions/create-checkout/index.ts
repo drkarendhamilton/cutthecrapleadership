@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
   if (open?.value !== true && !tester) return json({ error: "The store is not open yet." }, 403);
 
   const { data: products, error } = await admin.from("products")
-    .select("id, slug, title, price_cents, currency, billing, ships").in("slug", slugs)
+    .select("id, slug, kind, title, price_cents, currency, billing, ships").in("slug", slugs)
     .in("status", tester ? ["published", "coming_soon"] : ["published"]);
   if (error || !products?.length || products.length !== new Set(slugs).size) return json({ error: "Product not available." }, 400);
 
@@ -99,6 +99,18 @@ Deno.serve(async (req) => {
   // Sales tax: once Tennessee registration is done and the Portal switch is on, Stripe Tax adds tax on top of the price.
   const { data: taxSetting } = await admin.from("settings").select("value").eq("key", "sales_tax").maybeSingle();
   const collectTax = taxSetting?.value?.collect_at_checkout === true;
+  // Stripe product tax codes, so Stripe Tax charges the right rate for each kind of item.
+  // (The account's preset code is "Educational Services", which Tennessee treats as exempt.)
+  const taxCode = (p: { kind?: string | null; ships?: boolean | null }): string | undefined => {
+    if (p.ships) return "txcd_35010000";                     // Books (printed, mailed)
+    switch (p.kind) {
+      case "book": return "txcd_10302000";                   // Digital Books - downloaded, permanent rights
+      case "digital": return "txcd_10503000";                // Digital documents - downloadable, permanent rights
+      case "course": case "program": case "bundle": case "membership":
+        return "txcd_20060158";                              // On demand online courses (streamed video)
+      default: return undefined;                             // services etc. use the account preset
+    }
+  };
 
   const session = await stripe.checkout.sessions.create({
     mode: subscription ? "subscription" : "payment",
@@ -109,7 +121,7 @@ Deno.serve(async (req) => {
         currency: p.currency,
         unit_amount: p.price_cents,
         ...(collectTax ? { tax_behavior: "exclusive" as const } : {}),
-        product_data: { name: p.title, metadata: { product_id: p.id } },
+        product_data: { name: p.title, metadata: { product_id: p.id }, ...(collectTax && taxCode(p) ? { tax_code: taxCode(p) } : {}) },
         ...(p.billing !== "one_time" ? { recurring: { interval: p.billing === "yearly" ? "year" : "month" } } : {}),
       },
     })),
