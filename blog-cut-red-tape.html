@@ -794,6 +794,18 @@
   .notes-signup form.lead-form.sent .form-done { display: block; }
   @media (max-width: 900px) { .notes-signup { padding: 64px 0; } .notes-signup .wrap { grid-template-columns: 1fr; gap: 30px; } .notes-signup form.lead-form { padding: 26px 22px; } }
 </style>
+<style>/* soft blush accents: the same pink as the email header band and podcast panel */
+  :root { --blush: #f9ebe8; --blush-line: #efd3ce; --blush-ink: #6b5d52; }
+  .assess-band { background: var(--blush); border-top-color: var(--blush-line); border-bottom-color: var(--blush-line); }
+  .assess-band .ab-eyebrow { color: var(--camel-dark); }
+  .assess-band .ab-sub { color: var(--blush-ink); }
+  .podcast { background: linear-gradient(180deg, var(--blush) 0%, var(--ivory) 100%); border-top: 1px solid var(--blush-line); }
+  .podcast .eyebrow, .podcast .pc-tag { color: var(--camel-dark); }
+  .podcast .pc-note { color: var(--blush-ink); }
+  .notes-signup { background: var(--blush); border-top-color: var(--blush-line); }
+  .notes-signup .eyebrow { color: var(--camel-dark); }
+  .notes-signup p.lede-s { color: var(--blush-ink); }
+</style>
 </head>
 <body>
 
