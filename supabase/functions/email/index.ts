@@ -116,7 +116,11 @@ export function bodyToText(body: string) {
   return body.replace(/^!\[([^\]]*)\]\(\S+?\)(?:\{(\S+?)\})?$/gm, (_m, alt, link) => link ? `${alt}: ${link}` : alt).replace(/\[\[(.+?)\|(\S+?)\]\]/g, "$1: $2").replace(/\[([^\]]+)\]\((\S+?)\)/g, "$1 ($2)").replace(/\*\*|^#+ /gm, "");
 }
 
-function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean; reason?: string; unsubscribeLabel?: string } = {}) {
+// The same picture, YouTube logo and podcast link in every email Dr. K sends to readers and customers (Karen, Dec 17 2026).
+// Left out of the alerts she receives herself, of order receipts (kept plain so they look official), and of an email whose body already shows the photo or the show cover.
+const PODCAST_BLOCK = `<p style="margin:0 0 12px"><a href="${SITE}/cappuccinos"><img src="${SITE}/dr-k-pink-sofa-email.jpg" width="320" alt="Dr. K on the Cappuccinos &amp; Cuts sofa" style="display:block;width:320px;max-width:100%;height:auto;border:0"></a></p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td style="padding-right:10px;vertical-align:middle"><a href="${SITE}/cappuccinos"><img src="${SITE}/youtube-icon-email.png" width="34" height="24" alt="YouTube" style="display:block;border:0"></a></td><td style="vertical-align:middle;font-family:${SANS};font-size:16px;line-height:1.4"><a href="${SITE}/cappuccinos" style="color:${C.camelDark};text-decoration:underline;font-weight:600">Watch Cappuccinos &amp; Cuts on YouTube</a></td></tr></table>`;
+function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean; reason?: string; unsubscribeLabel?: string; plain?: boolean } = {}) {
   const foot = [
     esc(o.reason ?? `You are receiving this because you asked to hear from Dr. Karen Hamilton at cutthecrapleadership.com.`),
     c.address ? esc(c.address) : "",
@@ -129,6 +133,7 @@ function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?:
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${C.ivory};border:1px solid ${C.line}">
 <tr><td align="center" style="padding:30px 36px 18px;border-bottom:1px solid ${C.line}"><a href="${SITE}"><img src="${SITE}/email-logo.png" width="260" alt="Cut the CRAP Leadership" style="display:block;width:260px;max-width:80%;height:auto;border:0;background:#FBF7F1"></a></td></tr>
 <tr><td style="padding:34px 40px 18px">${inner}</td></tr>
+${o.closing === false || o.plain || /dr-k-pink-sofa-email\.jpg|cappuccinos-cuts-cover-email\.jpg/.test(inner) ? "" : `<tr><td style="padding:0 40px 8px">${PODCAST_BLOCK}</td></tr>`}
 ${o.closing === false ? "" : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care. Do the work.</p>
 <p style="${P};margin:0">Sincerely,</p>
 <img src="${SITE}/academy/assets/signature-email.png" width="300" alt="Dr. Karen Hamilton" style="display:block;width:300px;max-width:85%;height:auto;border:0;margin:8px 0 2px">
@@ -649,7 +654,7 @@ async function orderEmail(orderId: string) {
   }
   const body = `# Thank you. You're in.\n\nYour order is confirmed and your access is ready. Here is what you now have:\n\n${items}${setup}\n\nYour courses and downloads (including any eBook) are waiting in My Academy, and you can download your files again any time.\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nSign in with this same email address. Questions? Just reply to this email.`;
   const ok = await send(c, { to: o.email, subject: "Your Cut the CRAP Leadership access is ready", kind: "order",
-    html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
+    html: layout(c, bodyToHtml(body), { plain: true }), text: bodyToText(body) + SIGN_TXT });   // receipts stay plain: logo and signature only
   // The order is saved either way; if the customer's email failed, tell Karen so she can reach them.
   if (!ok) await orderProblem({ problem: "Order saved and access given, but the customer's email did not send. They may not know how to sign in.", email: o.email, order_id: orderId, amount_cents: o.amount_total_cents });
   return { ok };
@@ -664,7 +669,7 @@ async function shipEmails(c: Cfg, orderId: string, o: any) {
   const first = String(a.name ?? "").trim().split(/\s+/)[0] || "there";
   const body = `# Thank you, ${first}.\n\nYour order is confirmed:\n\n${items}\n\nI'll sign your copy and mail it to:\n\n${addr.join("\n")}\n\nShipping is free by USPS Media Mail. Please allow 1 to 1½ weeks for it to arrive. If anything in that address is wrong, just reply to this email.`;
   const ok = await send(c, { to: o.email, subject: "Your signed copy of Cut the Crap Leadership", kind: "order",
-    html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
+    html: layout(c, bodyToHtml(body), { plain: true }), text: bodyToText(body) + SIGN_TXT });   // receipts stay plain: logo and signature only
   const inner = `<h2 style="margin:0 0 16px;font-family:${SERIF};font-size:28px;font-weight:500;color:${C.head}">Sign and mail: ${esc((o.order_items ?? []).map((i: { title: string }) => i.title).join(", "))}</h2>
 <p style="${P}">Mail to:<br><strong>${addr.map(esc).join("<br>")}</strong></p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 22px">${rows({ buyer_email: o.email, paid: `$${(o.amount_total_cents / 100).toFixed(2)}`, customer_email_sent: ok ? "Yes" : "NO, it failed. Please email them." })}</table>
@@ -712,7 +717,7 @@ async function giftEmail(c: Cfg, to: string, name: string | null, slugs: string[
       if (link?.properties?.action_link) setup = `\n\nFirst, set your password so you can sign in:\n\n[[Set My Password|${link.properties.action_link}]]`;
     }
   }
-  const body = `# A thank-you gift for you${first ? ", " + first : ""}.\n\nYou were one of the very first people to sign up to hear from me. I noticed. And I'm grateful.\n\nSo here is a gift, with my thanks. No catch. Nothing to buy.\n\n${items.map((p) => `- ${p.title}`).join("\n")}\n\nYour gift is already waiting for you in My Academy.${setup}\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nSign in with this same email address. If the password button has expired, tap "Forgot password?" on the sign-in page and a fresh link will come to you. Questions? Just reply to this email.\n\nOne more thing. I share short leadership lessons on YouTube, and I'd love to have you there.\n\n[[Subscribe on YouTube|${YOUTUBE}]]\n\nNow, one thing to do this week: open the first lesson. Just one. That's how the work starts.`;
+  const body = `# A thank-you gift for you${first ? ", " + first : ""}.\n\nYou were one of the very first people to sign up to hear from me. I noticed. And I'm grateful.\n\nSo here is a gift, with my thanks. No catch. Nothing to buy.\n\n${items.map((p) => `- ${p.title}`).join("\n")}\n\nYour gift is already waiting for you in My Academy.${setup}\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nSign in with this same email address. If the password button has expired, tap "Forgot password?" on the sign-in page and a fresh link will come to you. Questions? Just reply to this email.\n\nOne more thing. I share short leadership lessons on YouTube, and I'd love to have you there.\n\nNow, one thing to do this week: open the first lesson. Just one. That's how the work starts.`;
   const m = { subject: "A thank-you gift from Dr. K", html: layout(c, bodyToHtml(body), { preheader: "A free course and my book, with my thanks." }), text: bodyToText(body) + SIGN_TXT };
   if (preview) return { ok: true, ...m };
   const ok = await send(c, { to, kind: "gift", ...m });
