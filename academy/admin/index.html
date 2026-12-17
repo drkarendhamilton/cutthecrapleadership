@@ -98,16 +98,16 @@
           <span><span class="muted" id="ccNewsDate" style="font-size:13px"></span> <button class="btn small ghost" type="button" id="ccNewsBtn">Get Today&rsquo;s Briefing</button></span></div>
         <div class="card" style="margin-top:12px" id="ccNews"></div>
 
-        <h2 style="margin-top:34px" id="ccChat">Ask Claude</h2>
+        <h2 style="margin-top:34px" id="ccChat">Ask Alan</h2>
         <div class="card">
-          <p class="muted" style="font-size:14px;margin-top:0">Ask about your sales, students, leads, deadlines or posts. Claude reads your Portal numbers fresh each time and can&rsquo;t send, post or change anything. Runs on your monthly Claude API credit.</p>
+          <p class="muted" style="font-size:14px;margin-top:0">Ask Alan, your Concierge, about your sales, students, leads, deadlines or posts. Alan is an AI assistant (Claude). He reads your Portal numbers fresh each time and can&rsquo;t send, post or change anything. Runs on your monthly Claude API credit.</p>
           <div id="ccChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
             <button class="btn small ghost" type="button" data-q="How is this month going compared with my goal?">How&rsquo;s this month going?</button>
             <button class="btn small ghost" type="button" data-q="What should I focus on this week to grow sales?">What should I focus on this week?</button>
             <button class="btn small ghost" type="button" data-q="Which leads should I follow up with, and what should I say?">Which leads need a follow-up?</button>
             <button class="btn small ghost" type="button" data-q="What deadlines and bills are coming up in the next two weeks?">What&rsquo;s coming up?</button></div>
           <div id="ccChatLog" class="ccchat"></div>
-          <form id="ccChatForm" class="row" style="margin-top:12px;align-items:end"><div style="flex:1 1 300px"><label for="ccAsk">Your question</label><textarea id="ccAsk" rows="2" placeholder="Ask Claude anything about your business"></textarea></div>
+          <form id="ccChatForm" class="row" style="margin-top:12px;align-items:end"><div style="flex:1 1 300px"><label for="ccAsk">Your question</label><textarea id="ccAsk" rows="2" placeholder="Ask Alan anything about your business"></textarea></div>
             <div style="flex:0 0 auto"><button class="btn" id="ccSend">Ask</button></div></form>
         </div>
       </section>
@@ -197,8 +197,8 @@
         <div class="row" style="margin:10px 0"><div style="flex:0 1 200px"><label for="mvFilter">Show</label><select id="mvFilter"><option value="pending">Waiting for review</option><option value="approved">Approved</option><option value="declined">Declined</option><option value="all">All</option></select></div>
           <div style="flex:0 1 320px"><label for="mvCoupon">Stripe coupon ID for the 15% discount</label><input id="mvCoupon" placeholder="from Stripe > Product catalog > Coupons"></div><div style="flex:0 0 auto"><button class="btn small ghost" id="mvCouponSave" type="button">Save</button></div></div>
         <div id="mvTable"></div>
-        <h2 style="margin-top:40px">Clara&rsquo;s questions</h2>
-        <p class="muted">Everything visitors ask Clara, the website helper. Unanswered questions also arrive above as leads when the visitor leaves an email. Use the most-asked topics for newsletter and social post ideas.</p>
+        <h2 style="margin-top:40px">Emily&rsquo;s questions</h2>
+        <p class="muted">Everything visitors ask Emily, the website Front Desk helper. Unanswered questions also arrive above as leads when the visitor leaves an email. Use the most-asked topics for newsletter and social post ideas.</p>
         <div class="row" style="margin:14px 0;gap:12px;align-items:end"><div style="flex:0 1 200px"><label for="claraDays">Period</label><select id="claraDays"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div><div style="flex:0 1 220px"><label for="claraShow">Show</label><select id="claraShow"><option value="all">All questions</option><option value="no">Only ones she couldn&rsquo;t answer</option></select></div><button class="btn small ghost" id="claraCsv" type="button">Download CSV</button></div>
         <div id="claraSummary" class="grid k4"></div>
         <div id="claraTable" style="margin-top:16px"></div>
@@ -1577,7 +1577,7 @@ document.addEventListener('click', (e) => {
   const kit = row.querySelector(`select[data-kitfor="${id}"]`).value;
   if (confirm(`Email the ${kitCfg.kits[kit].name} kit to ${email}?`)) sendKitTo(kit, email, name === '—' ? '' : name, e.target);
 });
-// ---------- Clara's questions ----------
+// ---------- Emily's questions (website Front Desk chat; ids keep the old clara name) ----------
 let claraRows = [];
 async function loadClara() {
   const days = +$('#claraDays').value, only = $('#claraShow').value;
@@ -1589,13 +1589,13 @@ async function loadClara() {
   const top = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t, n]) => `${esc(t)} (${n})`).join('<br>') || '—';
   $('#claraSummary').innerHTML = [['Questions', total], ['Answered', total - missed], ['Couldn&rsquo;t answer', missed]].map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('') + `<div class="card kpi"><div class="value" style="font-size:18px;line-height:1.4">${top}</div><div class="label">Top topics</div></div>`;
   const rows = only === 'no' ? claraRows.filter(r => !r.answered) : claraRows;
-  $('#claraTable').innerHTML = rows.length ? `<table><thead><tr><th>When</th><th>Question</th><th>Clara answered with</th><th>Page</th></tr></thead><tbody>${rows.slice(0, 300).map(r => `<tr><td>${date(r.created_at)}</td><td>${esc(r.question)}</td><td>${r.answered ? esc(r.topic || '') : '<span class="badge">couldn&rsquo;t answer</span>'}</td><td style="font-size:13px">${esc(r.page || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No questions yet in this period.</p>';
+  $('#claraTable').innerHTML = rows.length ? `<table><thead><tr><th>When</th><th>Question</th><th>Emily answered with</th><th>Page</th></tr></thead><tbody>${rows.slice(0, 300).map(r => `<tr><td>${date(r.created_at)}</td><td>${esc(r.question)}</td><td>${r.answered ? esc(r.topic || '') : '<span class="badge">couldn&rsquo;t answer</span>'}</td><td style="font-size:13px">${esc(r.page || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No questions yet in this period.</p>';
 }
 $('#claraDays').onchange = loadClara; $('#claraShow').onchange = loadClara;
 $('#claraCsv').onclick = () => {
   const cell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const csv = ['When,Question,Answered,Topic,Page'].concat(claraRows.map(r => [r.created_at, r.question, r.answered ? 'yes' : 'no', r.topic, r.page].map(cell).join(','))).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'clara-questions.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'emily-questions.csv'; a.click();
 };
 const _leadsLoaderClara = loaders.leads; loaders.leads = async () => { await _leadsLoaderClara(); loadClara(); };
 if (me) { sb.from('leads').select('id', { count: 'exact', head: true }).eq('status', 'new').then(({ count }) => { if (count) { $('#leadsNew').hidden = false; $('#leadsNew').textContent = count + ' new'; } }); }
