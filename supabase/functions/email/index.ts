@@ -11,6 +11,8 @@
 //   course_reminders cron  - daily 'come back' reminders (settings course_reminders); reminders_off public (token link)
 //   preview_reminder / test_reminder admin - Portal > Email Marketing > Course reminders
 //   org_welcome  admin   – welcome email to an organization leader or team manager (Portal > Learning Reports)
+//   seat_info / confirm_seat / save_prefs  public (token link) – "Yes, Save Me a Seat!" and preferences pages
+//   import_contacts / send_invites / preview_invite / test_invite  admin – pending-consent contacts and their one invitation
 //   gift         admin   – thank-you gift: creates the account if needed, grants products, emails how to sign in
 // Deploy with JWT verification OFF. Secrets: SES_SMTP_USER, SES_SMTP_PASS, SES_SMTP_HOST (optional)
 import nodemailer from "npm:nodemailer@6.9.16";
@@ -121,11 +123,23 @@ export function bodyToText(body: string) {
 const BLUSH = "#f9ebe8", BLUSH_LINE = "#efd3ce";   // soft pink, matched to her pink podcast outfit
 const PODCAST_BLOCK = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;background:${BLUSH};border:1px solid ${BLUSH_LINE}"><tr><td style="padding:20px 22px 2px"><p style="margin:0 0 12px"><a href="${SITE}/cappuccinos"><img src="${SITE}/dr-k-pink-sofa-email.jpg" width="320" alt="Dr. K on the Cappuccinos &amp; Cuts sofa" style="display:block;width:320px;max-width:100%;height:auto;border:0"></a></p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 18px"><tr><td style="padding-right:10px;vertical-align:middle"><a href="${SITE}/cappuccinos"><img src="${SITE}/youtube-icon-email.png" width="34" height="24" alt="YouTube" style="display:block;border:0"></a></td><td style="vertical-align:middle;font-family:${SANS};font-size:16px;line-height:1.4"><a href="${SITE}/cappuccinos" style="color:${C.camelDark};text-decoration:underline;font-weight:600">Watch Cappuccinos &amp; Cuts on YouTube</a></td></tr></table></td></tr></table>`;
-function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean; reason?: string; unsubscribeLabel?: string; plain?: boolean } = {}) {
+// Closing Dr. K wrote for the welcome email and the "Shall I save you a seat?" invitation (Dec 17 2026).
+const AMAZON_PAPERBACK = "https://a.co/d/0bR4w1VQ";
+const SEAT_SIGN = `<tr><td style="padding:0 40px 30px"><p style="${P};margin:0 0 6px">Until next time, keep leading with courage, clarity, and integrity.</p>
+<p style="margin:0;font-family:${SERIF};font-size:22px;font-style:italic;color:${C.head}">Dr. K</p>
+<img src="${SITE}/academy/assets/signature-email.png" width="300" alt="Dr. Karen Hamilton" style="display:block;width:300px;max-width:85%;height:auto;border:0;margin:8px 0 4px">
+<p style="margin:2px 0 0;font-family:${SANS};font-size:15px;font-weight:600;color:${C.head}">Dr. Karen Hamilton</p>
+<p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Author &nbsp;|&nbsp; Leadership Strategist &nbsp;|&nbsp; Educator</p>
+<p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Cut the CRAP Leadership&trade;</p>
+<p style="margin:14px 0 0;font-family:${SERIF};font-size:19px;font-style:italic;color:${C.head}">Brew the coffee. Sip the truth. Cut the CRAP.</p>
+<p style="margin:14px 0 0;font-family:${SANS};font-size:13px;line-height:1.9;color:${C.muted}">${[["Website", SITE], ["YouTube", YOUTUBE], ["LinkedIn", LINKEDIN], ["Paperback on Amazon", AMAZON_PAPERBACK]].map(([l, u]) => `<a href="${u}" style="color:${C.camelDark};text-decoration:underline">${l}</a>`).join(" &nbsp;&middot;&nbsp; ")}</p></td></tr>`;
+const SEAT_SIGN_TXT = "\n\nUntil next time, keep leading with courage, clarity, and integrity.\n\nDr. K\nDr. Karen Hamilton\nAuthor | Leadership Strategist | Educator\nCut the CRAP Leadership\nBrew the coffee. Sip the truth. Cut the CRAP.\n\nWebsite: " + SITE + "\nYouTube: " + YOUTUBE + "\nLinkedIn: " + LINKEDIN + "\nPaperback on Amazon: " + AMAZON_PAPERBACK;
+function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean; reason?: string; unsubscribeLabel?: string; plain?: boolean; sign?: "seat"; prefsUrl?: string } = {}) {
   const foot = [
     esc(o.reason ?? `You are receiving this because you asked to hear from Dr. Karen Hamilton at cutthecrapleadership.com.`),
     c.address ? esc(c.address) : "",
-    o.unsubscribeUrl ? `<a href="${esc(o.unsubscribeUrl)}" style="color:${C.muted};text-decoration:underline">${esc(o.unsubscribeLabel ?? "Unsubscribe")}</a>` : "",
+    [o.prefsUrl ? `<a href="${esc(o.prefsUrl)}" style="color:${C.muted};text-decoration:underline">Manage preferences</a>` : "",
+      o.unsubscribeUrl ? `<a href="${esc(o.unsubscribeUrl)}" style="color:${C.muted};text-decoration:underline">${esc(o.unsubscribeLabel ?? "Unsubscribe")}</a>` : ""].filter(Boolean).join(" &nbsp;&middot;&nbsp; "),
   ].filter(Boolean).join("<br>");
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title></title></head>
 <body style="margin:0;padding:0;background:${C.satin}">
@@ -137,7 +151,7 @@ function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?:
 <tr><td align="center" style="padding:11px 20px;background:${BLUSH};border-top:1px solid ${BLUSH_LINE};border-bottom:1px solid ${BLUSH_LINE};font-family:${SANS};font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:${C.camelDark}">Then lead with clarity</td></tr>
 <tr><td style="padding:34px 40px 18px">${inner}</td></tr>
 ${o.closing === false || o.plain || /dr-k-pink-sofa-email\.jpg|cappuccinos-cuts-cover-email\.jpg/.test(inner) ? "" : `<tr><td style="padding:0 40px 8px">${PODCAST_BLOCK}</td></tr>`}
-${o.closing === false ? "" : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care. Do the work.</p>
+${o.closing === false ? "" : o.sign === "seat" ? SEAT_SIGN : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care. Do the work.</p>
 <p style="${P};margin:0">Sincerely,</p>
 <img src="${SITE}/academy/assets/signature-email.png" width="300" alt="Dr. Karen Hamilton" style="display:block;width:300px;max-width:85%;height:auto;border:0;margin:8px 0 2px">
 <p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Founder, Cut the Crap Leadership&trade;</p>
@@ -435,11 +449,13 @@ async function missionDecision(c: Cfg, id: string, approve: boolean, reason?: st
   return { ok: true, code, emailed: sent, to: v.email };
 }
 
-async function campaignEmail(c: Cfg, camp: { subject: string; preheader?: string | null; body: string }, token?: string) {
+async function campaignEmail(c: Cfg, camp: { subject: string; preheader?: string | null; body: string }, token?: string, sign?: "seat") {
   const unsub = token ? `${SITE}/unsubscribe.html?t=${token}` : `${SITE}/unsubscribe.html`;
+  const prefs = token ? `${SITE}/preferences.html?t=${token}` : `${SITE}/preferences.html`;
+  const body = camp.body.replaceAll("{preferences}", prefs);   // a "Customize My Preferences" button or link in the message
   return {
-    html: layout(c, bodyToHtml(camp.body), { preheader: camp.preheader ?? "", unsubscribeUrl: unsub }),
-    text: `${bodyToText(camp.body)}\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nYouTube: ${YOUTUBE}\nLinkedIn: ${LINKEDIN}\n\n--\n${c.address}\nUnsubscribe: ${unsub}`,
+    html: layout(c, bodyToHtml(body), { preheader: camp.preheader ?? "", unsubscribeUrl: unsub, prefsUrl: prefs, sign }),
+    text: `${bodyToText(body)}${sign === "seat" ? SEAT_SIGN_TXT : `\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nYouTube: ${YOUTUBE}\nLinkedIn: ${LINKEDIN}`}\n\n--\n${c.address}\nManage preferences: ${prefs}\nUnsubscribe: ${unsub}`,
     headers: token ? { "List-Unsubscribe": `<${FN}?action=unsubscribe&t=${token}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined,
   };
 }
@@ -452,10 +468,11 @@ async function sendBatch(campaignId: string) {
   await db.from("campaigns").update({ status: "sending" }).eq("id", campaignId);
   const c = await cfg();
   const [{ data: subs }, { data: done }] = await Promise.all([
-    db.from("subscribers").select("email, token").eq("status", "subscribed").order("created_at").limit(10000),
+    db.from("subscribers").select("email, token, prefs").eq("status", "subscribed").order("created_at").limit(10000),
     db.from("email_log").select("to_email").eq("campaign_id", campaignId).eq("status", "sent").limit(10000)]);
   const already = new Set((done ?? []).map((d) => d.to_email));
-  const todo = (subs ?? []).filter((s) => !already.has(s.email));
+  // Only confirmed subscribers (never "pending"), and only those who still want this kind of email.
+  const todo = (subs ?? []).filter((s) => !already.has(s.email) && s.prefs?.[camp.topic ?? "notes"] !== false);
   const gap = 1000 / Math.max(1, c.rate_per_sec ?? 1);
   let sent = 0;
   for (const s of todo.slice(0, BATCH)) {
@@ -469,8 +486,103 @@ async function sendBatch(campaignId: string) {
 }
 
 // Welcome series: emails new subscribers in order, each after its delay. Run hourly by a scheduled job.
-async function welcomeEmail(c: Cfg, w: { subject: string; preheader?: string; body: string }, token?: string) {
-  return campaignEmail(c, { subject: w.subject, preheader: w.preheader ?? "", body: w.body }, token);
+async function welcomeEmail(c: Cfg, w: { subject: string; preheader?: string; body: string; position?: number }, token?: string) {
+  return campaignEmail(c, { subject: w.subject, preheader: w.preheader ?? "", body: w.body }, token, w.position === 1 ? "seat" : undefined);
+}
+
+// ---------- consent: "Shall I save you a seat?" ----------
+// Imported contacts start as "pending". They get ONE invitation and nothing else unless they press "Yes, Save Me a Seat!".
+// The invitation uses the welcome email (position 1) and swaps its "## Your seat is saved" section for the question and three buttons,
+// and adds the "we may have crossed paths" note, so the two versions never drift apart.
+const TOKEN = /^[0-9a-f-]{36}$/i;
+const PREF_KEYS = ["notes", "updates", "podcast"] as const;
+const INVITE_NOTE = `One quick thing first. You and I may have crossed paths through business, academia, leadership, or somewhere along life's journey. I'm reconnecting with some wonderful people as I embark on this exciting new chapter.
+
+I'd love to keep you connected, but I also respect your time and your inbox. You get to decide whether you'd like to stay. No pressure and no hard feelings. Bless our hearts, we all get enough emails as it is!
+
+Now, let me share a little about what I believe.`;
+const INVITE_SEAT = `## Shall I save you a seat?
+
+I'd love for you to be part of this journey. Whether you're here for leadership insights, a good conversation over cappuccino, or practical tools to grow professionally, there's a seat at the table for you.
+
+{seat-buttons}`;
+function seatButtons(token?: string) {
+  const q = token ? `?t=${token}` : "";
+  const cell = (label: string, href: string, fill: boolean) => `<tr><td style="padding:0 0 10px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" style="background:${fill ? C.camel : C.ivory};border:1px solid ${fill ? C.camel : C.camel}"><a href="${href}" style="display:block;padding:14px 20px;font-family:${SANS};font-size:13px;letter-spacing:2px;text-transform:uppercase;color:${fill ? "#ffffff" : C.camelDark};text-decoration:none">${label}</a></td></tr></table></td></tr>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:8px 0 14px;max-width:340px">${cell("Yes, Save Me a Seat!", `${SITE}/seat.html${q}`, true)}${cell("Customize My Preferences", `${SITE}/preferences.html${q}`, false)}${cell("No, Thank You", `${SITE}/unsubscribe.html${q}${q ? "&" : "?"}no=1`, false)}</table>`;
+}
+export function inviteBody(welcomeBody: string) {
+  const parts = welcomeBody.replace(/\r/g, "").split(/\n{2,}/);
+  const i = parts.findIndex((b) => /^## Your seat is saved/i.test(b.trim()));
+  let j = i < 0 ? -1 : parts.findIndex((b, k) => k > i && /^#{1,2} /.test(b.trim()));
+  if (i >= 0) { if (j < 0) j = parts.length; parts.splice(i, j - i, INVITE_SEAT); } else parts.push(INVITE_SEAT);
+  const k = parts.findIndex((b) => /^Here is what I believe\./.test(b.trim()));
+  if (k >= 0) parts[k] = parts[k].trim().replace(/^Here is what I believe\.\s*/, INVITE_NOTE + " "); else parts.splice(2, 0, INVITE_NOTE);
+  return parts.join("\n\n");
+}
+async function inviteEmail(c: Cfg, token?: string) {
+  const { data: w } = await db.from("welcome_emails").select("*").eq("position", 1).single();
+  if (!w) throw new Error("Save welcome email 1 first.");
+  const q = token ? `?t=${token}` : "";
+  const unsub = `${SITE}/unsubscribe.html${q}${q ? "&" : "?"}no=1`, prefs = `${SITE}/preferences.html${q}`;
+  const body = inviteBody(w.body).replaceAll("{preferences}", prefs);
+  const reason = "You are receiving this one-time invitation because you and Dr. Karen Hamilton have crossed paths professionally. You will not receive her newsletters unless you choose \"Yes, Save Me a Seat!\"";
+  return {
+    subject: w.subject as string,
+    html: layout(c, bodyToHtml(body).replace(/<p[^>]*>\{seat-buttons\}<\/p>/, seatButtons(token)), { preheader: w.preheader ?? "", unsubscribeUrl: unsub, prefsUrl: prefs, sign: "seat", reason }),
+    text: `${bodyToText(body).replace("{seat-buttons}", `Yes, Save Me a Seat!: ${SITE}/seat.html${q}\nCustomize My Preferences: ${prefs}\nNo, Thank You: ${unsub}`)}${SEAT_SIGN_TXT}\n\n--\n${reason}\n${c.address}\nUnsubscribe: ${unsub}`,
+    headers: token ? { "List-Unsubscribe": `<${FN}?action=unsubscribe&t=${token}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined,
+  };
+}
+async function logEvent(row: { id?: string; email?: string } | null | undefined, event: string, detail: Record<string, unknown> = {}) {
+  if (!row?.email) return;
+  try { await db.from("subscriber_events").insert({ subscriber_id: row.id ?? null, email: row.email, event, detail }); } catch (_) { /* the record is extra; never fail the action */ }
+}
+function cleanPrefs(p: unknown) {
+  const o = (p && typeof p === "object" ? p : {}) as Record<string, unknown>;
+  return Object.fromEntries(PREF_KEYS.map((k) => [k, o[k] !== false]));
+}
+// Leaves the list from any state that could still get mail. Returns the row and whether they had been a confirmed subscriber.
+async function leaveList(token: string, when: Date, how: string) {
+  const { data } = await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: when.toISOString() })
+    .eq("token", token).eq("status", "subscribed").select("id, email, name, token").maybeSingle();
+  if (data) { await logEvent(data, "unsubscribed", { how }); return { row: data, wasSubscribed: true }; }
+  const { data: p } = await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: when.toISOString(), declined_at: when.toISOString() })
+    .eq("token", token).eq("status", "pending").select("id, email, name, token").maybeSingle();
+  if (p) await logEvent(p, "declined", { how });
+  return { row: p, wasSubscribed: false };
+}
+// Sends the one invitation to pending contacts who have not had it yet. 25 per call; the Portal calls again until none remain.
+async function sendInvites(limit = BATCH) {
+  const c = await cfg();
+  const { data: subs } = await db.from("subscribers").select("id, email, token").eq("status", "pending").is("invited_at", null).order("created_at").limit(limit);
+  const gap = 1000 / Math.max(1, c.rate_per_sec ?? 1); let sent = 0;
+  for (const s of subs ?? []) {
+    const m = await inviteEmail(c, s.token);
+    // Marked as invited first, so a failure can never lead to a second invitation.
+    await db.from("subscribers").update({ invited_at: new Date().toISOString() }).eq("id", s.id);
+    if (await send(c, { to: s.email, kind: "consent_invite", ...m })) { sent++; await logEvent(s, "invited"); }
+    await new Promise((r) => setTimeout(r, gap));
+  }
+  const { count } = await db.from("subscribers").select("id", { count: "exact", head: true }).eq("status", "pending").is("invited_at", null);
+  return { ok: true, sent, remaining: count ?? 0 };
+}
+// Adds contacts as "pending". Anyone already in the table (subscribed, unsubscribed, bounced, pending) is left untouched.
+async function importContacts(list: { email?: string; name?: string; contact_type?: string; context?: string; source?: string }[]) {
+  const seen = new Set<string>(); let added = 0, skipped = 0;
+  for (const r of list ?? []) {
+    const email = String(r.email ?? "").trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || seen.has(email)) { skipped++; continue; }
+    seen.add(email);
+    const [{ data: has }, { data: blocked }] = await Promise.all([
+      db.from("subscribers").select("id").eq("email", email).maybeSingle(),
+      db.from("email_suppressions").select("email").eq("email", email).maybeSingle()]);
+    if (has || blocked) { skipped++; continue; }
+    const { error } = await db.from("subscribers").insert({ email, name: String(r.name ?? "").trim() || null, status: "pending",
+      contact_type: r.contact_type === "podcast_guest" ? "podcast_guest" : "professional", context: r.context ?? null, source: r.source ?? "Imported contact" });
+    error ? skipped++ : added++;
+  }
+  return { ok: true, added, skipped };
 }
 async function drip() {
   const { data: st } = await db.from("settings").select("value").eq("key", "welcome_series").maybeSingle();
@@ -736,9 +848,8 @@ Deno.serve(async (req) => {
       const t = url.searchParams.get("t");
       if (t && /^[0-9a-f-]{36}$/i.test(t)) {
         const when = new Date();
-        const { data } = await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: when.toISOString() })
-          .eq("token", t).eq("status", "subscribed").select("email, name, token").maybeSingle();
-        await confirmUnsubscribe(data, when);   // only when they were subscribed a moment ago, so it is sent once
+        const { row, wasSubscribed } = await leaveList(t, when, "one-click");
+        if (wasSubscribed) await confirmUnsubscribe(row, when);   // only when they were subscribed a moment ago, so it is sent once
       }
       return json({ ok: true });
     }
@@ -761,19 +872,44 @@ Deno.serve(async (req) => {
       case "unsubscribe": {
         if (!/^[0-9a-f-]{36}$/i.test(b.token ?? "")) return json({ error: "bad link" }, 400);
         const when = new Date();
-        const { data } = await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: when.toISOString() })
-          .eq("token", b.token).eq("status", "subscribed").select("email, name, token").maybeSingle();
-        await confirmUnsubscribe(data, when);   // sent once: a second click finds nobody still subscribed
-        if (data) return json({ ok: true });
+        // A confirmed subscriber gets the one confirmation email. A pending contact pressing "No, Thank You" is simply removed: no further email.
+        const { row, wasSubscribed } = await leaveList(b.token, when, b.how === "no-thanks" ? "no-thanks" : "link");
+        if (wasSubscribed) await confirmUnsubscribe(row, when);   // sent once: a second click finds nobody still subscribed
+        if (row) return json({ ok: true });
         const { data: already } = await db.from("subscribers").select("id").eq("token", b.token).maybeSingle();
         return json({ ok: !!already });
       }
       case "resubscribe": {
         // "Come Back Anytime" in the unsubscribe confirmation: only the person holding the link can rejoin, and only by pressing the button.
         if (!/^[0-9a-f-]{36}$/i.test(b.token ?? "")) return json({ error: "bad link" }, 400);
-        const { data } = await db.from("subscribers").update({ status: "subscribed", unsubscribed_at: null })
-          .eq("token", b.token).in("status", ["unsubscribed", "subscribed"]).select("id").maybeSingle();
+        const { data } = await db.from("subscribers").update({ status: "subscribed", unsubscribed_at: null, consent_at: new Date().toISOString() })
+          .eq("token", b.token).in("status", ["unsubscribed", "subscribed"]).select("id, email").maybeSingle();
+        await logEvent(data, "resubscribed");
         return json({ ok: !!data });
+      }
+      case "seat_info": {
+        // What the confirmation and preferences pages show. Only the person holding the link from their own email can read it.
+        if (!TOKEN.test(b.token ?? "")) return json({ error: "bad link" }, 400);
+        const { data } = await db.from("subscribers").select("name, status, prefs").eq("token", b.token).maybeSingle();
+        if (!data) return json({ ok: false });
+        return json({ ok: true, first: firstName(data.name), status: data.status, prefs: cleanPrefs(data.prefs) });
+      }
+      case "confirm_seat":
+      case "save_prefs": {
+        // "Yes, Save Me a Seat!" and "Save My Preferences": the person presses the button on the page, which is their recorded consent.
+        if (!TOKEN.test(b.token ?? "")) return json({ error: "bad link" }, 400);
+        const now = new Date().toISOString();
+        const { data: cur } = await db.from("subscribers").select("id, email, status, prefs, consent_at, welcome_step").eq("token", b.token).maybeSingle();
+        if (!cur || ["bounced", "complained"].includes(cur.status)) return json({ ok: false });
+        const prefs = b.action === "save_prefs" ? cleanPrefs(b.prefs) : cleanPrefs(cur.prefs);
+        if (b.action === "save_prefs" && !PREF_KEYS.some((k) => prefs[k])) return json({ ok: false, error: "none" });   // page offers "No, Thank You" instead
+        const joining = cur.status !== "subscribed";
+        const { error } = await db.from("subscribers").update({ prefs, status: "subscribed", unsubscribed_at: null,
+          ...(joining ? { consent_at: now, welcome_step: Math.max(1, cur.welcome_step ?? 0) } : {}) }).eq("id", cur.id);
+        if (error) return json({ ok: false });
+        if (joining) await logEvent(cur, "confirmed", { from: cur.status, via: b.action === "save_prefs" ? "preferences" : "seat" });
+        if (b.action === "save_prefs") await logEvent(cur, "preferences", prefs);
+        return json({ ok: true, prefs });
       }
       case "reminders_off": {
         if (!/^[0-9a-f-]{36}$/i.test(b.token ?? "")) return json({ error: "bad link" }, 400);
@@ -822,6 +958,17 @@ Deno.serve(async (req) => {
       }
       case "send":
         return json(await sendBatch(b.campaign_id));
+      case "preview_invite":
+        return json({ html: (await inviteEmail(c)).html });
+      case "test_invite": {
+        const to = b.to || c.alert_to, m = await inviteEmail(c);
+        const ok = await send(c, { to, kind: "test", ...m, subject: "[TEST] " + m.subject });
+        return ok ? json({ ok, to }) : json({ error: "The email was not accepted. See the send log." }, 502);
+      }
+      case "import_contacts":
+        return json(await importContacts(b.contacts));
+      case "send_invites":
+        return json(await sendInvites());
       case "test_welcome": {
         const { data: w } = await db.from("welcome_emails").select("*").eq("position", b.position).single();
         if (!w) return json({ error: "Save the email first." }, 400);

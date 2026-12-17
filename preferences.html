@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email preferences | Cut the CRAP Leadership™</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="academy/assets/brand.css">
+<script src="academy/config.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+  .box { max-width: 540px; text-align: center; border-top: 8px solid #f9ebe8; }
+  .box img { width: 240px; max-width: 70%; margin: 0 auto 26px; display: block; }
+  .opts { text-align: left; margin: 18px auto 22px; max-width: 420px; }
+  .opts label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; margin: 0 0 10px; background: #f9ebe8; border: 1px solid #efd3ce; text-transform: none; letter-spacing: 0; font-size: 15px; line-height: 1.45; cursor: pointer; }
+  .opts input { width: auto; margin-top: 4px; flex: 0 0 auto; }
+  .opts small { display: block; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="card box">
+  <a href="index.html"><img src="logo-flat.png" alt="Cut the CRAP Leadership"></a>
+  <h1 id="h">Your email preferences</h1><div class="rule" style="margin:14px auto"></div>
+  <p id="msg" class="muted">Choose what you’d like to hear about from Dr. Karen Hamilton. Tick what you want, untick what you don’t, then save.</p>
+  <div class="opts" id="opts">
+    <label><input type="checkbox" id="p_notes" checked><span><strong>Monthly leadership note</strong><small>One short, practical note a month.</small></span></label>
+    <label><input type="checkbox" id="p_updates" checked><span><strong>Book, courses and professional development</strong><small>News about the book, new courses and learning opportunities.</small></span></label>
+    <label><input type="checkbox" id="p_podcast" checked><span><strong>Cappuccinos &amp; Cuts with Dr. K</strong><small>Invitations to the leadership series and upcoming live podcast.</small></span></label>
+  </div>
+  <button class="btn" id="go">Save My Preferences</button>
+  <p id="alt" style="margin-top:18px;font-size:14px"><a id="no" href="unsubscribe.html">No, thank you. Take me off the list.</a></p>
+  <p style="margin-top:22px"><a href="index.html">Back to the website</a></p>
+<p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; 2026 Dr. Karen Hamilton. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton.</p>
+</main>
+<script>
+  var t = new URLSearchParams(location.search).get('t'), a = window.ACADEMY_CONFIG || {};
+  function call(body) { body.token = t;
+    return fetch(a.supabaseUrl + '/functions/v1/email', { method: 'POST', headers: { apikey: a.supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+  var h = document.getElementById('h'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  var NOLINK = 'Please use the button in the email Dr. K sent you, or write to info@cutthecrapleadership.com and we’ll take care of it.';
+  var keys = ['notes', 'updates', 'podcast'], opts = document.getElementById('opts'), alt = document.getElementById('alt');
+  if (!t) { go.hidden = true; opts.hidden = true; alt.hidden = true; msg.textContent = NOLINK; }
+  else {
+    document.getElementById('no').href = 'unsubscribe.html?t=' + encodeURIComponent(t) + '&no=1';
+    call({ action: 'seat_info' }).then(function (j) {
+      if (!j.ok) { go.hidden = true; opts.hidden = true; alt.hidden = true; msg.textContent = NOLINK; return; }
+      keys.forEach(function (k) { document.getElementById('p_' + k).checked = j.prefs[k] !== false; });
+      if (j.status !== 'subscribed') go.textContent = 'Save and Keep Me on the List';
+    }).catch(function () {});
+    go.onclick = function () {
+      var p = {}; keys.forEach(function (k) { p[k] = document.getElementById('p_' + k).checked; });
+      if (!keys.some(function (k) { return p[k]; })) { msg.textContent = 'Nothing is ticked. To stop all emails, use “No, thank you” below. Otherwise tick at least one.'; return; }
+      go.disabled = true; var label = go.textContent; go.textContent = 'One moment…';
+      call({ action: 'save_prefs', prefs: p }).then(function (j) { if (!j.ok) throw 0;
+        h.textContent = 'Preferences saved'; msg.textContent = 'Thank you. You’ll only hear from me about what you chose. You can come back to this page anytime from the link at the bottom of any email.';
+        go.disabled = false; go.textContent = 'Save My Preferences'; })
+        .catch(function () { go.disabled = false; go.textContent = label; msg.textContent = 'That didn’t go through. Please try again, or email info@cutthecrapleadership.com.'; }); };
+  }
+</script>
+</body>
+</html>

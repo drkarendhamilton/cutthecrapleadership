@@ -165,7 +165,7 @@ async function load() {
   $('#ccPeople').innerHTML = [
     kpi('New students, 7 days', profiles.filter((p) => p.created_at >= since(7)).length, `${profiles.length} accounts in all`),
     kpi('Active enrollments', ents.length, `${ents.filter((e) => e.granted_at >= since(30)).length} new in 30 days`),
-    kpi('Email subscribers', subOk.length, `+${subOk.filter((s) => s.created_at >= since(30)).length} in 30 days &middot; ${subs.length - subOk.length} left`),
+    kpi('Email subscribers', subOk.length, `+${subOk.filter((s) => s.created_at >= since(30)).length} in 30 days &middot; ${subs.filter((s) => s.status === 'unsubscribed').length} left`),
     kpi('Last newsletter', camp ? camp.sent_count : '&mdash;', camp ? `${esc(camp.subject)} &middot; ${date(camp.sent_at)}` : 'None sent yet'),
     kpi('New leads, 7 days', leads.filter((l) => l.created_at >= since(7)).length),
   ].join('');

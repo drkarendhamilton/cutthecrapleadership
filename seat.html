@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save me a seat | Cut the CRAP Leadership™</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="academy/assets/brand.css">
+<script src="academy/config.js"></script>
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+  .box { max-width: 540px; text-align: center; border-top: 8px solid #f9ebe8; }
+  .box img { width: 240px; max-width: 70%; margin: 0 auto 26px; display: block; }
+  .opts { text-align: left; margin: 18px auto 22px; max-width: 420px; }
+  .opts label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; margin: 0 0 10px; background: #f9ebe8; border: 1px solid #efd3ce; text-transform: none; letter-spacing: 0; font-size: 15px; line-height: 1.45; cursor: pointer; }
+  .opts input { width: auto; margin-top: 4px; flex: 0 0 auto; }
+  .opts small { display: block; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="card box">
+  <a href="index.html"><img src="logo-flat.png" alt="Cut the CRAP Leadership"></a>
+  <h1 id="h">Shall I save you a seat?</h1><div class="rule" style="margin:14px auto"></div>
+  <p id="msg" class="muted">Press the button below to confirm that you’d like to hear from Dr. Karen Hamilton: one short leadership note a month, plus news about her book, courses and Cappuccinos &amp; Cuts with Dr. K. You can change your preferences or unsubscribe anytime.</p>
+  <button class="btn" id="go">Yes, Save Me a Seat!</button>
+  <p id="alt" style="margin-top:18px;font-size:14px"><a id="prefs" href="preferences.html">Customize my preferences</a> &nbsp;&middot;&nbsp; <a id="no" href="unsubscribe.html">No, thank you</a></p>
+  <p style="margin-top:22px"><a href="index.html">Back to the website</a></p>
+<p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; 2026 Dr. Karen Hamilton. Cut the Crap Leadership&trade; is a trademark of Dr. Karen Hamilton.</p>
+</main>
+<script>
+  var t = new URLSearchParams(location.search).get('t'), a = window.ACADEMY_CONFIG || {};
+  function call(body) { body.token = t;
+    return fetch(a.supabaseUrl + '/functions/v1/email', { method: 'POST', headers: { apikey: a.supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+  var h = document.getElementById('h'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  var NOLINK = 'Please use the button in the email Dr. K sent you, or write to info@cutthecrapleadership.com and we’ll take care of it.';
+  var alt = document.getElementById('alt');
+  function done(first) { h.textContent = 'Your seat is saved'; go.hidden = true;
+    msg.textContent = (first ? first + ', thank' : 'Thank') + ' you. You’re on the list, and I’m so glad you’re here. Your first leadership note is on its way soon.';
+    alt.innerHTML = '<a href="preferences.html?t=' + encodeURIComponent(t) + '">Customize my preferences</a> &nbsp;&middot;&nbsp; <a href="cappuccinos">Watch Cappuccinos &amp; Cuts</a>'; }
+  if (!t) { go.hidden = true; alt.hidden = true; msg.textContent = NOLINK; }
+  else {
+    document.getElementById('prefs').href = 'preferences.html?t=' + encodeURIComponent(t);
+    document.getElementById('no').href = 'unsubscribe.html?t=' + encodeURIComponent(t) + '&no=1';
+    call({ action: 'seat_info' }).then(function (j) {
+      if (!j.ok) { go.hidden = true; alt.hidden = true; msg.textContent = NOLINK; return; }
+      if (j.status === 'subscribed') { h.textContent = 'Your seat is already saved';
+        msg.textContent = 'You’re on the list, so there is nothing more to do. Thank you for being here.'; go.hidden = true; }
+    }).catch(function () {});
+    go.onclick = function () { go.disabled = true; go.textContent = 'One moment…';
+      call({ action: 'confirm_seat' }).then(function (j) { if (!j.ok) throw 0; call({ action: 'seat_info' }).then(function (i) { done(i.first); }).catch(function () { done(''); }); })
+        .catch(function () { go.disabled = false; go.textContent = 'Try Again'; msg.textContent = 'That didn’t go through. Please try again, or email info@cutthecrapleadership.com.'; }); };
+  }
+</script>
+</body>
+</html>

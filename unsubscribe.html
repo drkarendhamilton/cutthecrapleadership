@@ -32,17 +32,26 @@
     msg.textContent = 'Click below and Karen’s monthly leadership note will come to your inbox again. You can unsubscribe anytime.';
     go.textContent = 'Subscribe Me Again';
   }
+  var no = new URLSearchParams(location.search).get('no') === '1' && !!t && !back;
+  if (no) {
+    document.title = 'No, thank you | Cut the CRAP Leadership';
+    document.getElementById('h').textContent = 'No, thank you';
+    msg.textContent = 'Click below and you won’t hear from Dr. K by email again. No pressure and no hard feelings.';
+    go.textContent = 'Take Me Off the List';
+  }
   if (!t) { go.hidden = true; msg.textContent = 'Please use the Unsubscribe link at the bottom of one of Karen’s emails, or email info@cutthecrapleadership.com and we’ll take you off the list.'; }
   go.onclick = function () {
     go.disabled = true; go.textContent = 'One moment…';
     fetch(a.supabaseUrl + '/functions/v1/email', { method: 'POST',
       headers: { apikey: a.supabaseAnonKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: back ? 'resubscribe' : 'unsubscribe', token: t }) })
+      body: JSON.stringify({ action: back ? 'resubscribe' : 'unsubscribe', token: t, how: no ? 'no-thanks' : 'link' }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.ok) throw 0;
         if (back) { document.getElementById('h').textContent = 'You’re back on the list';
           msg.textContent = 'Glad to have you back. Your next leadership note arrives next month.'; go.hidden = true; return; }
+        if (no) { document.getElementById('h').textContent = 'All done';
+          msg.textContent = 'You’ve been taken off the list and won’t receive any more emails from Dr. K. Wishing you well.'; go.hidden = true; return; }
         document.getElementById('h').textContent = 'You’re unsubscribed';
         msg.textContent = 'You won’t receive any more newsletters. Thank you for reading, and keep cutting the crap.'; go.hidden = true;
       })
