@@ -30,6 +30,7 @@
   <aside class="side" aria-label="Business portal menu">
     <a class="brand" href="../../index.html"><img src="../../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
     <button class="navlink on" data-tab="command"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M12 12l4-4"/></svg><span class="txt">Command Center</span></button>
+    <button class="navlink" data-tab="studio"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3z M3 8l3-4h4l-3 4 M10 8l3-4h4l-3 4 M10 12l5 2.5-5 2.5z"/></svg><span class="txt">Media Studio</span></button>
     <button class="navlink" data-tab="overview"><svg viewBox="0 0 24 24"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg><span class="txt">Overview</span></button>
     <button class="navlink" data-tab="products"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4z M4 7l8 4 8-4 M12 11v10"/></svg><span class="txt">Products &amp; Pricing</span></button>
     <button class="navlink" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span class="txt">Orders</span></button>
@@ -111,6 +112,34 @@
         </div>
       </section>
 
+      <section class="panel" id="studio" hidden>
+        <h1>Media Studio</h1><div class="rule"></div>
+        <p class="muted" style="max-width:780px">Plan episodes, keep one calendar, find approved brand assets, and control what AI video and voice may cost. Every paid job is estimated first and waits for your approval.</p>
+        <div class="notice" style="max-width:780px"><strong>Prototype stage.</strong> No video or voice service is connected yet. Approving a job here records your decision and holds the budget; it does not generate anything or charge anything.</div>
+        <div id="stNotice"></div>
+
+        <div class="row" style="justify-content:space-between;align-items:center;margin-top:26px"><h2 style="margin:0">AI budget &amp; costs</h2>
+          <span><button class="btn small ghost" id="stBudgetBtn" type="button">Set Budget</button> <button class="btn small" id="stJobBtn" type="button">Add a Cost Estimate</button></span></div>
+        <div class="grid k4" id="stKpis" style="margin-top:14px"></div>
+        <div class="card" id="stProviders" style="margin-top:14px;overflow-x:auto"></div>
+        <h3 style="margin-top:24px">Jobs: estimate, approval, actual cost</h3>
+        <div class="card" id="stJobs" style="overflow-x:auto"></div>
+        <h3 style="margin-top:24px">Subscriptions you pay now</h3>
+        <div class="card" id="stSubs" style="overflow-x:auto"></div>
+
+        <div class="row" style="justify-content:space-between;align-items:center;margin-top:34px"><h2 style="margin:0">Episodes &amp; shot lists</h2><button class="btn small" id="stEpBtn" type="button">New Episode</button></div>
+        <div id="stEpisodes" style="margin-top:14px"></div>
+        <div id="stScenes"></div>
+
+        <h2 style="margin-top:34px">Calendar</h2>
+        <div class="card" id="stCalendar" style="overflow-x:auto"></div>
+
+        <div class="row" style="justify-content:space-between;align-items:center;margin-top:34px"><h2 style="margin:0">Brand asset vault</h2><button class="btn small" id="stAssetBtn" type="button">Add an Asset</button></div>
+        <p class="muted" style="max-width:780px">An index of what is approved for use. Files stay in Google Drive; this only points to them.</p>
+        <div class="row" style="margin:10px 0"><div style="flex:1 1 260px"><label for="stAssetFind">Search</label><input id="stAssetFind" type="search" placeholder="pink look, logo, disclaimer..."></div>
+          <div style="flex:0 1 200px"><label for="stAssetKind">Kind</label><select id="stAssetKind"></select></div></div>
+        <div class="card" id="stAssets" style="overflow-x:auto"></div>
+      </section>
       <section class="panel" id="overview" hidden>
         <h1>Good to see you, Karen</h1><div class="rule"></div>
         <div id="orderProblems"></div>
@@ -681,10 +710,55 @@
   <label for="ccPostNotes">Notes for Claude</label><textarea id="ccPostNotes" rows="2" placeholder="Changes you want, or why you skipped it"></textarea>
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" type="button" id="ccPostCancel">Cancel</button> <button class="btn" type="button" id="ccPostSave">Save</button></div>
 </form></dialog>
+<dialog id="stBudgetDlg"><form method="dialog">
+  <h2>AI budget</h2>
+  <p class="muted" style="font-size:14px">A job can be approved only while it fits both the overall budget and its service&rsquo;s limit. $0 blocks that service.</p>
+  <label for="stBudgetAll">Overall budget ($ a month)</label><input id="stBudgetAll" type="number" min="0" step="1">
+  <div id="stBudgetRows"></div>
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" type="button" data-stclose>Cancel</button> <button class="btn" type="button" id="stBudgetSave">Save</button></div>
+</form></dialog>
+<dialog id="stJobDlg"><form method="dialog">
+  <h2 id="stJobH">Job</h2><input type="hidden" id="stJobId">
+  <label for="stJobPurpose">What it makes</label><input id="stJobPurpose" placeholder="Wide shot of the caf&eacute;, 8 seconds">
+  <div class="row"><div><label for="stJobProvider">Service</label><select id="stJobProvider"></select></div><div><label for="stJobModel">Model (optional)</label><input id="stJobModel"></div></div>
+  <div class="row"><div><label for="stJobEst">Estimated cost ($)</label><input id="stJobEst" type="number" min="0" step="0.01"></div><div><label for="stJobEpisode">Episode</label><select id="stJobEpisode"></select></div></div>
+  <div id="stJobDoneRow"><div class="row"><div><label for="stJobActual">Actual cost ($)</label><input id="stJobActual" type="number" min="0" step="0.01"></div><div><label for="stJobStatus">Status</label><select id="stJobStatus"></select></div></div>
+    <label for="stJobUrl">Link to the finished file</label><input id="stJobUrl" type="url"></div>
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" type="button" data-stclose>Cancel</button> <button class="btn" type="button" id="stJobSave">Save</button></div>
+</form></dialog>
+<dialog id="stEpDlg"><form method="dialog">
+  <h2 id="stEpH">Episode</h2><input type="hidden" id="stEpId">
+  <label for="stEpTitle">Title</label><input id="stEpTitle">
+  <div class="row"><div><label for="stEpFormat">Format</label><select id="stEpFormat"></select></div><div><label for="stEpStatus">Stage</label><select id="stEpStatus"></select></div><div><label for="stEpAir">Air date</label><input id="stEpAir" type="date"></div></div>
+  <label for="stEpObj">What viewers should take away</label><textarea id="stEpObj" rows="2"></textarea>
+  <label for="stEpScript">Script</label><textarea id="stEpScript" rows="10"></textarea>
+  <label for="stEpUrl">Link to the finished video</label><input id="stEpUrl" type="url">
+  <label for="stEpNotes">Notes for Claude</label><textarea id="stEpNotes" rows="2"></textarea>
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" type="button" data-stclose>Cancel</button> <button class="btn" type="button" id="stEpSave">Save</button></div>
+</form></dialog>
+<dialog id="stSceneDlg"><form method="dialog">
+  <h2 id="stSceneH">Scene</h2><input type="hidden" id="stSceneId">
+  <div class="row"><div><label for="stScenePos">Order</label><input id="stScenePos" type="number" min="1" step="1"></div><div><label for="stSceneCam">Camera</label><select id="stSceneCam"></select></div><div><label for="stSceneSecs">Seconds</label><input id="stSceneSecs" type="number" min="0" step="0.5"></div></div>
+  <label for="stSceneLine">What is said</label><textarea id="stSceneLine" rows="4"></textarea>
+  <label for="stSceneDir">Direction (delivery, movement, sound)</label><textarea id="stSceneDir" rows="2"></textarea>
+  <div class="row"><div><label for="stSceneLook">Look</label><input id="stSceneLook"></div><div><label for="stSceneProps">Props</label><input id="stSceneProps"></div></div>
+  <label for="stSceneNotes">Notes for Claude</label><textarea id="stSceneNotes" rows="2" placeholder="What to change if this scene needs a redo"></textarea>
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" type="button" data-stclose>Cancel</button> <button class="btn" type="button" id="stSceneSave">Save</button></div>
+</form></dialog>
+<dialog id="stAssetDlg"><form method="dialog">
+  <h2 id="stAssetH">Asset</h2><input type="hidden" id="stAssetId">
+  <label for="stAssetName">Name</label><input id="stAssetName">
+  <div class="row"><div><label for="stAssetKindSel">Kind</label><select id="stAssetKindSel"></select></div><div><label for="stAssetStatus">Status</label><select id="stAssetStatus"></select></div></div>
+  <label for="stAssetUrl">Google Drive link</label><input id="stAssetUrl" type="url">
+  <label for="stAssetTags">Search words</label><input id="stAssetTags">
+  <label for="stAssetNotes">Notes</label><textarea id="stAssetNotes" rows="2"></textarea>
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" type="button" data-stclose>Cancel</button> <button class="btn" type="button" id="stAssetSave">Save</button></div>
+</form></dialog>
 
 <script type="module">
 import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, $ } from '../assets/app.js?v=20261204';
 import { initCommandCenter } from './command-center.js?v=20261217b';
+import { initStudio } from './studio.js?v=20261217a';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -1714,6 +1788,8 @@ if (location.hash === '#slides') document.querySelector('[data-tab="slides"]').c
 if (location.hash === '#bookkeeping') document.querySelector('[data-tab="finance"]').click();
 if (location.hash === '#bulk') document.querySelector('[data-tab="bulk"]').click();
 loaders.command = initCommandCenter({ flash });
+loaders.studio = initStudio({ flash });
+if (location.hash === '#studio') document.querySelector('[data-tab="studio"]').click();
 if (location.hash === '#overview') document.querySelector('[data-tab="overview"]').click();
 if (me) { loaders.overview(); if (!location.hash || location.hash === '#command' || location.hash === '#ccContent') loaders.command(); }
 </script>
