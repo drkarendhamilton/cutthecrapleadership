@@ -606,6 +606,9 @@ media = f'''
     <h3 class="display reveal" style="margin:72px 0 8px;font-size:clamp(28px,3vw,36px);">More photos</h3>
     <p class="reveal" style="margin-bottom:28px;">More looks and earlier photos of Dr. K.</p>
     <div class="mk-grid stagger">
+      {dl('Karen-Hamilton-Pink-Portrait.jpg','Pink &middot; Portrait')}
+      {dl('Karen-Hamilton-Pink-Sofa-Wide.jpg','Pink &middot; Caf&eacute; sofa')}
+      {dl('Karen-Hamilton-Pink-Full-Body.jpg','Pink &middot; Full length')}
       {dl('Karen-Hamilton-Navy-Dress-Portrait.jpg','Navy dress &middot; Portrait')}
       {dl('Karen-Hamilton-Navy-Dress-Wide.jpg','Navy dress &middot; Wide')}
       {dl('Karen-Hamilton-Ivory-Headshot.jpg','Ivory &middot; Classic')}

@@ -16,13 +16,21 @@
   .bar { display: flex; align-items: end; gap: 10px; height: 160px; padding-top: 10px; }
   .bar div { flex: 1; background: linear-gradient(180deg, var(--gold), var(--camel)); min-height: 2px; position: relative; }
   .bar span { position: absolute; bottom: -22px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--muted); }
+  .ccbar { position: relative; height: 12px; background: var(--surface-2); border: 1px solid var(--line); margin-top: 8px; }
+  .ccbar > div { height: 100%; background: linear-gradient(90deg, var(--gold), var(--camel)); }
+  .ccbar > i { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--espresso, #2a211b); opacity: .55; }
+  .ccchat { max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .ccmsg { padding: 12px 16px; max-width: 86%; line-height: 1.6; }
+  .ccmsg.user { align-self: flex-end; background: var(--surface-2); border: 1px solid var(--line); }
+  .ccmsg.assistant { align-self: flex-start; border-left: 3px solid var(--gold); background: var(--surface); }
 </style>
 </head>
 <body>
 <div class="shell">
   <aside class="side" aria-label="Business portal menu">
     <a class="brand" href="../../index.html"><img src="../../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
-    <button class="navlink on" data-tab="overview"><svg viewBox="0 0 24 24"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg><span class="txt">Overview</span></button>
+    <button class="navlink on" data-tab="command"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M12 12l4-4"/></svg><span class="txt">Command Center</span></button>
+    <button class="navlink" data-tab="overview"><svg viewBox="0 0 24 24"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg><span class="txt">Overview</span></button>
     <button class="navlink" data-tab="products"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v10l-8 4-8-4z M4 7l8 4 8-4 M12 11v10"/></svg><span class="txt">Products &amp; Pricing</span></button>
     <button class="navlink" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span class="txt">Orders</span></button>
     <button class="navlink" data-tab="bulk"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3z M16 10h4l1 3v4h-5 M6 19a2 2 0 100-4 2 2 0 000 4z M18 19a2 2 0 100-4 2 2 0 000 4z"/></svg><span class="txt">Bulk Book Orders</span><span class="badge" id="bulkNew" hidden style="margin-left:auto"></span></button>
@@ -49,7 +57,61 @@
     <main class="main" id="main">
       <div id="flash"></div>
 
-      <section class="panel" id="overview">
+      <section class="panel" id="command">
+        <div class="row" style="justify-content:space-between;align-items:baseline"><h1>Command Center</h1><span class="muted" id="ccDate"></span></div><div class="rule"></div>
+        <div id="ccNeeds"></div>
+
+        <div class="row" style="justify-content:space-between;align-items:center;margin-top:30px"><h2 style="margin:0">Goals</h2><button class="btn small ghost" type="button" id="ccGoalBtn">Change Goals</button></div>
+        <div class="card" style="margin-top:12px" id="ccGoals"></div>
+        <div id="ccPace"></div>
+
+        <h2 style="margin-top:34px">Money</h2>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))" id="ccMoney"></div>
+        <div class="grid c3" style="margin-top:16px">
+          <div class="card"><h3 style="margin-top:0">Book royalties by store</h3><div id="ccRoyalties"></div></div>
+          <div class="card"><h3 style="margin-top:0">Bills due in the next 7 days</h3><div id="ccBills"></div></div>
+        </div>
+
+        <h2 style="margin-top:34px">Students, leads &amp; email</h2>
+        <div class="grid k4" id="ccPeople"></div>
+        <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Speaking &amp; coaching pipeline</h3><div id="ccPipe"></div></div>
+
+        <div class="row" style="justify-content:space-between;align-items:center;margin-top:34px"><h2 style="margin:0">LinkedIn, YouTube, Amazon &amp; Google</h2><button class="btn small ghost" type="button" id="ccLogBtn">Log Numbers</button></div>
+        <p class="muted" style="font-size:14px;margin:6px 0 12px">Claude logs these each week from your accounts (or tap Log Numbers). Your Search Console report adds the Google numbers on the 1st.</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))" id="ccSocial"></div>
+        <div id="ccSearches" style="margin-top:12px"></div>
+
+        <div class="row" style="justify-content:space-between;align-items:center;margin-top:34px" id="ccContent"><h2 style="margin:0">Posts to approve</h2>
+          <span><button class="btn small ghost" type="button" id="ccWeekPrev" aria-label="Previous week">&lsaquo;</button> <strong id="ccWeekLabel"></strong> <button class="btn small ghost" type="button" id="ccWeekNext" aria-label="Next week">&rsaquo;</button></span></div>
+        <p class="muted" style="font-size:14px;margin:6px 0 12px">LinkedIn and YouTube only. One tap approves the week; Claude then schedules each post and marks it scheduled. Nothing goes out before you approve.</p>
+        <div id="ccPosts"></div>
+        <button class="btn" type="button" id="ccApproveWeek" hidden>Approve This Week</button>
+
+        <h2 style="margin-top:34px">Deadlines</h2>
+        <div class="card" id="ccDeadlines"></div>
+
+        <h2 style="margin-top:34px">Tool costs</h2>
+        <div class="card" id="ccCosts"></div>
+
+        <div class="row" style="justify-content:space-between;align-items:center;margin-top:34px"><h2 style="margin:0">Tips &amp; latest news</h2>
+          <span><span class="muted" id="ccNewsDate" style="font-size:13px"></span> <button class="btn small ghost" type="button" id="ccNewsBtn">Get Today&rsquo;s Briefing</button></span></div>
+        <div class="card" style="margin-top:12px" id="ccNews"></div>
+
+        <h2 style="margin-top:34px" id="ccChat">Ask Claude</h2>
+        <div class="card">
+          <p class="muted" style="font-size:14px;margin-top:0">Ask about your sales, students, leads, deadlines or posts. Claude reads your Portal numbers fresh each time and can&rsquo;t send, post or change anything. Runs on your monthly Claude API credit.</p>
+          <div id="ccChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+            <button class="btn small ghost" type="button" data-q="How is this month going compared with my goal?">How&rsquo;s this month going?</button>
+            <button class="btn small ghost" type="button" data-q="What should I focus on this week to grow sales?">What should I focus on this week?</button>
+            <button class="btn small ghost" type="button" data-q="Which leads should I follow up with, and what should I say?">Which leads need a follow-up?</button>
+            <button class="btn small ghost" type="button" data-q="What deadlines and bills are coming up in the next two weeks?">What&rsquo;s coming up?</button></div>
+          <div id="ccChatLog" class="ccchat"></div>
+          <form id="ccChatForm" class="row" style="margin-top:12px;align-items:end"><div style="flex:1 1 300px"><label for="ccAsk">Your question</label><textarea id="ccAsk" rows="2" placeholder="Ask Claude anything about your business"></textarea></div>
+            <div style="flex:0 0 auto"><button class="btn" id="ccSend">Ask</button></div></form>
+        </div>
+      </section>
+
+      <section class="panel" id="overview" hidden>
         <h1>Good to see you, Karen</h1><div class="rule"></div>
         <div id="orderProblems"></div>
         <div class="grid k4" id="kpis"></div>
@@ -92,7 +154,7 @@
       <section class="panel" id="leads" hidden>
         <h1>Website leads</h1><div class="rule"></div>
         <p class="muted">Every form on your website (speaking, workshops, coaching, book clubs, early readers, booking requests). You also get an email for each one.</p>
-        <div class="row" style="margin:14px 0"><div style="flex:0 1 220px"><label for="leadFilter">Show</label><select id="leadFilter"><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option><option value="all">All</option></select></div></div>
+        <div class="row" style="margin:14px 0"><div style="flex:0 1 220px"><label for="leadFilter">Show</label><select id="leadFilter"><option value="new">New</option><option value="contacted">Contacted</option><option value="proposal">Proposal sent</option><option value="booked">Booked</option><option value="closed">Closed</option><option value="all">All</option></select></div></div>
         <div id="leadTable"></div>
         <h2 style="margin-top:40px" id="mission">Mission discount requests</h2>
         <p class="muted">Churches and ministries, nonprofits, and schools and educators upload proof on the <a href="../mission-discount.html" target="_blank" rel="noopener">mission discount page</a>. You get an email for each one. Open the document, check the list, then approve (they get a 15% code by email, good for 12 months) or decline with a short reason. Documents stay here on record.</p>
@@ -595,8 +657,34 @@
     <span><button class="btn ghost" type="button" id="ciCancel">Cancel</button> <button class="btn" type="button" id="ciSave">Save</button></span></div>
 </form></dialog>
 
+<dialog id="ccMetricDlg"><form method="dialog">
+  <h2>Log a number</h2>
+  <label for="ccMetric">What</label><select id="ccMetric"></select>
+  <div class="row"><div><label for="ccMetricVal">Number</label><input id="ccMetricVal" type="number" step="any"></div><div><label for="ccMetricOn">As of</label><input id="ccMetricOn" type="date"></div></div>
+  <label for="ccMetricNote">Note (optional)</label><input id="ccMetricNote" placeholder="For Google clicks: your top searches">
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" type="button" id="ccMetricCancel">Cancel</button> <button class="btn" type="button" id="ccMetricSave">Save</button></div>
+</form></dialog>
+<dialog id="ccGoalDlg"><form method="dialog">
+  <h2>Goals</h2>
+  <div class="row"><div><label for="ccGoalMonth">Monthly goal ($)</label><input id="ccGoalMonth" type="number" min="1" step="100"></div>
+    <div><label for="ccGoalBasis">Count toward it</label><select id="ccGoalBasis"><option value="revenue">Revenue (all money in)</option><option value="net">Net profit (after expenses)</option></select></div></div>
+  <label for="ccGoalStar">North Star, total revenue ($)</label><input id="ccGoalStar" type="number" min="1" step="1000">
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" type="button" id="ccGoalCancel">Cancel</button> <button class="btn" type="button" id="ccGoalSave">Save</button></div>
+</form></dialog>
+<dialog id="ccPostDlg"><form method="dialog">
+  <h2 id="ccPostTitleH">Post</h2>
+  <input type="hidden" id="ccPostId">
+  <label for="ccPostBody">Post text</label><textarea id="ccPostBody" rows="9"></textarea>
+  <label for="ccPostComment">First comment (links go here)</label><textarea id="ccPostComment" rows="2"></textarea>
+  <div class="row"><div><label for="ccPostWhen">Goes out (Central time)</label><input id="ccPostWhen" type="datetime-local"></div>
+    <div><label for="ccPostStatus">Status</label><select id="ccPostStatus"><option value="draft">Draft</option><option value="approved">Approved</option><option value="scheduled">Scheduled</option><option value="posted">Posted</option><option value="skipped">Skip this one</option></select></div></div>
+  <label for="ccPostNotes">Notes for Claude</label><textarea id="ccPostNotes" rows="2" placeholder="Changes you want, or why you skipped it"></textarea>
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" type="button" id="ccPostCancel">Cancel</button> <button class="btn" type="button" id="ccPostSave">Save</button></div>
+</form></dialog>
+
 <script type="module">
 import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, $ } from '../assets/app.js?v=20261204';
+import { initCommandCenter } from './command-center.js?v=20261217b';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -607,7 +695,7 @@ document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
   loaders[b.dataset.tab]?.();
 });
 
-if (!connected) { notConnected($('#kpis')); $('#mode').textContent = 'Not connected'; }
+if (!connected) { notConnected($('#kpis')); notConnected($('#ccNeeds')); $('#mode').textContent = 'Not connected'; }
 const me = connected ? await requireUser({ admin: true }) : null;
 
 const loaders = {
@@ -1082,7 +1170,7 @@ loaders.leads = async () => {
     <td>${date(l.created_at)}</td><td>${esc(l.kind)}</td>
     <td><strong>${esc(l.name || '—')}</strong>${l.organization ? '<br>' + esc(l.organization) : ''}<br><a href="mailto:${esc(l.email)}">${esc(l.email)}</a>${l.newsletter ? '<br><span class="badge">on list</span>' : ''}</td>
     <td style="font-size:13px">${Object.entries(l.details || {}).map(([k, v]) => `<strong>${esc(k)}:</strong> ${esc(v)}`).join('<br>')}</td>
-    <td><select data-lead="${l.id}" aria-label="Lead status">${['new', 'contacted', 'closed'].map(s => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nothing here yet.</p>';
+    <td><select data-lead="${l.id}" aria-label="Lead status">${['new', 'contacted', 'proposal', 'booked', 'closed'].map(s => `<option ${s === l.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nothing here yet.</p>';
   $('#leadTable').onchange = async (e) => { const id = e.target.dataset.lead; if (!id) return;
     const { error } = await sb.from('leads').update({ status: e.target.value }).eq('id', id); error ? flash(error.message, 'error') : flash('Updated.'); };
 };
@@ -1625,7 +1713,9 @@ if (location.hash === '#videos') document.querySelector('[data-tab="videos"]').c
 if (location.hash === '#slides') document.querySelector('[data-tab="slides"]').click();
 if (location.hash === '#bookkeeping') document.querySelector('[data-tab="finance"]').click();
 if (location.hash === '#bulk') document.querySelector('[data-tab="bulk"]').click();
-if (me) loaders.overview();
+loaders.command = initCommandCenter({ flash });
+if (location.hash === '#overview') document.querySelector('[data-tab="overview"]').click();
+if (me) { loaders.overview(); if (!location.hash || location.hash === '#command' || location.hash === '#ccContent') loaders.command(); }
 </script>
 </body>
 </html>
