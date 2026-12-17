@@ -11,6 +11,7 @@
 //   course_reminders cron  - daily 'come back' reminders (settings course_reminders); reminders_off public (token link)
 //   preview_reminder / test_reminder admin - Portal > Email Marketing > Course reminders
 //   org_welcome  admin   – welcome email to an organization leader or team manager (Portal > Learning Reports)
+//   gift         admin   – thank-you gift: creates the account if needed, grants products, emails how to sign in
 // Deploy with JWT verification OFF. Secrets: SES_SMTP_USER, SES_SMTP_PASS, SES_SMTP_HOST (optional)
 import nodemailer from "npm:nodemailer@6.9.16";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -641,6 +642,41 @@ ${bodyToHtml(`[[Open Business Portal|${SITE}/academy/admin/index.html]]`)}`;
     html: layout(c, inner, { closing: false }), text: Object.entries(d).map(([k, v]) => `${k}: ${v}`).join("\n") });
 }
 
+// Thank-you gift from Karen: free access to products, with a sign-in email. Never a prize or contest.
+async function giftEmail(c: Cfg, to: string, name: string | null, slugs: string[], preview = false) {
+  const { data: prods } = await db.from("products").select("id, slug, title").in("slug", slugs);
+  const items = slugs.map((s) => prods?.find((p) => p.slug === s)).filter(Boolean) as { id: string; slug: string; title: string }[];
+  if (!items.length || items.length !== slugs.length) return { ok: false, error: "Product not found." };
+  const first = String(name ?? "").trim().split(/\s+/)[0];
+  let setup = "";
+  if (preview) setup = `\n\nFirst, set your password so you can sign in:\n\n[[Set My Password|${SITE}/academy/login.html]]`;
+  else {
+    const { data: prof } = await db.from("profiles").select("id").ilike("email", to).maybeSingle();
+    let uid: string | undefined = prof?.id;
+    if (!uid) {
+      const { data, error } = await db.auth.admin.createUser({ email: to, email_confirm: true, user_metadata: { full_name: name ?? "" } });
+      if (!data?.user) return { ok: false, error: "Could not create the account: " + (error?.message ?? "") };
+      uid = data.user.id;
+    }
+    // ignoreDuplicates: a gift never replaces something the person already bought.
+    const { error: ge } = await db.from("entitlements").upsert(
+      items.map((p) => ({ user_id: uid, product_id: p.id, source: "admin_grant", active: true })),
+      { onConflict: "user_id,product_id", ignoreDuplicates: true });
+    if (ge) return { ok: false, error: ge.message };
+    await db.from("audit_log").insert({ action: "gift.granted", detail: { email: to, products: slugs } }).then(() => {}, () => {});
+    const { data: u } = await db.auth.admin.getUserById(uid);
+    if (u?.user && !u.user.last_sign_in_at) {
+      const { data: link } = await db.auth.admin.generateLink({ type: "recovery", email: to, options: { redirectTo: `${SITE}/academy/reset.html` } });
+      if (link?.properties?.action_link) setup = `\n\nFirst, set your password so you can sign in:\n\n[[Set My Password|${link.properties.action_link}]]`;
+    }
+  }
+  const body = `# A thank-you gift for you${first ? ", " + first : ""}.\n\nYou were one of the very first people to sign up to hear from me. I noticed. And I'm grateful.\n\nSo here is a gift, with my thanks. No catch. Nothing to buy.\n\n${items.map((p) => `- ${p.title}`).join("\n")}\n\nYour gift is already waiting for you in My Academy.${setup}\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nSign in with this same email address. If the password button has expired, tap "Forgot password?" on the sign-in page and a fresh link will come to you. Questions? Just reply to this email.\n\nOne more thing. I share short leadership lessons on YouTube, and I'd love to have you there.\n\n[[Subscribe on YouTube|${YOUTUBE}]]\n\nNow, one thing to do this week: open the first lesson. Just one. That's how the work starts.`;
+  const m = { subject: "A thank-you gift from Dr. K", html: layout(c, bodyToHtml(body), { preheader: "A free course and my book, with my thanks." }), text: bodyToText(body) + SIGN_TXT };
+  if (preview) return { ok: true, ...m };
+  const ok = await send(c, { to, kind: "gift", ...m });
+  return ok ? { ok, to, granted: items.map((p) => p.title) } : { ok: false, error: "Access was given, but the email did not send. See the send log." };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   const url = new URL(req.url);
@@ -785,6 +821,12 @@ Deno.serve(async (req) => {
       case "mission_decision": {
         if (!/^[0-9a-f-]{36}$/i.test(b.id ?? "")) return json({ error: "bad request" }, 400);
         const r = await missionDecision(c, b.id, b.decision === "approve", b.reason ? String(b.reason).slice(0, 600) : undefined);
+        return r.ok ? json(r) : json(r, 400);
+      }
+      case "gift": {
+        const slugs = Array.isArray(b.products) ? b.products.map(String).slice(0, 6) : [];
+        if (!b.preview && !/^\S+@\S+\.\S+$/.test(b.to ?? "")) return json({ error: "Enter a valid email address." }, 400);
+        const r = await giftEmail(c, String(b.to ?? "").trim().toLowerCase(), b.name ?? null, slugs, b.preview === true);
         return r.ok ? json(r) : json(r, 400);
       }
       case "status":
