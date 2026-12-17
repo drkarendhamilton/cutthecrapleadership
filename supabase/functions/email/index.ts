@@ -92,6 +92,9 @@ const P = `margin:0 0 18px;font-family:${SANS};font-size:16px;line-height:1.65;c
 export function bodyToHtml(body: string) {
   return body.replace(/\r/g, "").split(/\n{2,}/).map((block) => {
     const b = block.trim(); if (!b) return "";
+    // YouTube link with the YouTube logo beside it: [[YouTube: Watch the podcast|https://...]]
+    const yt = b.match(/^\[\[YouTube:\s*(.+?)\|(https?:\/\/\S+?)\]\]$/);
+    if (yt) return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td style="padding-right:10px;vertical-align:middle"><a href="${esc(yt[2])}"><img src="${SITE}/youtube-icon-email.png" width="34" height="24" alt="YouTube" style="display:block;border:0"></a></td><td style="vertical-align:middle;font-family:${SANS};font-size:16px;line-height:1.4"><a href="${esc(yt[2])}" style="color:${C.camelDark};text-decoration:underline;font-weight:600">${inline(yt[1])}</a></td></tr></table>`;
     const btn = b.match(/^\[\[(.+?)\|(https?:\/\/\S+?)\]\]$/);
     if (btn) return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td style="background:${C.camel}"><a href="${esc(btn[2])}" style="display:inline-block;padding:14px 28px;font-family:${SANS};font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none">${esc(btn[1])}</a></td></tr></table>`;
     // Picture on its own line: ![description](image address){link address}. The link part is optional.
@@ -153,7 +156,9 @@ Thank you kindly for the time you gave me in your inbox. The door's always open 
 
 ![Cappuccinos & Cuts with Dr. K](${SITE}/cappuccinos-cuts-cover-email.jpg){${SITE}/cappuccinos}
 
-And if you'd like leadership talk without the email, pull up a chair at [Cappuccinos & Cuts with Dr. K](${SITE}/cappuccinos), my podcast on YouTube.`;
+And if you'd like leadership talk without the email, pull up a chair at Cappuccinos & Cuts with Dr. K, my podcast.
+
+[[YouTube: Watch Cappuccinos & Cuts on YouTube|${SITE}/cappuccinos]]`;
 }
 async function confirmUnsubscribe(row: { email: string; name?: string | null; token?: string | null } | null | undefined, when: Date) {
   if (!row?.email) return;
