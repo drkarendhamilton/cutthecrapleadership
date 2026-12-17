@@ -160,6 +160,59 @@ page('about.html', 'About Dr. Karen Hamilton, DSL | Cut the Crap Leadership',
 
 # ------------------------------------------------------------------ POSTS
 POSTS = [
+ dict(slug='blog-unhealed-hurt-leadership-decisions.html', k='Assumptions',
+      title='How Unhealed Hurt Affects Leadership Decisions (and How to Check Yourself)',
+      h1='How unhealed hurt affects leadership decisions: <em>is it the facts, or an old wound?</em>',
+      desc='Old hurts can quietly shape how a leader reads people. How to notice it, and six honest questions to check whether a judgment is about facts or an old wound.',
+      teaser='Some of the assumptions that cost leaders the most never started at work. They started in an old hurt.',
+      date='2026-12-17',
+      body='''
+<p>Some of the assumptions that cost leaders the most never started at work. They started in an old hurt.</p>
+<p>A boss who took credit for your work. A colleague who smiled in the meeting and undercut you after it. A team that let you down when you needed them most. You moved on. You got promoted. You told yourself it was behind you. But if you are honest, part of you may still be reading new people through that old story. That is how unhealed hurt affects leadership decisions: quietly, and usually without you noticing.</p>
+<p>I know what it feels like to be on the receiving end of an assumption. I was often the youngest person in the room, and I could watch people decide what I was worth before I finished a sentence. That taught me to be ruthless about not doing it to anyone else. It also taught me something harder. Being underestimated, overlooked or betrayed does not make you immune. Sometimes it makes you more at risk, because the hurt makes the old story feel like wisdom.</p>
+
+<h2>How unhealed hurt shows up in leadership decisions</h2>
+<p>An old wound rarely announces itself. It dresses up as instinct. Here is what it can look like:</p>
+<ul>
+<li><strong>You expect betrayal before anyone has earned it.</strong> A new team member asks a lot of questions, and you hear a challenge to your authority.</li>
+<li><strong>One small thing feels enormous.</strong> A missed deadline lands as disrespect, because it sounds like someone who once did not respect you.</li>
+<li><strong>You hold on to control you should give away.</strong> Delegating feels risky, because the last time you trusted someone, it cost you.</li>
+<li><strong>You decide who someone is in the first week.</strong> They remind you of somebody, and the file is closed before they have done anything.</li>
+<li><strong>You avoid the hard conversation.</strong> Not because it isn&rsquo;t needed, but because the last one went badly and you are still carrying it.</li>
+</ul>
+<p>None of that makes you a bad leader. It makes you a human one. But the people you lead should not have to pay for a hurt they did not cause.</p>
+
+<div class="pq">The person in front of you deserves to be judged on what they did, not on what someone else did to you.</div>
+
+<h2>Is this about the facts, or about an old hurt?</h2>
+<p>My favorite question in leadership is three words long: <em>How do you know?</em> I spent years asking it of doctoral candidates who wanted to write the conclusion before they collected the data. Leaders need it just as much, and the first person we need to ask is ourselves.</p>
+<p>A lesson I carry from a mentor who has challenged me: the first difficult conversation may need to happen inside the leader before it happens across the desk. Before you make a call about a person, take five honest minutes with these questions:</p>
+<ol>
+<li><strong>What have I actually seen?</strong> Not heard secondhand. Not sensed. Seen.</li>
+<li><strong>Who does this person remind me of?</strong> If an answer comes quickly, pay attention to it.</li>
+<li><strong>Am I reacting to a fact or to a fear?</strong></li>
+<li><strong>Would I read this the same way if someone else had done it?</strong></li>
+<li><strong>Am I speaking from conviction or from an old wound?</strong></li>
+<li><strong>What would change my mind, and have I gone looking for it?</strong></li>
+</ol>
+<p>Sometimes the answers will confirm that you read the situation right. Good. Act on it, clearly and fairly. Other times you will find that the strongest evidence in your head is a memory, not a fact. That is the moment to slow down, ask the person, and let the facts in front of you do the deciding.</p>
+
+<h2>The leader goes first</h2>
+<p>I have had to question my own first impressions and admit that confidence can sound like certainty even when a fact is missing. That is not weakness. That is the job. A caring leader is not the one who never makes a wrong read. It is the one who catches it before somebody else pays the price.</p>
+<p>And here is the part that takes courage. Some hurts are bigger than a five-minute check. If you notice the same old story showing up again and again, that is not a sign you are broken. It is a sign the hurt is worth working through with a coach, a counselor or a trusted mentor who cares enough to tell you the truth.</p>
+<p>Stop carrying what isn&rsquo;t yours. That old wound was never your team&rsquo;s to carry either.</p>
+
+<div class="box">
+<h3>Cut This</h3>
+<p>The &ldquo;I already know how this goes&rdquo; reaction. When a new person or situation feels familiar, treat that feeling as a question, not a verdict.</p>
+<h3>Do This</h3>
+<p>Pick one person on your team you made up your mind about quickly. This week, write down only what you have actually seen them do. Then have one real conversation that starts with: &ldquo;I may be reading this wrong. Tell me what I&rsquo;m missing.&rdquo;</p>
+<h3>The Tool</h3>
+<p>If the same story keeps showing up in how you lead, you do not have to sort it out alone. <a href="coaching.html">Leadership coaching with Dr. K</a> gives you a candid thinking partner to look at it honestly and lead from what is true.</p>
+</div>
+
+<p>Your team deserves a leader who sees them clearly. So do you. Start with one person, this week.</p>
+'''),
  dict(slug='blog-complacency-in-leadership.html', k='Complacency',
       title='Complacency in Leadership: 6 Signs Your Team Is Coasting',
       h1='Complacency in leadership: <em>6 signs your team is coasting.</em>',
