@@ -1295,7 +1295,7 @@ loaders.email = async () => {
     sb.from('settings').select('value').eq('key', 'email').maybeSingle()]);
   subs = sdata || [];
   const active = subs.filter(s => s.status === 'subscribed').length;
-  $('#emailKpis').innerHTML = [['Subscribers', active], ['Unsubscribed', subs.filter(s => s.status === 'unsubscribed').length],
+  $('#emailKpis').innerHTML = [['Subscribers', active], ['Pending consent', subs.filter(s => s.status === 'pending').length], ['Unsubscribed', subs.filter(s => s.status === 'unsubscribed').length],
     ['Newsletters sent', (camps || []).filter(c => c.status === 'sent').length], ['Emails sent (recent)', (log || []).filter(l => l.status === 'sent').length]]
     .map(([l, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${l}</div></div>`).join('');
   callEmail({ action: 'status' }).then(j => $('#emailStatus').innerHTML = j.connected ? '' :
@@ -1315,18 +1315,18 @@ loaders.email = async () => {
 };
 function drawSubs() {
   const q = $('#subQ').value.toLowerCase(); const rows = subs.filter(s => !q || (s.email + ' ' + (s.name || '')).toLowerCase().includes(q)).slice(0, 300);
-  $('#subTable').innerHTML = rows.length ? `<table><thead><tr><th>Email</th><th>Name</th><th>Joined from</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>${rows.map(s => `<tr>
-    <td>${esc(s.email)}</td><td>${esc(s.name || '')}</td><td>${esc(s.source || '')}</td><td><span class="badge ${s.status === 'subscribed' ? 'live' : ''}">${esc(s.status)}</span></td><td>${date(s.created_at)}</td>
-    <td>${s.status === 'subscribed' ? `<button class="btn small ghost" data-unsub="${s.id}">Unsubscribe</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No subscribers yet. People join when they tick “send me Karen’s notes” on any website form.</p>';
+  $('#subTable').innerHTML = rows.length ? `<table><thead><tr><th>Email</th><th>Name</th><th>Joined from</th><th>Type</th><th>Status</th><th>Consent</th><th>Date</th><th></th></tr></thead><tbody>${rows.map(s => `<tr>
+    <td>${esc(s.email)}</td><td>${esc(s.name || '')}</td><td>${esc(s.source || '')}</td><td>${{ podcast_guest: 'Podcast guest', professional: 'Professional contact' }[s.contact_type] || 'Subscriber'}</td><td><span class="badge ${s.status === 'subscribed' ? 'live' : ''}">${s.status === 'pending' ? 'pending consent' : esc(s.status)}</span></td><td>${s.consent_at ? date(s.consent_at) : s.status === 'pending' ? (s.invited_at ? 'Invited ' + date(s.invited_at) : 'Not invited yet') : ''}</td><td>${date(s.created_at)}</td>
+    <td>${s.status === 'subscribed' || s.status === 'pending' ? `<button class="btn small ghost" data-unsub="${s.id}">Unsubscribe</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No subscribers yet. People join when they tick “send me Karen’s notes” on any website form.</p>';
 }
 $('#subQ').oninput = drawSubs;
 $('#subTable').onclick = async (e) => { const id = e.target.dataset.unsub; if (!id || !confirm('Take this person off the list?')) return;
   await sb.from('subscribers').update({ status: 'unsubscribed', unsubscribed_at: new Date().toISOString() }).eq('id', id); loaders.email(); };
 $('#subAdd').onsubmit = async (e) => { e.preventDefault();
-  const { error } = await sb.from('subscribers').insert({ email: $('#subEmail').value.trim().toLowerCase(), name: $('#subName').value.trim() || null, source: 'Added by Karen' });
+  const { error } = await sb.from('subscribers').insert({ email: $('#subEmail').value.trim().toLowerCase(), name: $('#subName').value.trim() || null, source: 'Added by Karen', consent_at: new Date().toISOString() });
   error ? flash(error.code === '23505' ? 'That email is already on the list.' : error.message, 'error') : (e.target.reset(), flash('Subscriber added.'), loaders.email()); };
 $('#subExport').onclick = () => {
-  const csv = ['email,name,source,status,joined'].concat(subs.map(s => [s.email, s.name || '', s.source || '', s.status, s.created_at.slice(0, 10)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))).join('\n');
+  const csv = ['email,name,source,type,status,consent_date,invited,unsubscribed,preferences,joined'].concat(subs.map(s => [s.email, s.name || '', s.source || '', s.contact_type || '', s.status, (s.consent_at || '').slice(0, 10), (s.invited_at || '').slice(0, 10), (s.unsubscribed_at || '').slice(0, 10), Object.keys(s.prefs || {}).filter(k => s.prefs[k]).join(' '), s.created_at.slice(0, 10)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'subscribers.csv'; a.click(); };
 $('#esSave').onclick = async () => {
   const value = { from_name: $('#esName').value.trim(), from_email: $('#esFrom').value.trim(), reply_to: $('#esReply').value.trim(),
