@@ -244,14 +244,14 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var btn = document.createElement('button'); btn.id = 'ctc-chat-btn'; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'ctc-chat');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask Clara</span>';
-  btn.setAttribute('aria-label', 'Ask Clara, the website helper');
-  var box = document.createElement('div'); box.id = 'ctc-chat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Clara, the Cut the Crap Leadership helper');
-  box.innerHTML = '<header><div><strong>Clara</strong><small>Cut the Crap Leadership helper</small></div><button type="button" aria-label="Close">&times;</button></header>' +
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask Emily</span>';
+  btn.setAttribute('aria-label', 'Ask Emily, the website helper');
+  var box = document.createElement('div'); box.id = 'ctc-chat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Emily, the Cut the Crap Leadership Front Desk helper');
+  box.innerHTML = '<header><div><strong>Emily</strong><small>Front Desk &middot; automated helper</small></div><button type="button" aria-label="Close">&times;</button></header>' +
     '<div id="ctc-log" aria-live="polite"></div><div id="ctc-chips"></div>' +
     '<form id="ctc-form" autocomplete="off"><input id="ctc-in" type="text" maxlength="400" placeholder="Type your question…" aria-label="Your question"><button type="submit">Ask</button></form>' +
     '<div id="ctc-ask"><select id="ctc-topic" aria-label="Topic"><option value="Chat question">General question</option><option value="Billing support">Billing</option><option value="Tech support">Tech problem</option><option value="Academy support">Academy / courses</option><option value="Team purchase">Team purchase</option><option value="Discount request">Discount request</option></select><input id="ctc-name" type="text" placeholder="First name (optional)" maxlength="80"><input id="ctc-email" type="email" placeholder="Your email *" maxlength="160"><textarea id="ctc-q" placeholder="Your question *" maxlength="1500"></textarea><div class="row"><button type="button" id="ctc-send">Send to Dr. K</button><button type="button" class="ghost" id="ctc-cancel">Cancel</button></div></div>' +
-    '<div class="ctc-note">Clara is an automated helper. For anything personal, ask for a person.</div>';
+    '<div class="ctc-note">Emily is an automated helper. For anything personal, ask for a person.</div>';
   document.body.appendChild(btn); document.body.appendChild(box);
 
   var log = box.querySelector('#ctc-log'), chips = box.querySelector('#ctc-chips'), form = box.querySelector('#ctc-form'),
@@ -317,7 +317,7 @@
         });
     }).then(function () {
       closeAsk(); box.querySelector('#ctc-q').value = '';
-      say('<p>Thank you' + (name ? ', ' + esc(name) : '') + '. Clara has passed your question on to Dr. K&rsquo;s team, and you&rsquo;ll hear back at <strong>' + esc(email) + '</strong> within two business days.</p>');
+      say('<p>Thank you' + (name ? ', ' + esc(name) : '') + '. Emily has passed your question on to Dr. K&rsquo;s team, and you&rsquo;ll hear back at <strong>' + esc(email) + '</strong> within two business days.</p>');
     }).catch(function () {
       say('<p>Sorry, that didn&rsquo;t send. Please email <a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Question from the website') + '&body=' + encodeURIComponent(q) + '">' + MAIL + '</a> or call ' + PHONE + '.</p>');
     }).then(function () { sendBtn.disabled = false; });
@@ -328,7 +328,7 @@
     box.classList.toggle('open', v); btn.setAttribute('aria-expanded', v ? 'true' : 'false');
     if (v && !started) {
       started = true; products();
-      say('<p>Hi! I&rsquo;m <strong>Clara</strong>, the Cut the Crap Leadership helper. Ask me about the book, the Academy, speaking, workshops, coaching or book clubs. I can also help with <strong>the Academy</strong>, <strong>billing</strong> and <strong>tech problems</strong>. Type a question or tap a topic below.</p>');
+      say('<p>Hi! I&rsquo;m <strong>Emily</strong>, the automated Front Desk helper for Cut the Crap Leadership. Ask me about the book, the Academy, speaking, workshops, coaching or book clubs. I can also help with <strong>the Academy</strong>, <strong>billing</strong> and <strong>tech problems</strong>. Type a question or tap a topic below.</p>');
       showChips();
     }
     if (v) setTimeout(function () { inp.focus(); }, 50);
