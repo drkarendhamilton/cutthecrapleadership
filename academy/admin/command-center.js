@@ -312,7 +312,7 @@ async function refreshNews() {
 
 // ---- Chat ----
 function drawChat() {
-  $('#ccChatLog').innerHTML = state.chat.map((m) => `<div class="ccmsg ${m.role}">${m.role === 'assistant' ? '<span class="eyebrow" style="font-size:10px">Claude</span>' : ''}<div>${esc(m.content).replace(/\n/g, '<br>')}</div></div>`).join('');
+  $('#ccChatLog').innerHTML = state.chat.map((m) => `<div class="ccmsg ${m.role}">${m.role === 'assistant' ? '<span class="eyebrow" style="font-size:10px">Claude</span>' : ''}<div>${esc(m.content).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^#+\s*/gm, '').replace(/\n/g, '<br>')}</div></div>`).join('');
   $('#ccChatLog').scrollTop = $('#ccChatLog').scrollHeight;
 }
 async function ask(text) {
