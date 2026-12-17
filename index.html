@@ -114,6 +114,11 @@
   .podcast .pc-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 26px 0 18px; }
   .podcast .pc-note { font-size: 13px; color: #7a6a5c; line-height: 1.6; }
   .podcast .pc-note a { color: inherit; }
+  .podcast .pc-promo { max-width: 960px; margin: 64px auto 0; text-align: center; }
+  .podcast .pc-promo .eyebrow { margin-bottom: 18px; }
+  .podcast .pc-promo-frame { border: 1px solid rgba(196,154,94,.55); padding: 10px; background: #fff; box-shadow: 0 30px 60px -30px rgba(42,33,27,.35); }
+  .podcast .pc-promo-embed { position: relative; aspect-ratio: 16 / 9; width: 100%; }
+  .podcast .pc-promo-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
   @media (max-width: 860px) { .podcast .pc-grid { grid-template-columns: 1fr; gap: 36px; } .podcast { padding: 72px 0; } }
   .watch { background: radial-gradient(80% 120% at 50% 40%, #1d1d1f 0%, #111113 60%, #0a0a0b 100%); padding: 84px 0; text-align: center; }
   .watch .eyebrow { color: var(--gold); }
@@ -940,6 +945,16 @@
         <a class="yt-btn" href="https://www.youtube.com/channel/UC2I4Iaj7enA2HZBRs8jnZ7A?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><span>Subscribe on YouTube</span></a>
       </div>
       <p class="pc-note">Educational series. Characters and scenarios are fictional composites. Dr. K appears as an AI digital twin speaking her own script. <a href="disclaimer.html">Full disclaimer</a>.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pc-promo reveal">
+      <div class="eyebrow">Watch the Promo</div>
+      <div class="pc-promo-frame">
+        <div class="pc-promo-embed">
+          <iframe src="https://www.youtube-nocookie.com/embed/rduswp8Umbc?rel=0" title="Cappuccinos &amp; Cuts with Dr. K | Official Promo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
     </div>
   </div>
 </section>
