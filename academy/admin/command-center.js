@@ -79,10 +79,12 @@ async function load() {
     sb.from('social_posts').select('id', { count: 'exact', head: true }).eq('status', 'draft').gte('week_of', mondayOf(today)),
     sb.from('briefing_items').select('*').order('briefing_on', { ascending: false }).order('kind', { ascending: false }).limit(12),
   ]);
-  const err = r.find((x) => x.error && !/does not exist|schema cache/i.test(x.error.message));
-  if (r.some((x) => x.error && /does not exist|schema cache/i.test(x.error.message)))
+  // The mission discount count is optional: a failure there must not hide the rest of the screen.
+  const err = r.find((x, i) => i !== 15 && x.error && !/does not exist|schema cache/i.test(x.error.message || ''));
+  if (r.some((x) => x.error && /does not exist|schema cache/i.test(x.error.message || '')))
     $('#ccNeeds').innerHTML = '<div class="notice error">The Command Center tables aren&rsquo;t set up yet. Run migration <code>0037_command_center.sql</code> in the Supabase SQL editor, then reload.</div>';
-  else if (err) $('#ccNeeds').innerHTML = `<div class="notice error">${esc(err.error.message)}</div>`;
+  else if (err) $('#ccNeeds').innerHTML = `<div class="notice error">${esc(err.error.message || 'Part of this screen could not load. Please reload.')}</div>`;
+  else $('#ccNeeds').innerHTML = '';
   const [profit, income, orders, taxMoves, bills, comp, leads, subs, lastCamp, profiles, ents, metrics, fb, asst, settings, , , , brief] = r.map((x) => x.data ?? []);
   const [mvPending, bulkNew, draftPosts] = [r[15], r[16], r[17]].map((x) => ({ count: x.count || 0 }));
   const cfg = Object.fromEntries(settings.map((s) => [s.key, s.value]));
@@ -310,7 +312,7 @@ async function refreshNews() {
 
 // ---- Chat ----
 function drawChat() {
-  $('#ccChatLog').innerHTML = state.chat.map((m) => `<div class="ccmsg ${m.role}">${m.role === 'assistant' ? '<span class="eyebrow" style="font-size:10px">Claude</span>' : ''}<div>${esc(m.content).replace(/\n/g, '<br>')}</div></div>`).join('');
+  $('#ccChatLog').innerHTML = state.chat.map((m) => `<div class="ccmsg ${m.role}">${m.role === 'assistant' ? '<span class="eyebrow" style="font-size:10px">Claude</span>' : ''}<div>${esc(m.content).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^#+\s*/gm, '').replace(/\n/g, '<br>')}</div></div>`).join('');
   $('#ccChatLog').scrollTop = $('#ccChatLog').scrollHeight;
 }
 async function ask(text) {
