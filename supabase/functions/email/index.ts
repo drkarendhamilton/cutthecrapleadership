@@ -118,7 +118,7 @@ export function bodyToText(body: string) {
 
 // The same picture, YouTube logo and podcast link in every email Dr. K sends to readers and customers (Karen, Dec 17 2026).
 // Left out of the alerts she receives herself, of order receipts (kept plain so they look official), and of an email whose body already shows the photo or the show cover.
-const BLUSH = "#f9ebe8", BLUSH_LINE = "#efd3ce";   // soft pink, matched to her pink podcast outfit
+const BLUSH = "#f6dcd8", BLUSH_LINE = "#e9bfb9";   // soft pink, matched to her pink podcast outfit
 const PODCAST_BLOCK = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;background:${BLUSH};border:1px solid ${BLUSH_LINE}"><tr><td style="padding:20px 22px 2px"><p style="margin:0 0 12px"><a href="${SITE}/cappuccinos"><img src="${SITE}/dr-k-pink-sofa-email.jpg" width="320" alt="Dr. K on the Cappuccinos &amp; Cuts sofa" style="display:block;width:320px;max-width:100%;height:auto;border:0"></a></p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 18px"><tr><td style="padding-right:10px;vertical-align:middle"><a href="${SITE}/cappuccinos"><img src="${SITE}/youtube-icon-email.png" width="34" height="24" alt="YouTube" style="display:block;border:0"></a></td><td style="vertical-align:middle;font-family:${SANS};font-size:16px;line-height:1.4"><a href="${SITE}/cappuccinos" style="color:${C.camelDark};text-decoration:underline;font-weight:600">Watch Cappuccinos &amp; Cuts on YouTube</a></td></tr></table></td></tr></table>`;
 function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean; reason?: string; unsubscribeLabel?: string; plain?: boolean } = {}) {
