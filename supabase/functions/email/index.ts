@@ -118,8 +118,9 @@ export function bodyToText(body: string) {
 
 // The same picture, YouTube logo and podcast link in every email Dr. K sends to readers and customers (Karen, Dec 17 2026).
 // Left out of the alerts she receives herself, of order receipts (kept plain so they look official), and of an email whose body already shows the photo or the show cover.
-const PODCAST_BLOCK = `<p style="margin:0 0 12px"><a href="${SITE}/cappuccinos"><img src="${SITE}/dr-k-pink-sofa-email.jpg" width="320" alt="Dr. K on the Cappuccinos &amp; Cuts sofa" style="display:block;width:320px;max-width:100%;height:auto;border:0"></a></p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td style="padding-right:10px;vertical-align:middle"><a href="${SITE}/cappuccinos"><img src="${SITE}/youtube-icon-email.png" width="34" height="24" alt="YouTube" style="display:block;border:0"></a></td><td style="vertical-align:middle;font-family:${SANS};font-size:16px;line-height:1.4"><a href="${SITE}/cappuccinos" style="color:${C.camelDark};text-decoration:underline;font-weight:600">Watch Cappuccinos &amp; Cuts on YouTube</a></td></tr></table>`;
+const BLUSH = "#f9ebe8", BLUSH_LINE = "#efd3ce";   // soft pink, matched to her pink podcast outfit
+const PODCAST_BLOCK = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px;background:${BLUSH};border:1px solid ${BLUSH_LINE}"><tr><td style="padding:20px 22px 2px"><p style="margin:0 0 12px"><a href="${SITE}/cappuccinos"><img src="${SITE}/dr-k-pink-sofa-email.jpg" width="320" alt="Dr. K on the Cappuccinos &amp; Cuts sofa" style="display:block;width:320px;max-width:100%;height:auto;border:0"></a></p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 18px"><tr><td style="padding-right:10px;vertical-align:middle"><a href="${SITE}/cappuccinos"><img src="${SITE}/youtube-icon-email.png" width="34" height="24" alt="YouTube" style="display:block;border:0"></a></td><td style="vertical-align:middle;font-family:${SANS};font-size:16px;line-height:1.4"><a href="${SITE}/cappuccinos" style="color:${C.camelDark};text-decoration:underline;font-weight:600">Watch Cappuccinos &amp; Cuts on YouTube</a></td></tr></table></td></tr></table>`;
 function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean; reason?: string; unsubscribeLabel?: string; plain?: boolean } = {}) {
   const foot = [
     esc(o.reason ?? `You are receiving this because you asked to hear from Dr. Karen Hamilton at cutthecrapleadership.com.`),
@@ -131,7 +132,9 @@ function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?:
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(o.preheader ?? "")}&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.satin}"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${C.ivory};border:1px solid ${C.line}">
-<tr><td align="center" style="padding:30px 36px 18px;border-bottom:1px solid ${C.line}"><a href="${SITE}"><img src="${SITE}/email-logo.png" width="260" alt="Cut the CRAP Leadership" style="display:block;width:260px;max-width:80%;height:auto;border:0;background:#FBF7F1"></a></td></tr>
+<tr><td style="height:8px;background:${BLUSH};font-size:0;line-height:0">&nbsp;</td></tr>
+<tr><td align="center" style="padding:28px 36px 18px"><a href="${SITE}"><img src="${SITE}/email-logo.png" width="260" alt="Cut the CRAP Leadership" style="display:block;width:260px;max-width:80%;height:auto;border:0;background:#FBF7F1"></a></td></tr>
+<tr><td align="center" style="padding:11px 20px;background:${BLUSH};border-top:1px solid ${BLUSH_LINE};border-bottom:1px solid ${BLUSH_LINE};font-family:${SANS};font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:${C.camelDark}">Then lead with clarity</td></tr>
 <tr><td style="padding:34px 40px 18px">${inner}</td></tr>
 ${o.closing === false || o.plain || /dr-k-pink-sofa-email\.jpg|cappuccinos-cuts-cover-email\.jpg/.test(inner) ? "" : `<tr><td style="padding:0 40px 8px">${PODCAST_BLOCK}</td></tr>`}
 ${o.closing === false ? "" : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care. Do the work.</p>
