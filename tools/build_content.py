@@ -37,6 +37,8 @@ EXTRA_CSS = '''<style>
   .prose .box { background: var(--satin); border-top: 2px solid var(--camel); padding: 28px 30px; margin: 34px 0; }
   .prose .box h3 { margin-top: 0; }
   .post-meta { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--camel-dark); }
+  .prose .post-sign { margin: 34px 0 0; }
+  .prose .post-sign img { display: block; width: 230px; max-width: 70%; height: auto; }
   .post-end { max-width: 720px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid var(--line); display: flex; gap: 14px; flex-wrap: wrap; }
   .post-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .post-list a { display: block; text-decoration: none; background: #fff; border-top: 2px solid var(--camel); padding: 34px 30px; transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
@@ -346,7 +348,8 @@ for p in POSTS:
 </header>
 <section class="block">
   <div class="wrap">
-    <article class="prose reveal">{p['body']}</article>
+    <article class="prose reveal">{p['body']}<p class="post-sign"><img src="academy/assets/signature-email.png" alt="Dr. Karen Hamilton" width="230" height="45" loading="lazy"></p>
+</article>
     <div class="post-end">
       <a href="blog.html" class="btn ghost" style="color:var(--espresso)">&larr; More Leadership Notes</a>
       <a href="index.html#buy" class="btn">Get the Book</a>
