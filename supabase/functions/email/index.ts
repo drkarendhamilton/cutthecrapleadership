@@ -116,6 +116,10 @@ export function bodyToText(body: string) {
   return body.replace(/^!\[([^\]]*)\]\(\S+?\)(?:\{(\S+?)\})?$/gm, (_m, alt, link) => link ? `${alt}: ${link}` : alt).replace(/\[\[(.+?)\|(\S+?)\]\]/g, "$1: $2").replace(/\[([^\]]+)\]\((\S+?)\)/g, "$1 ($2)").replace(/\*\*|^#+ /gm, "");
 }
 
+// The same picture, YouTube logo and podcast link in every email Dr. K sends to readers and customers (Karen, Dec 17 2026).
+// Left out only of the alerts she receives herself, and of an email whose body already shows the photo or the show cover.
+const PODCAST_BLOCK = `<p style="margin:0 0 12px"><a href="${SITE}/cappuccinos"><img src="${SITE}/dr-k-pink-sofa-email.jpg" width="320" alt="Dr. K on the Cappuccinos &amp; Cuts sofa" style="display:block;width:320px;max-width:100%;height:auto;border:0"></a></p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td style="padding-right:10px;vertical-align:middle"><a href="${SITE}/cappuccinos"><img src="${SITE}/youtube-icon-email.png" width="34" height="24" alt="YouTube" style="display:block;border:0"></a></td><td style="vertical-align:middle;font-family:${SANS};font-size:16px;line-height:1.4"><a href="${SITE}/cappuccinos" style="color:${C.camelDark};text-decoration:underline;font-weight:600">Watch Cappuccinos &amp; Cuts on YouTube</a></td></tr></table>`;
 function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean; reason?: string; unsubscribeLabel?: string } = {}) {
   const foot = [
     esc(o.reason ?? `You are receiving this because you asked to hear from Dr. Karen Hamilton at cutthecrapleadership.com.`),
@@ -129,6 +133,7 @@ function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?:
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${C.ivory};border:1px solid ${C.line}">
 <tr><td align="center" style="padding:30px 36px 18px;border-bottom:1px solid ${C.line}"><a href="${SITE}"><img src="${SITE}/email-logo.png" width="260" alt="Cut the CRAP Leadership" style="display:block;width:260px;max-width:80%;height:auto;border:0;background:#FBF7F1"></a></td></tr>
 <tr><td style="padding:34px 40px 18px">${inner}</td></tr>
+${o.closing === false || /dr-k-pink-sofa-email\.jpg|cappuccinos-cuts-cover-email\.jpg/.test(inner) ? "" : `<tr><td style="padding:0 40px 8px">${PODCAST_BLOCK}</td></tr>`}
 ${o.closing === false ? "" : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care. Do the work.</p>
 <p style="${P};margin:0">Sincerely,</p>
 <img src="${SITE}/academy/assets/signature-email.png" width="300" alt="Dr. Karen Hamilton" style="display:block;width:300px;max-width:85%;height:auto;border:0;margin:8px 0 2px">
@@ -712,7 +717,7 @@ async function giftEmail(c: Cfg, to: string, name: string | null, slugs: string[
       if (link?.properties?.action_link) setup = `\n\nFirst, set your password so you can sign in:\n\n[[Set My Password|${link.properties.action_link}]]`;
     }
   }
-  const body = `# A thank-you gift for you${first ? ", " + first : ""}.\n\nYou were one of the very first people to sign up to hear from me. I noticed. And I'm grateful.\n\nSo here is a gift, with my thanks. No catch. Nothing to buy.\n\n${items.map((p) => `- ${p.title}`).join("\n")}\n\nYour gift is already waiting for you in My Academy.${setup}\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nSign in with this same email address. If the password button has expired, tap "Forgot password?" on the sign-in page and a fresh link will come to you. Questions? Just reply to this email.\n\nOne more thing. I share short leadership lessons on YouTube, and I'd love to have you there.\n\n[[Subscribe on YouTube|${YOUTUBE}]]\n\nNow, one thing to do this week: open the first lesson. Just one. That's how the work starts.`;
+  const body = `# A thank-you gift for you${first ? ", " + first : ""}.\n\nYou were one of the very first people to sign up to hear from me. I noticed. And I'm grateful.\n\nSo here is a gift, with my thanks. No catch. Nothing to buy.\n\n${items.map((p) => `- ${p.title}`).join("\n")}\n\nYour gift is already waiting for you in My Academy.${setup}\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nSign in with this same email address. If the password button has expired, tap "Forgot password?" on the sign-in page and a fresh link will come to you. Questions? Just reply to this email.\n\nOne more thing. I share short leadership lessons on YouTube, and I'd love to have you there.\n\nNow, one thing to do this week: open the first lesson. Just one. That's how the work starts.`;
   const m = { subject: "A thank-you gift from Dr. K", html: layout(c, bodyToHtml(body), { preheader: "A free course and my book, with my thanks." }), text: bodyToText(body) + SIGN_TXT };
   if (preview) return { ok: true, ...m };
   const ok = await send(c, { to, kind: "gift", ...m });
