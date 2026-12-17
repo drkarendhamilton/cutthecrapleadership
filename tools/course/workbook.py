@@ -82,7 +82,7 @@ body { font-family: 'Jost', system-ui, sans-serif; color: #3B302A; font-size: 10
 h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; color: #2A211B; font-weight: 600; }
 .cover { height: 9.3in; display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid #C49A5E; padding-top: .6in; page-break-after: always; }
 .cover img.logo { width: 3.1in; }
-.cover > div:first-child { background: #F9EBE8; border-bottom: 1.5px solid #EFD3CE; padding: .3in .35in .22in; }
+.cover > div:first-child { background: #F6DCD8; border-bottom: 1.5px solid #E9BFB9; padding: .3in .35in .22in; }
 .cover .eyebrow { font-size: 10pt; letter-spacing: .28em; text-transform: uppercase; color: #A8703F; margin: 0 0 8px; }
 .cover h1 { font-size: 34pt; line-height: 1.08; margin: 0 0 14px; }
 .cover .sum { font-size: 13pt; color: #5c4d42; max-width: 5.6in; }
@@ -101,7 +101,7 @@ h2.mod { font-size: 26pt; margin: 0 0 4px; } .modhead { border-top: 3px solid #C
 .keys, .reading, .setup, .intro { margin: 6px 0 10px; }
 .keys h3 { font-family: 'Jost', sans-serif; font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: #8A5A31; margin: 10px 0 4px; font-weight: 500; }
 .keys ul, .reading ul { margin: 4px 0 8px 18px; padding: 0; }
-blockquote { margin: 8px 0; padding: 8px 14px; border-left: 3px solid #C49A5E; background: #F9EBE8; font-family: 'Cormorant Garamond', serif; font-size: 13pt; font-style: italic; }
+blockquote { margin: 8px 0; padding: 8px 14px; border-left: 3px solid #C49A5E; background: #F6DCD8; font-family: 'Cormorant Garamond', serif; font-size: 13pt; font-style: italic; }
 p { margin: 0 0 7px; }
 .flabel { font-size: 9pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #5c4d42; margin: 12px 0 2px; }
 .field { break-inside: avoid; }
@@ -112,7 +112,7 @@ p { margin: 0 0 7px; }
 .note { font-size: 9pt; color: #7D6E62; font-style: italic; }
 table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt; }
 th, td { border: 1px solid #dccbb8; padding: 5px 6px; vertical-align: middle; text-align: left; }
-th { background: #F9EBE8; font-weight: 500; } .c { text-align: center; width: 34px; }
+th { background: #F6DCD8; font-weight: 500; } .c { text-align: center; width: 34px; }
 .scores td { height: 30px; } table { break-inside: auto; } tr { break-inside: avoid; }
 .howto h2 { font-size: 24pt; margin: 0 0 10px; } .howto ul { margin: 6px 0 12px 18px; padding: 0; } .howto li { margin-bottom: 5px; }
 .sig { margin-top: 26px; } .sig img { height: 58px; } .sig p { margin: 0; font-size: 10pt; } .sig .t { color: #7D6E62; font-size: 9pt; }
