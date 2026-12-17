@@ -125,6 +125,6 @@ td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle
 @media (max-width: 820px) { .side-close { display: flex; } }
 
 /* Soft blush accent (light mode only): the same pink as the email header band */
-:root { --blush: #f6dcd8; --blush-line: #e9bfb9; }
+:root { --blush: #f9ebe8; --blush-line: #efd3ce; }
 :root:not([data-theme="dark"]) .notice { background: var(--blush); --muted: #6b5d52; }
 :root:not([data-theme="dark"]) .auth { background: linear-gradient(180deg, var(--blush), var(--ivory)); }
