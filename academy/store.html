@@ -6,6 +6,11 @@
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="assets/brand.css?v=20261204">
 <script src="config.js"></script>
+<style>/* soft blush accent (light mode only): the same pink as the email header band */
+  :root:not([data-theme="dark"]) { --blush: #f9ebe8; --blush-line: #efd3ce; }
+  :root:not([data-theme="dark"]) #organizations > .muted, :root:not([data-theme="dark"]) #organizations > .eyebrow { color: #6b5d52; }
+  :root:not([data-theme="dark"]) #organizations > .eyebrow { color: #8a5a31; }
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -16,7 +21,7 @@
   <p class="eyebrow" id="eyebrow">The Academy</p>
   <h1 id="h1">Courses &amp; leadership programs</h1><p class="muted" id="lede" style="margin-top:10px;max-width:680px">Self-paced courses and programs built on <em>Cut the CRAP Leadership&trade;</em>: cut Complacency, Red Tape, Assumptions and Politics, then lead with clarity. Built for <strong>individual leaders</strong>, for <strong>organizations</strong> training their teams, and as <strong>professional development</strong> for leaders and staff.</p>
   <p id="orgline" style="margin-top:12px;font-size:15px">Buying for a company or organization? <a href="#organizations">See team pricing and what your organization gets &darr;</a></p>
-  <section id="organizations" class="card" aria-labelledby="orgh" style="margin-top:22px;background:var(--surface-2);border-left:3px solid var(--gold,#c49a5e)">
+  <section id="organizations" class="card" aria-labelledby="orgh" style="margin-top:22px;background:var(--blush,var(--surface-2));border-color:var(--blush-line,var(--line));border-left:3px solid var(--gold,#c49a5e)">
     <p class="eyebrow">For companies and organizations</p>
     <h2 id="orgh" style="margin-top:6px">Professional development for your whole team</h2>
     <p class="muted" style="max-width:760px">Enroll your leaders, a department or your whole staff. Every team enrollment includes everything in one place:</p>
