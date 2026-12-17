@@ -88,7 +88,7 @@ async function load() {
   const [profit, income, orders, taxMoves, bills, comp, leads, subs, lastCamp, profiles, ents, metrics, fb, asst, settings, , , , brief] = r.map((x) => x.data ?? []);
   const [mvPending, bulkNew, draftPosts] = [r[15], r[16], r[17]].map((x) => ({ count: x.count || 0 }));
   const cfg = Object.fromEntries(settings.map((s) => [s.key, s.value]));
-  const cc = { monthly_goal_cents: 1000000, north_star_cents: 100000000, goal_basis: 'revenue', ...(cfg.command_center || {}) };
+  const cc = { monthly_goal_cents: 300000, north_star_cents: 100000000, goal_basis: 'revenue', ...(cfg.command_center || {}) };
   state.cfg = cc;
 
   // ---- Goals and pace ----
