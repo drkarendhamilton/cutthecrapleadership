@@ -92,8 +92,17 @@ const P = `margin:0 0 18px;font-family:${SANS};font-size:16px;line-height:1.65;c
 export function bodyToHtml(body: string) {
   return body.replace(/\r/g, "").split(/\n{2,}/).map((block) => {
     const b = block.trim(); if (!b) return "";
+    // YouTube link with the YouTube logo beside it: [[YouTube: Watch the podcast|https://...]]
+    const yt = b.match(/^\[\[YouTube:\s*(.+?)\|(https?:\/\/\S+?)\]\]$/);
+    if (yt) return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td style="padding-right:10px;vertical-align:middle"><a href="${esc(yt[2])}"><img src="${SITE}/youtube-icon-email.png" width="34" height="24" alt="YouTube" style="display:block;border:0"></a></td><td style="vertical-align:middle;font-family:${SANS};font-size:16px;line-height:1.4"><a href="${esc(yt[2])}" style="color:${C.camelDark};text-decoration:underline;font-weight:600">${inline(yt[1])}</a></td></tr></table>`;
     const btn = b.match(/^\[\[(.+?)\|(https?:\/\/\S+?)\]\]$/);
     if (btn) return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td style="background:${C.camel}"><a href="${esc(btn[2])}" style="display:inline-block;padding:14px 28px;font-family:${SANS};font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none">${esc(btn[1])}</a></td></tr></table>`;
+    // Picture on its own line: ![description](image address){link address}. The link part is optional.
+    const img = b.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)(?:\{(https?:\/\/[^}\s]+)\})?$/);
+    if (img) {
+      const tag = `<img src="${esc(img[2])}" width="320" alt="${esc(img[1])}" style="display:block;width:320px;max-width:100%;height:auto;border:0">`;
+      return `<p style="margin:6px 0 22px">${img[3] ? `<a href="${esc(img[3])}">${tag}</a>` : tag}</p>`;
+    }
     if (b === "---") return `<hr style="border:0;border-top:1px solid ${C.line};margin:28px 0">`;
     if (b.startsWith("## ")) return `<h3 style="margin:26px 0 10px;font-family:${SERIF};font-size:22px;font-weight:600;color:${C.head}">${inline(b.slice(3))}</h3>`;
     if (b.startsWith("# ")) return `<h2 style="margin:0 0 14px;font-family:${SERIF};font-size:30px;font-weight:500;line-height:1.2;color:${C.head}">${inline(b.slice(2))}</h2>`;
@@ -104,7 +113,7 @@ export function bodyToHtml(body: string) {
 }
 const SIGN_TXT = "\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nYouTube: " + YOUTUBE + "\nLinkedIn: " + LINKEDIN;
 export function bodyToText(body: string) {
-  return body.replace(/\[\[(.+?)\|(\S+?)\]\]/g, "$1: $2").replace(/\[([^\]]+)\]\((\S+?)\)/g, "$1 ($2)").replace(/\*\*|^#+ /gm, "");
+  return body.replace(/^!\[([^\]]*)\]\(\S+?\)(?:\{(\S+?)\})?$/gm, (_m, alt, link) => link ? `${alt}: ${link}` : alt).replace(/\[\[(.+?)\|(\S+?)\]\]/g, "$1: $2").replace(/\[([^\]]+)\]\((\S+?)\)/g, "$1 ($2)").replace(/\*\*|^#+ /gm, "");
 }
 
 function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean; reason?: string; unsubscribeLabel?: string } = {}) {
@@ -127,6 +136,39 @@ ${o.closing === false ? "" : `<tr><td style="padding:0 40px 30px"><p style="marg
 <p style="margin:14px 0 0;font-family:${SANS};font-size:13px;color:${C.muted}"><a href="${YOUTUBE}" style="color:${C.camelDark};text-decoration:underline">Watch on YouTube</a> &nbsp;&middot;&nbsp; <a href="${LINKEDIN}" style="color:${C.camelDark};text-decoration:underline">Connect on LinkedIn</a></p></td></tr>`}
 <tr><td style="padding:20px 40px 26px;background:${C.satin};border-top:1px solid ${C.line};font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted}">${foot}</td></tr>
 </table></td></tr></table></body></html>`;
+}
+
+// ---------- unsubscribe confirmation ----------
+// One short confirmation, sent once at the moment someone leaves the list. Not a newsletter: no unsubscribe link, nothing follows it.
+export function unsubscribedAt(d: Date) {
+  return new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "long", month: "long", day: "numeric", year: "numeric",
+    hour: "numeric", minute: "2-digit" }).format(d).replace(/,? (?:at )?(\d{1,2}:\d{2})/, " at $1") + " Central";
+}
+export function unsubscribeBody(email: string, name: string | null | undefined, when: Date, token?: string | null) {
+  const first = String(name ?? "").trim().split(/\s+/)[0].replace(/[^\p{L}'-]/gu, "");
+  return `# You're unsubscribed.
+
+${first ? `${first}, this` : "This"} confirms that ${email} was removed from my newsletter list on ${unsubscribedAt(when)}. You won't get any more newsletters from me.
+
+Thank you kindly for the time you gave me in your inbox. The door's always open and the coffee's always on, so you're welcome back anytime.
+
+[[Come Back Anytime|${token ? `${SITE}/unsubscribe.html?t=${token}&back=1` : `${SITE}/#notes`}]]
+
+![Cappuccinos & Cuts with Dr. K](${SITE}/cappuccinos-cuts-cover-email.jpg){${SITE}/cappuccinos}
+
+And if you'd like leadership talk without the email, pull up a chair at Cappuccinos & Cuts with Dr. K, my podcast.
+
+[[YouTube: Watch Cappuccinos & Cuts on YouTube|${SITE}/cappuccinos]]`;
+}
+async function confirmUnsubscribe(row: { email: string; name?: string | null; token?: string | null } | null | undefined, when: Date) {
+  if (!row?.email) return;
+  try {
+    const c = await cfg(), body = unsubscribeBody(row.email, row.name, when, row.token);
+    await send(c, { to: row.email, subject: "You're unsubscribed (and welcome back anytime)", kind: "unsubscribe_confirm",
+      html: layout(c, bodyToHtml(body), { preheader: "This confirms you were removed from the list.",
+        reason: "This is a one-time confirmation that you unsubscribed. You will not receive any more newsletters from Dr. Karen Hamilton." }),
+      text: bodyToText(body) + SIGN_TXT });
+  } catch (_) { /* the unsubscribe itself already succeeded; never fail it because the confirmation could not be sent */ }
 }
 
 // ---------- auth helpers ----------
@@ -684,7 +726,12 @@ Deno.serve(async (req) => {
     // One-click unsubscribe from Gmail/Apple Mail (form-encoded POST to the link in the header)
     if (url.searchParams.get("action") === "unsubscribe") {
       const t = url.searchParams.get("t");
-      if (t) await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: new Date().toISOString() }).eq("token", t).eq("status", "subscribed");
+      if (t && /^[0-9a-f-]{36}$/i.test(t)) {
+        const when = new Date();
+        const { data } = await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: when.toISOString() })
+          .eq("token", t).eq("status", "subscribed").select("email, name, token").maybeSingle();
+        await confirmUnsubscribe(data, when);   // only when they were subscribed a moment ago, so it is sent once
+      }
       return json({ ok: true });
     }
     if (url.searchParams.get("action") === "team_report_off") {
@@ -705,8 +752,19 @@ Deno.serve(async (req) => {
         return json(await notify(b.type, b.id));
       case "unsubscribe": {
         if (!/^[0-9a-f-]{36}$/i.test(b.token ?? "")) return json({ error: "bad link" }, 400);
-        const { data } = await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: new Date().toISOString() })
-          .eq("token", b.token).select("email").maybeSingle();
+        const when = new Date();
+        const { data } = await db.from("subscribers").update({ status: "unsubscribed", unsubscribed_at: when.toISOString() })
+          .eq("token", b.token).eq("status", "subscribed").select("email, name, token").maybeSingle();
+        await confirmUnsubscribe(data, when);   // sent once: a second click finds nobody still subscribed
+        if (data) return json({ ok: true });
+        const { data: already } = await db.from("subscribers").select("id").eq("token", b.token).maybeSingle();
+        return json({ ok: !!already });
+      }
+      case "resubscribe": {
+        // "Come Back Anytime" in the unsubscribe confirmation: only the person holding the link can rejoin, and only by pressing the button.
+        if (!/^[0-9a-f-]{36}$/i.test(b.token ?? "")) return json({ error: "bad link" }, 400);
+        const { data } = await db.from("subscribers").update({ status: "subscribed", unsubscribed_at: null })
+          .eq("token", b.token).in("status", ["unsubscribed", "subscribed"]).select("id").maybeSingle();
         return json({ ok: !!data });
       }
       case "reminders_off": {
