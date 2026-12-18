@@ -113,7 +113,7 @@ about_body = '''
   <div class="wrap about-grid">
     <img class="reveal" src="karen.jpg?v=8" alt="Dr. Karen Hamilton, author of Cut the Crap Leadership" loading="lazy">
     <div class="prose reveal" style="margin:0">
-      <h2 style="margin-top:0">She led her first team at fifteen.</h2>
+      <h2 style="margin-top:0">Leadership that cuts through.</h2>
       <p>Before she had a title, Karen Hamilton had a team. That early start set the pattern for everything since: step in, see what is actually getting in the way, and do something about it.</p>
       <p>She has served as Vice President of Academic Affairs, Dean of Doctoral Programs, and Dean of Business and Online Programs across many institutions. She has turned failing programs around, built a university from zero students, built 36 degree programs from the ground up, and led more than 100 doctoral candidates to their defense.</p>
       <p>Today she is an executive leadership consultant and coach, a university chancellor, a professor, a director of degree-based programs at a nonprofit, an award-winning educator, and a mentor through nonprofit and workforce training programs. People who work with her usually just call her Dr. K.</p>
