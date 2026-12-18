@@ -1332,7 +1332,9 @@ $('#esSave').onclick = async () => {
   const value = { from_name: $('#esName').value.trim(), from_email: $('#esFrom').value.trim(), reply_to: $('#esReply').value.trim(),
     alert_to: $('#esAlert').value.trim(), address: $('#esAddr').value.trim(), rate_per_sec: Math.max(1, parseInt($('#esRate').value, 10) || 1) };
   if (!/@cutthecrapleadership\.com$/i.test(value.from_email)) return flash('The From address must end in @cutthecrapleadership.com (the domain Amazon verified).', 'error');
-  const { error } = await sb.from('settings').upsert({ key: 'email', value }); error ? flash(error.message, 'error') : flash('Sender settings saved.'); };
+  // Keep values this form does not show (such as which email service is in use).
+  const { data: cur } = await sb.from('settings').select('value').eq('key', 'email').maybeSingle();
+  const { error } = await sb.from('settings').upsert({ key: 'email', value: { ...(cur?.value || {}), ...value } }); error ? flash(error.message, 'error') : flash('Sender settings saved.'); };
 
 let prevTimer;
 const preview = () => { clearTimeout(prevTimer); prevTimer = setTimeout(async () => {
