@@ -740,6 +740,8 @@
   .res-card .res-pill{margin:0 0 12px}
   .res-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
   .res-ctas .btn{width:auto}
+  .res-ctas .btn.ghost{background:#f9ebe8;border-color:#efd3ce;color:#2a211b}
+  .res-ctas .btn.ghost:hover{background:#efd3ce;color:#2a211b}
   @media (max-width:640px){.scale{gap:6px}.scbtn span{min-width:0;width:42px;padding:0}.lead-form .scale label.scbtn:last-child span{width:50px}.res-row{grid-template-columns:1fr 60px}.res-bar{grid-column:1/3;order:3}.res-band{grid-column:1/3}}
   .form-done { display: none; text-align: center; padding: 30px 10px; }
   .form-done h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 34px; color: var(--espresso); margin-bottom: 8px; }
@@ -997,7 +999,7 @@
     document.getElementById('results').innerHTML='<div class="res-head"><div class="eyebrow">Your results</div><h3>'+(name?esc(name)+', here’s':'Here’s')+' where the crap is.</h3><p>'+(hi.length?'Your highest score is <strong>'+hi.map(function(l){return L[l];}).join(' and ')+'</strong> ('+mx.toFixed(1)+', '+band(mx).toLowerCase()+'). That’s where to focus first.':'Higher scores mean more obstruction.')+'</p></div>'+rows+low+explain+moves+
       '<div class="res-q"><h4>The four questions to keep asking</h4><ol><li>What are we tolerating?</li><li>What is it costing the people we serve?</li><li>What must we stop, repair or protect?</li><li>Who will own the change and report back?</li></ol><p><strong>The leader goes first.</strong> Before you ask your team to change, name one thing you have done that made their work harder, and what you will do about it.</p>'+
       '<p style="font-size:14px;color:var(--muted)">These are practical discussion bands, not research cutoffs. A single serious concern about ethics, safety, money or retaliation deserves prompt attention through the proper channel, whatever the average says. This is a self-reflection tool for leadership education. It is not a psychological test or a diagnosis, it is not professional advice, and it should not be used to make decisions about any individual&rsquo;s job. <a href="disclaimer.html">Disclaimer</a>.</p></div>'+
-      '<div class="res-ctas"><a class="btn" href="downloads/crap-leadership-self-assessment.pdf" download>Download the Printable Version</a><a class="btn ghost" href="academy/store.html?view=store">Get the Book</a><a class="btn ghost" href="workshops.html">Run It With Your Team</a></div>';
+      '<div class="res-ctas"><a class="btn" href="downloads/crap-leadership-self-assessment.pdf" download>Download the Printable Version</a><a class="btn ghost" href="academy/store.html?view=store">Get the Book</a><a class="btn ghost" href="workshops.html">Run It With Your Team</a><a class="btn ghost" href="/cappuccinos" target="_blank" rel="noopener">Watch the Podcast</a></div>';
   }
   new MutationObserver(function(){if(form.classList.contains('sent'))render();}).observe(form,{attributes:true,attributeFilter:['class']});
 })();
