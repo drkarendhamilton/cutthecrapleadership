@@ -34,21 +34,24 @@ const json = (b: unknown, status = 200) =>
   new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
 // ---------- sending ----------
-let transport: nodemailer.Transporter | null = null;
-// Provider switch: if the RESEND_API_KEY secret exists, mail goes through Resend's SMTP.
-// Delete that secret to go back to Amazon SES (SES_SMTP_* secrets). No other change needed.
-function mailer() {
-  const resend = Deno.env.get("RESEND_API_KEY");
-  const user = resend ? "resend" : Deno.env.get("SES_SMTP_USER"), pass = resend ?? Deno.env.get("SES_SMTP_PASS");
+const transports: Record<string, nodemailer.Transporter> = {};
+// Provider switch (Karen, Dec 18 2026): the "provider" value in the email settings chooses the service, "ses" (Amazon) or "resend".
+// With no value set, mail goes through Resend when the RESEND_API_KEY secret exists, otherwise Amazon SES.
+// Both sets of secrets stay in place, so switching back is one settings change and nothing is retyped.
+type Provider = "ses" | "resend";
+function mailer(want?: Provider) {
+  const key = Deno.env.get("RESEND_API_KEY"), sesUser = Deno.env.get("SES_SMTP_USER"), sesPass = Deno.env.get("SES_SMTP_PASS");
+  const provider: Provider = want === "ses" && sesUser && sesPass ? "ses" : want === "resend" && key ? "resend" : key ? "resend" : "ses";
+  const user = provider === "resend" ? "resend" : sesUser, pass = provider === "resend" ? key : sesPass;
   if (!user || !pass) throw new Error("Email is not connected yet (RESEND_API_KEY, or SES_SMTP_USER / SES_SMTP_PASS secrets missing).");
-  transport ??= nodemailer.createTransport({
-    host: resend ? "smtp.resend.com" : (Deno.env.get("SES_SMTP_HOST") ?? "email-smtp.us-east-2.amazonaws.com"),
+  transports[provider] ??= nodemailer.createTransport({
+    host: provider === "resend" ? "smtp.resend.com" : (Deno.env.get("SES_SMTP_HOST") ?? "email-smtp.us-east-2.amazonaws.com"),
     port: 465, secure: true, auth: { user, pass }, pool: true, maxConnections: 1,
   });
-  return transport;
+  return transports[provider];
 }
 
-type Cfg = { from_name: string; from_email: string; reply_to: string; alert_to: string; address: string; rate_per_sec?: number; auto_reply?: boolean };
+type Cfg = { from_name: string; from_email: string; reply_to: string; alert_to: string; address: string; rate_per_sec?: number; auto_reply?: boolean; provider?: Provider };
 async function cfg(): Promise<Cfg> {
   const { data } = await db.from("settings").select("value").eq("key", "email").maybeSingle();
   return { from_name: "Dr. Karen Hamilton", from_email: "info@cutthecrapleadership.com", reply_to: "info@cutthecrapleadership.com",
@@ -64,7 +67,7 @@ async function send(c: Cfg, o: { to: string; subject: string; html: string; text
     return false;
   }
   try {
-    const info = await mailer().sendMail({
+    const info = await mailer(c.provider).sendMail({
       from: { name: c.from_name, address: c.from_email }, to: o.to, replyTo: o.replyTo ?? c.reply_to,
       subject: o.subject, html: o.html, text: o.text, headers: o.headers,
     });
@@ -958,6 +961,14 @@ Deno.serve(async (req) => {
       }
       case "send":
         return json(await sendBatch(b.campaign_id));
+      case "test_provider": {
+        // Sends one plain test through the named service without changing which one the site uses. Proves the Amazon login works before switching.
+        const want: Provider = b.provider === "ses" ? "ses" : "resend";
+        if (want === "ses" && !(Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS"))) return json({ error: "The Amazon SES login is not saved." }, 400);
+        const to = b.to || c.alert_to, body = `# Test through ${want === "ses" ? "Amazon SES" : "Resend"}\n\nThis is a test of your website email. If you are reading it, this service is working.`;
+        const ok = await send({ ...c, provider: want }, { to, subject: `[TEST] Website email through ${want === "ses" ? "Amazon SES" : "Resend"}`, kind: "test", html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
+        return ok ? json({ ok, to, provider: want }) : json({ error: "The email was not accepted. See the send log." }, 502);
+      }
       case "preview_invite":
         return json({ html: (await inviteEmail(c)).html });
       case "test_invite": {
@@ -1043,7 +1054,8 @@ Deno.serve(async (req) => {
         return r.ok ? json(r) : json(r, 400);
       }
       case "status":
-        return json({ connected: !!(Deno.env.get("RESEND_API_KEY") || (Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS"))), provider: Deno.env.get("RESEND_API_KEY") ? "resend" : "ses" });
+        return json({ connected: !!(Deno.env.get("RESEND_API_KEY") || (Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS"))), provider: c.provider === "ses" && Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS") ? "ses" : Deno.env.get("RESEND_API_KEY") ? "resend" : "ses",
+          ses_ready: !!(Deno.env.get("SES_SMTP_USER") && Deno.env.get("SES_SMTP_PASS")), resend_ready: !!Deno.env.get("RESEND_API_KEY") });
     }
     return json({ error: "unknown action" }, 400);
   } catch (e) {
