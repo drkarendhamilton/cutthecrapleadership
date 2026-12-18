@@ -113,7 +113,7 @@ export function bodyToHtml(body: string) {
     return `<p style="${P}">${lines.map(inline).join("<br>")}</p>`;
   }).join("\n");
 }
-const SIGN_TXT = "\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nYouTube: " + YOUTUBE + "\nLinkedIn: " + LINKEDIN;
+const SIGN_TXT = "\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nPodcast: " + SITE + "/cappuccinos\nYouTube: " + YOUTUBE + "\nLinkedIn: " + LINKEDIN;
 export function bodyToText(body: string) {
   return body.replace(/^!\[([^\]]*)\]\(\S+?\)(?:\{(\S+?)\})?$/gm, (_m, alt, link) => link ? `${alt}: ${link}` : alt).replace(/\[\[(.+?)\|(\S+?)\]\]/g, "$1: $2").replace(/\[([^\]]+)\]\((\S+?)\)/g, "$1 ($2)").replace(/\*\*|^#+ /gm, "");
 }
@@ -132,8 +132,8 @@ const SEAT_SIGN = `<tr><td style="padding:0 40px 30px"><p style="${P};margin:0 0
 <p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Author &nbsp;|&nbsp; Leadership Strategist &nbsp;|&nbsp; Educator</p>
 <p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Cut the CRAP Leadership&trade;</p>
 <p style="margin:14px 0 0;font-family:${SERIF};font-size:19px;font-style:italic;color:${C.head}">Brew the coffee. Sip the truth. Cut the CRAP.</p>
-<p style="margin:14px 0 0;font-family:${SANS};font-size:13px;line-height:1.9;color:${C.muted}">${[["Website", SITE], ["YouTube", YOUTUBE], ["LinkedIn", LINKEDIN], ["Paperback on Amazon", AMAZON_PAPERBACK]].map(([l, u]) => `<a href="${u}" style="color:${C.camelDark};text-decoration:underline">${l}</a>`).join(" &nbsp;&middot;&nbsp; ")}</p></td></tr>`;
-const SEAT_SIGN_TXT = "\n\nUntil next time, keep leading with courage, clarity, and integrity.\n\nDr. K\nDr. Karen Hamilton\nAuthor | Leadership Strategist | Educator\nCut the CRAP Leadership\nBrew the coffee. Sip the truth. Cut the CRAP.\n\nWebsite: " + SITE + "\nYouTube: " + YOUTUBE + "\nLinkedIn: " + LINKEDIN + "\nPaperback on Amazon: " + AMAZON_PAPERBACK;
+<p style="margin:14px 0 0;font-family:${SANS};font-size:13px;line-height:1.9;color:${C.muted}">${[["Website", SITE], ["Podcast", SITE + "/cappuccinos"], ["YouTube", YOUTUBE], ["LinkedIn", LINKEDIN], ["Paperback on Amazon", AMAZON_PAPERBACK]].map(([l, u]) => `<a href="${u}" style="color:${C.camelDark};text-decoration:underline">${l}</a>`).join(" &nbsp;&middot;&nbsp; ")}</p></td></tr>`;
+const SEAT_SIGN_TXT = "\n\nUntil next time, keep leading with courage, clarity, and integrity.\n\nDr. K\nDr. Karen Hamilton\nAuthor | Leadership Strategist | Educator\nCut the CRAP Leadership\nBrew the coffee. Sip the truth. Cut the CRAP.\n\nWebsite: " + SITE + "\nPodcast: " + SITE + "/cappuccinos\nYouTube: " + YOUTUBE + "\nLinkedIn: " + LINKEDIN + "\nPaperback on Amazon: " + AMAZON_PAPERBACK;
 function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?: string; closing?: boolean; reason?: string; unsubscribeLabel?: string; plain?: boolean; sign?: "seat"; prefsUrl?: string } = {}) {
   const foot = [
     esc(o.reason ?? `You are receiving this because you asked to hear from Dr. Karen Hamilton at cutthecrapleadership.com.`),
@@ -155,7 +155,7 @@ ${o.closing === false ? "" : o.sign === "seat" ? SEAT_SIGN : `<tr><td style="pad
 <p style="${P};margin:0">Sincerely,</p>
 <img src="${SITE}/academy/assets/signature-email.png" width="300" alt="Dr. Karen Hamilton" style="display:block;width:300px;max-width:85%;height:auto;border:0;margin:8px 0 2px">
 <p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Founder, Cut the Crap Leadership&trade;</p>
-<p style="margin:14px 0 0;font-family:${SANS};font-size:13px;color:${C.muted}"><a href="${YOUTUBE}" style="color:${C.camelDark};text-decoration:underline">Watch on YouTube</a> &nbsp;&middot;&nbsp; <a href="${LINKEDIN}" style="color:${C.camelDark};text-decoration:underline">Connect on LinkedIn</a></p></td></tr>`}
+<p style="margin:14px 0 0;font-family:${SANS};font-size:13px;color:${C.muted}"><a href="${SITE}/cappuccinos" style="color:${C.camelDark};text-decoration:underline">Watch the podcast</a> &nbsp;&middot;&nbsp; <a href="${YOUTUBE}" style="color:${C.camelDark};text-decoration:underline">Watch on YouTube</a> &nbsp;&middot;&nbsp; <a href="${LINKEDIN}" style="color:${C.camelDark};text-decoration:underline">Connect on LinkedIn</a></p></td></tr>`}
 <tr><td style="padding:20px 40px 26px;background:${C.satin};border-top:1px solid ${C.line};font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted}">${foot}</td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -455,7 +455,7 @@ async function campaignEmail(c: Cfg, camp: { subject: string; preheader?: string
   const body = camp.body.replaceAll("{preferences}", prefs);   // a "Customize My Preferences" button or link in the message
   return {
     html: layout(c, bodyToHtml(body), { preheader: camp.preheader ?? "", unsubscribeUrl: unsub, prefsUrl: prefs, sign }),
-    text: `${bodyToText(body)}${sign === "seat" ? SEAT_SIGN_TXT : `\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nYouTube: ${YOUTUBE}\nLinkedIn: ${LINKEDIN}`}\n\n--\n${c.address}\nManage preferences: ${prefs}\nUnsubscribe: ${unsub}`,
+    text: `${bodyToText(body)}${sign === "seat" ? SEAT_SIGN_TXT : `\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nPodcast: ${SITE}/cappuccinos\nYouTube: ${YOUTUBE}\nLinkedIn: ${LINKEDIN}`}\n\n--\n${c.address}\nManage preferences: ${prefs}\nUnsubscribe: ${unsub}`,
     headers: token ? { "List-Unsubscribe": `<${FN}?action=unsubscribe&t=${token}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined,
   };
 }
