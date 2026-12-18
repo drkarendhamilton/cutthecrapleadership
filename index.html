@@ -804,6 +804,8 @@
   .way:hover { border-color: var(--blush-line); box-shadow: 0 18px 36px rgba(74,48,26,0.10); transform: translateY(-2px); }
   .way h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 25px; color: var(--espresso); margin-bottom: 8px; }
   .way p { color: var(--muted); font-size: 15px; line-height: 1.55; margin-bottom: 18px; }
+  .ways-more { text-align: center; margin-top: 24px; color: var(--muted); font-size: 16px; }
+  .ways-more a { color: var(--camel-dark); font-weight: 500; text-underline-offset: 3px; }
   .way .btn { margin-top: auto; text-align: center; padding: 13px 14px; letter-spacing: 0.22em; }
   @media (max-width: 980px) { .ways-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .ways { padding: 40px 0 44px; } .ways-grid { gap: 12px; } .way { padding: 18px 14px 14px; } .way h3 { font-size: 21px; } .way p { font-size: 13.5px; margin-bottom: 12px; } .way .btn { padding: 11px 6px; font-size: 10.5px; letter-spacing: 0.16em; } }
@@ -815,6 +817,8 @@
   nav .nav-cta { background: #f9ebe8; border-color: #efd3ce !important; color: #2a211b !important; }
   nav .nav-cta::before { content: ''; display: inline-block; width: 26px; height: 18px; margin-right: 8px; vertical-align: -4px; background: url('scissors-gold-icon.png') center / contain no-repeat; }
   nav .nav-cta:hover { background: #efd3ce; color: #2a211b !important; }
+  @media (min-width: 1100px) { nav .nav-cta { font-size: 12.5px !important; letter-spacing: .15em !important; padding: 12px 18px !important; } nav .nav-cta::before { width: 30px; height: 21px; vertical-align: -5px; } }
+  @media (max-width: 900px) { nav .nav-cta { font-size: 14px !important; padding: 18px 16px !important; } }
 </style>
 </head>
 <body>
@@ -886,6 +890,7 @@
       <a class="way" href="coaching.html"><h3>Coaching</h3><p>One-on-one and small-group coaching for leaders ready to lead with clarity.</p><span class="btn soft">Coaching</span></a>
       <a class="way" href="book-clubs.html"><h3>Book Clubs</h3><p>Read the book together, with a leader's guide and bulk pricing for your group.</p><span class="btn soft">Book Clubs</span></a>
     </div>
+    <p class="ways-more">Not sure which fits? <a href="book-now.html">Book a call</a> and we will sort it out together.</p>
   </div>
 </section>
 
