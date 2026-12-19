@@ -365,6 +365,8 @@ async function inquiryReply(c: Cfg, row: Record<string, any>) {
   const { data } = await db.from("settings").select("value").eq("key", "inquiry_replies").maybeSingle();
   const r = data?.value;
   if (!r?.enabled) return;
+  // Podcast guest requests never get the priced reply, whatever words the topic idea uses.
+  if (/podcast guest/i.test(String(row.kind ?? ""))) return;
   const all = [row.kind, ...Object.values(row.details ?? {})].join(" ").toLowerCase();
   const fmt = String(row.details?.format ?? "").toLowerCase();
   const keys: string[] = [];
