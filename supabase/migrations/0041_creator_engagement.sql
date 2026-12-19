@@ -52,7 +52,7 @@ declare ramona uuid; mike uuid; ryan uuid;
 begin
   if exists (select 1 from public.creator_engagement) then return; end if;
   insert into public.creator_engagement (creator_name, channel_name, channel_url, subscribers, subscribers_as_of, subscribed_on, relationship, follow_up_on, follow_up_note)
-    values ('Ramona Shaw', 'The Manager Track with Ramona Shaw', 'https://www.youtube.com/@ramonashawleadership', 974, date '2026-12-19', date '2026-12-19', 'watching', date '2026-12-23', 'Watch her promotion episode')
+    values ('Ramona Shaw', 'The Manager Track with Ramona Shaw', 'https://www.youtube.com/@ramonashawleadership', 974, date '2026-12-19', date '2026-12-19', 'engaging', date '2026-12-23', 'Next scheduled engagement: her promotion episode')
     returning id into ramona;
   insert into public.creator_engagement (creator_name, channel_name, channel_url, subscribers, subscribers_as_of, relationship, follow_up_on, follow_up_note)
     values ('Mike Ashie', 'Leadership with Mike', 'https://www.youtube.com/@LeadershipwithMike', 70600, date '2026-12-19', 'new', date '2026-12-20', 'Scheduled engagement day')
@@ -62,6 +62,8 @@ begin
     returning id into ryan;
   insert into public.creator_engagement_log (creator_id, happened_on, kind, status, video_title, detail) values
     (ramona, date '2026-12-19', 'subscribed', 'done',    null, 'Subscribed and watching her leadership content.'),
+    (ramona, date '2026-12-19', 'watched',    'done',    null, 'Watched one of her videos.'),
+    (ramona, date '2026-12-19', 'comment',    'done',    null, 'YouTube comment posted. Creator response pending. No outreach. Stage: initial organic engagement.'),
     (mike,   date '2026-12-20', 'watched',    'planned', null, 'Scheduled engagement day.'),
     (ryan,   date '2026-12-21', 'watched',    'planned', null, 'Scheduled engagement day.'),
     (ramona, date '2026-12-23', 'watched',    'planned', 'Promotion episode', null),
@@ -92,5 +94,5 @@ grant select, insert, update, delete on public.youtube_weekly to authenticated;
 -- Starting baseline, read from YouTube Studio on Dec 19, 2026 (28 days ending Dec 18).
 insert into public.youtube_weekly (week_ending, period_days, subscribers, views, watch_hours, traffic_sources, creator_engagement, what_it_changes)
 values (date '2026-12-19', 28, 11, 83, 0.9, 'Channel pages 23%, playlists 23%, external 16%. Almost none from search or suggested yet.',
-  'Subscribed to Ramona Shaw.', 'Starting point. Every later week is compared with this.')
+  'Subscribed to Ramona Shaw, watched a video and posted a first comment. Response pending.', 'Starting point. Every later week is compared with this.')
 on conflict (week_ending) do nothing;
