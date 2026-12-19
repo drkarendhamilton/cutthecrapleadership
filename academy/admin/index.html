@@ -1317,10 +1317,20 @@ function drawSubs() {
   const q = $('#subQ').value.toLowerCase(); const rows = subs.filter(s => !q || (s.email + ' ' + (s.name || '')).toLowerCase().includes(q)).slice(0, 300);
   $('#subTable').innerHTML = rows.length ? `<table><thead><tr><th>Email</th><th>Name</th><th>Joined from</th><th>Type</th><th>Status</th><th>Consent</th><th>Date</th><th></th></tr></thead><tbody>${rows.map(s => `<tr>
     <td>${esc(s.email)}</td><td>${esc(s.name || '')}</td><td>${esc(s.source || '')}</td><td>${{ podcast_guest: 'Podcast guest', professional: 'Professional contact' }[s.contact_type] || 'Subscriber'}</td><td><span class="badge ${s.status === 'subscribed' ? 'live' : ''}">${s.status === 'pending' ? 'pending consent' : esc(s.status)}</span></td><td>${s.consent_at ? date(s.consent_at) : s.status === 'pending' ? (s.invited_at ? 'Invited ' + date(s.invited_at) : 'Not invited yet') : ''}</td><td>${date(s.created_at)}</td>
-    <td>${s.status === 'subscribed' || s.status === 'pending' ? `<button class="btn small ghost" data-unsub="${s.id}">Unsubscribe</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No subscribers yet. People join when they tick “send me Karen’s notes” on any website form.</p>';
+    <td>${s.status === 'subscribed' || s.status === 'pending' ? `${s.status === 'pending' ? `<button class="btn small" data-subyes="${s.id}">Subscribe</button> ` : ''}<button class="btn small ghost" data-unsub="${s.id}">Unsubscribe</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No subscribers yet. People join when they tick “send me Karen’s notes” on any website form.</p>';
 }
 $('#subQ').oninput = drawSubs;
-$('#subTable').onclick = async (e) => { const id = e.target.dataset.unsub; if (!id || !confirm('Take this person off the list?')) return;
+$('#subTable').onclick = async (e) => {
+  const yes = e.target.dataset.subyes;
+  if (yes) { // Karen confirms a pending contact who told her yes in person, by text or by email.
+    const who = subs.find(x => x.id === yes);
+    const note = prompt(`Subscribe ${who ? who.name || who.email : 'this person'}? Only do this if they told you yes.\n\nHow did they agree? (optional, for your records)`, '');
+    if (note === null) return;
+    const { data, error } = await sb.functions.invoke('email', { body: { action: 'admin_confirm', id: yes, note: note.trim() } });
+    error || !data?.ok ? flash(data?.error || 'That did not save. Please try again.', 'error') : flash('Subscribed. They told you yes, and the record says so.');
+    return loaders.email();
+  }
+  const id = e.target.dataset.unsub; if (!id || !confirm('Take this person off the list?')) return;
   await sb.from('subscribers').update({ status: 'unsubscribed', unsubscribed_at: new Date().toISOString() }).eq('id', id); loaders.email(); };
 $('#subAdd').onsubmit = async (e) => { e.preventDefault();
   const { error } = await sb.from('subscribers').insert({ email: $('#subEmail').value.trim().toLowerCase(), name: $('#subName').value.trim() || null, source: 'Added by Karen', consent_at: new Date().toISOString() });

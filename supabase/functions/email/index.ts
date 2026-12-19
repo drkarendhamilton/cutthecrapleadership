@@ -1036,6 +1036,16 @@ Deno.serve(async (req) => {
       case "send_last_call":
         if (b.confirm !== "last-call") return json({ error: "Confirmation missing." }, 400);
         return json(await sendLastCall(b.before || new Date(Date.now() - 7 * 864e5).toISOString()));
+      case "admin_confirm": {
+        // Karen subscribes a pending contact who told her yes directly. Same result as pressing "Yes, Save Me a Seat!":
+        // consent recorded, welcome 1 skipped (the invitation was that email), welcome 2 onward follows.
+        const { data: cur } = await db.from("subscribers").select("id, email, status, welcome_step").eq("id", b.id).maybeSingle();
+        if (!cur || cur.status !== "pending") return json({ error: "Only a pending contact can be subscribed this way." }, 400);
+        const { error } = await db.from("subscribers").update({ status: "subscribed", consent_at: new Date().toISOString(), welcome_step: Math.max(1, cur.welcome_step ?? 0) }).eq("id", cur.id).eq("status", "pending");
+        if (error) return json({ error: error.message }, 500);
+        await logEvent(cur, "confirmed", { by: "Karen", how: "told her directly", note: String(b.note ?? "").slice(0, 300) });
+        return json({ ok: true });
+      }
       case "import_contacts":
         return json(await importContacts(b.contacts));
       case "send_invites":
