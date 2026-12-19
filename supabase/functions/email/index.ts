@@ -13,6 +13,7 @@
 //   org_welcome  admin   – welcome email to an organization leader or team manager (Portal > Learning Reports)
 //   seat_info / confirm_seat / save_prefs  public (token link) – "Yes, Save Me a Seat!" and preferences pages
 //   import_contacts / send_invites / preview_invite / test_invite  admin – pending-consent contacts and their one invitation
+//   preview_last_call / test_last_call / send_last_call  admin – the one "last call" to invited contacts who never answered
 //   gift         admin   – thank-you gift: creates the account if needed, grants products, emails how to sign in
 // Deploy with JWT verification OFF. Secrets: SES_SMTP_USER, SES_SMTP_PASS, SES_SMTP_HOST (optional)
 import nodemailer from "npm:nodemailer@6.9.16";
@@ -509,10 +510,10 @@ const INVITE_SEAT = `## Shall I save you a seat?
 I'd love for you to be part of this journey. Whether you're here for leadership insights, a good conversation over cappuccino, or practical tools to grow professionally, there's a seat at the table for you.
 
 {seat-buttons}`;
-function seatButtons(token?: string) {
+function seatButtons(token?: string, prefs = true) {
   const q = token ? `?t=${token}` : "";
   const cell = (label: string, href: string, fill: boolean) => `<tr><td style="padding:0 0 10px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" style="background:${fill ? C.camel : C.ivory};border:1px solid ${fill ? C.camel : C.camel}"><a href="${href}" style="display:block;padding:14px 20px;font-family:${SANS};font-size:13px;letter-spacing:2px;text-transform:uppercase;color:${fill ? "#ffffff" : C.camelDark};text-decoration:none">${label}</a></td></tr></table></td></tr>`;
-  return `<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:8px 0 14px;max-width:340px">${cell("Yes, Save Me a Seat!", `${SITE}/seat.html${q}`, true)}${cell("Customize My Preferences", `${SITE}/preferences.html${q}`, false)}${cell("No, Thank You", `${SITE}/unsubscribe.html${q}${q ? "&" : "?"}no=1`, false)}</table>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:8px 0 14px;max-width:340px">${cell("Yes, Save Me a Seat!", `${SITE}/seat.html${q}`, true)}${prefs ? cell("Customize My Preferences", `${SITE}/preferences.html${q}`, false) : ""}${cell("No, Thank You", `${SITE}/unsubscribe.html${q}${q ? "&" : "?"}no=1`, false)}</table>`;
 }
 export function inviteBody(welcomeBody: string) {
   const parts = welcomeBody.replace(/\r/g, "").split(/\n{2,}/);
@@ -569,6 +570,55 @@ async function sendInvites(limit = BATCH) {
   }
   const { count } = await db.from("subscribers").select("id", { count: "exact", head: true }).eq("status", "pending").is("invited_at", null);
   return { ok: true, sent, remaining: count ?? 0 };
+}
+// The one "last call" (Karen, Dec 19 2026): a short second note to contacts who were invited and never answered.
+// Nobody is subscribed by it and nobody is removed by silence; they simply stay pending.
+const LAST_CALL = {
+  subject: "Last call: shall I save you a seat?",
+  preheader: "One more knock on the door.",
+  body: `Hello, friend,
+
+A couple of weeks ago I sent you a note about my book, Cut the Crap Leadership, and my podcast, Cappuccinos & Cuts with Dr. K.
+
+I know how crowded an inbox gets in December, so I am knocking one more time.
+
+If you would like one short, honest leadership note from me each month, press the button and I will save you a seat.
+
+{seat-buttons}
+
+If it is not for you, you do not have to do a thing, and there are no hard feelings at all.
+
+## One thing to do today
+
+Decide. Yes or no, either one is a good answer.`,
+};
+function lastCallEmail(c: Cfg, token?: string) {
+  const q = token ? `?t=${token}` : "";
+  const unsub = `${SITE}/unsubscribe.html${q}${q ? "&" : "?"}no=1`, prefs = `${SITE}/preferences.html${q}`;
+  const reason = "You are receiving this note because you and Dr. Karen Hamilton have crossed paths professionally. You will not receive her newsletters unless you choose \"Yes, Save Me a Seat!\"";
+  return {
+    subject: LAST_CALL.subject,
+    html: layout(c, bodyToHtml(LAST_CALL.body).replace(/<p[^>]*>\{seat-buttons\}<\/p>/, seatButtons(token, false)), { preheader: LAST_CALL.preheader, unsubscribeUrl: unsub, prefsUrl: prefs, sign: "seat", reason }),
+    text: `${bodyToText(LAST_CALL.body).replace("{seat-buttons}", `Yes, Save Me a Seat!: ${SITE}/seat.html${q}\nNo, Thank You: ${unsub}`)}${SEAT_SIGN_TXT}\n\n--\n${reason}\n${c.address}\nUnsubscribe: ${unsub}`,
+    headers: token ? { "List-Unsubscribe": `<${FN}?action=unsubscribe&t=${token}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined,
+  };
+}
+// Sends the last call once to each pending contact invited before `before`. The "last_call" record is written first,
+// so a failure can never lead to a second copy. 25 per call; call again until none remain.
+async function sendLastCall(before: string, limit = BATCH) {
+  const c = await cfg();
+  const { data: done } = await db.from("subscriber_events").select("subscriber_id").eq("event", "last_call");
+  const had = new Set((done ?? []).map((d) => d.subscriber_id));
+  const { data: subs } = await db.from("subscribers").select("id, email, token").eq("status", "pending").lt("invited_at", before).order("invited_at");
+  const todo = (subs ?? []).filter((s) => !had.has(s.id));
+  const gap = 1000 / Math.max(1, c.rate_per_sec ?? 1); let sent = 0;
+  for (const s of todo.slice(0, limit)) {
+    const { error } = await db.from("subscriber_events").insert({ subscriber_id: s.id, email: s.email, event: "last_call", detail: {} });
+    if (error) continue;
+    if (await send(c, { to: s.email, kind: "consent_last_call", ...lastCallEmail(c, s.token) })) sent++;
+    await new Promise((r) => setTimeout(r, gap));
+  }
+  return { ok: true, sent, remaining: Math.max(0, todo.length - limit) };
 }
 // Adds contacts as "pending". Anyone already in the table (subscribed, unsubscribed, bounced, pending) is left untouched.
 async function importContacts(list: { email?: string; name?: string; contact_type?: string; context?: string; source?: string }[]) {
@@ -976,6 +1026,16 @@ Deno.serve(async (req) => {
         const ok = await send(c, { to, kind: "test", ...m, subject: "[TEST] " + m.subject });
         return ok ? json({ ok, to }) : json({ error: "The email was not accepted. See the send log." }, 502);
       }
+      case "preview_last_call":
+        return json({ html: lastCallEmail(c).html });
+      case "test_last_call": {
+        const to = b.to || c.alert_to, m = lastCallEmail(c);
+        const ok = await send(c, { to, kind: "test", ...m, subject: "[TEST] " + m.subject });
+        return ok ? json({ ok, to }) : json({ error: "The email was not accepted. See the send log." }, 502);
+      }
+      case "send_last_call":
+        if (b.confirm !== "last-call") return json({ error: "Confirmation missing." }, 400);
+        return json(await sendLastCall(b.before || new Date(Date.now() - 7 * 864e5).toISOString()));
       case "import_contacts":
         return json(await importContacts(b.contacts));
       case "send_invites":
