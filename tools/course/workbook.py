@@ -3,7 +3,7 @@ It holds what a learner writes or thinks through: key points from each video, th
 the Your Turn worksheets with room to write, the snapshot assessment and the workplace scenarios
 (choices only, no answer key). Quiz questions and answers stay online.
 Run: python3 tools/course/workbook.py OUTDIR [course-dir ...]"""
-import sys, pathlib, html, re
+import sys, pathlib, html, re, datetime
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import build
@@ -149,7 +149,7 @@ def workbook(name):
                      ('<p class="flabel">In this module you will</p><ol class="obj">' + "".join(f"<li>{e(o)}</li>" for o in objs) + '</ol>' if objs else '') + '</header>')
         parts.extend(lesson_html(l, n, i) for i, l in enumerate(m.LESSONS, 1))
     parts.append(f'<section class="end"><img src="{logo}" alt=""><p>Cut the crap. Keep the care. Do the work.</p><p>cutthecrapleadership.com</p>'
-                 '<p style="font-size:8.5pt;margin-top:30px">© 2026 Dr. Karen Hamilton. Cut the Crap Leadership™ is a trademark of Dr. Karen Hamilton. For the personal use of the learner named on the cover. Please don’t copy or share.</p></section></body></html>')
+                 f'<p style="font-size:8.5pt;margin-top:30px">© {datetime.date.today().year} Dr. Karen Hamilton. Cut the Crap Leadership™ is a trademark of Dr. Karen Hamilton. For the personal use of the learner named on the cover. Please don’t copy or share.</p></section></body></html>')
     return c, "".join(parts)
 
 if __name__ == "__main__":
