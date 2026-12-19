@@ -46,6 +46,7 @@
     <button class="navlink" data-tab="finance"><svg viewBox="0 0 24 24"><path d="M12 2v20 M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span class="txt">Bookkeeping</span></button>
     <button class="navlink" data-tab="bills"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v5 M8 13h3 M8 16h6"/></svg><span class="txt">Monthly Bills</span></button>
     <button class="navlink" data-tab="compliance"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z M8.5 12l2.5 2.5 4.5-5"/></svg><span class="txt">Compliance &amp; Updates</span><span class="badge" id="compNew" hidden style="margin-left:auto"></span></button>
+    <button class="navlink" data-tab="creators"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M10 9.5l5 2.5-5 2.5z"/></svg><span class="txt">Creator Engagement</span><span class="badge" id="ceNew" hidden style="margin-left:auto"></span></button>
     <button class="navlink" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 00-1.9.1 7 7 0 01-1.6.9 1.7 1.7 0 00-1 1.6V23H9v-.2a1.7 1.7 0 00-1-1.6 7 7 0 01-1.6-.9 1.7 1.7 0 00-1.9-.1l-.2.1-2-3.4.1-.1a1.7 1.7 0 00.3-1.8 7 7 0 010-1.8 1.7 1.7 0 00-.3-1.8L2.3 11l2-3.4.2.1a1.7 1.7 0 001.9-.1A7 7 0 018 6.7 1.7 1.7 0 009 5.1V5h4v.1a1.7 1.7 0 001 1.6 7 7 0 011.6.9 1.7 1.7 0 001.9.1l.2-.1 2 3.4-.1.1a1.7 1.7 0 00-.3 1.8 7 7 0 010 1.8z"/></svg><span class="txt">Settings</span></button>
     <button class="navlink" id="out"><svg viewBox="0 0 24 24"><path d="M15 12H4 M8 8l-4 4 4 4 M14 4h6v16h-6"/></svg><span class="txt">Sign Out</span></button>
   </aside>
@@ -597,6 +598,19 @@
         <p class="muted" style="font-size:13px;margin-top:24px">A tracking tool, not legal or tax advice. Your tax preparer and the state have the final word on dates and amounts.</p>
       </section>
 
+      <section class="panel" id="creators" hidden>
+        <h1>Creator engagement</h1><div class="rule"></div>
+        <p class="muted" style="max-width:760px">The leadership creators you are building real relationships with on YouTube and LinkedIn, and what has happened with each. This list is separate from your mailing list: nobody here is ever emailed or subscribed. You post every comment and approve every message yourself.</p>
+        <div id="ceDue"></div>
+        <div class="row" style="justify-content:space-between;margin-top:30px"><h2 style="margin:0">Creators</h2><button class="btn small" id="ceAdd" type="button">Add Creator</button></div>
+        <div class="card" style="overflow-x:auto;margin-top:10px"><div id="ceTable"></div></div>
+        <h2 style="margin-top:36px">Activity</h2>
+        <div class="card" style="overflow-x:auto"><div id="ceLog"></div></div>
+        <div class="row" style="justify-content:space-between;margin-top:36px"><h2 style="margin:0">Weekly YouTube performance</h2><button class="btn small" id="ywAdd" type="button">Add Week</button></div>
+        <p class="muted" style="max-width:760px">Actual numbers from YouTube Studio, logged every Monday and compared with the week before. The first row is the starting baseline.</p>
+        <div class="card" style="overflow-x:auto"><div id="ywTable"></div></div>
+      </section>
+
       <section class="panel" id="settings" hidden>
         <h1>Settings</h1><div class="rule"></div>
         <div class="card" style="max-width:560px">
@@ -684,6 +698,52 @@
   <label for="ciNotes">Notes</label><textarea id="ciNotes" rows="2"></textarea>
   <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn ghost danger" type="button" id="ciDel">Remove</button>
     <span><button class="btn ghost" type="button" id="ciCancel">Cancel</button> <button class="btn" type="button" id="ciSave">Save</button></span></div>
+</form></dialog>
+
+<dialog id="ceDlg"><form method="dialog">
+  <h2 id="ceTitleH">Creator</h2>
+  <input type="hidden" id="ceId">
+  <div class="row"><div><label for="ceName">Creator</label><input id="ceName" required></div><div><label for="ceChannel">Channel name</label><input id="ceChannel"></div></div>
+  <label for="ceUrl">Channel link</label><input id="ceUrl" type="url" placeholder="https://www.youtube.com/@...">
+  <div class="row"><div><label for="ceSubs">Their subscribers</label><input id="ceSubs" type="number" min="0"></div>
+    <div><label for="ceSubOn">You subscribed on</label><input id="ceSubOn" type="date"></div>
+    <div><label for="ceLiOn">LinkedIn connected on</label><input id="ceLiOn" type="date"></div></div>
+  <label for="ceLi">LinkedIn link</label><input id="ceLi" type="url">
+  <div class="row"><div><label for="ceRel">Relationship</label><select id="ceRel"></select></div>
+    <div><label for="ceGuest">Podcast guest potential</label><select id="ceGuest"></select></div></div>
+  <label for="ceCollab">Collaboration opportunities</label><textarea id="ceCollab" rows="2"></textarea>
+  <div class="row"><div><label for="ceFuOn">Follow up on</label><input id="ceFuOn" type="date"></div><div><label for="ceFuNote">Follow-up note</label><input id="ceFuNote"></div></div>
+  <label for="ceAud">Subscriber growth and audience engagement</label><textarea id="ceAud" rows="2"></textarea>
+  <label for="ceNotes">Notes</label><textarea id="ceNotes" rows="2"></textarea>
+  <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn ghost danger" type="button" id="ceDel">Remove</button>
+    <span><button class="btn ghost" type="button" id="ceCancel">Cancel</button> <button class="btn" type="button" id="ceSave">Save</button></span></div>
+</form></dialog>
+<dialog id="celDlg"><form method="dialog">
+  <h2 id="celTitleH">Log activity</h2>
+  <input type="hidden" id="celId"><input type="hidden" id="celCreator">
+  <div class="row"><div><label for="celKind">What</label><select id="celKind"></select></div>
+    <div><label for="celOn">Date</label><input id="celOn" type="date"></div>
+    <div><label for="celStatus">Status</label><select id="celStatus"><option value="done">Done</option><option value="planned">Planned</option></select></div></div>
+  <label for="celVideo">Video title</label><input id="celVideo">
+  <label for="celVideoUrl">Video link</label><input id="celVideoUrl" type="url">
+  <label for="celDetail">Details (your comment, their reply, or a note)</label><textarea id="celDetail" rows="3"></textarea>
+  <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn ghost danger" type="button" id="celDel">Remove</button>
+    <span><button class="btn ghost" type="button" id="celCancel">Cancel</button> <button class="btn" type="button" id="celSave">Save</button></span></div>
+</form></dialog>
+
+<dialog id="ywDlg"><form method="dialog">
+  <h2 id="ywTitleH">Week</h2>
+  <input type="hidden" id="ywId">
+  <div class="row"><div><label for="ywEnd">Week ending</label><input id="ywEnd" type="date" required></div><div><label for="ywDays">Days covered</label><input id="ywDays" type="number" min="1" value="7"></div>
+    <div><label for="ywSubs">Total subscribers</label><input id="ywSubs" type="number" min="0"></div></div>
+  <div class="row"><div><label for="ywViews">Views</label><input id="ywViews" type="number" min="0"></div><div><label for="ywHours">Watch time (hours)</label><input id="ywHours" type="number" min="0" step="0.1"></div>
+    <div><label for="ywRet">Returning viewers</label><input id="ywRet" type="number" min="0"></div><div><label for="ywPct">Average % viewed</label><input id="ywPct" type="number" min="0" max="100" step="0.1"></div></div>
+  <label for="ywSrc">Traffic sources</label><input id="ywSrc" placeholder="Search 12%, Suggested 8%, External 20%">
+  <label for="ywCe">Creator engagement this week</label><textarea id="ywCe" rows="2"></textarea>
+  <label for="ywCol">Potential collaboration opportunities</label><textarea id="ywCol" rows="2"></textarea>
+  <label for="ywChg">What this changes for content</label><textarea id="ywChg" rows="3"></textarea>
+  <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn ghost danger" type="button" id="ywDel">Remove</button>
+    <span><button class="btn ghost" type="button" id="ywCancel">Cancel</button> <button class="btn" type="button" id="ywSave">Save</button></span></div>
 </form></dialog>
 
 <dialog id="ccMetricDlg"><form method="dialog">
@@ -1791,6 +1851,156 @@ $('#bdTable').addEventListener('click', async (e) => {
 if (me) Promise.all([sb.from('compliance_items').select('status, due_on').in('status', ['open', 'waiting']), sb.from('daily_updates').select('report_date, needs_attention').order('created_at', { ascending: false }).limit(1)])
   .then(([a, u]) => { if (!a.error && !u.error) compBadge(a.data || [], u.data || []); });
 if (location.hash === '#compliance') document.querySelector('[data-tab="compliance"]').click();
+
+// ---------- Creator engagement ----------
+const CE_REL = { new: 'New', watching: 'Watching', engaging: 'Engaging', in_conversation: 'In conversation', collaborating: 'Collaborating', paused: 'Paused' };
+const CE_GUEST = { unknown: 'Not known yet', possible: 'Possible', strong: 'Strong', not_a_fit: 'Not a fit' };
+const CE_KIND = { subscribed: 'Subscribed', watched: 'Watched a video', comment: 'Comment posted', response: 'Creator responded', linkedin: 'LinkedIn', note: 'Note' };
+$('#ceRel').innerHTML = Object.entries(CE_REL).map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+$('#ceGuest').innerHTML = Object.entries(CE_GUEST).map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+$('#celKind').innerHTML = Object.entries(CE_KIND).map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+const today = () => new Date().toLocaleDateString('en-CA');
+const safeUrl = (u) => /^https?:\/\//i.test(u || '') ? esc(u) : '';
+let ceRows = [], celRows = [];
+loaders.creators = async () => {
+  const [{ data: cs, error: e1 }, { data: ls, error: e2 }] = await Promise.all([
+    sb.from('creator_engagement').select('*').order('creator_name'),
+    sb.from('creator_engagement_log').select('*').order('happened_on', { ascending: false }).order('created_at', { ascending: false }).limit(300)]);
+  if (e1 || e2) { $('#ceTable').innerHTML = '<p class="muted">This tab starts working once the creator engagement update is installed.</p>'; $('#ceLog').innerHTML = ''; return; }
+  ceRows = cs || []; celRows = ls || [];
+  const name = (id) => ceRows.find(c => c.id === id)?.creator_name || '';
+  const count = (id, kind) => celRows.filter(l => l.creator_id === id && l.kind === kind && l.status === 'done').length;
+  const planned = celRows.filter(l => l.status === 'planned').sort((a, b) => a.happened_on.localeCompare(b.happened_on));
+  const soon = planned.filter(l => daysTo(l.happened_on) <= 14);
+  const fus = ceRows.filter(c => c.follow_up_on && daysTo(c.follow_up_on) <= 14 && !soon.some(l => l.creator_id === c.id && l.happened_on === c.follow_up_on));
+  const when = (d) => { const n = daysTo(d); return n < 0 ? `<strong>${-n} day${n === -1 ? '' : 's'} ago, still open</strong>` : n === 0 ? '<strong>today</strong>' : date(d + 'T12:00'); };
+  $('#ceDue').innerHTML = soon.length || fus.length ? `<div class="notice"><strong>Coming up in the next two weeks</strong><ul style="margin:8px 0 0 18px">${
+    soon.map(l => `<li>${when(l.happened_on)}: ${esc(name(l.creator_id))}${l.video_title ? `, ${esc(l.video_title)}` : ''}${l.detail ? `. <span class="muted">${esc(l.detail)}</span>` : ''}</li>`).join('')}${
+    fus.map(c => `<li>${when(c.follow_up_on)}: follow up with ${esc(c.creator_name)}${c.follow_up_note ? `. <span class="muted">${esc(c.follow_up_note)}</span>` : ''}</li>`).join('')}</ul></div>`
+    : '<div class="notice ok">Nothing is planned in the next two weeks.</div>';
+  $('#ceTable').innerHTML = ceRows.length ? `<table><thead><tr><th>Creator</th><th>Subscribed</th><th>So far</th><th>LinkedIn</th><th>Relationship</th><th>Guest potential</th><th>Follow up</th><th></th></tr></thead><tbody>${ceRows.map(c => `<tr>
+    <td style="min-width:210px"><strong>${esc(c.creator_name)}</strong>${c.channel_name ? `<br>${safeUrl(c.channel_url) ? `<a href="${safeUrl(c.channel_url)}" target="_blank" rel="noopener">${esc(c.channel_name)}</a>` : esc(c.channel_name)}` : safeUrl(c.channel_url) ? `<br><a href="${safeUrl(c.channel_url)}" target="_blank" rel="noopener">Channel</a>` : ''}${c.subscribers != null ? `<br><span class="muted" style="font-size:12px">${Number(c.subscribers).toLocaleString()} subscribers${c.subscribers_as_of ? `, ${date(c.subscribers_as_of + 'T12:00')}` : ''}</span>` : ''}${c.collaboration ? `<br><span class="muted" style="font-size:13px">Collaboration: ${esc(c.collaboration)}</span>` : ''}${c.audience_notes ? `<br><span class="muted" style="font-size:13px">${esc(c.audience_notes)}</span>` : ''}</td>
+    <td style="white-space:nowrap">${c.subscribed_on ? date(c.subscribed_on + 'T12:00') : '<span class="muted">Not yet</span>'}</td>
+    <td style="white-space:nowrap;font-size:14px">${count(c.id, 'watched')} watched<br>${count(c.id, 'comment')} comments<br>${count(c.id, 'response')} responses</td>
+    <td style="white-space:nowrap">${c.linkedin_connected_on ? date(c.linkedin_connected_on + 'T12:00') : '<span class="muted">Not yet</span>'}</td>
+    <td><span class="badge ${c.relationship === 'collaborating' || c.relationship === 'in_conversation' ? 'live' : ''}">${CE_REL[c.relationship] || esc(c.relationship)}</span></td>
+    <td>${CE_GUEST[c.guest_potential] || esc(c.guest_potential)}</td>
+    <td style="white-space:nowrap">${c.follow_up_on ? date(c.follow_up_on + 'T12:00') : ''}${c.follow_up_note ? `<br><span class="muted" style="font-size:12px;white-space:normal">${esc(c.follow_up_note)}</span>` : ''}</td>
+    <td><button class="btn small" data-celog="${c.id}" type="button" style="margin-bottom:6px">Log Activity</button> <button class="btn small ghost" data-ceedit="${c.id}" type="button">Edit</button></td></tr>`).join('')}</tbody></table>`
+    : '<p class="muted">No creators yet. Add the first one.</p>';
+  $('#ceLog').innerHTML = celRows.length ? `<table><thead><tr><th>Date</th><th>Creator</th><th>What</th><th>Details</th><th></th></tr></thead><tbody>${celRows.map(l => `<tr>
+    <td style="white-space:nowrap">${date(l.happened_on + 'T12:00')}</td><td>${esc(name(l.creator_id))}</td>
+    <td>${CE_KIND[l.kind] || esc(l.kind)} <span class="badge ${l.status === 'planned' ? 'draft' : 'live'}">${l.status === 'planned' ? 'Planned' : 'Done'}</span></td>
+    <td>${l.video_title ? (safeUrl(l.video_url) ? `<a href="${safeUrl(l.video_url)}" target="_blank" rel="noopener">${esc(l.video_title)}</a>` : `<strong>${esc(l.video_title)}</strong>`) : ''}${l.video_title && l.detail ? '<br>' : ''}${l.detail ? `<span style="white-space:pre-wrap">${esc(l.detail)}</span>` : ''}</td>
+    <td style="white-space:nowrap">${l.status === 'planned' ? `<button class="btn small" data-celdone="${l.id}" type="button">Mark Done</button> ` : ''}<button class="btn small ghost" data-celedit="${l.id}" type="button">Edit</button></td></tr>`).join('')}</tbody></table>`
+    : '<p class="muted">No activity yet.</p>';
+  const n = planned.filter(l => daysTo(l.happened_on) <= 0).length;
+  $('#ceNew').style.display = n ? '' : 'none'; $('#ceNew').textContent = n || '';
+};
+function openCe(c = {}) {
+  $('#ceTitleH').textContent = c.id ? 'Edit creator' : 'New creator';
+  $('#ceId').value = c.id || ''; $('#ceName').value = c.creator_name || ''; $('#ceChannel').value = c.channel_name || ''; $('#ceUrl').value = c.channel_url || '';
+  $('#ceSubs').value = c.subscribers ?? ''; $('#ceSubOn').value = c.subscribed_on || ''; $('#ceLiOn').value = c.linkedin_connected_on || ''; $('#ceLi').value = c.linkedin_url || '';
+  $('#ceRel').value = c.relationship || 'new'; $('#ceGuest').value = c.guest_potential || 'unknown'; $('#ceCollab').value = c.collaboration || '';
+  $('#ceFuOn').value = c.follow_up_on || ''; $('#ceFuNote').value = c.follow_up_note || ''; $('#ceAud').value = c.audience_notes || ''; $('#ceNotes').value = c.notes || '';
+  $('#ceDel').hidden = !c.id; $('#ceDlg').showModal();
+}
+function openCel(l = {}, creatorId) {
+  $('#celTitleH').textContent = (l.id ? 'Edit activity: ' : 'Log activity: ') + (ceRows.find(c => c.id === (l.creator_id || creatorId))?.creator_name || '');
+  $('#celId').value = l.id || ''; $('#celCreator').value = l.creator_id || creatorId; $('#celKind').value = l.kind || 'watched'; $('#celOn').value = l.happened_on || today();
+  $('#celStatus').value = l.status || 'done'; $('#celVideo').value = l.video_title || ''; $('#celVideoUrl').value = l.video_url || ''; $('#celDetail').value = l.detail || '';
+  $('#celDel').hidden = !l.id; $('#celDlg').showModal();
+}
+$('#ceAdd').onclick = () => openCe();
+$('#ceCancel').onclick = () => $('#ceDlg').close();
+$('#celCancel').onclick = () => $('#celDlg').close();
+$('#ceSave').onclick = async () => {
+  const creator_name = $('#ceName').value.trim(); if (!creator_name) return flash('Add the creator\'s name first.', 'error');
+  const id = $('#ceId').value, subs = $('#ceSubs').value, old = ceRows.find(c => c.id === id);
+  const row = { creator_name, channel_name: $('#ceChannel').value.trim() || null, channel_url: $('#ceUrl').value.trim() || null,
+    subscribers: subs === '' ? null : Number(subs), subscribers_as_of: subs === '' ? null : (old && String(old.subscribers) === subs ? old.subscribers_as_of : today()),
+    subscribed_on: $('#ceSubOn').value || null, linkedin_connected_on: $('#ceLiOn').value || null, linkedin_url: $('#ceLi').value.trim() || null,
+    relationship: $('#ceRel').value, guest_potential: $('#ceGuest').value, collaboration: $('#ceCollab').value.trim() || null,
+    follow_up_on: $('#ceFuOn').value || null, follow_up_note: $('#ceFuNote').value.trim() || null, audience_notes: $('#ceAud').value.trim() || null,
+    notes: $('#ceNotes').value.trim() || null, updated_at: new Date().toISOString() };
+  const { error } = id ? await sb.from('creator_engagement').update(row).eq('id', id) : await sb.from('creator_engagement').insert(row);
+  if (error) return flash(esc(error.message), 'error');
+  $('#ceDlg').close(); flash('Saved.'); loaders.creators();
+};
+$('#ceDel').onclick = async () => {
+  if (!window.confirm('Remove this creator and all of their activity from the tracker?')) return;
+  const { error } = await sb.from('creator_engagement').delete().eq('id', $('#ceId').value);
+  if (error) return flash(esc(error.message), 'error');
+  $('#ceDlg').close(); flash('Removed.'); loaders.creators();
+};
+$('#celSave').onclick = async () => {
+  const id = $('#celId').value;
+  const row = { creator_id: $('#celCreator').value, kind: $('#celKind').value, happened_on: $('#celOn').value || today(), status: $('#celStatus').value,
+    video_title: $('#celVideo').value.trim() || null, video_url: $('#celVideoUrl').value.trim() || null, detail: $('#celDetail').value.trim() || null };
+  const { error } = id ? await sb.from('creator_engagement_log').update(row).eq('id', id) : await sb.from('creator_engagement_log').insert(row);
+  if (error) return flash(esc(error.message), 'error');
+  $('#celDlg').close(); flash('Saved.'); loaders.creators();
+};
+$('#celDel').onclick = async () => {
+  if (!window.confirm('Remove this activity?')) return;
+  const { error } = await sb.from('creator_engagement_log').delete().eq('id', $('#celId').value);
+  if (error) return flash(esc(error.message), 'error');
+  $('#celDlg').close(); flash('Removed.'); loaders.creators();
+};
+$('#creators').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ceedit) return openCe(ceRows.find(c => c.id === b.dataset.ceedit));
+  if (b.dataset.celog) return openCel({}, b.dataset.celog);
+  if (b.dataset.celedit) return openCel(celRows.find(l => l.id === b.dataset.celedit));
+  if (b.dataset.celdone) {
+    const { error } = await sb.from('creator_engagement_log').update({ status: 'done' }).eq('id', b.dataset.celdone);
+    error ? flash(esc(error.message), 'error') : flash('Marked done.'); loaders.creators();
+  }
+});
+
+// Weekly YouTube performance comparison
+let ywRows = [];
+async function loadYw() {
+  const { data, error } = await sb.from('youtube_weekly').select('*').order('week_ending', { ascending: false }).limit(60);
+  if (error) { $('#ywTable').innerHTML = '<p class="muted">This table starts working once the creator engagement update is installed.</p>'; return; }
+  ywRows = data || [];
+  const num = (v) => v == null ? '<span class="muted">Not logged</span>' : Number(v).toLocaleString();
+  const diff = (r, prev, k) => { if (!prev || r[k] == null || prev[k] == null || (k !== 'subscribers' && r.period_days !== prev.period_days)) return '';
+    const d = Math.round((Number(r[k]) - Number(prev[k])) * 10) / 10; return d === 0 ? ' <span class="muted" style="font-size:12px">(same)</span>' : ` <span class="muted" style="font-size:12px">(${d > 0 ? '+' : ''}${d.toLocaleString()})</span>`; };
+  $('#ywTable').innerHTML = ywRows.length ? `<table><thead><tr><th>Week ending</th><th>Subscribers</th><th>Views</th><th>Watch hours</th><th>Returning viewers</th><th>Avg % viewed</th><th>Traffic, engagement and what it changes</th><th></th></tr></thead><tbody>${ywRows.map((r, k) => { const prev = ywRows[k + 1]; return `<tr>
+    <td style="white-space:nowrap">${date(r.week_ending + 'T12:00')}<br><span class="muted" style="font-size:12px">${r.period_days === 7 ? '7 days' : `${r.period_days} days${k === ywRows.length - 1 ? ', baseline' : ''}`}</span></td>
+    <td>${num(r.subscribers)}${diff(r, prev, 'subscribers')}</td><td>${num(r.views)}${diff(r, prev, 'views')}</td><td>${num(r.watch_hours)}${diff(r, prev, 'watch_hours')}</td>
+    <td>${num(r.returning_viewers)}${diff(r, prev, 'returning_viewers')}</td><td>${r.retention_pct == null ? '<span class="muted">Not logged</span>' : Number(r.retention_pct) + '%'}${diff(r, prev, 'retention_pct')}</td>
+    <td style="min-width:260px">${[['Traffic', r.traffic_sources], ['Creator engagement', r.creator_engagement], ['Collaboration', r.collaboration], ['What it changes', r.what_it_changes]].filter(x => x[1]).map(x => `<strong>${x[0]}:</strong> <span style="white-space:pre-wrap">${esc(x[1])}</span>`).join('<br>')}</td>
+    <td><button class="btn small ghost" data-ywedit="${r.id}" type="button">Edit</button></td></tr>`; }).join('')}</tbody></table>` : '<p class="muted">No weeks logged yet.</p>';
+}
+{ const base = loaders.creators; loaders.creators = async () => { await base(); loadYw(); }; }
+function openYw(r = {}) {
+  $('#ywTitleH').textContent = r.id ? 'Edit week' : 'Add week';
+  $('#ywId').value = r.id || ''; $('#ywEnd').value = r.week_ending || today(); $('#ywDays').value = r.period_days || 7; $('#ywSubs').value = r.subscribers ?? ''; $('#ywViews').value = r.views ?? '';
+  $('#ywHours').value = r.watch_hours ?? ''; $('#ywRet').value = r.returning_viewers ?? ''; $('#ywPct').value = r.retention_pct ?? ''; $('#ywSrc').value = r.traffic_sources || '';
+  $('#ywCe').value = r.creator_engagement || ''; $('#ywCol').value = r.collaboration || ''; $('#ywChg').value = r.what_it_changes || '';
+  $('#ywDel').hidden = !r.id; $('#ywDlg').showModal();
+}
+$('#ywAdd').onclick = () => openYw();
+$('#ywCancel').onclick = () => $('#ywDlg').close();
+$('#ywTable').addEventListener('click', (e) => { const b = e.target.closest('[data-ywedit]'); if (b) openYw(ywRows.find(r => r.id === b.dataset.ywedit)); });
+$('#ywSave').onclick = async () => {
+  if (!$('#ywEnd').value) return flash('Add the week-ending date first.', 'error');
+  const n = (id) => $(id).value === '' ? null : Number($(id).value), t = (id) => $(id).value.trim() || null, id = $('#ywId').value;
+  const row = { week_ending: $('#ywEnd').value, period_days: n('#ywDays') || 7, subscribers: n('#ywSubs'), views: n('#ywViews'), watch_hours: n('#ywHours'), returning_viewers: n('#ywRet'),
+    retention_pct: n('#ywPct'), traffic_sources: t('#ywSrc'), creator_engagement: t('#ywCe'), collaboration: t('#ywCol'), what_it_changes: t('#ywChg') };
+  const { error } = id ? await sb.from('youtube_weekly').update(row).eq('id', id) : await sb.from('youtube_weekly').insert(row);
+  if (error) return flash(esc(error.message), 'error');
+  $('#ywDlg').close(); flash('Saved.'); loaders.creators();
+};
+$('#ywDel').onclick = async () => {
+  if (!window.confirm('Remove this week from the comparison?')) return;
+  const { error } = await sb.from('youtube_weekly').delete().eq('id', $('#ywId').value);
+  if (error) return flash(esc(error.message), 'error');
+  $('#ywDlg').close(); flash('Removed.'); loaders.creators();
+};
+if (location.hash === '#creators') document.querySelector('[data-tab="creators"]').click();
 if (location.hash === '#reports') document.querySelector('[data-tab="reports"]').click();
 if (location.hash === '#learning') document.querySelector('[data-tab="learning"]').click();
 if (location.hash === '#email') document.querySelector('[data-tab="email"]').click();
