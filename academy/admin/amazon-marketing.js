@@ -49,10 +49,11 @@ function draw() {
     <td><input type="date" data-amzstage="${k}" data-f="on" value="${esc(s.on || '')}"></td>
     <td style="min-width:260px"><input data-amzstage="${k}" data-f="note" value="${esc(s.note || '')}"></td></tr>`; }).join('')}</tbody></table>`;
   const delta = (k, r, lowerIsBetter) => { if (r === base || r[k] == null || r[k] === '' || base[k] == null) return ''; const ch = Number(r[k]) - Number(base[k]); if (!ch) return ' <span class="muted" style="font-size:12px">same</span>'; const good = lowerIsBetter ? ch < 0 : ch > 0; return ` <span style="font-size:12px;color:var(--${good ? 'success' : 'warning'})">${lowerIsBetter ? (ch < 0 ? 'up ' : 'down ') : (ch > 0 ? '+' : '')}${lowerIsBetter ? Math.abs(ch).toLocaleString('en-US') : ch}</span>`; };
-  $('#amzSnaps').innerHTML = `<table><thead><tr><th>Date</th>${RANKS.map(r => `<th>${esc(r[1])}</th>`).join('')}<th>Reviews</th><th>Orders</th><th>Notes</th><th></th></tr></thead><tbody>${[...snaps].reverse().map(r => `<tr>
+  $('#amzSnaps').innerHTML = `<table><thead><tr><th>Date</th>${RANKS.map(r => `<th>${esc(r[1])}</th>`).join('')}<th>Reviews</th><th>Orders</th><th>Paperback / Kindle</th><th>Royalties (KDP)</th><th>Notes</th><th></th></tr></thead><tbody>${[...snaps].reverse().map(r => `<tr>
     <td style="white-space:nowrap">${fmtDate(r.on)}${r === base ? '<br><span class="badge">Baseline</span>' : ''}</td>
     ${RANKS.map(([k]) => `<td style="white-space:nowrap">${num(r[k])}${delta(k, r, true)}</td>`).join('')}
-    <td style="white-space:nowrap">${r.reviews ?? ''}${delta('reviews', r, false)}</td><td style="white-space:nowrap">${r.orders ?? ''}${delta('orders', r, false)}</td>
+    <td style="white-space:nowrap">${r.reviews ?? ''}${delta('reviews', r, false)}${r.rating ? `<br><span class="muted" style="font-size:12px">${r.rating} stars</span>` : ''}</td><td style="white-space:nowrap">${r.orders ?? ''}${delta('orders', r, false)}</td>
+    <td style="white-space:nowrap">${r.paperback_units ?? ''}${r.paperback_units != null || r.kindle_units != null ? ' / ' : ''}${r.kindle_units ?? ''}</td><td style="white-space:nowrap">${r.royalties == null ? '' : '$' + Number(r.royalties).toFixed(2)}</td>
     <td style="min-width:180px">${esc(r.note || '')}</td>
     <td>${r === base ? '' : `<button class="btn small ghost" type="button" data-amzedit="${st.data.snapshots.indexOf(r)}">Edit</button>`}</td></tr>`).join('')}</tbody></table>`;
   $('#amzSummary').innerHTML = last === base ? 'No numbers logged since the baseline yet. Changes are always measured against December 19, 2026.'
@@ -64,6 +65,7 @@ function openSnap(i = -1) {
   $('#amzOn').value = r.on || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
   RANKS.forEach(([k]) => { $('#amz_' + k).value = r[k] ?? ''; });
   $('#amzReviews').value = r.reviews ?? ''; $('#amzOrders').value = r.orders ?? ''; $('#amzNote').value = r.note || '';
+  $('#amzRating').value = r.rating ?? ''; $('#amzListing').value = r.listing || ''; $('#amzPaperback').value = r.paperback_units ?? ''; $('#amzKindle').value = r.kindle_units ?? ''; $('#amzRoyalties').value = r.royalties ?? '';
   $('#amzDel').hidden = i < 0; $('#amzDlg').showModal();
 }
 
@@ -73,7 +75,7 @@ export function initAmazon({ flash }) {
   $('#amzCancel').onclick = () => $('#amzDlg').close();
   $('#amzSave').onclick = async () => {
     const n = (id) => $(id).value === '' ? null : Number($(id).value);
-    const row = { on: $('#amzOn').value, reviews: n('#amzReviews'), orders: n('#amzOrders'), note: $('#amzNote').value.trim() };
+    const row = { on: $('#amzOn').value, reviews: n('#amzReviews'), orders: n('#amzOrders'), rating: n('#amzRating'), listing: $('#amzListing').value || null, paperback_units: n('#amzPaperback'), kindle_units: n('#amzKindle'), royalties: n('#amzRoyalties'), note: $('#amzNote').value.trim() };
     if (!row.on) return;
     RANKS.forEach(([k]) => { row[k] = n('#amz_' + k); });
     if (st.editing >= 0) st.data.snapshots[st.editing] = row; else st.data.snapshots.push(row);
