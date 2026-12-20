@@ -1281,6 +1281,7 @@ document.querySelectorAll('.amz-badge').forEach(function(a){var u=L[a.dataset.ke
 document.querySelectorAll('#buy .format').forEach(function(f){if(!f.querySelector('.store,.amz-badge'))f.remove();});})();
 </script>
 <script src="academy/config.js"></script>
+<script src="/track.js?v=1" defer></script>
 <script src="forms.js"></script>
 <script src="/chat.js?v=7" defer></script>
 <script>(function(){var tabs=document.querySelectorAll('.btabs [role=tab]');function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});document.querySelectorAll('#'+t.getAttribute('aria-controls')+' .reveal,#'+t.getAttribute('aria-controls')+' .stagger').forEach(function(e){e.classList.add('in');});}

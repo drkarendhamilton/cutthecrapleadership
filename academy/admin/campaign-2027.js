@@ -8,7 +8,7 @@ import { sb, esc, $, money } from '../assets/app.js?v=20261204';
 const TAG = 'ctc2027', START = '2026-12-19', RESET_KIND = 'Leadership Reset Download';
 const SEG = { A: 'A. Professional network', B: 'B. Corporate decision-makers', C: 'C. Higher education', D: 'D. Nonprofit leadership', E: 'E. Professional associations', F: 'F. Podcast and media', G: 'G. Existing supporters' };
 const OPP = { bulk_books: 'Bulk books', speaking: 'Speaking', workshop: 'Workshop', podcast: 'Podcast', partnership: 'Partnership', coaching: 'Coaching', book_club: 'Book club', sharing: 'Sharing the campaign', other: 'Other' };
-const PST = { research: 'Research first (no contact yet)', review: 'For your review', approved: 'Approved to contact', contacted: 'Contacted', replied: 'Replied', in_conversation: 'In conversation', proposal: 'Proposal sent', won: 'Won', declined: 'Declined', no_response: 'No response', do_not_contact: 'Do not contact' };
+const PST = { research: 'Research first (no contact yet)', review: 'For your review', approved: 'Approved to contact', contacted: 'Contacted', replied: 'Replied', in_conversation: 'In conversation', proposal: 'Proposal sent', won: 'Won (confirmed)', completed: 'Completed', declined: 'Declined', no_response: 'No response', do_not_contact: 'Do not contact' };
 const PERM = { no_marketing: 'Not on the mailing list', one_to_one_only: 'Personal messages only', subscriber: 'Confirmed subscriber', asked_not_to_contact: 'Asked not to be contacted' };
 const ORIGIN = { existing: 'Existing contact', researched: 'Newly researched', chatgpt_import: 'Imported research' };
 const WEEKS = [
@@ -103,7 +103,7 @@ function draw() {
     ['Amazon orders since Dec 19', base.orders != null && last.orders != null ? last.orders - base.orders : '', 'Actual sales, from KDP reports'],
   ].map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1] === '' ? '<span class="muted">not logged</span>' : r[1]}</td><td class="muted">${r[2]}</td></tr>`));
   const spent = d.exp.reduce((s, e) => s + e.amount_cents, 0);
-  $('#cpMoney').innerHTML = `<strong>Campaign expenses:</strong> ${money(spent)} of a $0 paid budget.${d.exp.length ? ' ' + d.exp.map(e => `${esc(e.vendor)} ${money(e.amount_cents)}`).join(', ') + '.' : ''} To count an expense here, add it in Bookkeeping with "ctc2027" in the notes. <strong>Possible value in the prospect list:</strong> ${money(d.prospects.filter(p => !['declined', 'do_not_contact', 'won'].includes(p.status)).reduce((s, p) => s + (p.est_value_cents || 0), 0))} (not revenue). <strong>Won:</strong> ${money(d.prospects.filter(p => p.status === 'won').reduce((s, p) => s + (p.est_value_cents || 0), 0))}.`;
+  $('#cpMoney').innerHTML = `<strong>Campaign expenses:</strong> ${money(spent)} of a $0 paid budget.${d.exp.length ? ' ' + d.exp.map(e => `${esc(e.vendor)} ${money(e.amount_cents)}`).join(', ') + '.' : ''} To count an expense here, add it in Bookkeeping with "ctc2027" in the notes. <strong>Possible value in the prospect list:</strong> ${money(d.prospects.filter(p => !['declined', 'do_not_contact', 'won', 'completed'].includes(p.status)).reduce((s, p) => s + (p.est_value_cents || 0), 0))} (not revenue). <strong>Won:</strong> ${money(d.prospects.filter(p => ['won', 'completed'].includes(p.status)).reduce((s, p) => s + (p.est_value_cents || 0), 0))}.`;
 
   const ids = new Set(d.emails.map(e => e.id)), log = d.elog.filter(l => ids.has(l.campaign_id)), cnt = (s) => log.filter(l => l.status === s).length;
   const unsub = d.subs.filter(s => s.status === 'unsubscribed').length;
@@ -111,7 +111,7 @@ function draw() {
   const c = d.cfg.commercial || {};
   $('#cpCommercial').innerHTML = `<strong>Commercial:</strong> ${esc(c.status || 'In production. Not published.')} ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">Watch</a>` : 'No public link yet, so no email or post carries one.'}`;
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
-  const dl = d.prospects.filter(p => p.proposal_deadline && !['declined', 'do_not_contact', 'won'].includes(p.status)).sort((a, b) => a.proposal_deadline.localeCompare(b.proposal_deadline));
+  const dl = d.prospects.filter(p => p.proposal_deadline && !['declined', 'do_not_contact', 'won', 'completed'].includes(p.status)).sort((a, b) => a.proposal_deadline.localeCompare(b.proposal_deadline));
   const fu = d.prospects.filter(p => p.follow_up_on && ['contacted'].includes(p.status)).sort((a, b) => a.follow_up_on.localeCompare(b.follow_up_on));
   $('#cpDates').innerHTML = (dl.length || fu.length) ? tbl(['Date', 'What', 'Who', ''], [...dl.map(p => [p.proposal_deadline, 'Proposal deadline', p, '']), ...fu.map(p => [p.follow_up_on, p.followups_sent >= 2 ? 'Close the sequence (two follow-ups sent)' : `Follow-up ${p.followups_sent + 1} of 2`, p, ''])].sort((a, b) => a[0].localeCompare(b[0]))
     .map(([on, what, p]) => `<tr><td style="white-space:nowrap">${day(on)}${on < today ? ' <span class="badge">past</span>' : ''}</td><td>${what}</td><td><strong>${esc(p.organization)}</strong></td><td><button class="btn small ghost" type="button" data-cpedit="${p.id}">Open</button></td></tr>`)) : '<p class="muted">No proposal deadlines or follow-ups yet.</p>';
@@ -137,22 +137,22 @@ const MILESTONES = [
   ['2027-01-01', 'Campaign page live on the website', 'Website', 'cutthecrapleadership.com/cut-the-crap-2027.html: commercial (no autoplay sound), framework, Reset, bulk and speaking requests.'],
   ['2027-01-05', 'Targeted professional outreach begins', 'Prospects', 'Approved prospects only, one personal message each, follow-ups after 7 and 14 business days, then stop.'],
   ['2027-01-22', 'ALE conference proposal due (11:59 PM Eastern)', 'Conference', 'Blind Word file. Membership cost if accepted needs Karen\'s OK.']];
-const F = ['followups_sent', 'contact_channel', 'contact_url', 'pitch_topic', 'email_subject', 'planned_on', 'proposal_deadline', 'first_name', 'last_name', 'title', 'organization', 'industry', 'location', 'email', 'linkedin_url', 'website', 'contact_source', 'origin', 'relationship', 'segment', 'opportunity', 'reason', 'tier', 'outreach_draft', 'contacted_on', 'follow_up_on', 'response', 'status', 'permission', 'notes'];
+const F = ['followups_sent', 'meeting_on', 'contact_channel', 'contact_url', 'pitch_topic', 'email_subject', 'planned_on', 'proposal_deadline', 'first_name', 'last_name', 'title', 'organization', 'industry', 'location', 'email', 'linkedin_url', 'website', 'contact_source', 'origin', 'relationship', 'segment', 'opportunity', 'reason', 'tier', 'outreach_draft', 'contacted_on', 'follow_up_on', 'response', 'status', 'permission', 'notes'];
 function openProspect(id) {
   const p = id ? st.d.prospects.find(x => x.id === id) : { origin: 'researched', segment: 'B', opportunity: 'workshop', tier: 2, status: 'review', permission: 'no_marketing', followups_sent: 0 };
   st.editing = id || null;
   F.forEach(k => { $('#cp_' + k).value = p[k] ?? ''; });
-  $('#cp_value').value = p.est_value_cents ? p.est_value_cents / 100 : '';
+  $('#cp_value').value = p.est_value_cents ? p.est_value_cents / 100 : ''; $('#cp_revenue').value = p.revenue_cents ? p.revenue_cents / 100 : '';
   $('#cp_approved').checked = !!p.approved; $('#cpPDel').hidden = !id; $('#cpPDlg').showModal();
 }
 async function saveProspect() {
-  const row = { updated_at: new Date().toISOString(), approved: $('#cp_approved').checked, est_value_cents: $('#cp_value').value ? Math.round(Number($('#cp_value').value) * 100) : null };
+  const row = { updated_at: new Date().toISOString(), approved: $('#cp_approved').checked, est_value_cents: $('#cp_value').value ? Math.round(Number($('#cp_value').value) * 100) : null, revenue_cents: $('#cp_revenue').value ? Math.round(Number($('#cp_revenue').value) * 100) : null };
   F.forEach(k => { const v = $('#cp_' + k).value.trim(); row[k] = v === '' ? null : (k === 'tier' || k === 'followups_sent') ? Number(v) : v; });
   { const prev = st.editing ? st.d.prospects.find(x => x.id === st.editing) : null; if (prev && row.status === 'contacted' && row.followups_sent > (prev.followups_sent || 0)) row.follow_up_on = row.followups_sent === 1 ? addBiz(new Date().toLocaleDateString('en-CA'), 14) : null; }
   if (!row.organization) { st.flash('Add the organization.', 'error'); return; }
   if (row.approved && row.status === 'review') row.status = 'approved';
   if (row.status === 'contacted' && row.contacted_on && !row.follow_up_on) { const prev = st.editing ? st.d.prospects.find(x => x.id === st.editing) : null; if (!prev || prev.status !== 'contacted') row.follow_up_on = addBiz(row.contacted_on, 7); }
-  if (['declined', 'do_not_contact', 'no_response', 'won'].includes(row.status)) row.follow_up_on = null;
+  if (['declined', 'do_not_contact', 'no_response', 'won', 'completed'].includes(row.status)) row.follow_up_on = null;
   if (row.status === 'do_not_contact') row.permission = 'asked_not_to_contact';
   const { error } = st.editing ? await sb.from('prospects').update(row).eq('id', st.editing) : await sb.from('prospects').insert(row);
   if (error) { st.flash(esc(error.message), 'error'); return; }

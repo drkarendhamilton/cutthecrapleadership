@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One moment | Cut the CRAP Leadership</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f9ebe8;color:#2a211b;font-family:Jost,Arial,sans-serif;text-align:center}a{color:#8f5d2e}</style>
+</head>
+<body>
+<p>Taking you there. <a id="l" href="/">Continue</a></p>
+<!-- Tracking links. Example: cutthecrapleadership.com/go.html?to=amazon&s=linkedin
+     "to" picks the destination from the fixed list below (nothing else is allowed), "s" says where the link was shared. -->
+<script src="site-config.js?v=14"></script>
+<script src="academy/config.js"></script>
+<script src="track.js?v=1"></script>
+<script>
+(function () {
+  var L = (window.SITE_CONFIG || {}).buyLinks || {};
+  var TO = {
+    amazon: 'https://www.amazon.com/dp/B0HW37D82W', kindle: L.kindle || 'https://www.amazon.com/dp/B0HV61H2VM',
+    youtube: 'https://www.youtube.com/@CutTheCrapLeadership', subscribe: 'https://www.youtube.com/@CutTheCrapLeadership?sub_confirmation=1',
+    bookad: 'https://youtu.be/AB2wp-C0YJs', commercial: 'https://youtu.be/SoMAD8jRVqk', podcast: '/cappuccinos',
+    reset: '/leadership-reset.html', campaign: '/cut-the-crap-2027.html', speaking: '/speaking.html', workshops: '/workshops.html', bulk: '/bulk-orders.html', home: '/'
+  };
+  var q = new URLSearchParams(location.search), key = (q.get('to') || 'home').toLowerCase(), url = TO[key] || '/';
+  if (url.charAt(0) === '/' && (q.get('s') || q.get('c'))) url += '?utm_source=' + encodeURIComponent(q.get('s') || '') + (q.get('c') ? '&utm_campaign=' + encodeURIComponent(q.get('c')) : '');
+  document.getElementById('l').href = url;
+  if (window.ctcTrack && TO[key]) window.ctcTrack('click', 'link_' + key);
+  setTimeout(function () { location.replace(url); }, 350);
+})();
+</script>
+</body>
+</html>
