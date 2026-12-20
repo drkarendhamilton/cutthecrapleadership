@@ -54,7 +54,7 @@ alter table public.social_posts add column if not exists campaign text;
 alter table public.campaigns    add column if not exists campaign text;
 alter table public.campaigns    add column if not exists send_on  date;
 
--- ---------- Content calendar: 19 dated items, all drafts for Karen's weekly approval ----------
+-- ---------- Content calendar: 22 dated items, all drafts for Karen's weekly approval ----------
 do $$
 begin
   if exists (select 1 from public.social_posts where campaign = 'ctc2027') then return; end if;
@@ -72,6 +72,10 @@ More soon.
 
 #CutTheCRAP2027 #CutTheCRAPLeadership$p$,
    'https://cutthecrapleadership.com', 'Image: campaign teaser graphic (Drive > 07 Marketing > Cut the CRAP in 2027).'),
+
+  ('ctc2027','youtube_short', date '2026-12-21', timestamptz '2026-12-26 12:00-06', 'Teaser Short: New Year. Same Problems?',
+$p$New year. Same problems? January 1, we start cutting. #CutTheCRAP2027 #CutTheCRAPLeadership #leadership #Shorts$p$,
+   null, '20-second vertical teaser cut from the commercial (project files ctc-2027/commercial/CTC2027-Teaser-Short-Dec26-9x16.mp4). Opens on Dr. K on camera (Shorts rule). Tick the YouTube AI/altered box.'),
 
   ('ctc2027','linkedin', date '2026-12-28', timestamptz '2026-12-28 08:15-06', 'What are you leaving behind in 2026?',
 $p$Before you write one goal for 2027, write a different list.
@@ -100,7 +104,30 @@ Free: The 2027 Leadership Reset https://cutthecrapleadership.com/leadership-rese
 The book: https://www.amazon.com/dp/B0HW37D82W
 
 #CutTheCRAP2027 #CutTheCRAPLeadership$p$,
-   null, 'Landscape on YouTube and LinkedIn, vertical cut as a Short. Needs the finished commercial and Karen''s approval first.'),
+   null, 'Full landscape commercial on YouTube; then set it as the channel trailer for January. Needs Karen''s approval first. Tick the AI/altered box (her digital twin speaks in it).'),
+
+  ('ctc2027','linkedin', date '2026-12-28', timestamptz '2026-12-30 08:15-06', 'Official commercial on LinkedIn',
+$p$New year. Same problems?
+
+Every January, leaders make new plans. But a new strategy cannot fix what we keep tolerating.
+
+Complacency. Red tape. Assumptions. Politics.
+
+The CRAP is never the people, and it is never the standard.
+
+Here is the official commercial for CUT THE CRAP IN 2027. Watch it, then tell me: what are you cutting first?
+
+A New Year. A Higher Standard. No More Excuses.
+
+#CutTheCRAP2027 #CutTheCRAPLeadership$p$,
+$p$The book: https://www.amazon.com/dp/B0HW37D82W
+Subscribe on YouTube: https://www.youtube.com/@CutTheCrapLeadership
+Free 2027 Leadership Reset: https://cutthecrapleadership.com/leadership-reset.html$p$,
+   'Native LinkedIn video (square version). Then add it to LinkedIn Featured for January.'),
+
+  ('ctc2027','youtube_short', date '2026-12-28', timestamptz '2026-12-31 12:00-06', 'New Year''s Eve Short: the full commercial',
+$p$Tomorrow we start cutting. A New Year. A Higher Standard. No More Excuses. #CutTheCRAP2027 #CutTheCRAPLeadership #leadership #Shorts$p$,
+   null, 'Vertical version of the commercial (49 seconds). Tick the YouTube AI/altered box.'),
 
   ('ctc2027','linkedin', date '2026-12-28', timestamptz '2026-12-31 08:15-06', 'New Year''s Eve leadership countdown',
 $p$A New Year's Eve countdown for leaders.
@@ -367,6 +394,10 @@ Every January, leaders establish new goals, introduce new strategies, and make n
 Throughout January, we're going to address four things that stand between leaders and their results:
 
 **Complacency. Red Tape. Assumptions. Politics.**
+
+![Watch the Cut the CRAP in 2027 commercial](https://cutthecrapleadership.com/video/cut-the-crap-2027-commercial-thumbnail.jpg){https://youtu.be/jatJjqDN8A4}
+
+[[Watch the Commercial|https://youtu.be/jatJjqDN8A4]]
 
 This initiative is about more than selling a book. It's about challenging the behaviors, systems, and practices that prevent people and organizations from reaching their full potential.
 

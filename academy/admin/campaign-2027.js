@@ -69,7 +69,8 @@ function draw() {
 
   // Calendar: posts and emails in one dated list
   const cal = [...d.posts.map(p => ({ on: (p.scheduled_for || '').slice(0, 10), what: p.title, where: { linkedin: 'LinkedIn', youtube_video: 'YouTube + LinkedIn', youtube_short: 'YouTube Short', newsletter: 'Email' }[p.platform] || p.platform, status: p.status, note: p.notes, url: p.post_url })),
-    ...d.emails.map(e => ({ on: e.send_on, what: 'Email: ' + e.subject, where: 'Email list', status: e.status, note: e.status === 'sent' ? `Sent to ${e.sent_count}` : 'Draft in Email Marketing. Confirmed subscribers only.' }))]
+    ...d.emails.map(e => ({ on: e.send_on, what: 'Email: ' + e.subject, where: 'Email list', status: e.status, note: e.status === 'sent' ? `Sent to ${e.sent_count}` : 'Draft in Email Marketing. Confirmed subscribers only.' })),
+    ...MILESTONES.map(m => ({ on: m[0], what: m[1], where: m[2], status: 'milestone', note: m[3] }))]
     .filter(r => !(r.where === 'Email' && /Email launch/.test(r.what))).sort((a, b) => String(a.on).localeCompare(String(b.on)));
   $('#cpCal').innerHTML = cal.length ? tbl(['Date', 'Activity', 'Where', 'Status', 'Notes'], cal.map(r => `<tr><td style="white-space:nowrap">${day(r.on)}</td><td><strong>${esc(r.what)}</strong>${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">view</a>` : ''}</td><td>${esc(r.where)}</td><td><span class="badge">${esc(r.status)}</span></td><td class="muted" style="font-size:13px">${esc(r.note || '')}</td></tr>`))
     : '<p class="muted">The campaign calendar has not been loaded yet.</p>';
@@ -131,6 +132,11 @@ function drawProspects() {
     <td><button class="btn small ghost" type="button" data-cpedit="${p.id}">Open</button></td></tr>`)) : '<p class="muted">Nobody here yet. Add a prospect, or paste research with Import Research.</p>';
 }
 
+const MILESTONES = [
+  ['2026-12-30', 'Commercial goes public, set as YouTube channel trailer, added to LinkedIn Featured', 'YouTube + LinkedIn', 'Only after Karen approves the final cut. Then the commercial link goes into every email and the website.'],
+  ['2027-01-01', 'Campaign page live on the website', 'Website', 'cutthecrapleadership.com/cut-the-crap-2027.html: commercial (no autoplay sound), framework, Reset, bulk and speaking requests.'],
+  ['2027-01-05', 'Targeted professional outreach begins', 'Prospects', 'Approved prospects only, one personal message each, follow-ups after 7 and 14 business days, then stop.'],
+  ['2027-01-22', 'ALE conference proposal due (11:59 PM Eastern)', 'Conference', 'Blind Word file. Membership cost if accepted needs Karen\'s OK.']];
 const F = ['followups_sent', 'contact_channel', 'contact_url', 'pitch_topic', 'email_subject', 'planned_on', 'proposal_deadline', 'first_name', 'last_name', 'title', 'organization', 'industry', 'location', 'email', 'linkedin_url', 'website', 'contact_source', 'origin', 'relationship', 'segment', 'opportunity', 'reason', 'tier', 'outreach_draft', 'contacted_on', 'follow_up_on', 'response', 'status', 'permission', 'notes'];
 function openProspect(id) {
   const p = id ? st.d.prospects.find(x => x.id === id) : { origin: 'researched', segment: 'B', opportunity: 'workshop', tier: 2, status: 'review', permission: 'no_marketing', followups_sent: 0 };
