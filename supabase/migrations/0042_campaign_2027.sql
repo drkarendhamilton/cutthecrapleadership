@@ -127,7 +127,7 @@ Free 2027 Leadership Reset: https://cutthecrapleadership.com/leadership-reset.ht
 
   ('ctc2027','youtube_short', date '2026-12-28', timestamptz '2026-12-31 12:00-06', 'New Year''s Eve Short: the full commercial',
 $p$Tomorrow we start cutting. A New Year. A Higher Standard. No More Excuses. #CutTheCRAP2027 #CutTheCRAPLeadership #leadership #Shorts$p$,
-   null, 'Vertical version of the commercial (49 seconds). Tick the YouTube AI/altered box.'),
+   null, 'Vertical version of the commercial (58 seconds). Tick the YouTube AI/altered box.'),
 
   ('ctc2027','linkedin', date '2026-12-28', timestamptz '2026-12-31 08:15-06', 'New Year''s Eve leadership countdown',
 $p$A New Year's Eve countdown for leaders.
