@@ -395,9 +395,9 @@ Throughout January, we're going to address four things that stand between leader
 
 **Complacency. Red Tape. Assumptions. Politics.**
 
-![Watch the Cut the CRAP in 2027 commercial](https://cutthecrapleadership.com/video/cut-the-crap-2027-commercial-thumbnail.jpg){https://youtu.be/jatJjqDN8A4}
+![Watch the Cut the CRAP in 2027 commercial](https://cutthecrapleadership.com/video/cut-the-crap-2027-commercial-thumbnail.jpg){https://youtu.be/SoMAD8jRVqk}
 
-[[Watch the Commercial|https://youtu.be/jatJjqDN8A4]]
+[[Watch the Commercial|https://youtu.be/SoMAD8jRVqk]]
 
 This initiative is about more than selling a book. It's about challenging the behaviors, systems, and practices that prevent people and organizations from reaching their full potential.
 
