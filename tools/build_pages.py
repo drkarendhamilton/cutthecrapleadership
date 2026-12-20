@@ -29,7 +29,7 @@ def nav(current, home='index.html'):
         for h, t in SUB_LINKS)
     return f'''<nav>
   <div class="wrap">
-    <a href="{home}" class="logo" aria-label="Cut the Crap Leadership home"><img class="logo-img" src="logo-flat.png" alt="Cut the Crap Leadership" width="640" height="167"></a>
+    <a href="{home}" class="logo" aria-label="Cut the CRAP Leadership home"><img class="logo-img" src="logo-flat.png" alt="Cut the CRAP Leadership" width="640" height="167"></a>
     <button class="menu-btn" type="button" aria-label="Open menu" onclick="this.closest(\'nav\').classList.toggle(\'open\')"><span></span><span></span><span></span></button>
     <ul>
       <li><a href="index.html#book">The Book</a></li>
