@@ -47,6 +47,7 @@
     <button class="navlink" data-tab="bills"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z M4 9h16 M9 4v5 M8 13h3 M8 16h6"/></svg><span class="txt">Monthly Bills</span></button>
     <button class="navlink" data-tab="compliance"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z M8.5 12l2.5 2.5 4.5-5"/></svg><span class="txt">Compliance &amp; Updates</span><span class="badge" id="compNew" hidden style="margin-left:auto"></span></button>
     <button class="navlink" data-tab="creators"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M10 9.5l5 2.5-5 2.5z"/></svg><span class="txt">Creator Engagement</span><span class="badge" id="ceNew" hidden style="margin-left:auto"></span></button>
+    <button class="navlink" data-tab="amazon"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 012 2v16l-8-4-8 4V5a2 2 0 012-2z M9 8h6 M9 12h4"/></svg><span class="txt">Amazon Book Marketing</span></button>
     <button class="navlink" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 00-1.9.1 7 7 0 01-1.6.9 1.7 1.7 0 00-1 1.6V23H9v-.2a1.7 1.7 0 00-1-1.6 7 7 0 01-1.6-.9 1.7 1.7 0 00-1.9-.1l-.2.1-2-3.4.1-.1a1.7 1.7 0 00.3-1.8 7 7 0 010-1.8 1.7 1.7 0 00-.3-1.8L2.3 11l2-3.4.2.1a1.7 1.7 0 001.9-.1A7 7 0 018 6.7 1.7 1.7 0 009 5.1V5h4v.1a1.7 1.7 0 001 1.6 7 7 0 011.6.9 1.7 1.7 0 001.9.1l.2-.1 2 3.4-.1.1a1.7 1.7 0 00-.3 1.8 7 7 0 010 1.8z"/></svg><span class="txt">Settings</span></button>
     <button class="navlink" id="out"><svg viewBox="0 0 24 24"><path d="M15 12H4 M8 8l-4 4 4 4 M14 4h6v16h-6"/></svg><span class="txt">Sign Out</span></button>
   </aside>
@@ -611,6 +612,18 @@
         <div class="card" style="overflow-x:auto"><div id="ywTable"></div></div>
       </section>
 
+      <section class="panel" id="amazon" hidden>
+        <h1>Amazon book marketing</h1><div class="rule"></div>
+        <p class="muted" style="max-width:780px" id="amzBook"></p>
+        <h2 style="margin-top:30px">A+ Content project</h2>
+        <p class="muted" style="max-width:780px">Each stage of the A+ Content on your Amazon product page. Change a status, date or note and it saves by itself.</p>
+        <div class="card" style="overflow-x:auto"><div id="amzStages"></div></div>
+        <div class="row" style="justify-content:space-between;margin-top:36px"><h2 style="margin:0">Sales and ranking</h2><button class="btn small" id="amzAdd" type="button">Add Numbers</button></div>
+        <p class="muted" style="max-width:780px" id="amzSummary"></p>
+        <div class="card" style="overflow-x:auto"><div id="amzSnaps"></div></div>
+        <p class="muted" style="font-size:13px;margin-top:24px">Ranks come from the Best Sellers Rank on the Amazon product page; orders come from KDP Reports. These numbers are for your planning only and are never shown to customers.</p>
+      </section>
+
       <section class="panel" id="settings" hidden>
         <h1>Settings</h1><div class="rule"></div>
         <div class="card" style="max-width:560px">
@@ -629,6 +642,25 @@
     </main>
   </div>
 </div>
+
+<dialog id="amzDlg"><form method="dialog">
+  <h2>Amazon numbers</h2><div class="rule"></div>
+  <label for="amzOn">Date</label><input id="amzOn" type="date" required>
+  <div class="row">
+    <div><label for="amz_leadership_training">Leadership Training rank</label><input id="amz_leadership_training" type="number" min="1"></div>
+    <div><label for="amz_mentoring_coaching">Mentoring &amp; Coaching rank</label><input id="amz_mentoring_coaching" type="number" min="1"></div>
+  </div>
+  <div class="row">
+    <div><label for="amz_leadership_motivation">Leadership &amp; Motivation rank</label><input id="amz_leadership_motivation" type="number" min="1"></div>
+    <div><label for="amz_overall">All Books rank</label><input id="amz_overall" type="number" min="1"></div>
+  </div>
+  <div class="row">
+    <div><label for="amzReviews">Customer reviews</label><input id="amzReviews" type="number" min="0"></div>
+    <div><label for="amzOrders">Book orders so far</label><input id="amzOrders" type="number" min="0"></div>
+  </div>
+  <label for="amzNote">Notes</label><input id="amzNote">
+  <div class="row" style="margin-top:20px"><button class="btn" id="amzSave" type="button">Save</button><button class="btn ghost" id="amzCancel" type="button">Cancel</button><button class="btn ghost" id="amzDel" type="button" hidden>Remove</button></div>
+</form></dialog>
 
 <dialog id="pd"><form id="pForm" method="dialog">
   <h2 id="pdTitle">Product</h2><div class="rule"></div>
@@ -819,6 +851,7 @@
 import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, $ } from '../assets/app.js?v=20261204';
 import { initCommandCenter } from './command-center.js?v=20261217b';
 import { initStudio } from './studio.js?v=20261217a';
+import { initAmazon } from './amazon-marketing.js?v=20261219a';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -2000,6 +2033,8 @@ $('#ywDel').onclick = async () => {
   if (error) return flash(esc(error.message), 'error');
   $('#ywDlg').close(); flash('Removed.'); loaders.creators();
 };
+loaders.amazon = initAmazon({ flash });
+if (location.hash === '#amazon') document.querySelector('[data-tab="amazon"]').click();
 if (location.hash === '#creators') document.querySelector('[data-tab="creators"]').click();
 if (location.hash === '#reports') document.querySelector('[data-tab="reports"]').click();
 if (location.hash === '#learning') document.querySelector('[data-tab="learning"]').click();
