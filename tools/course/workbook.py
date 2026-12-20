@@ -128,7 +128,7 @@ def workbook(name):
     has_assess = any(l["body"].get("assessment") for _, _, m in mods for l in m.LESSONS)
     logo = (ROOT / "logo-3d.png").resolve().as_uri(); sig = (ROOT / "academy/assets/signature-certificate.png").resolve().as_uri()
     parts = [f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(c["title"])} · Course Workbook</title>{FONTS}<style>{CSS}</style></head><body>',
-      f'''<section class="cover"><div><img class="logo" src="{logo}" alt="Cut the Crap Leadership™"></div>
+      f'''<section class="cover"><div><img class="logo" src="{logo}" alt="Cut the CRAP Leadership™"></div>
       <div><p class="eyebrow">Course Workbook</p><h1>{e(c["title"])}</h1><p class="sum">{e(c["summary"])}</p>
       <p class="who">For individual leaders, for organizations training their teams, and for professional development.</p></div>
       <div><p class="by"><strong>Dr. Karen Hamilton, DSL</strong> · Cut the Crap Leadership™ Academy</p>
