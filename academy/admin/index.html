@@ -631,6 +631,9 @@
         <div class="row" style="justify-content:space-between;margin-top:36px"><h2 style="margin:0">Videos, by type</h2><button class="btn small" type="button" id="mrAddVid">Add Video Numbers</button></div>
         <p class="muted" style="max-width:820px">Episodes, Shorts, the CUT THE CRAP IN 2027 commercial, the book advertisement and podcast advertisements, each on its own line for every place it runs, so paid and unpaid results stay apart.</p>
         <div class="card" id="mrVideos"></div>
+        <h2 style="margin-top:36px">Paid advertising</h2>
+        <p class="muted" style="max-width:820px">Kept apart from organic YouTube growth and from the CUT THE CRAP IN 2027 campaign. Spend is the amount YouTube actually charged.</p>
+        <div id="mrPaid"></div>
         <h2 style="margin-top:36px">LinkedIn</h2>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))" id="mrLi"></div>
         <div class="card" style="overflow-x:auto;margin-top:16px" id="mrLiPosts"></div>
@@ -991,7 +994,7 @@ import { initCommandCenter } from './command-center.js?v=20261217b';
 import { initStudio } from './studio.js?v=20261217a';
 import { initAmazon } from './amazon-marketing.js?v=20261219b';
 import { initCampaign } from './campaign-2027.js?v=20261219c';
-import { initMarketing } from './marketing-results.js?v=20261219a';
+import { initMarketing } from './marketing-results.js?v=20261219b';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

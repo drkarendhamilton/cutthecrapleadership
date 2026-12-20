@@ -20,13 +20,18 @@ const OPP = { bulk_books: 'Corporate bulk purchase', speaking: 'Speaking', works
 const COLOR = { green: 'var(--success)', yellow: 'var(--warning)', red: 'var(--danger)', gray: 'var(--muted)' };
 const MEANS = { green: 'Positive movement', yellow: 'Requires monitoring', red: 'Requires attention', gray: 'Data unavailable or no change' };
 
+// Paid promotions are kept apart from organic YouTube and from the CUT THE CRAP IN 2027 campaign. Stored in the admin-only
+// settings key "paid_promotions". Daily numbers are video_stats rows for the same video with the paid placement.
+const PROMO_KEY = 'paid_promotions', PAID = 'YouTube (paid promotion)';
+const PROMOS = [{ key: 'bookad-dec2026', name: 'Evergreen book advertisement: YouTube promotion', video_key: 'AB2wp-C0YJs', url: 'https://youtu.be/AB2wp-C0YJs', status: 'Pending review', budget_dollars: 40, starts_on: '2026-12-19', ends_on: '2026-12-23',
+  goal: 'Website visits to the Amazon paperback page', audience: 'United States, ages 25 and up, English, interests Business Professionals and Business Education', demographics: '', royalty_dollars: 8.99, assessment: '' }];
 let st = { flash: () => {}, d: null, dlg: null };
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: TZ });
 const addDays = (ymd, n) => { const d = new Date(ymd + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-CA'); };
 const daysAgo = (ymd) => Math.round((new Date(today() + 'T12:00') - new Date(String(ymd).slice(0, 10) + 'T12:00')) / 864e5);
 const day = (d) => d ? new Date(String(d).slice(0, 10) + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
 const n = (v) => v == null || v === '' ? '' : Number(v).toLocaleString('en-US');
-const none = '<span class="muted">not logged</span>';
+const none = '<span class="muted" style="font-size:15px;font-family:var(--font-body)">not logged</span>';
 const show = (v, pre = '', post = '') => v == null || v === '' ? none : pre + n(v) + post;
 const tbl = (head, rows) => rows.length ? `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>` : '';
 const dot = (c) => `<span title="${MEANS[c]}" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${COLOR[c]};margin-right:10px;vertical-align:-1px"></span>`;
@@ -37,7 +42,8 @@ const pair = (k) => { const s = series(k); return [s[0] || null, s.find(x => x.c
 async function load() {
   const q = (p) => p.then(r => r.error ? [] : (r.data || []));
   const since28 = addDays(today(), -28);
-  const [amz, metrics, yt, videos, posts, camps, elog, subs, sev, site, leads, prospects, bulk, income, expenses, orders, notes] = await Promise.all([
+  const [promos, amz, metrics, yt, videos, posts, camps, elog, subs, sev, site, leads, prospects, bulk, income, expenses, orders, notes] = await Promise.all([
+    sb.from('settings').select('value').eq('key', PROMO_KEY).maybeSingle().then(r => r.data?.value?.list?.length ? r.data.value.list : structuredClone(PROMOS)),
     sb.from('settings').select('value').eq('key', 'amazon_marketing').maybeSingle().then(r => r.data?.value || {}),
     q(sb.from('business_metrics').select('id,metric,value,captured_on,note').order('captured_on', { ascending: false }).order('created_at', { ascending: false }).limit(800)),
     q(sb.from('youtube_weekly').select('*').order('week_ending', { ascending: false }).limit(8)),
@@ -56,7 +62,7 @@ async function load() {
     q(sb.from('orders').select('paid_at,amount_total_cents,status,livemode').gte('paid_at', START).in('status', ['paid', 'partially_refunded']).eq('livemode', true)),
     q(sb.from('daily_updates').select('id,kind,report_date,headline,body,signals,created_at').in('kind', ['marketing_daily', 'marketing_weekly', 'alert']).order('created_at', { ascending: false }).limit(40)),
   ]);
-  st.d = { amz: [...(amz.snapshots || [])].sort((a, b) => a.on.localeCompare(b.on)), stages: amz.stages || {}, metrics, yt, videos, posts, camps, elog, subs, sev, site, leads, prospects, bulk, income, expenses, orders, notes };
+  st.d = { promos, amz: [...(amz.snapshots || [])].sort((a, b) => a.on.localeCompare(b.on)), stages: amz.stages || {}, metrics, yt, videos, posts, camps, elog, subs, sev, site, leads, prospects, bulk, income, expenses, orders, notes };
 }
 
 /* ---- Daily executive summary: every line is worked out from logged numbers only ---- */
@@ -127,6 +133,19 @@ function draw() {
         <td style="white-space:nowrap">${day(v.captured_on)} <button class="btn small ghost" type="button" data-mrvid="${v.id}">Update</button></td></tr>`))}</div>`).join('')
     : '<p class="muted" style="margin:0">No video numbers logged yet. They are read from YouTube Studio and added here, video by video, so episodes, Shorts, the commercial and the book ad can be compared.</p>';
 
+  // Paid advertising, on its own
+  $('#mrPaid').innerHTML = d.promos.map((p, i) => { const rows = d.videos.filter(v => v.video_key === p.video_key && v.placement === PAID), v = rows[0] || {}, spent = v.spend_cents;
+    const inWin = d.amz.filter(a => a.on > p.starts_on), a0 = [...d.amz].reverse().find(a => a.on <= p.starts_on) || d.amz[0], a1 = inWin[inWin.length - 1], need = Math.ceil((spent != null ? spent / 100 : p.budget_dollars) / (p.royalty_dollars || 8.99));
+    const moved = a0 && a1 && a1 !== a0, dOrders = moved && a1.orders != null && a0.orders != null ? a1.orders - a0.orders : null;
+    return `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</h3><button class="btn small ghost" type="button" data-mrpromo="${i}">Edit</button></div>
+      <p class="muted" style="margin:8px 0 14px"><span class="badge">${esc(p.status || 'Not started')}</span> &nbsp; ${day(p.starts_on)} to ${day(p.ends_on)} &middot; Budget ${money(Math.round(p.budget_dollars * 100))} in all &middot; Goal: ${esc(p.goal || '')}<br>Audience chosen: ${esc(p.audience || '')}</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${[kpi(spent != null ? money(spent) : '', 'Actual spend', `of ${money(Math.round(p.budget_dollars * 100))}`), kpi(show(v.impressions), 'Impressions'), kpi(show(v.views), 'Views'), kpi(show(v.subs_gained), 'Subscribers gained'), kpi(show(v.link_clicks), 'Website clicks'),
+        kpi(spent != null && v.link_clicks ? money(Math.round(spent / v.link_clicks)) : '', 'Cost per click'), kpi(v.avg_view_pct != null ? v.avg_view_pct + '%' : '', 'Average viewed')].join('')}</div>
+      <p style="margin:14px 0 0"><strong>Audience reached:</strong> ${p.demographics ? esc(p.demographics) : '<span class="muted">not logged yet (YouTube shows this once the promotion has run)</span>'}${v.captured_on ? ` <span class="muted">Numbers as of ${day(v.captured_on)}.</span>` : ''}</p>
+      <p style="margin:10px 0 0"><strong>Amazon during the promotion:</strong> ${moved ? `orders ${show(a0.orders)} on ${day(a0.on)} to ${show(a1.orders)} on ${day(a1.on)}${dOrders != null ? ` (${dOrders >= 0 ? '+' : ''}${dOrders})` : ''}; Leadership Training ${show(a0.leadership_training, '#')} to ${show(a1.leadership_training, '#')}.` : '<span class="muted">no Amazon reading since the promotion started.</span>'}
+        About <strong>${need}</strong> extra paperback sales at ${money(Math.round((p.royalty_dollars || 8.99) * 100))} each would cover the ${spent != null ? 'spend' : 'budget'}. Sales in these days are <strong>not</strong> all from the ad: Amazon does not report which click became a sale, and LinkedIn, email and organic YouTube were running too.</p>
+      ${p.assessment ? `<p style="margin:10px 0 0;white-space:pre-wrap"><strong>Final assessment:</strong> ${esc(p.assessment)}</p>` : '<p class="muted" style="margin:10px 0 0">The final assessment is added when the promotion ends. No budget increase and no new paid ad without your approval.</p>'}</div>`; }).join('');
+
   // LinkedIn
   const lk = (k, l, sub) => { const [a, b] = pair(k); return kpi(a ? n(a.value) : '', l, a ? (b ? `${a.value - b.value >= 0 ? '+' : ''}${n(a.value - b.value)} since ${day(b.captured_on)}` : day(a.captured_on)) : sub || ''); };
   $('#mrLi').innerHTML = [lk('linkedin_followers', 'Followers'), lk('linkedin_impressions_7d', 'Post impressions, 7 days'), lk('linkedin_reach_7d', 'Members reached, 7 days'), lk('linkedin_profile_views_90d', 'Profile views', 'LinkedIn shows 90 days'), lk('linkedin_engagements_7d', 'Reactions, comments, reposts'), lk('linkedin_link_clicks_7d', 'Link clicks, 7 days'), lk('linkedin_inquiries', 'Speaking, consulting and corporate messages')].join('');
@@ -182,6 +201,7 @@ const FORMS = {
   num: { title: 'Log a number', fields: [['metric', 'Which number', 'select', NUMS], ['value', 'Value', 'number'], ['captured_on', 'Date', 'date'], ['note', 'Note (where it came from)', 'text']] },
   vid: { title: 'Video numbers', fields: [['title', 'Video title', 'text'], ['video_key', 'YouTube id or short name', 'text'], ['category', 'Type', 'select', Object.entries(CAT)], ['placement', 'Where', 'select', ['YouTube (organic)', 'YouTube (paid promotion)', 'LinkedIn', 'Email', 'Website'].map(x => [x, x])], ['url', 'Link', 'text'], ['captured_on', 'Date', 'date'],
     ['views', 'Views', 'number'], ['watch_hours', 'Watch hours', 'number'], ['avg_view_pct', 'Average % viewed', 'number'], ['avg_view_secs', 'Average view (seconds)', 'number'], ['impressions', 'Impressions', 'number'], ['ctr_pct', 'Click-through rate %', 'number'], ['likes', 'Likes', 'number'], ['comments', 'Comments', 'number'], ['shares', 'Shares', 'number'], ['subs_gained', 'Subscribers gained', 'number'], ['link_clicks', 'Link clicks (if reported)', 'number'], ['spend_dollars', 'Amount charged (paid only)', 'number'], ['top_source', 'Top traffic sources', 'text'], ['note', 'Note', 'text']] },
+  promo: { title: 'Paid promotion', fields: [['name', 'Name', 'text'], ['status', 'Approval status', 'select', ['Pending review', 'Approved and running', 'Paused', 'Not approved', 'Ended'].map(x => [x, x])], ['starts_on', 'Starts', 'date'], ['ends_on', 'Ends', 'date'], ['budget_dollars', 'Total budget in dollars', 'number'], ['royalty_dollars', 'Royalty per paperback', 'number'], ['video_key', 'YouTube id', 'text'], ['url', 'Link', 'text'], ['goal', 'Goal', 'text'], ['audience', 'Audience chosen', 'text'], ['demographics', 'Audience reached (age, gender, place)', 'text'], ['assessment', 'Final assessment', 'text']] },
   post: { title: 'LinkedIn post numbers', fields: [['topic', 'Leadership topic', 'text'], ['post_url', 'Link to the post', 'text'], ['impressions', 'Impressions', 'number'], ['reactions', 'Reactions', 'number'], ['comments', 'Comments', 'number'], ['shares', 'Reposts', 'number'], ['link_clicks', 'Link clicks', 'number'], ['stats_on', 'Date read', 'date']] },
 };
 function openForm(kind, row = {}) {
@@ -197,6 +217,7 @@ async function saveForm() {
   let r;
   if (kind === 'num') { if (row.value == null) { st.flash('Add the value.', 'error'); return; } r = await sb.from('business_metrics').insert(row); }
   else if (kind === 'vid') { if (!row.title || !row.video_key) { st.flash('Add the title and the id.', 'error'); return; } row.spend_cents = row.spend_dollars == null ? null : Math.round(row.spend_dollars * 100); delete row.spend_dollars; r = await sb.from('video_stats').upsert(row, { onConflict: 'video_key,placement,captured_on' }); }
+  else if (kind === 'promo') { st.d.promos[id] = { ...st.d.promos[id], ...row }; r = await sb.from('settings').upsert({ key: PROMO_KEY, value: { list: st.d.promos } }); }
   else r = await sb.from('social_posts').update(row).eq('id', id);
   if (r.error) { st.flash(esc(r.error.message), 'error'); return; }
   $('#mrDlg').close(); st.flash('Saved.'); await load(); draw();
@@ -211,6 +232,7 @@ export function initMarketing({ flash }) {
   $('#marketing').addEventListener('click', (e) => {
     const v = e.target.closest('[data-mrvid]'); if (v) { const r = st.d.videos.find(x => x.id === v.dataset.mrvid); return openForm('vid', { ...r, id: null, captured_on: today() }); }
     const p = e.target.closest('[data-mrpost]'); if (p) return openForm('post', st.d.posts.find(x => x.id === p.dataset.mrpost));
+    const pr = e.target.closest('[data-mrpromo]'); if (pr) { openForm('promo', st.d.promos[pr.dataset.mrpromo]); st.dlg.id = Number(pr.dataset.mrpromo); return; }
     const go = e.target.closest('[data-mrgo]'); if (go) document.querySelector(`[data-tab="${go.dataset.mrgo}"]`).click();
   });
   return async () => { await load(); draw(); };
