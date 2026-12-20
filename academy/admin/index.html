@@ -48,6 +48,7 @@
     <button class="navlink" data-tab="compliance"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z M8.5 12l2.5 2.5 4.5-5"/></svg><span class="txt">Compliance &amp; Updates</span><span class="badge" id="compNew" hidden style="margin-left:auto"></span></button>
     <button class="navlink" data-tab="creators"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M10 9.5l5 2.5-5 2.5z"/></svg><span class="txt">Creator Engagement</span><span class="badge" id="ceNew" hidden style="margin-left:auto"></span></button>
     <button class="navlink" data-tab="amazon"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 012 2v16l-8-4-8 4V5a2 2 0 012-2z M9 8h6 M9 12h4"/></svg><span class="txt">Amazon Book Marketing</span></button>
+    <button class="navlink" data-tab="campaign"><svg viewBox="0 0 24 24"><path d="M4 21V4 M4 5h13l-2.5 4 2.5 4H4"/></svg><span class="txt">Cut the CRAP in 2027</span></button>
     <button class="navlink" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1-2 3.4-.2-.1a1.7 1.7 0 00-1.9.1 7 7 0 01-1.6.9 1.7 1.7 0 00-1 1.6V23H9v-.2a1.7 1.7 0 00-1-1.6 7 7 0 01-1.6-.9 1.7 1.7 0 00-1.9-.1l-.2.1-2-3.4.1-.1a1.7 1.7 0 00.3-1.8 7 7 0 010-1.8 1.7 1.7 0 00-.3-1.8L2.3 11l2-3.4.2.1a1.7 1.7 0 001.9-.1A7 7 0 018 6.7 1.7 1.7 0 009 5.1V5h4v.1a1.7 1.7 0 001 1.6 7 7 0 011.6.9 1.7 1.7 0 001.9.1l.2-.1 2 3.4-.1.1a1.7 1.7 0 00-.3 1.8 7 7 0 010 1.8z"/></svg><span class="txt">Settings</span></button>
     <button class="navlink" id="out"><svg viewBox="0 0 24 24"><path d="M15 12H4 M8 8l-4 4 4 4 M14 4h6v16h-6"/></svg><span class="txt">Sign Out</span></button>
   </aside>
@@ -612,6 +613,39 @@
         <div class="card" style="overflow-x:auto"><div id="ywTable"></div></div>
       </section>
 
+      <section class="panel" id="campaign" hidden>
+        <h1>CUT THE CRAP IN 2027</h1><div class="rule"></div>
+        <p class="muted" style="max-width:800px"><strong>A New Year. A Higher Standard. No More Excuses.</strong> Stop tolerating what you should be eliminating. Prelaunch December 26 to 31, launch January 1, first campaign period January 1 to 31, 2027. Hashtags #CutTheCRAP2027 and #CutTheCRAPLeadership. This page reads the numbers your Portal already keeps. Nothing here posts, emails or contacts anyone.</p>
+        <h2 style="margin-top:30px">Campaign overview</h2>
+        <div class="card" style="overflow-x:auto"><div id="cpGoals"></div></div>
+        <p class="muted" style="font-size:13px;max-width:800px" id="cpGoalNote"></p>
+        <h2 style="margin-top:36px">Channels</h2>
+        <p class="muted" style="max-width:800px">Amazon book performance, YouTube, LinkedIn and website traffic, from the tabs where each one is logged.</p>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))" id="cpChannels"></div>
+        <h2 style="margin-top:36px">Email, subscribers and Leadership Reset downloads</h2>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))" id="cpEmail"></div>
+        <p class="muted" style="max-width:800px;margin-top:14px" id="cpDelivery"></p>
+        <p class="muted" style="max-width:800px" id="cpCommercial"></p>
+        <h2 style="margin-top:36px">Conference deadlines and follow-ups</h2>
+        <p class="muted" style="max-width:800px">Follow-up rhythm for personal outreach: about 7 business days after the first message, then about 14 business days later with something useful, then stop. A no, an opt-out or "do not contact" ends it right away.</p>
+        <div class="card" style="overflow-x:auto"><div id="cpDates"></div></div>
+        <h2 style="margin-top:36px">Content calendar</h2>
+        <p class="muted" style="max-width:800px">Posts are drafts until you approve the week in the Command Center. Emails are drafts in Email Marketing and go only to confirmed subscribers when you press Send.</p>
+        <div class="card" style="overflow-x:auto"><div id="cpCal"></div></div>
+        <h2 style="margin-top:36px">Four-week leadership challenge</h2>
+        <div id="cpWeeks"></div>
+        <h2 style="margin-top:36px">Conversion tracking</h2>
+        <p class="muted" style="max-width:800px">Real actions only. Inquiries are kept apart from sales.</p>
+        <div class="card" style="overflow-x:auto"><div id="cpFunnel"></div></div>
+        <p class="muted" style="max-width:800px;margin-top:14px" id="cpMoney"></p>
+        <div class="row" style="justify-content:space-between;margin-top:36px"><h2 style="margin:0">Prospects, opportunities and partnerships</h2><span><button class="btn small ghost" id="cpImp" type="button">Import Research</button> <button class="btn small" id="cpPAdd" type="button">Add Prospect</button></span></div>
+        <p class="muted" style="max-width:800px">Corporate prospects, bulk purchase and speaking opportunities, podcast collaborations and partnerships. This list is separate from your mailing list: nobody here is subscribed, and no one is contacted until you approve the person and the message.</p>
+        <div id="cpPFilters" style="margin-bottom:12px"></div>
+        <div class="card" style="overflow-x:auto"><div id="cpProspects"></div></div>
+        <div class="row" style="justify-content:space-between;margin-top:36px"><h2 style="margin:0">Weekly performance report</h2><button class="btn small" id="cpReportBtn" type="button">Write This Week&rsquo;s Report</button></div>
+        <p class="muted" style="max-width:800px">Builds a plain report from today&rsquo;s numbers that you can copy.</p>
+        <textarea id="cpReport" rows="18" hidden style="width:100%;font-size:14px"></textarea>
+      </section>
       <section class="panel" id="amazon" hidden>
         <h1>Amazon book marketing</h1><div class="rule"></div>
         <p class="muted" style="max-width:780px" id="amzBook"></p>
@@ -643,6 +677,36 @@
   </div>
 </div>
 
+<dialog id="cpPDlg"><form method="dialog">
+  <h2>Prospect</h2><div class="rule"></div>
+  <div class="row"><div><label for="cp_first_name">First name</label><input id="cp_first_name"></div><div><label for="cp_last_name">Last name</label><input id="cp_last_name"></div></div>
+  <div class="row"><div><label for="cp_title">Professional title</label><input id="cp_title"></div><div><label for="cp_organization">Organization</label><input id="cp_organization"></div></div>
+  <div class="row"><div><label for="cp_industry">Industry</label><input id="cp_industry"></div><div><label for="cp_location">Location</label><input id="cp_location"></div></div>
+  <div class="row"><div><label for="cp_email">Public professional email (verified only)</label><input id="cp_email" type="email"></div><div><label for="cp_linkedin_url">LinkedIn profile</label><input id="cp_linkedin_url"></div></div>
+  <div class="row"><div><label for="cp_website">Organization website</label><input id="cp_website"></div><div><label for="cp_contact_source">Contact source</label><input id="cp_contact_source"></div></div>
+  <div class="row"><div><label for="cp_origin">List</label><select id="cp_origin"><option value="existing">Existing contact</option><option value="researched">Newly researched</option><option value="chatgpt_import">Imported research</option></select></div><div><label for="cp_relationship">Existing relationship</label><input id="cp_relationship"></div></div>
+  <div class="row"><div><label for="cp_segment">Audience segment</label><select id="cp_segment"><option value="A">A. Professional network</option><option value="B">B. Corporate decision-makers</option><option value="C">C. Higher education</option><option value="D">D. Nonprofit leadership</option><option value="E">E. Professional associations</option><option value="F">F. Podcast and media</option><option value="G">G. Existing supporters</option></select></div><div><label for="cp_opportunity">Potential opportunity</label><select id="cp_opportunity"><option value="bulk_books">Bulk books</option><option value="speaking">Speaking</option><option value="workshop">Workshop</option><option value="podcast">Podcast</option><option value="partnership">Partnership</option><option value="coaching">Coaching</option><option value="book_club">Book club</option><option value="sharing">Sharing the campaign</option><option value="other">Other</option></select></div></div>
+  <div class="row"><div><label for="cp_tier">Priority tier</label><select id="cp_tier"><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select></div><div><label for="cp_value">Estimated value in dollars (only if supported)</label><input id="cp_value" type="number" min="0" step="1"></div></div>
+  <div class="row"><div><label for="cp_contact_channel">Contact channel</label><input id="cp_contact_channel"></div><div><label for="cp_contact_url">Official form or page</label><input id="cp_contact_url"></div></div>
+  <div class="row"><div><label for="cp_planned_on">Planned outreach date</label><input id="cp_planned_on" type="date"></div><div><label for="cp_proposal_deadline">Proposal deadline</label><input id="cp_proposal_deadline" type="date"></div></div>
+  <label for="cp_pitch_topic">Pitch topic</label><input id="cp_pitch_topic">
+  <label for="cp_reason">Reason for targeting</label><input id="cp_reason">
+  <label for="cp_email_subject">Subject line</label><input id="cp_email_subject">
+  <label for="cp_outreach_draft">Personalized outreach draft</label><textarea id="cp_outreach_draft" rows="7"></textarea>
+  <label class="check" style="display:flex;gap:8px;align-items:center;margin:10px 0"><input id="cp_approved" type="checkbox" style="width:auto"> <span>I approve this person and this message</span></label>
+  <div class="row"><div><label for="cp_status">Opportunity status</label><select id="cp_status"><option value="research">Research first (no contact yet)</option><option value="review">For your review</option><option value="approved">Approved to contact</option><option value="contacted">Contacted</option><option value="replied">Replied</option><option value="in_conversation">In conversation</option><option value="proposal">Proposal sent</option><option value="won">Won</option><option value="declined">Declined</option><option value="no_response">No response</option><option value="do_not_contact">Do not contact</option></select></div><div><label for="cp_permission">Permission and communication status</label><select id="cp_permission"><option value="no_marketing">Not on the mailing list</option><option value="one_to_one_only">Personal messages only</option><option value="subscriber">Confirmed subscriber</option><option value="asked_not_to_contact">Asked not to be contacted</option></select></div></div>
+  <label for="cp_followups_sent">Follow-ups sent</label><select id="cp_followups_sent"><option value="0">None yet</option><option value="1">First follow-up sent</option><option value="2">Second follow-up sent (sequence closed)</option></select>
+  <div class="row"><div><label for="cp_contacted_on">Date contacted</label><input id="cp_contacted_on" type="date"></div><div><label for="cp_follow_up_on">Follow-up date</label><input id="cp_follow_up_on" type="date"></div></div>
+  <label for="cp_response">Response</label><input id="cp_response">
+  <label for="cp_notes">Notes</label><input id="cp_notes">
+  <div class="row" style="margin-top:20px"><button class="btn" id="cpPSave" type="button">Save</button><button class="btn ghost" id="cpPCancel" type="button">Cancel</button><button class="btn ghost" id="cpPDel" type="button" hidden>Remove</button></div>
+</form></dialog>
+<dialog id="cpImpDlg"><form method="dialog">
+  <h2>Import research</h2><div class="rule"></div>
+  <p class="muted">Paste a table copied from a spreadsheet or from ChatGPT (first row = column names such as First name, Last name, Professional title, Organization, Industry, Location, Email, LinkedIn, Website, Contact source, Audience segment, Potential opportunity, Reason for targeting, Priority). Every row arrives as &ldquo;For your review.&rdquo; Nobody is contacted or added to your mailing list, and people already here are skipped.</p>
+  <textarea id="cpImpText" rows="10" style="width:100%"></textarea>
+  <div class="row" style="margin-top:20px"><button class="btn" id="cpImpRun" type="button">Add for My Review</button><button class="btn ghost" id="cpImpCancel" type="button">Cancel</button></div>
+</form></dialog>
 <dialog id="amzDlg"><form method="dialog">
   <h2>Amazon numbers</h2><div class="rule"></div>
   <label for="amzOn">Date</label><input id="amzOn" type="date" required>
@@ -852,6 +916,7 @@ import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected
 import { initCommandCenter } from './command-center.js?v=20261217b';
 import { initStudio } from './studio.js?v=20261217a';
 import { initAmazon } from './amazon-marketing.js?v=20261219a';
+import { initCampaign } from './campaign-2027.js?v=20261219b';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -2034,6 +2099,8 @@ $('#ywDel').onclick = async () => {
   $('#ywDlg').close(); flash('Removed.'); loaders.creators();
 };
 loaders.amazon = initAmazon({ flash });
+loaders.campaign = initCampaign({ flash });
+if (location.hash === '#campaign') document.querySelector('[data-tab="campaign"]').click();
 if (location.hash === '#amazon') document.querySelector('[data-tab="amazon"]').click();
 if (location.hash === '#creators') document.querySelector('[data-tab="creators"]').click();
 if (location.hash === '#reports') document.querySelector('[data-tab="reports"]').click();
