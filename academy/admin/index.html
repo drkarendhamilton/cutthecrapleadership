@@ -624,6 +624,11 @@
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))" id="cpChannels"></div>
         <h2 style="margin-top:36px">Email, subscribers and Leadership Reset downloads</h2>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))" id="cpEmail"></div>
+        <p class="muted" style="max-width:800px;margin-top:14px" id="cpDelivery"></p>
+        <p class="muted" style="max-width:800px" id="cpCommercial"></p>
+        <h2 style="margin-top:36px">Conference deadlines and follow-ups</h2>
+        <p class="muted" style="max-width:800px">Follow-up rhythm for personal outreach: about 7 business days after the first message, then about 14 business days later with something useful, then stop. A no, an opt-out or "do not contact" ends it right away.</p>
+        <div class="card" style="overflow-x:auto"><div id="cpDates"></div></div>
         <h2 style="margin-top:36px">Content calendar</h2>
         <p class="muted" style="max-width:800px">Posts are drafts until you approve the week in the Command Center. Emails are drafts in Email Marketing and go only to confirmed subscribers when you press Send.</p>
         <div class="card" style="overflow-x:auto"><div id="cpCal"></div></div>
@@ -682,10 +687,15 @@
   <div class="row"><div><label for="cp_origin">List</label><select id="cp_origin"><option value="existing">Existing contact</option><option value="researched">Newly researched</option><option value="chatgpt_import">Imported research</option></select></div><div><label for="cp_relationship">Existing relationship</label><input id="cp_relationship"></div></div>
   <div class="row"><div><label for="cp_segment">Audience segment</label><select id="cp_segment"><option value="A">A. Professional network</option><option value="B">B. Corporate decision-makers</option><option value="C">C. Higher education</option><option value="D">D. Nonprofit leadership</option><option value="E">E. Professional associations</option><option value="F">F. Podcast and media</option><option value="G">G. Existing supporters</option></select></div><div><label for="cp_opportunity">Potential opportunity</label><select id="cp_opportunity"><option value="bulk_books">Bulk books</option><option value="speaking">Speaking</option><option value="workshop">Workshop</option><option value="podcast">Podcast</option><option value="partnership">Partnership</option><option value="coaching">Coaching</option><option value="book_club">Book club</option><option value="sharing">Sharing the campaign</option><option value="other">Other</option></select></div></div>
   <div class="row"><div><label for="cp_tier">Priority tier</label><select id="cp_tier"><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select></div><div><label for="cp_value">Estimated value in dollars (only if supported)</label><input id="cp_value" type="number" min="0" step="1"></div></div>
+  <div class="row"><div><label for="cp_contact_channel">Contact channel</label><input id="cp_contact_channel"></div><div><label for="cp_contact_url">Official form or page</label><input id="cp_contact_url"></div></div>
+  <div class="row"><div><label for="cp_planned_on">Planned outreach date</label><input id="cp_planned_on" type="date"></div><div><label for="cp_proposal_deadline">Proposal deadline</label><input id="cp_proposal_deadline" type="date"></div></div>
+  <label for="cp_pitch_topic">Pitch topic</label><input id="cp_pitch_topic">
   <label for="cp_reason">Reason for targeting</label><input id="cp_reason">
+  <label for="cp_email_subject">Subject line</label><input id="cp_email_subject">
   <label for="cp_outreach_draft">Personalized outreach draft</label><textarea id="cp_outreach_draft" rows="7"></textarea>
   <label class="check" style="display:flex;gap:8px;align-items:center;margin:10px 0"><input id="cp_approved" type="checkbox" style="width:auto"> <span>I approve this person and this message</span></label>
-  <div class="row"><div><label for="cp_status">Opportunity status</label><select id="cp_status"><option value="review">For your review</option><option value="approved">Approved to contact</option><option value="contacted">Contacted</option><option value="replied">Replied</option><option value="in_conversation">In conversation</option><option value="proposal">Proposal sent</option><option value="won">Won</option><option value="declined">Declined</option><option value="no_response">No response</option><option value="do_not_contact">Do not contact</option></select></div><div><label for="cp_permission">Permission and communication status</label><select id="cp_permission"><option value="no_marketing">Not on the mailing list</option><option value="one_to_one_only">Personal messages only</option><option value="subscriber">Confirmed subscriber</option><option value="asked_not_to_contact">Asked not to be contacted</option></select></div></div>
+  <div class="row"><div><label for="cp_status">Opportunity status</label><select id="cp_status"><option value="research">Research first (no contact yet)</option><option value="review">For your review</option><option value="approved">Approved to contact</option><option value="contacted">Contacted</option><option value="replied">Replied</option><option value="in_conversation">In conversation</option><option value="proposal">Proposal sent</option><option value="won">Won</option><option value="declined">Declined</option><option value="no_response">No response</option><option value="do_not_contact">Do not contact</option></select></div><div><label for="cp_permission">Permission and communication status</label><select id="cp_permission"><option value="no_marketing">Not on the mailing list</option><option value="one_to_one_only">Personal messages only</option><option value="subscriber">Confirmed subscriber</option><option value="asked_not_to_contact">Asked not to be contacted</option></select></div></div>
+  <label for="cp_followups_sent">Follow-ups sent</label><select id="cp_followups_sent"><option value="0">None yet</option><option value="1">First follow-up sent</option><option value="2">Second follow-up sent (sequence closed)</option></select>
   <div class="row"><div><label for="cp_contacted_on">Date contacted</label><input id="cp_contacted_on" type="date"></div><div><label for="cp_follow_up_on">Follow-up date</label><input id="cp_follow_up_on" type="date"></div></div>
   <label for="cp_response">Response</label><input id="cp_response">
   <label for="cp_notes">Notes</label><input id="cp_notes">
@@ -906,7 +916,7 @@ import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected
 import { initCommandCenter } from './command-center.js?v=20261217b';
 import { initStudio } from './studio.js?v=20261217a';
 import { initAmazon } from './amazon-marketing.js?v=20261219a';
-import { initCampaign } from './campaign-2027.js?v=20261219a';
+import { initCampaign } from './campaign-2027.js?v=20261219b';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

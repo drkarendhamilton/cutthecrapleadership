@@ -3,6 +3,7 @@
 --                         or added to the mailing list. Karen approves every recipient and every message first.
 --   social_posts.campaign / campaigns.campaign: tags the campaign's posts and email drafts so the dashboard can show them.
 --   campaigns.send_on:    the planned send date for a draft (the Portal still sends only when Karen presses Send).
+-- Prospect rows are NOT seeded here (this file is public). They are imported in the Portal with Import Research.
 -- Everything seeded here is a DRAFT. Nothing is posted or sent by this file. Safe to run more than once.
 
 create table if not exists public.prospects (
@@ -28,7 +29,15 @@ create table if not exists public.prospects (
   contacted_on    date,
   follow_up_on    date,
   response        text,
-  status          text not null default 'review' check (status in ('review','approved','contacted','replied','in_conversation','proposal','won','declined','no_response','do_not_contact')),
+  status          text not null default 'review' check (status in ('research','review','approved','contacted','replied','in_conversation','proposal','won','declined','no_response','do_not_contact')),
+  ext_id          text unique,               -- id from imported research (for example CTC27-001), so a second import never doubles a row
+  contact_channel text,                      -- Email, speaker proposal form, guest application, research only ...
+  contact_url     text,                      -- the official form or page to use
+  pitch_topic     text,
+  email_subject   text,
+  planned_on      date,                      -- proposed first outreach date
+  proposal_deadline date,                    -- conference or call-for-proposals deadline
+  followups_sent  integer not null default 0,-- 0 = none yet. Two follow-ups at most, then the sequence closes.
   est_value_cents integer,                   -- only where a real quote or request supports it
   permission      text not null default 'no_marketing' check (permission in ('no_marketing','one_to_one_only','subscriber','asked_not_to_contact')),
   notes           text,
@@ -348,35 +357,32 @@ Something new starts January 1. I will tell you about it then.
 
 **One thing to do this week:** write down one thing your team should not have to carry into January. Just one.$p$),
 
-  ('ctc2027', date '2027-01-02', 'notes', 'The question I want you to answer before Monday', 'A new year. A higher standard. No more excuses.',
-$p$# A new year. A higher standard. No more excuses.
+  ('ctc2027', date '2027-01-02', 'notes', 'Cut the CRAP in 2027 — A New Year. A Higher Standard.', 'Four barriers. One month. Practical leadership action.',
+$p$# Happy New Year!
 
-Before you add another initiative, schedule another meeting, or make another leadership resolution, answer one question.
+I'm excited to officially invite you to join me for **CUT THE CRAP IN 2027**, a leadership initiative inspired by my newly released book, *Cut the CRAP Leadership*, and my podcast, *Cappuccinos & Cuts with Dr. K*.
 
-**What are you tolerating that you should be eliminating?**
+Every January, leaders establish new goals, introduce new strategies, and make new commitments. But what good is a new strategy if we're still tolerating the same old problems?
 
-Too many organizations carry the same problems into a different calendar year.
+Throughout January, we're going to address four things that stand between leaders and their results:
 
-- Complacency disguised as experience.
-- Red tape disguised as accountability.
-- Assumptions disguised as knowledge.
-- Politics disguised as leadership.
+**Complacency. Red Tape. Assumptions. Politics.**
 
-That is why I am launching **CUT THE CRAP IN 2027**.
+This initiative is about more than selling a book. It's about challenging the behaviors, systems, and practices that prevent people and organizations from reaching their full potential.
 
-Every week in January I will send you one challenge. One cut. Small enough to do by Friday, honest enough to matter.
+Whether you're an executive, business owner, educator, manager, or emerging leader, I invite you to join the conversation, participate in our weekly leadership challenges, and share this initiative with others.
 
-This is not about attacking people. The CRAP is never the people, and it is never the standard. It is what stands between good people and good work.
+[[Get Your Copy of Cut the CRAP Leadership|https://www.amazon.com/dp/B0HW37D82W]]
 
-## How to join in
+[[YouTube: Join the conversation on YouTube|https://www.youtube.com/@CutTheCrapLeadership]]
 
-- Download the free [2027 Leadership Reset](https://cutthecrapleadership.com/leadership-reset.html) and answer the four questions.
-- Watch for the Week 1 challenge next Saturday.
-- Follow along on [LinkedIn](https://www.linkedin.com/in/dr-karen-hamilton-dsl-07b77133/) and on [Cappuccinos & Cuts with Dr. K](https://www.youtube.com/@CutTheCrapLeadership).
+Start with the free [2027 Leadership Reset](https://cutthecrapleadership.com/leadership-reset.html): four questions every leader should answer before moving forward.
 
-[[Read the Book|https://www.amazon.com/dp/B0HW37D82W]]
+I'm also welcoming opportunities to partner with organizations interested in leadership development, executive retreats, professional development workshops, corporate book discussions, and speaking engagements. Just reply to this email.
 
-**One thing to do before Monday:** answer the question at the top of this email. Write it down. That is your starting line.
+Changing the calendar doesn't change the culture. Leaders do.
+
+A New Year. A Higher Standard. No More Excuses.
 
 Cut the CRAP. Keep the Care. Do the Work.$p$),
 
@@ -388,6 +394,8 @@ Complacency does not look like failure. It looks like stability.
 It sounds like "we've always done it this way," said by good people who stopped asking whether the way still works.
 
 And here is the part leaders have to own: we usually built the thing we are now protecting. It worked once. That is exactly why it is hard to cut.
+
+One caution. Don't eliminate a standard just because it is inconvenient. Eliminate the habits that keep you from meeting it.
 
 ## This week's challenge
 
@@ -417,7 +425,7 @@ Some rules protect people. Keep those. Some rules only protect the rule. Those a
 ## This week's challenge
 
 - **Cut this:** one process that slows your people down without protecting anything. Not the safeguard. Not the person. The obstacle.
-- **Do this:** ask the team that uses it what it costs them in a week. Hours, not opinions.
+- **Do this:** trace one routine decision from start to finish. Which steps protect safety, quality, compliance, or accountability? Which steps only repeat work? Ask the team that uses it what it costs them in a week. Hours, not opinions.
 - **The tool:** question two of the [2027 Leadership Reset](https://cutthecrapleadership.com/leadership-reset.html). What is it costing the people we serve?
 
 ## A question to sit with
@@ -444,7 +452,7 @@ Most of what we "know" about our people, we decided a long time ago and never ch
 ## This week's challenge
 
 - **Cut this:** one assumption you are leading from. About a person, a team, or a problem.
-- **Do this:** go to the people it affects and ask. Then let them teach you.
+- **Do this:** take one decision you are about to make. Write down what you know, what you believe, and what you still need to verify. Then go to the people it affects and ask. Let them teach you.
 - **The tool:** question three of the [2027 Leadership Reset](https://cutthecrapleadership.com/leadership-reset.html). What must we stop, repair, or protect?
 
 ## A question to sit with
@@ -464,7 +472,7 @@ Politics is what happens when who you know matters more than what is true.
 
 Your people see it. They see who gets the exception, who gets the benefit of the doubt, and whose mistakes get explained away. Then they adjust their effort to match.
 
-Fair is not a feeling. It is a design. And the leader goes first.
+Fair is not a feeling. It is a design. And the leader goes first. You can be firm without being cruel and compassionate without being vague.
 
 ## This week's challenge
 
@@ -493,7 +501,7 @@ Here is what I heard most from leaders this month: [add the real themes from rep
 
 ## What comes next
 
-- **Keep one cut.** Pick the change you made this month that mattered most, and protect it. Put a name and a date on it.
+- **Keep one cut.** Pick the change you made this month that mattered most, and protect it. Name the person responsible, the next action, and a date to review progress.
 - **Bring it to your team.** The [2027 Leadership Reset](https://cutthecrapleadership.com/leadership-reset.html) works even better in a room. So does the book.
 - **Want me in the room?** I lead keynotes and workshops on this work. [Tell me about your team](https://cutthecrapleadership.com/workshops.html).
 
