@@ -507,6 +507,9 @@
           <div><button class="btn">Add Code</button></div>
         </form>
         <div id="dcTable" style="margin-top:16px"></div>
+        <h2 style="margin-top:36px">Who ordered with a code</h2>
+        <p class="muted">Every paid order that used a discount code, newest first. The count per code is in the Used column above.</p>
+        <div id="dcOrders" style="margin-top:12px"></div>
       </section>
 
       <section class="panel" id="finance" hidden>
@@ -1246,6 +1249,12 @@ const loaders = {
       <td><span class="badge ${d.active ? 'live' : ''}">${d.active ? 'active' : 'off'}</span></td><td><button class="btn small ghost" data-toggle="${d.id}" data-on="${d.active}">${d.active ? 'Turn off' : 'Turn on'}</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No codes yet.</p>';
     $('#dcTable').onclick = async (e) => { const id = e.target.dataset.toggle; if (!id) return;
       await sb.from('discount_codes').update({ active: e.target.dataset.on !== 'true' }).eq('id', id); loaders.discounts(); };
+    const { data: ords, error: oe } = await sb.from('orders').select('email, discount_code, amount_total_cents, status, paid_at, created_at, livemode, order_items(title)')
+      .not('discount_code', 'is', null).neq('discount_code', '').eq('livemode', true).in('status', ['paid', 'refunded', 'partially_refunded'])
+      .order('created_at', { ascending: false }).limit(500);
+    $('#dcOrders').innerHTML = oe ? `<p class="muted">${esc(oe.message)}</p>` : ords?.length ? `<table><thead><tr><th>Date</th><th>Code</th><th>Buyer</th><th>Items</th><th>Paid</th><th>Status</th></tr></thead><tbody>${ords.map(o => `<tr>
+      <td>${date(o.paid_at || o.created_at)}</td><td><strong>${esc(String(o.discount_code).toUpperCase())}</strong></td><td>${esc(o.email)}</td>
+      <td>${esc((o.order_items || []).map(i => i.title).join(', '))}</td><td>${money(o.amount_total_cents)}</td><td>${esc(o.status.replace('_', ' '))}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No orders with a code yet.</p>';
   },
   async finance() {
     const ysel = $('#bkYear');
