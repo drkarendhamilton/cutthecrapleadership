@@ -6,7 +6,7 @@
   if (!a.supabaseUrl || !a.supabaseAnonKey || !window.fetch) return;
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl || /bot|crawl|spider|headless|preview/i.test(navigator.userAgent)) return;
   var clean = function (s, n) { return String(s || '').toLowerCase().replace(/[^a-z0-9_.\/-]+/g, '-').slice(0, n) || null; };
-  var q = new URLSearchParams(location.search), src = q.get('utm_source') || q.get('s'), camp = q.get('utm_campaign') || q.get('c');
+  var q = new URLSearchParams(location.search), src = q.get('utm_source') || q.get('s') || q.get('ref'), camp = q.get('utm_campaign') || q.get('c');
   if (!src) {
     var h = ''; try { h = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
     if (h && h !== location.hostname) src = /linkedin|lnkd/.test(h) ? 'linkedin' : /youtube|youtu\.be/.test(h) ? 'youtube' : /google\./.test(h) ? 'google' : /bing\./.test(h) ? 'bing' : /duckduckgo/.test(h) ? 'duckduckgo' : /facebook|fb\./.test(h) ? 'facebook' : /instagram/.test(h) ? 'instagram' : /mail\.|outlook|gmail/.test(h) ? 'email' : /amazon\./.test(h) ? 'amazon' : h.replace(/^www\./, '');
