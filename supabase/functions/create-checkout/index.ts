@@ -93,6 +93,10 @@ Deno.serve(async (req) => {
     const valid = dc && dc.stripe_coupon_id && (!dc.expires_at || new Date(dc.expires_at) > new Date())
       && (dc.max_uses == null || dc.times_used < dc.max_uses);
     if (!valid) return json({ error: "That discount code is not valid." }, 400);
+    // A code can be limited to certain products (e.g. NEIGHBOR15 = the ebook only).
+    const only: string[] | null = Array.isArray(dc.only_slugs) && dc.only_slugs.length ? dc.only_slugs : null;
+    if (only && products.some((p) => !only.includes(p.slug)))
+      return json({ error: "That code is for the ebook only. Remove the other items, or check out without the code." }, 400);
     discounts = [{ coupon: dc.stripe_coupon_id }];
   }
 
