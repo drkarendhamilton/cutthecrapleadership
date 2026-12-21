@@ -37,6 +37,7 @@
     <button class="navlink" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg><span class="txt">Orders</span></button>
     <button class="navlink" data-tab="bulk"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3z M16 10h4l1 3v4h-5 M6 19a2 2 0 100-4 2 2 0 000 4z M18 19a2 2 0 100-4 2 2 0 000 4z"/></svg><span class="txt">Bulk Book Orders</span><span class="badge" id="bulkNew" hidden style="margin-left:auto"></span></button>
     <button class="navlink" data-tab="leads"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg><span class="txt">Website Leads</span><span class="badge" id="leadsNew" hidden style="margin-left:auto"></span></button>
+    <button class="navlink" data-tab="sales"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="txt">Sales</span></button>
     <button class="navlink" data-tab="email"><svg viewBox="0 0 24 24"><path d="M22 3L11 13 M22 3l-7 19-4-9-9-4z"/></svg><span class="txt">Email Marketing</span></button>
     <button class="navlink" data-tab="learning"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z M6 10v5c3 2 9 2 12 0v-5 M22 8v6"/></svg><span class="txt">Course Progress</span></button>
     <button class="navlink" data-tab="reports"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z M8 16v-4 M12 16V8 M16 16v-6"/></svg><span class="txt">Learning Reports</span></button>
@@ -681,6 +682,33 @@
         </tbody></table></div>
       </section>
 
+      <section class="panel" id="sales" hidden>
+        <h1>Sales</h1><div class="rule"></div>
+        <p class="muted" style="max-width:800px">Five minutes a day. See who is warm, open a draft in your own words, and follow up on the people who already raised a hand. No calls. Only people who came to you first. Nothing on this page sends an email: you copy the draft or open it in your mail and press Send yourself.</p>
+        <div id="slErr"></div>
+        <h2 style="margin-top:30px">This month</h2>
+        <div class="grid k4" id="slMonth"></div>
+        <p class="muted" style="font-size:13px;max-width:800px" id="slGoal"></p>
+        <h2 style="margin-top:36px">Proposals to follow up</h2>
+        <p class="muted" style="max-width:800px">A quiet proposal gets one follow-up after 5 business days and a second, last one after 10. After that it is ready to close.</p>
+        <div id="slFollow"></div>
+        <h2 style="margin-top:36px">Warm today</h2>
+        <p class="muted" style="max-width:800px">People worth one personal note: took the assessment a week ago, bought in the last two weeks, or finished a course. When two or more people come from the same organization, it is flagged as a possible team sale. Anyone you closed, anyone who unsubscribed and anyone you already wrote to is left out.</p>
+        <div class="card" style="overflow-x:auto"><div id="slWarm"></div></div>
+        <h2 style="margin-top:36px">Pipeline by offer</h2>
+        <p class="muted" style="max-width:800px">Open requests for speaking, workshops, coaching, team training and bulk books. Course and tool buyers skip the pipeline and buy at the store.</p>
+        <div class="card" style="overflow-x:auto"><div id="slPipe"></div></div>
+        <h2 style="margin-top:36px">Team quote helper</h2>
+        <p class="muted" style="max-width:800px">Builds a quote for Academy seats from your team discounts: 10% for 5 to 9 people, 15% for 10 to 24, 20% for 25 to 49, 25% for 50 to 99. Copy it into your reply. To bill it, create the invoice in Stripe.</p>
+        <div class="card" id="slQuote"><div class="row">
+          <div style="flex:1 1 260px"><label for="slQProduct">Course or program</label><select id="slQProduct"></select></div>
+          <div style="flex:0 1 150px"><label for="slQSeats">Leaders</label><input id="slQSeats" type="number" min="1" max="999" placeholder="12"></div>
+          <div style="flex:0 1 260px"><label for="slQMission">Mission discount</label><label style="text-transform:none;letter-spacing:0;font-size:14px;margin:0;display:flex;gap:8px;align-items:center"><input id="slQMission" type="checkbox" style="width:auto"> Approved church, nonprofit or school</label></div></div>
+          <p class="muted" style="font-size:13px;margin:12px 0 6px" id="slQNote"></p>
+          <textarea id="slQOut" rows="11" readonly aria-label="Team quote"></textarea>
+          <p style="margin:12px 0 0"><button class="btn small" id="slQCopy" type="button">Copy Quote</button></p></div>
+      </section>
+
       <section class="panel" id="campaign" hidden>
         <h1>CUT THE CRAP IN 2027</h1><div class="rule"></div>
         <p class="muted" style="max-width:800px"><strong>A New Year. A Higher Standard. No More Excuses.</strong> Stop tolerating what you should be eliminating. Prelaunch December 26 to 31, launch January 1, first campaign period January 1 to 31, 2027. Hashtags #CutTheCRAP2027 and #CutTheCRAPLeadership. This page reads the numbers your Portal already keeps. Nothing here posts, emails or contacts anyone.</p>
@@ -751,6 +779,15 @@
   <div class="row" style="margin-top:20px"><button class="btn" id="mrDlgSave" type="button">Save</button><button class="btn ghost" id="mrDlgCancel" type="button">Cancel</button></div>
 </form></dialog>
 
+<dialog id="slDlg" style="max-width:760px"><form method="dialog">
+  <h3 style="margin-top:0">Draft for you to edit</h3>
+  <div class="notice" id="slDWarn" hidden>Fill in the words in [brackets] before you send. Nothing is filled in that you didn&rsquo;t tell me.</div>
+  <label for="slDTo">To</label><input id="slDTo" readonly>
+  <label for="slDSubject">Subject</label><input id="slDSubject">
+  <label for="slDBody">Message</label><textarea id="slDBody" rows="16"></textarea>
+  <p class="muted" style="font-size:13px">This does not send. Copy it or open it in your mail, send it yourself, then press &ldquo;I Sent It&rdquo; so the Portal keeps track.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="slDCopy" type="button">Copy</button><button class="btn small ghost" id="slDMail" type="button">Open in My Mail</button><button class="btn small ghost" id="slDSent" type="button">I Sent It</button><button class="btn small ghost" id="slDCancel" type="button">Close</button></div>
+</form></dialog>
 <dialog id="cpPDlg"><form method="dialog">
   <h2>Prospect</h2><div class="rule"></div>
   <div class="row"><div><label for="cp_first_name">First name</label><input id="cp_first_name"></div><div><label for="cp_last_name">Last name</label><input id="cp_last_name"></div></div>
@@ -997,10 +1034,11 @@
 
 <script type="module">
 import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, $ } from '../assets/app.js?v=20261204';
-import { initCommandCenter } from './command-center.js?v=20261217b';
+import { initCommandCenter } from './command-center.js?v=20261221a';
 import { initStudio } from './studio.js?v=20261217a';
 import { initAmazon } from './amazon-marketing.js?v=20261219b';
 import { initCampaign } from './campaign-2027.js?v=20261219c';
+import { initSales } from './sales.js?v=20261221a';
 import { initMarketing } from './marketing-results.js?v=20261220t';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
@@ -2192,6 +2230,8 @@ $('#ywDel').onclick = async () => {
 loaders.amazon = initAmazon({ flash });
 loaders.campaign = initCampaign({ flash });
 loaders.marketing = initMarketing({ flash });
+loaders.sales = initSales({ flash });
+if (location.hash === '#sales') document.querySelector('[data-tab="sales"]').click();
 if (location.hash === '#marketing') document.querySelector('[data-tab="marketing"]').click();
 if (location.hash === '#campaign') document.querySelector('[data-tab="campaign"]').click();
 if (location.hash === '#amazon') document.querySelector('[data-tab="amazon"]').click();
