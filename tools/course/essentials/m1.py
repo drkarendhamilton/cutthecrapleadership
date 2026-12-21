@@ -63,13 +63,13 @@ LESSONS.append(dict(title="Lesson 1.2: Four Questions, and the Leader Goes First
 )))
 
 LESSONS.append(dict(title="From the Book: The Job Is Subtraction", kind="reading", minutes=6, body=dict(
-    summary="A short reading from The Big Idea and the Introduction of Cut the Crap Leadership (pages 8 to 10).",
+    summary="A short reading from The Big Idea and the Introduction of Cut the CRAP Leadership (pages 8 to 10).",
     html=P("Most leadership books ask you to add something: another habit, another meeting, another framework. This one asks a harder question. What's already in the way, and what will you stop doing about it?",
            "Complacency, unnecessary red tape, unchecked assumptions and politics rarely look like problems from the inside. They hide in traditions everyone respects, in forms nobody questions, in confident opinions and in relationships we value. That's exactly why they last.",
            "The promise is practical: stop accepting the excuse, name the cost, make a responsible change, and check the result. A speech without follow-through is just one more thing on the calendar.",
            "A principle runs underneath all of it: <strong>as the head goes, so goes the body.</strong> Leaders must correct their own conduct before demanding better from others. That means telling the truth in love. Not softening it until it disappears, and not using it as a weapon. Address the behavior. Protect the person's dignity. Take the necessary action. Then stay accountable for the result.",
            "Cut those four obstacles and you make room for clarity. Not every problem disappears. But people can finally see the work, own the decision, and tell the truth about what happens next.")
-         + "<p class=\"muted\">Go deeper: The Big Idea and the Introduction, “The Job Is Subtraction,” in <em>Cut the Crap Leadership</em>.</p>",
+         + "<p class=\"muted\">Go deeper: The Big Idea and the Introduction, “The Job Is Subtraction,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
 LESSONS.append(dict(title="Your Turn: Where Am I Most Comfortable?", kind="activity", minutes=8, body=dict(

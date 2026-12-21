@@ -54,12 +54,12 @@ LESSONS.append(dict(title="Lesson 3.2: The Labels We Inherit", kind="video", min
 )))
 
 LESSONS.append(dict(title="From the Book: When a Label Becomes a Decision", kind="reading", minutes=6, body=dict(
-    summary="A short reading from Chapter 3 of Cut the Crap Leadership (pages 31 to 38).",
+    summary="A short reading from Chapter 3 of Cut the CRAP Leadership (pages 31 to 38).",
     html=P("A supervisor describes an employee as “difficult.” In the next meeting, the label becomes the explanation for every delay. Nobody asks what the employee actually said, what expectation was written down, or whether the work was properly resourced. Soon the person is left out of an assignment, and that exclusion is offered as proof they weren't ready. This is how an untested interpretation turns into an organizational fact.",
            "Then check the explanations you prefer. Do you believe resistance reflects attitude because it would be inconvenient to discover a flaw in your plan? Are you calling someone inexperienced because they speak differently from you? Have you confused confidence with capability, or quietness with agreement?",
            "Imagine a team member who rarely speaks in meetings but sends thoughtful written recommendations afterward. A leader might say, “I need you to be more engaged.” A better opening: <strong>“I've noticed you share most of your ideas after our meetings. I want to understand how we can make room for your thinking while still making decisions together. What would help?”</strong> The issue is still real. The assumption is gone.",
            "Changing your mind after new evidence isn't weakness. But don't stop at a private change of opinion. If your first judgment affected someone's assignment, reputation or opportunity, correct the record wherever your conclusion traveled. An apology that leaves the damage in place is not accountability.")
-         + "<h3>The assumption interview</h3><ol><li>What am I assuming?</li><li>What have I actually seen?</li><li>What would change my mind?</li><li>Have I asked the person?</li><li>Am I applying the same standard to everyone?</li></ol><p class=\"muted\">Go deeper: Chapter 3, “Cut Assumptions,” in <em>Cut the Crap Leadership</em>.</p>",
+         + "<h3>The assumption interview</h3><ol><li>What am I assuming?</li><li>What have I actually seen?</li><li>What would change my mind?</li><li>Have I asked the person?</li><li>Am I applying the same standard to everyone?</li></ol><p class=\"muted\">Go deeper: Chapter 3, “Cut Assumptions,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
 LESSONS.append(dict(title="Workplace Scenario: The Quiet Employee", kind="scenario", minutes=6, body=dict(
@@ -153,6 +153,6 @@ LESSONS.append(dict(title="Module 3 Close: This Week's Assignment", kind="video"
         "Here's what I want you to remember. An assumption isn't just unfair; it's expensive. Ask “How do you know?” Trade labels for descriptions. And when you get it wrong, correct the record, not just your opinion.",
         "Your assignment this week: run one Assumption Check before a decision that affects someone. Then have the conversation.",
         "In the next module, we cut politics: what happens when relationships and appearances start to outrank fairness.",
-        "I'll see you there. Cut the crap. Keep the care. Do the work."),
+        "I'll see you there. Cut the CRAP. Keep the care. Do the work."),
     after="<h3>This week</h3><p>Run one Assumption Check before a decision that affects someone, then have the conversation.</p>",
 )))

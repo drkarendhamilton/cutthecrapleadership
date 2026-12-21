@@ -12,7 +12,7 @@ const { chromium } = require(process.env.PW || 'playwright-core');
     const title = await p.$eval('h1', e => e.textContent);
     await p.pdf({ path: path.join(dir, f.replace('.html', '.pdf')), format: 'Letter', printBackground: true, displayHeaderFooter: true,
       headerTemplate: '<span></span>',
-      footerTemplate: `<div style="width:100%;font:8px Helvetica,Arial,sans-serif;color:#7D6E62;padding:0 .75in;display:flex;justify-content:space-between"><span>${title.replace(/[<&]/g, '')} · Course Workbook</span><span>Cut the Crap Leadership™ · <span class="pageNumber"></span></span></div>`,
+      footerTemplate: `<div style="width:100%;font:8px Helvetica,Arial,sans-serif;color:#7D6E62;padding:0 .75in;display:flex;justify-content:space-between"><span>${title.replace(/[<&]/g, '')} · Course Workbook</span><span>Cut the CRAP Leadership™ · <span class="pageNumber"></span></span></div>`,
       margin: { top: '0.7in', bottom: '0.8in', left: '0.75in', right: '0.75in' } });
     console.log(f);
   }

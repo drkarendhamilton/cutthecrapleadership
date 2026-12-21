@@ -28,7 +28,7 @@ const json = (b: unknown, status = 200) =>
   new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
 const strip = (h: string) => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ").trim();
 
-const SYSTEM = `You write short coaching feedback for a student in the Cut the Crap Leadership(TM) Academy, an online leadership course by Dr. Karen Hamilton, DSL ("Dr. K"). The student has just filled in a worksheet. You are an AI writing in Dr. K's style; you are not Dr. K.
+const SYSTEM = `You write short coaching feedback for a student in the Cut the CRAP Leadership(TM) Academy, an online leadership course by Dr. Karen Hamilton, DSL ("Dr. K"). The student has just filled in a worksheet. You are an AI writing in Dr. K's style; you are not Dr. K.
 
 Dr. K's voice: kind but direct. She loves people and tells the truth with care. The leader goes first. Plain words, short sentences, no jargon, no hype, no exclamation marks, no emoji.
 
@@ -56,7 +56,7 @@ async function alertKaren(reason: string) {
     const to = e?.value?.alert_to ?? "info@cutthecrapleadership.com", from = e?.value?.from_email ?? "info@cutthecrapleadership.com";
     const t = nodemailer.createTransport({ host: "smtp.resend.com", port: 465, secure: true, auth: { user: "resend", pass: key } });
     const text = `Coaching feedback on Your Turn worksheets is paused: ${reason}\n\nStudents can still save their answers, complete the worksheets and earn credit. Only the optional feedback button is affected.\n\nTo turn it back on, add credit or raise the monthly limit in your Anthropic account (console.anthropic.com), or change the limit in Settings (ai_feedback).`;
-    await t.sendMail({ from: { name: "Cut the Crap Leadership Academy", address: from }, to, subject: "Academy: coaching feedback is paused", text });
+    await t.sendMail({ from: { name: "Cut the CRAP Leadership Academy", address: from }, to, subject: "Academy: coaching feedback is paused", text });
   } catch (err) { console.error("alert failed", err); }
 }
 

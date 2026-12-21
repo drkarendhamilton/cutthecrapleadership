@@ -162,9 +162,9 @@ def field_html(f):
 
 def page(fname, title, desc, current, body):
     head = HEAD
-    head = re.sub(r'<title>.*?</title>', f'<title>{esc(title)} | Cut the Crap Leadership</title>', head)
+    head = re.sub(r'<title>.*?</title>', f'<title>{esc(title)} | Cut the CRAP Leadership</title>', head)
     head = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{esc(desc)}">', head)
-    head = re.sub(r'<meta property="og:title"[^>]*>', f'<meta property="og:title" content="{esc(title)} | Cut the Crap Leadership">', head)
+    head = re.sub(r'<meta property="og:title"[^>]*>', f'<meta property="og:title" content="{esc(title)} | Cut the CRAP Leadership">', head)
     head = re.sub(r'<meta property="og:description"[^>]*>', f'<meta property="og:description" content="{esc(desc)}">', head)
     doc = (head + PAGE_CSS + '\n<script src="site-config.js?v=12"></script>\n</head>\n<body>\n\n<div class="progress" aria-hidden="true"></div>\n'
            + nav(current) + '\n' + body + '\n' + FOOTER.replace('href="#', 'href="index.html#') + '\n'
@@ -204,7 +204,7 @@ speaking = f'''
     <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">01</span><span class="sec-line"></span>Signature Topics</div>
       <h2 class="display" style="margin-top:12px;">Every talk is tailored to your audience.</h2></div>
     <div class="cards stagger">
-      <div class="card-x"><div class="k">Signature keynote</div><h3>Cut the Crap: Then Lead With Clarity</h3><p>The four things that stand between every leader and their results, and how to cut them without cutting corners.</p></div>
+      <div class="card-x"><div class="k">Signature keynote</div><h3>Cut the CRAP: Then Lead With Clarity</h3><p>The four things that stand between every leader and their results, and how to cut them without cutting corners.</p></div>
       <div class="card-x"><div class="k">C &middot; Complacency</div><h3>Complacency Is a Choice</h3><p>Stop protecting yesterday&rsquo;s success, and restart momentum before decline shows up in the results.</p></div>
       <div class="card-x"><div class="k">R &middot; Red Tape</div><h3>Busy Isn&rsquo;t Better</h3><p>Remove barriers without losing accountability: the delay that protects no one, and the approval nobody needs.</p></div>
       <div class="card-x"><div class="k">A &middot; Assumptions</div><h3>Assumptions Cost You People</h3><p>Question biases and lead with facts, before the story you&rsquo;ve mistaken for evidence costs you good people.</p></div>
@@ -268,7 +268,7 @@ workshops = f'''
     <div class="cards stagger">
       <div class="card-x"><div class="k">Focused</div><h3>The CRAP Audit</h3><p>Built on the team assessment in the book: your team names its complacency, red tape, assumptions, and politics, then decides what to cut first.</p></div>
       <div class="card-x"><div class="k">Deep dive</div><h3>Leadership Team Retreat</h3><p>An in-depth session for senior teams to reset priorities, decision-making, and how they work together.</p></div>
-      <div class="card-x"><div class="k">Ongoing</div><h3>The 30-Day Challenge</h3><p>Guided sessions through the book&rsquo;s 30-Day Cut the Crap Leadership Challenge, with accountability between each.</p></div>
+      <div class="card-x"><div class="k">Ongoing</div><h3>The 30-Day Challenge</h3><p>Guided sessions through the book&rsquo;s 30-Day Cut the CRAP Leadership Challenge, with accountability between each.</p></div>
     </div>
     <div class="reveal" style="margin-top:44px"><div class="eyebrow" style="margin-bottom:14px">Great for</div>
       <div class="chips"><span>Executive teams</span><span>Department heads</span><span>Faculty &amp; academic leaders</span><span>Church &amp; ministry staff</span><span>Nonprofit boards</span><span>New managers</span></div></div>
@@ -363,7 +363,7 @@ bookclubs = f'''
     <div>
       <div class="eyebrow">Book Clubs</div>
       <h1 class="display">Read it together. <em>Cut it together.</em></h1>
-      <p class="lede"><em>Cut the Crap Leadership</em> was made for discussion: leadership teams, church groups, cohorts, and classrooms.</p>
+      <p class="lede"><em>Cut the CRAP Leadership</em> was made for discussion: leadership teams, church groups, cohorts, and classrooms.</p>
       <div class="ctas"><a href="CutTheCrap-Discussion-Guide.pdf" class="btn" download>Free Discussion Guide</a><a href="#register" class="btn ghost">Register Your Club</a></div>
     </div>
     <aside class="side reveal">
@@ -480,12 +480,12 @@ booknow = f'''
   </div>
 </section>'''
 
-page('speaking.html', 'Keynotes & Speaking', 'Book Dr. Karen Hamilton for keynotes and speaking on Cut the Crap Leadership.', 'speaking.html', speaking)
-page('workshops.html', 'Team Workshops', 'Hands-on Cut the Crap leadership workshops for teams.', 'workshops.html', workshops)
+page('speaking.html', 'Keynotes & Speaking', 'Book Dr. Karen Hamilton for keynotes and speaking on Cut the CRAP Leadership.', 'speaking.html', speaking)
+page('workshops.html', 'Team Workshops', 'Hands-on Cut the CRAP leadership workshops for teams.', 'workshops.html', workshops)
 page('coaching.html', 'Leadership Coaching', 'One-on-one and small-group leadership coaching with Dr. Karen Hamilton.', 'coaching.html', coaching)
-page('book-clubs.html', 'Book Clubs', 'Register your book club for Cut the Crap Leadership.', 'book-clubs.html', bookclubs)
+page('book-clubs.html', 'Book Clubs', 'Register your book club for Cut the CRAP Leadership.', 'book-clubs.html', bookclubs)
 # Early Readers list retired Dec 2026 (book is out); early-readers.html now redirects to the homepage store buttons.
-# page('early-readers.html', 'Early Readers', 'Join the Early Readers list for Cut the Crap Leadership.', 'early-readers.html', early)
+# page('early-readers.html', 'Early Readers', 'Join the Early Readers list for Cut the CRAP Leadership.', 'early-readers.html', early)
 page('book-now.html', 'Book Now', 'Schedule a call or send a request to Dr. Karen Hamilton.', 'book-now.html', booknow)
 
 # ---------------------------------------------------------------- FREE SELF-ASSESSMENT (lead magnet)
@@ -543,14 +543,14 @@ media = f'''
     <div>
       <div class="eyebrow">Media Kit</div>
       <h1 class="display">For hosts, media <em>&amp; event planners.</em></h1>
-      <p class="lede">Bios, headshots, book images, and an introduction script for introducing Dr. Karen Hamilton. Free to use for promoting her appearances and <em>Cut the Crap Leadership</em>.</p>
+      <p class="lede">Bios, headshots, book images, and an introduction script for introducing Dr. Karen Hamilton. Free to use for promoting her appearances and <em>Cut the CRAP Leadership</em>.</p>
       <div class="ctas"><a href="#photos" class="btn">Headshots &amp; Images</a><a href="book-now.html" class="btn ghost">Media Request</a></div>
     </div>
     <aside class="side reveal">
       <h3>Quick facts</h3>
       <ul>
         <li><strong>Name:</strong> Dr. Karen Hamilton, DSL</li>
-        <li><strong>Book:</strong> <em>Cut the Crap Leadership: Cut Complacency, Red Tape, Assumptions &amp; Politics, Then Lead with Clarity</em></li>
+        <li><strong>Book:</strong> <em>Cut the CRAP Leadership: Cut Complacency, Red Tape, Assumptions &amp; Politics, Then Lead with Clarity</em></li>
         <li><strong>ISBN:</strong> 9798145453454 (paperback)</li>
         <li><strong>Topics:</strong> leadership, accountability, team culture, clear communication</li>
         <li><strong>Contact:</strong> (615) 914-0086 &middot; info@cutthecrapleadership.com</li>
@@ -564,24 +564,24 @@ media = f'''
     <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">01</span><span class="sec-line"></span>Bios</div>
       <h2 class="display" style="margin-top:12px;">Choose the length that fits.</h2></div>
     <div class="bio reveal"><div class="k">Short bio &middot; 50 words</div>
-      <p>Dr. Karen Hamilton, DSL, is an executive leadership consultant and coach, university chancellor, professor and author who directs degree-based programs at a nonprofit. A former Vice President of Academic Affairs and dean of doctoral, business and online programs, she wrote <em>Cut the Crap Leadership</em> to show leaders what to eliminate.</p></div>
+      <p>Dr. Karen Hamilton, DSL, is an executive leadership consultant and coach, university chancellor, professor and author who directs degree-based programs at a nonprofit. A former Vice President of Academic Affairs and dean of doctoral, business and online programs, she wrote <em>Cut the CRAP Leadership</em> to show leaders what to eliminate.</p></div>
     <div class="bio reveal"><div class="k">Full bio &middot; 150 words</div>
       <p>Dr. Karen Hamilton, DSL, is an executive leadership consultant and coach, university chancellor, professor, and author whose work spans academic leadership, government, nonprofit service, and workforce development. She has served as Vice President of Academic Affairs, Dean of Doctoral Programs, and Dean of Business and Online Programs across many institutions. Today she also directs degree-based programs at a nonprofit.</p>
       <p>Her career includes developing programs and pathways for learners, leading organizational change, and guiding more than 100 doctoral candidates to defense. She holds a Doctor of Strategic Leadership (DSL) and is also the author of <em>The Christian Millennial</em>.</p>
-      <p>In <em>Cut the Crap Leadership</em>, she challenges leaders to be direct without being cruel, to hold themselves accountable first, and to be courageous enough to speak the truth in love: eliminate complacency, red tape, assumptions, and politics, then lead with clarity.</p></div>
+      <p>In <em>Cut the CRAP Leadership</em>, she challenges leaders to be direct without being cruel, to hold themselves accountable first, and to be courageous enough to speak the truth in love: eliminate complacency, red tape, assumptions, and politics, then lead with clarity.</p></div>
     <div class="bio reveal"><div class="k">Book description &middot; for listings and introductions</div>
       <p><strong>crap</strong> <em>(noun)</em>: nonsense, rubbish; <em>also</em>: stuff. (Merriam-Webster)</p>
       <p>Every organization collects it: the nonsense no one questions anymore, the rubbish piling up in its systems, the stuff leaders keep carrying because no one decided to put it down.</p>
       <p><strong>Most leadership books tell you what to add. This one shows you what to eliminate.</strong></p>
       <p>More meetings. More policies. More strategies. But what if the problem isn&rsquo;t what&rsquo;s missing? What if it&rsquo;s what leaders keep tolerating?</p>
-      <p>In <em>Cut the Crap Leadership</em>, Dr. Karen Hamilton names the four things that stand between every leader and their results: <strong>Complacency.</strong> Stop protecting yesterday&rsquo;s success. <strong>Red Tape.</strong> Remove barriers without losing accountability. <strong>Assumptions.</strong> Question your biases and lead with facts. <strong>Politics.</strong> Confront favoritism and personal agendas.</p>
+      <p>In <em>Cut the CRAP Leadership</em>, Dr. Karen Hamilton names the four things that stand between every leader and their results: <strong>Complacency.</strong> Stop protecting yesterday&rsquo;s success. <strong>Red Tape.</strong> Remove barriers without losing accountability. <strong>Assumptions.</strong> Question your biases and lead with facts. <strong>Politics.</strong> Confront favoritism and personal agendas.</p>
       <p>Cut those four, and you make room for clarity. The crap is never the people, and it is never the standard.</p>
       <p>Drawing on more than fifteen years of executive leadership and more than 100 doctoral candidates guided to defense, Dr. Hamilton shows leaders how to be firm without being cruel and compassionate without being vague. Then she shows you how to lead with clarity: say the real thing, ask and then let your people teach you, guard the standard, and stop carrying what isn&rsquo;t yours.</p>
-      <p>This is a book you can use on Monday morning. Every chapter ends with three practical features: Cut This, Do This, and The Tool. You&rsquo;ll also get: The CRAP Audit, a team assessment you can run in one meeting; The 30-Day Cut the Crap Leadership Challenge; The Difficult Conversation Field Guide; Team worksheets and a 90-day field guide.</p>
-      <p>Whether you lead a team, a department, a school, a church or a company, <em>Cut the Crap Leadership</em> gives you four questions to start with: What are we tolerating? What is it costing the people we serve? What must we stop, repair or protect? And who will own the change?</p>
-      <p><strong>Cut the crap. Keep the care. Do the work.</strong></p></div>
+      <p>This is a book you can use on Monday morning. Every chapter ends with three practical features: Cut This, Do This, and The Tool. You&rsquo;ll also get: The CRAP Audit, a team assessment you can run in one meeting; The 30-Day Cut the CRAP Leadership Challenge; The Difficult Conversation Field Guide; Team worksheets and a 90-day field guide.</p>
+      <p>Whether you lead a team, a department, a school, a church or a company, <em>Cut the CRAP Leadership</em> gives you four questions to start with: What are we tolerating? What is it costing the people we serve? What must we stop, repair or protect? And who will own the change?</p>
+      <p><strong>Cut the CRAP. Keep the care. Do the work.</strong></p></div>
     <div class="bio reveal"><div class="k">Introduction script &middot; read aloud</div>
-      <p>&ldquo;Our next speaker is an executive leadership consultant and coach, university chancellor, professor, and author. She has served as a vice president of academic affairs, a dean of doctoral programs, and a mentor to more than one hundred doctoral candidates. And she has a message most leadership books won&rsquo;t give you: the problem usually isn&rsquo;t what you&rsquo;re missing. It&rsquo;s what you&rsquo;re tolerating. She is the author of <em>Cut the Crap Leadership</em>. Please welcome Dr. Karen Hamilton.&rdquo;</p></div>
+      <p>&ldquo;Our next speaker is an executive leadership consultant and coach, university chancellor, professor, and author. She has served as a vice president of academic affairs, a dean of doctoral programs, and a mentor to more than one hundred doctoral candidates. And she has a message most leadership books won&rsquo;t give you: the problem usually isn&rsquo;t what you&rsquo;re missing. It&rsquo;s what you&rsquo;re tolerating. She is the author of <em>Cut the CRAP Leadership</em>. Please welcome Dr. Karen Hamilton.&rdquo;</p></div>
     <p class="reveal" style="margin-top:6px">More for hosts: <a href="about.html" style="color:var(--camel-dark)">Dr. K&rsquo;s full story</a> &middot; <a href="blog.html" style="color:var(--camel-dark)">Leadership Notes blog</a> &middot; <a href="self-assessment.html" style="color:var(--camel-dark)">free Self-Assessment to share with your audience</a></p>
   </div>
 </section>
@@ -619,4 +619,4 @@ media = f'''
   </div>
 </section>
 '''
-page('media-kit.html', 'Media Kit', 'Bios, headshots, and book images for Dr. Karen Hamilton and Cut the Crap Leadership.', 'media-kit.html', media)
+page('media-kit.html', 'Media Kit', 'Bios, headshots, and book images for Dr. Karen Hamilton and Cut the CRAP Leadership.', 'media-kit.html', media)

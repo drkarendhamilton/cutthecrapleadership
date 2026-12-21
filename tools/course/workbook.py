@@ -131,10 +131,10 @@ def workbook(name):
       f'''<section class="cover"><div><img class="logo" src="{logo}" alt="Cut the CRAP Leadership™"></div>
       <div><p class="eyebrow">Course Workbook</p><h1>{e(c["title"])}</h1><p class="sum">{e(c["summary"])}</p>
       <p class="who">For individual leaders, for organizations training their teams, and for professional development.</p></div>
-      <div><p class="by"><strong>Dr. Karen Hamilton, DSL</strong> · Cut the Crap Leadership™ Academy</p>
+      <div><p class="by"><strong>Dr. Karen Hamilton, DSL</strong> · Cut the CRAP Leadership™ Academy</p>
       <div class="me"><div>Name</div><div>Organization or team</div><div>Date started</div><div>Date completed</div></div></div></section>''',
       f'''<section class="page howto"><h2>How to use this workbook</h2>
-      <p>This workbook goes with the online course in the Cut the Crap Leadership™ Academy. Keep it beside you as you work through each module.</p>
+      <p>This workbook goes with the online course in the Cut the CRAP Leadership™ Academy. Keep it beside you as you work through each module.</p>
       <ul><li><strong>Lessons:</strong> the key points from each video are here, with room for your notes.</li>
       <li><strong>From the Book:</strong> the short readings are printed in full.</li>
       <li><strong>Your Turn:</strong> the same worksheets you complete in the Academy, with room to write by hand. Your answers in the Academy are saved to your account; this copy is yours to keep, bring to a team meeting or file with your professional development records.</li>
@@ -142,14 +142,14 @@ def workbook(name):
       <li><strong>Workplace scenarios:</strong> mark the choice you would make. Work through the scenario in the Academy to see the feedback on each choice.</li>
       <li><strong>Quizzes</strong> are taken online and graded automatically.</li></ul>
       <p>Rate behaviors and systems, never people. Write what you have seen, not what you assume.</p>
-      <div class="sig"><img src="{sig}" alt="Signature of Dr. Karen D. Hamilton"><p>Dr. Karen D. Hamilton, DSL</p><p class="t">Founder, Cut the Crap Leadership™ Academy</p></div></section>''']
+      <div class="sig"><img src="{sig}" alt="Signature of Dr. Karen D. Hamilton"><p>Dr. Karen D. Hamilton, DSL</p><p class="t">Founder, Cut the CRAP Leadership™ Academy</p></div></section>''']
     for n, t, m in mods:
         objs = getattr(m, "OBJECTIVES", [])
         parts.append(f'<header class="modhead"><p class="kicker">Module {n}</p><h2 class="mod">{e(t)}</h2>' +
                      ('<p class="flabel">In this module you will</p><ol class="obj">' + "".join(f"<li>{e(o)}</li>" for o in objs) + '</ol>' if objs else '') + '</header>')
         parts.extend(lesson_html(l, n, i) for i, l in enumerate(m.LESSONS, 1))
-    parts.append(f'<section class="end"><img src="{logo}" alt=""><p>Cut the crap. Keep the care. Do the work.</p><p>cutthecrapleadership.com</p>'
-                 f'<p style="font-size:8.5pt;margin-top:30px">© {datetime.date.today().year} Dr. Karen Hamilton. Cut the Crap Leadership™ is a trademark of Dr. Karen Hamilton. For the personal use of the learner named on the cover. Please don’t copy or share.</p></section></body></html>')
+    parts.append(f'<section class="end"><img src="{logo}" alt=""><p>Cut the CRAP. Keep the care. Do the work.</p><p>cutthecrapleadership.com</p>'
+                 f'<p style="font-size:8.5pt;margin-top:30px">© {datetime.date.today().year} Dr. Karen Hamilton. Cut the CRAP Leadership™ is a trademark of Dr. Karen Hamilton. For the personal use of the learner named on the cover. Please don’t copy or share.</p></section></body></html>')
     return c, "".join(parts)
 
 if __name__ == "__main__":

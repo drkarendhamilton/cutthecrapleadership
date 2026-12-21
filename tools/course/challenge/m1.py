@@ -9,7 +9,7 @@ LESSONS = [
  dict(title="Welcome to the 30-Day Challenge", kind="video", minutes=3, is_preview=True, body=dict(
     summary="One obstruction, one improvement, thirty short days.",
     transcript=P(
-        "Hi, I'm Dr. Karen Hamilton. Welcome to the 30-Day Cut the Crap Leadership Challenge.",
+        "Hi, I'm Dr. Karen Hamilton. Welcome to the 30-Day Cut the CRAP Leadership Challenge.",
         "A book isn't finished when you agree with it. It's finished when someone on your team experiences better leadership because you changed something. This challenge is how you make that happen.",
         "Here's how it works. You choose one genuine obstruction and one measurable improvement. Each day, you get one short, practical prompt. About ten minutes. At the end of each week, you record your action, the owner, and the review date.",
         "Week one, you find and frame the problem. Week two, you look closer. Week three, you make the cut. Week four, you prove it worked, or you correct it honestly.",

@@ -17,7 +17,7 @@ lessons.append(dict(title="Welcome to the Course", kind="video", minutes=3, is_p
         "This isn't theory. I've spent more than twenty years leading in universities, government, nonprofits and businesses I helped build. I'll share what worked, and I'll tell you about the times I got it wrong, because those taught me the most.",
         "Every module gives you one tool you can use with your team that same week. You'll check your understanding as you go, and when you finish all eight modules, you'll earn your certificate.",
         "Here's my one request. Don't just watch. Pick one real situation on your team (one meeting, one process, one person you've been meaning to talk to) and bring it with you through this course.",
-        "Cut the crap. Keep the care. Do the work. Let's begin."),
+        "Cut the CRAP. Keep the care. Do the work. Let's begin."),
     after="<h3>How this course works</h3><ul><li><strong>Eight modules.</strong> Each has short videos, a reading, a workplace scenario, a practical tool and a quiz.</li><li><strong>Check yourself.</strong> Quick questions inside the lessons help you see what stuck. They don't count toward your grade.</li><li><strong>Module quizzes.</strong> You need 80% to pass each one. You can retake a quiz as many times as you need.</li><li><strong>Your certificate.</strong> Finish every lesson and pass all eight quizzes to earn your certificate of completion.</li></ul>",
 )))
 
@@ -163,7 +163,7 @@ lessons.append(dict(title="Module 1 Close: This Week's Assignment", kind="video"
         "Here's what I want you to remember. Complacency doesn't look like failure; it looks like “we're doing fine.” You can honor what people built and still ask what it's delivering today. Recognition and accountability belong in the same conversation.",
         "Now, your assignment. This week, run one Coasting Audit with your team. Pick one program, habit or service. Look at the evidence. Then finish the sentence (keep, improve or retire) with an owner and a review date.",
         "In the next module, we cut red tape. It asks whether the very process you trust might be slowing the people you serve.",
-        "I'll see you there. Cut the crap. Keep the care. Do the work."),
+        "I'll see you there. Cut the CRAP. Keep the care. Do the work."),
     after="<h3>This week</h3><p>Run one Coasting Audit with your team. Finish the sentence with an owner and a review date.</p>",
 )))
 
@@ -177,13 +177,13 @@ lessons.insert(1, dict(title="Before You Begin: Your CRAP Self-Assessment", kind
 )))
 
 lessons.insert([i for i, L in enumerate(lessons) if L["kind"] == "scenario"][0], dict(title="From the Book: When a Successful Season Becomes a Shield", kind="reading", minutes=6, body=dict(
-    summary="A short reading from Chapter 1 of Cut the Crap Leadership (pages 12 to 21).",
+    summary="A short reading from Chapter 1 of Cut the CRAP Leadership (pages 12 to 21).",
     html=P("One of the easiest traps for an accomplished leader is using an old win to answer a new problem. The organization may have earned its reputation honestly. The founder may have built something extraordinary. None of that answers the question in front of us: <strong>are we still serving people as well as we should today?</strong>",
            "A leader can appreciate the past without letting it become a shield against the present. Gratitude for someone's contribution and accountability for today's responsibilities are not opposites. They belong in the same conversation.",
            "During the COVID-19 pandemic, Dr. K was serving as acting vice president of academic affairs. She could have treated the word <em>acting</em> as permission to wait for someone else to make the hard calls. She didn't. \u201cThe assignment was temporary; the obligation to lead was not.\u201d",
            "That season taught her a decision rule she still uses: <strong>name what must be protected, identify who can act, assign a deadline, and return to the people affected with an honest result.</strong>",
            "Your team should be able to answer three questions without asking you to interpret your last speech: What matters most this week? What belongs to me? Where do I go when something changes? If those answers are unclear, your leadership has work to do.")
-         + "<h3>A five-minute reality check</h3><ul><li>What are we proud of that we haven't measured in a year?</li><li>Which result would a newcomer question first?</li><li>What would we stop if we were starting today?</li></ul><p class=\"muted\">Go deeper: Chapter 1, \u201cCut Complacency,\u201d in <em>Cut the Crap Leadership</em>.</p>",
+         + "<h3>A five-minute reality check</h3><ul><li>What are we proud of that we haven't measured in a year?</li><li>Which result would a newcomer question first?</li><li>What would we stop if we were starting today?</li></ul><p class=\"muted\">Go deeper: Chapter 1, \u201cCut Complacency,\u201d in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
 LESSONS = lessons

@@ -50,12 +50,12 @@ LESSONS.append(dict(title="Lesson 6.2: Experience Isn't the Same as Being Curren
 )))
 
 LESSONS.append(dict(title="From the Book: The Coaching Meeting You Can Copy", kind="reading", minutes=6, body=dict(
-    summary="A short reading from Chapter 6 of Cut the Crap Leadership (pages 61 to 68).",
+    summary="A short reading from Chapter 6 of Cut the CRAP Leadership (pages 61 to 68).",
     html=P("Open with one question: <strong>“What is the decision you need to make?”</strong> Let the person describe the issue without interruption. Ask what success would look like, what facts they have, which options they've considered, and what risks they see.",
            "Before you give advice, ask: <strong>“What would you recommend if you were responsible for this decision?”</strong> That sentence isn't a trap. It gives the employee the dignity of an opinion. Respond to the idea with reasons, not a display of rank.",
            "Agree on an action, support, a boundary and a follow-up. At the next meeting, review what happened and what the person learned. If the outcome failed, don't rush to rescue or blame. Diagnose what was missing: ability, information, authority, time or judgment. Develop the right thing.",
            "There's a performance that passes for listening: the leader asks a question while quietly building a rebuttal. There's another that looks like coaching: the leader prompts until the employee repeats the leader's preferred answer. Neither builds judgment. Ask a question you don't already know the answer to.")
-         + "<h3>Close with a decision right</h3><blockquote>“You may decide ___ within these boundaries. If ___ happens, escalate to me. We'll check results on ___.”</blockquote><p><strong>Leader's gut check:</strong> can that employee now explain the decision, the facts behind it, the authority they have, and when they must escalate? Can they handle the next similar problem without waiting for you?</p><p class=\"muted\">Go deeper: Chapter 6, “Ask, Then Let Them Teach You,” in <em>Cut the Crap Leadership</em>.</p>",
+         + "<h3>Close with a decision right</h3><blockquote>“You may decide ___ within these boundaries. If ___ happens, escalate to me. We'll check results on ___.”</blockquote><p><strong>Leader's gut check:</strong> can that employee now explain the decision, the facts behind it, the authority they have, and when they must escalate? Can they handle the next similar problem without waiting for you?</p><p class=\"muted\">Go deeper: Chapter 6, “Ask, Then Let Them Teach You,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
 LESSONS.append(dict(title="Workplace Scenario: “Just Tell Me What to Do”", kind="scenario", minutes=6, body=dict(
@@ -147,6 +147,6 @@ LESSONS.append(dict(title="Module 6 Close: This Week's Assignment", kind="video"
         "Remember: every question you ask instead of answering is a deposit in someone else's competence. And experience isn't the same as being current.",
         "Your assignment this week: run one twenty-minute coaching conversation using the Listening Guide, and close it with a decision right. Then ask one person to teach you something you don't know.",
         "In the next module, we guard the standard, because what you tolerate becomes your standard.",
-        "I'll see you there. Cut the crap. Keep the care. Do the work."),
+        "I'll see you there. Cut the CRAP. Keep the care. Do the work."),
     after="<h3>This week</h3><p>Run one twenty-minute coaching conversation and close with a decision right. Ask one person to teach you something.</p>",
 )))

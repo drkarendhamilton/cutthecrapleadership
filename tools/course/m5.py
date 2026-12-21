@@ -53,13 +53,13 @@ LESSONS.append(dict(title="Lesson 5.2: Three Conversations, Three Different Purp
 )))
 
 LESSONS.append(dict(title="From the Book: The Moment After You Say It", kind="reading", minutes=6, body=dict(
-    summary="A short reading from Chapter 5 of Cut the Crap Leadership (pages 51 to 60).",
+    summary="A short reading from Chapter 5 of Cut the CRAP Leadership (pages 51 to 60).",
     html=P("A difficult conversation has two parts: what the leader says, and what happens after the words land. Many leaders prepare the opening sentence, deliver it, and then either retreat or talk too much. The employee leaves confused about the expectation, and the leader mistakes relief for resolution.",
            "Begin with the behavior and its impact, then stop long enough to hear the answer. You may discover an obstacle, a misunderstanding, or a problem that does require accountability. Don't decide the motive before the conversation starts.",
            "Next, <strong>negotiate the action, not the truth.</strong> Ask what the person can do differently, what support is reasonable, and when you'll review progress.",
            "The hardest follow-up is often your own. Did you keep the appointment? Did you provide the help you promised? Did you address the same behavior the same way when someone you liked did it? Your integrity is part of the conversation, even when you think you're only discussing someone else's performance.",
            "And when the truth comes back toward you (“You change priorities without telling us what to stop”), don't give a speech about how hard leadership is. Ask for an example, listen for a fact you can check, and make a commitment you can show.")
-         + "<h3>Before the conversation ends, ask yourself</h3><ul><li>Have I told the truth?</li><li>Have I respected this person?</li><li>Have I listened?</li><li>Have I set an action I will actually take?</li></ul><p class=\"muted\">Go deeper: Chapter 5, “Say the Real Thing,” in <em>Cut the Crap Leadership</em>, and the Difficult Conversation Field Guide in Part Three.</p>",
+         + "<h3>Before the conversation ends, ask yourself</h3><ul><li>Have I told the truth?</li><li>Have I respected this person?</li><li>Have I listened?</li><li>Have I set an action I will actually take?</li></ul><p class=\"muted\">Go deeper: Chapter 5, “Say the Real Thing,” in <em>Cut the CRAP Leadership</em>, and the Difficult Conversation Field Guide in Part Three.</p>",
 )))
 
 LESSONS.append(dict(title="Workplace Scenario: The Missed Deadline", kind="scenario", minutes=6, body=dict(
@@ -153,6 +153,6 @@ LESSONS.append(dict(title="Module 5 Close: This Week's Assignment", kind="video"
         "Remember: warmth can't replace a standard, and harshness isn't honesty. Choose the right conversation. And make sure the truth travels all the way to action.",
         "Your assignment this week: have the conversation you've been putting off, using the Truth-to-Action steps. Then put the follow-up date on your calendar.",
         "In the next module, we turn from telling the truth to asking better questions: coaching your people, and letting them teach you.",
-        "I'll see you there. Cut the crap. Keep the care. Do the work."),
+        "I'll see you there. Cut the CRAP. Keep the care. Do the work."),
     after="<h3>This week</h3><p>Have the conversation you've been delaying, using the five Truth-to-Action steps. Put the follow-up on your calendar.</p>",
 )))

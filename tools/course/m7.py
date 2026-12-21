@@ -51,12 +51,12 @@ LESSONS.append(dict(title="Lesson 7.2: The Standard Must Apply to Me First", kin
 )))
 
 LESSONS.append(dict(title="From the Book: The Exception Everyone Notices", kind="reading", minutes=6, body=dict(
-    summary="A short reading from Chapter 7 of Cut the Crap Leadership (pages 69 to 77).",
+    summary="A short reading from Chapter 7 of Cut the CRAP Leadership (pages 69 to 77).",
     html=P("An organization's values are tested less by the speeches leaders give than by the exceptions they permit.",
            "Imagine a professional organization that proudly displays “integrity” in its lobby. An employee notices an inconsistent approval and asks about it. She's told to stop stirring things up. Another employee hears that exchange and says nothing when a separate problem appears. This is how silence spreads: not always through an order, but through observation. People see the reaction and learn what honesty costs.",
            "A responsible leader responds differently. The leader acknowledges the concern, identifies who is authorized to evaluate it, preserves the relevant records, and makes clear that fair reporting won't be punished. The leader doesn't declare guilt before the facts are established. A person accused of wrongdoing deserves fairness too. Integrity can't be selective and still be integrity.",
            "Afterward, look at what the team sees. Did leaders follow through? Did they share what they responsibly could? Did they fix a policy gap if there was one? An organization can't ask people to report concerns and then leave them wondering whether anyone heard.")
-         + "<h3>The tolerance check (ask privately, about patterns, never names)</h3><blockquote>“What behavior do we say we don't tolerate but still make excuses for?”</blockquote><p>Choose one pattern you can address safely. Define the standard in observable terms, agree on a reporting route and a decision-maker, and set a check-in date.</p><p class=\"muted\">Go deeper: Chapter 7, “Guard the Standard,” in <em>Cut the Crap Leadership</em>.</p>",
+         + "<h3>The tolerance check (ask privately, about patterns, never names)</h3><blockquote>“What behavior do we say we don't tolerate but still make excuses for?”</blockquote><p>Choose one pattern you can address safely. Define the standard in observable terms, agree on a reporting route and a decision-maker, and set a check-in date.</p><p class=\"muted\">Go deeper: Chapter 7, “Guard the Standard,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
 LESSONS.append(dict(title="Workplace Scenario: The Complaint About the Star", kind="scenario", minutes=6, body=dict(
@@ -148,6 +148,6 @@ LESSONS.append(dict(title="Module 7 Close: This Week's Assignment", kind="video"
         "Remember: the exceptions you permit teach more than the policies you write. Hold the standard with equal hands, and start with yourself.",
         "Your assignment this week: run a Standards Audit on one standard, and ask yourself privately what you've been making excuses for.",
         "One module to go. Next, we put down what isn't ours to carry, and lead for the long game.",
-        "I'll see you there. Cut the crap. Keep the care. Do the work."),
+        "I'll see you there. Cut the CRAP. Keep the care. Do the work."),
     after="<h3>This week</h3><p>Run a Standards Audit on one standard. Ask privately: what behavior do we say we don't tolerate but still excuse?</p>",
 )))

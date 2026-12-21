@@ -51,13 +51,13 @@ LESSONS.append(dict(title="Lesson 4.2: A Fair Decision Is One You Can Explain Be
 )))
 
 LESSONS.append(dict(title="From the Book: When Someone Challenges Your Decision", kind="reading", minutes=6, body=dict(
-    summary="A short reading from Chapter 4 of Cut the Crap Leadership (pages 39 to 49).",
+    summary="A short reading from Chapter 4 of Cut the CRAP Leadership (pages 39 to 49).",
     html=P("You make a decision, explain it to the team, and someone asks a question you didn't expect. The room changes. A few people watch your face instead of your answer. Suddenly you have a choice between protecting the decision and protecting your reputation. They aren't always the same thing.",
            "A leader driven by politics treats the question as a threat: “We've already decided,” or “You should have brought this to me privately.” Used automatically, those responses teach the team that speaking up is dangerous.",
            "Instead, separate the challenge into three possibilities. <strong>The person may be missing information</strong>: explain the criteria and constraints in ordinary language, and if confidentiality limits what you can say, say so honestly. <strong>The person may have facts you missed</strong>: thank them, name what you'll verify, and set a real deadline. <strong>The person may genuinely disagree</strong>: acknowledge it without surrendering responsibility.",
            "“I understand why you prefer the other approach. We considered it. I'm accountable for the final decision, and this is what we're proceeding with. If implementation shows the risk you identified, we'll review the evidence and correct course.”",
            "Don't praise openness in public and then quietly exclude the person from future decisions. People judge the climate for honesty by what happens after someone speaks.")
-         + "<h3>Keep a clean record</h3><p>Write down the date, the concern, the standard that applies, who is authorized to respond, the next step and any follow-up promised. Separate what you saw yourself from what others reported. Don't embellish, and don't leave out inconvenient facts.</p><p class=\"muted\">Go deeper: Chapter 4, “Cut Politics,” in <em>Cut the Crap Leadership</em>.</p>",
+         + "<h3>Keep a clean record</h3><p>Write down the date, the concern, the standard that applies, who is authorized to respond, the next step and any follow-up promised. Separate what you saw yourself from what others reported. Don't embellish, and don't leave out inconvenient facts.</p><p class=\"muted\">Go deeper: Chapter 4, “Cut Politics,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
 LESSONS.append(dict(title="Workplace Scenario: The Well-Connected Candidate", kind="scenario", minutes=6, body=dict(
@@ -152,6 +152,6 @@ LESSONS.append(dict(title="Module 4 Close: Halfway There", kind="video", minutes
         "Here's what I want you to remember from this one. Write the criteria before you know who benefits. Take every concern seriously without declaring a verdict. And run the swap test: would your standard change if the names were different?",
         "Your assignment this week: use the Influence and Integrity Check on one real decision.",
         "Now that we've cleared the way, the second half of this course is about what you build in that space. Next up, Module 5: Say the Real Thing.",
-        "I'll see you there. Cut the crap. Keep the care. Do the work."),
+        "I'll see you there. Cut the CRAP. Keep the care. Do the work."),
     after="<h3>This week</h3><p>Use the Influence and Integrity Check, including the swap test, on one real decision.</p>",
 )))

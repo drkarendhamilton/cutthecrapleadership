@@ -46,6 +46,6 @@ LESSONS = [
         "You set a real baseline, went first, made a responsible cut, checked whether it held, and told your team the truth about the results. That's what leadership looks like on Monday morning.",
         "If you finish with a folder of completed forms and no behavior changed, you've created new red tape in the name of cutting it. So use what helps, and cut what doesn't.",
         "Then begin the next ninety days.",
-        "Your certificate is waiting. Cut the crap. Keep the care. Do the work."),
+        "Your certificate is waiting. Cut the CRAP. Keep the care. Do the work."),
     after="<h3>Claim your certificate</h3><p>Choose <strong>Your certificate</strong> at the bottom of the lesson list. Your course certificate for <em>The Art of Leading with Clarity</em> is separate; claim it from that course.</p>")),
 ]

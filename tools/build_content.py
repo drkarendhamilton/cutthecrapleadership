@@ -93,7 +93,7 @@ about_body = '''
     <div>
       <div class="eyebrow">About Dr. K</div>
       <h1 class="display">Dr. Karen Hamilton, <em>DSL</em></h1>
-      <p class="lede">Executive leadership consultant and coach, university chancellor, professor, and author of <em>Cut the Crap Leadership</em>. Helping leaders and their teams cut what slows them down and lead with clarity, candor and care.</p>
+      <p class="lede">Executive leadership consultant and coach, university chancellor, professor, and author of <em>Cut the CRAP Leadership</em>. Helping leaders and their teams cut what slows them down and lead with clarity, candor and care.</p>
       <div class="ctas"><a href="book-now.html" class="btn">Book Dr. K</a><a href="index.html#book" class="btn ghost" style="color:var(--espresso)">See the Book</a></div>
     </div>
     <aside class="side reveal">
@@ -102,7 +102,7 @@ about_body = '''
         <li><strong>Degree:</strong> Doctor of Strategic Leadership (DSL)</li>
         <li><strong>Today:</strong> executive leadership consultant and coach; university chancellor; professor; director of degree-based programs at a nonprofit</li>
         <li><strong>Before:</strong> Vice President of Academic Affairs; Dean of Doctoral Programs; Dean of Business and Online Programs</li>
-        <li><strong>Books:</strong> Cut the Crap Leadership; The Christian Millennial</li>
+        <li><strong>Books:</strong> Cut the CRAP Leadership; The Christian Millennial</li>
         <li><strong>Works with:</strong> leaders and teams everywhere</li>
       </ul>
     </aside>
@@ -111,20 +111,20 @@ about_body = '''
 
 <section class="block">
   <div class="wrap about-grid">
-    <img class="reveal" src="karen.jpg?v=8" alt="Dr. Karen Hamilton, author of Cut the Crap Leadership" loading="lazy">
+    <img class="reveal" src="karen.jpg?v=8" alt="Dr. Karen Hamilton, author of Cut the CRAP Leadership" loading="lazy">
     <div class="prose reveal" style="margin:0">
       <h2 style="margin-top:0">Leadership that cuts through.</h2>
       <p>Before she had a title, Karen Hamilton had a team. That early start set the pattern for everything since: step in, see what is actually getting in the way, and do something about it.</p>
       <p>She has served as Vice President of Academic Affairs, Dean of Doctoral Programs, and Dean of Business and Online Programs across many institutions. She has turned failing programs around, built a university from zero students, built 36 degree programs from the ground up, and led more than 100 doctoral candidates to their defense.</p>
       <p>Today she is an executive leadership consultant and coach, a university chancellor, a professor, a director of degree-based programs at a nonprofit, an award-winning educator, and a mentor through nonprofit and workforce training programs. People who work with her usually just call her Dr. K.</p>
       <div class="pq">&ldquo;I have seen leadership from every seat in the room: the seat where the crap gets done to you, and the seat where you decide whether to keep doing it to someone else.&rdquo;</div>
-      <h2>Why Cut the Crap Leadership</h2>
-      <p>Most leadership advice tells you what to add: another meeting, another policy, another strategy. After years of watching good teams stall, Dr. K saw the same four things standing in the way again and again: <strong>Complacency, Red Tape, Assumptions and Politics</strong>. Cut the Crap Leadership is her framework for removing them, written for every workplace and built so a leader can use it on Monday morning.</p>
+      <h2>Why Cut the CRAP Leadership</h2>
+      <p>Most leadership advice tells you what to add: another meeting, another policy, another strategy. After years of watching good teams stall, Dr. K saw the same four things standing in the way again and again: <strong>Complacency, Red Tape, Assumptions and Politics</strong>. Cut the CRAP Leadership is her framework for removing them, written for every workplace and built so a leader can use it on Monday morning.</p>
       <aside class="define" aria-label="Dictionary definition of crap">
       <div class="dw">crap<span class="dp">&#92;&#712;krap&#92;</span><span class="dpos">noun</span></div>
       <p class="ds">nonsense, rubbish; <em>also</em>: stuff</p>
       <div class="dsrc">&mdash; Merriam-Webster Dictionary</div>
-      <p class="dm">&ldquo;That is exactly what I mean by crap: the nonsense we have stopped questioning, the rubbish that piles up in our systems, and the stuff we keep carrying because no one decided to put it down. It is never the people, and it is never the standard.&rdquo;<cite>From the Introduction to Cut the Crap Leadership</cite></p>
+      <p class="dm">&ldquo;That is exactly what I mean by crap: the nonsense we have stopped questioning, the rubbish that piles up in our systems, and the stuff we keep carrying because no one decided to put it down. It is never the people, and it is never the standard.&rdquo;<cite>From the Introduction to Cut the CRAP Leadership</cite></p>
     </aside>
       <h2>Work with Dr. K</h2>
       <ul>
@@ -153,11 +153,11 @@ about_body = '''
 </section>
 '''
 about_schema = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "about.html",
-                "mainEntity": dict(AUTHOR, **{"description": "Executive leadership consultant and coach, university chancellor, professor, nonprofit director of degree-based programs, former Vice President of Academic Affairs and Dean of Doctoral Programs, and author of Cut the Crap Leadership.",
+                "mainEntity": dict(AUTHOR, **{"description": "Executive leadership consultant and coach, university chancellor, professor, nonprofit director of degree-based programs, former Vice President of Academic Affairs and Dean of Doctoral Programs, and author of Cut the CRAP Leadership.",
                                       "knowsAbout": ["Leadership", "Organizational culture", "Higher education leadership", "Team development"],
                                       "sameAs": ["https://www.youtube.com/channel/UC2I4Iaj7enA2HZBRs8jnZ7A", "https://www.linkedin.com/in/dr-karen-hamilton-dsl-07b77133/"]})}
-page('about.html', 'About Dr. Karen Hamilton, DSL | Cut the Crap Leadership',
-     'Meet Dr. Karen Hamilton, DSL: executive leadership consultant and coach, university chancellor, professor, former VP of Academic Affairs, and author of Cut the Crap Leadership.',
+page('about.html', 'About Dr. Karen Hamilton, DSL | Cut the CRAP Leadership',
+     'Meet Dr. Karen Hamilton, DSL: executive leadership consultant and coach, university chancellor, professor, former VP of Academic Affairs, and author of Cut the CRAP Leadership.',
      about_body, about_schema, og_type='profile', image='karen.jpg')
 
 # ------------------------------------------------------------------ POSTS
@@ -223,7 +223,7 @@ POSTS = [
       date='2026-12-06',
       body='''
 <p>Complacency is the most comfortable problem a team can have. Nothing is on fire. The numbers are fine. People are pleasant. And that is exactly why it is so dangerous: complacency does not announce itself. It looks like stability right up until it looks like decline.</p>
-<p>In Cut the Crap Leadership, complacency is the first of four things leaders have to cut, because it is the one that quietly protects all the others. Here is how to spot it.</p>
+<p>In Cut the CRAP Leadership, complacency is the first of four things leaders have to cut, because it is the one that quietly protects all the others. Here is how to spot it.</p>
 
 <h2>Six signs your team is coasting</h2>
 <h3>1. &ldquo;That&rsquo;s how we&rsquo;ve always done it&rdquo; ends conversations</h3>
@@ -359,9 +359,9 @@ for p in POSTS:
 '''
     schema = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'],
               "description": p['desc'], "datePublished": p['date'], "dateModified": p['date'],
-              "author": AUTHOR, "publisher": {"@type": "Organization", "name": "Cut the Crap Leadership", "logo": {"@type": "ImageObject", "url": SITE + "logo-flat.png"}},
+              "author": AUTHOR, "publisher": {"@type": "Organization", "name": "Cut the CRAP Leadership", "logo": {"@type": "ImageObject", "url": SITE + "logo-flat.png"}},
               "mainEntityOfPage": SITE + p['slug'], "image": SITE + "og-image.jpg"}
-    page(p['slug'], p['title'] + ' | Cut the Crap Leadership', p['desc'], post_body, schema, og_type='article')
+    page(p['slug'], p['title'] + ' | Cut the CRAP Leadership', p['desc'], post_body, schema, og_type='article')
 
 cards = ''.join(f'''<a href="{p['slug']}"><span class="k">{p['k']}</span><h3>{p['title']}</h3><p>{p['teaser']}</p><span class="more">Read &rarr;</span></a>''' for p in POSTS)
 blog_body = f'''
@@ -376,8 +376,8 @@ blog_body = f'''
   <div class="wrap"><div class="post-list stagger">{cards}</div></div>
 </section>
 '''
-blog_schema = {"@context": "https://schema.org", "@type": "Blog", "name": "Leadership Notes from Cut the Crap Leadership",
+blog_schema = {"@context": "https://schema.org", "@type": "Blog", "name": "Leadership Notes from Cut the CRAP Leadership",
                "url": SITE + "blog.html", "author": AUTHOR,
                "blogPost": [{"@type": "BlogPosting", "headline": p['title'], "url": SITE + p['slug'], "datePublished": p['date']} for p in POSTS]}
-page('blog.html', 'Leadership Blog | Cut the Crap Leadership', 'Leadership notes from Dr. Karen Hamilton: practical ways to cut complacency, red tape, assumptions and office politics from your team.',
+page('blog.html', 'Leadership Blog | Cut the CRAP Leadership', 'Leadership notes from Dr. Karen Hamilton: practical ways to cut complacency, red tape, assumptions and office politics from your team.',
      blog_body, blog_schema)

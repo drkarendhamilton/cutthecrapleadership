@@ -52,12 +52,12 @@ LESSONS.append(dict(title="Lesson 2.2: How to Challenge a Rule Without Starting 
 )))
 
 LESSONS.append(dict(title="From the Book: The Form That Protects No One", kind="reading", minutes=6, body=dict(
-    summary="A short reading from Chapter 2 of Cut the Crap Leadership (pages 22 to 30).",
+    summary="A short reading from Chapter 2 of Cut the CRAP Leadership (pages 22 to 30).",
     html=P("Imagine a workforce participant who completes a request online, repeats the same information for an intake specialist, and then waits for approval from a manager who has never met them. Everyone involved is polite. No single employee is doing anything wrong. And still the experience is slow, and nobody can explain why the third step exists.",
            "The first reaction may be to eliminate the approval. Resist that impulse until you know what it protects. Some approvals prevent misuse of funds, protect personal information or meet obligations the organization can't ignore. The problem isn't that controls exist. The problem is that many leaders never ask whether each control still does its job.",
            "Dr. K's proudest work ran this in reverse. In workforce development, her team built pathways for adults who needed practical training and credible credentials, not a maze. The question was direct: <strong>does this requirement protect learning and competence, or does it just delay the person we say we want to serve?</strong> They kept meaningful assessments and standards, and challenged the rest. Participants earned industry credentials.",
            "Underneath all of it is one principle: structure shapes culture, and culture shapes behavior. Every needless step you make your people take teaches them something: that motion matters more than results, and covering yourself matters more than moving the work.")
-         + "<h3>A meeting script for the process everyone hates</h3><p><strong>Leader:</strong> “I keep hearing this approval takes too long. Walk me through the steps and tell me where the time goes.”</p><p><strong>Process owner:</strong> “Part of it is a required review. The rest is people repeating the same information.”</p><p><strong>Leader:</strong> “Then we keep the required review and test how to eliminate the duplicate entry. By our next review I want three facts: time saved, errors caught, and whether anyone lost access or protection.”</p><p class=\"muted\">Go deeper: Chapter 2, “Cut Red Tape,” in <em>Cut the Crap Leadership</em>.</p>",
+         + "<h3>A meeting script for the process everyone hates</h3><p><strong>Leader:</strong> “I keep hearing this approval takes too long. Walk me through the steps and tell me where the time goes.”</p><p><strong>Process owner:</strong> “Part of it is a required review. The rest is people repeating the same information.”</p><p><strong>Leader:</strong> “Then we keep the required review and test how to eliminate the duplicate entry. By our next review I want three facts: time saved, errors caught, and whether anyone lost access or protection.”</p><p class=\"muted\">Go deeper: Chapter 2, “Cut Red Tape,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
 LESSONS.append(dict(title="Workplace Scenario: Three Forms, One Frustrated Client", kind="scenario", minutes=6, body=dict(
@@ -151,6 +151,6 @@ LESSONS.append(dict(title="Module 2 Close: This Week's Assignment", kind="video"
         "Here's what I want you to remember. Not every rule is the enemy, and not every rule deserves loyalty. Cut duplication, not accountability. And make sure everyone knows who's allowed to decide.",
         "Your assignment this week: run the One-Sentence Rule Test on one process with the people who use it. Label every step, choose one change to pilot, and name the owner and the review date.",
         "In the next module, we cut assumptions: the stories we tell ourselves about people before we've checked the facts.",
-        "I'll see you there. Cut the crap. Keep the care. Do the work."),
+        "I'll see you there. Cut the CRAP. Keep the care. Do the work."),
     after="<h3>This week</h3><p>Run the One-Sentence Rule Test on one process with the people who use it. Pilot one change with an owner and a review date.</p>",
 )))

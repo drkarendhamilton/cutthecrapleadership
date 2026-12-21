@@ -48,7 +48,7 @@ LESSONS.append(dict(title="From the Field Guide: Six Openings to Practice", kind
        + "<h3>Pushback on a needed change</h3><blockquote>“I hear that this change worries you. What specific risk do you see? We'll look at it before moving ahead. We still need to address the current problem.”</blockquote>"
        + "<h3>Giving a clear no</h3><blockquote>“I can't take responsibility for that assignment. I can tell you who owns it and what information they need from me.”</blockquote>"
        + "<h3>A complaint without confirmed facts</h3><blockquote>“I can't determine what happened from one conversation. I can make sure the concern is documented and handled fairly.”</blockquote>"
-       + "<p class=\"muted\">The complete set of twelve situations is in the Difficult Conversation Field Guide download and in Part Three of <em>Cut the Crap Leadership</em>.</p>",
+       + "<p class=\"muted\">The complete set of twelve situations is in the Difficult Conversation Field Guide download and in Part Three of <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
 LESSONS.append(reuse(5, 6, "Your Turn: Plan Your Truth-to-Action Conversation"))
