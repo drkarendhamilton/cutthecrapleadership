@@ -463,7 +463,7 @@ function render(l) {
       const f1 = (x) => x === null ? '—' : x.toFixed(1);
       $('#assessOut').innerHTML = `<div class="card" style="margin-top:22px"><h3 style="margin-top:0">${before ? 'Your growth' : 'Your results'}</h3>
         <table><thead><tr><th></th>${before ? '<th>At the start</th>' : ''}<th>${before ? 'Now' : 'Average'}</th>${before ? '<th>Change</th>' : ''}<th>What it suggests</th></tr></thead><tbody>${['C', 'R', 'A', 'P'].map(k => `<tr><td><strong>${k} · ${names[k]}</strong></td>${before ? `<td>${f1(before[k])}</td>` : ''}<td>${f1(now[k])}</td>${before ? `<td>${before[k] !== null && now[k] !== null ? (now[k] < before[k] ? '▼ ' : now[k] > before[k] ? '▲ ' : '') + Math.abs(now[k] - before[k]).toFixed(1) : '—'}</td>` : ''}<td>${band(now[k])}</td></tr>`).join('')}</tbody></table>
-        <p class="muted" style="font-size:14px">Lower scores mean less obstruction. These are discussion guides, not scientific cutoffs.${before ? ' A lower number now than at the start means the crap is shrinking.' : ' Your highest score shows where to focus first. You\'ll retake this at the end of the course.'}</p></div>`;
+        <p class="muted" style="font-size:14px">Lower scores mean less obstruction. These are discussion guides, not scientific cutoffs.${before ? ' A lower number now than at the start means the CRAP is shrinking.' : ' Your highest score shows where to focus first. You\'ll retake this at the end of the course.'}</p></div>`;
     };
     const save = async () => {
       const data = Object.fromEntries((b.fields || []).map(f => [f.id, $('#f_' + f.id).value]));
