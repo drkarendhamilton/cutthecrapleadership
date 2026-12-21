@@ -5,7 +5,8 @@
 //   preview      admin   – returns the branded HTML for a draft
 //   test         admin   – sends a draft to Karen only
 //   send         admin   – sends a newsletter to the list in batches (call until remaining = 0)
-//   order        server  – "your course is ready" email (with set-password link for new buyers), called by stripe-webhook
+//   order        server  – "your course is ready" email (with set-password link for new buyers), called by stripe-webhook;
+//                          book buyers get Karen's personal thank-you letter instead (same email carries their access)
 //   order_problem server – alerts Karen when a paid order fails or its email can't send
 //   mission_decision admin – approve (emails a 15% code) or decline a mission discount request
 //   course_reminders cron  - daily 'come back' reminders (settings course_reminders); reminders_off public (token link)
@@ -809,18 +810,52 @@ const SAMPLE_TEAM: Digest[] = [
   { full_name: "Morgan Chen", email: "m@example.com", course_title: "Cut the CRAP Essentials: The Job Is Subtraction", lessons_done: 0, lessons_total: 27, active_minutes: 0, last_activity: null, completed_at: null },
 ];
 
+// ---------- thank-you letter for book buyers ----------
+// Sent automatically when someone buys the book on the website store (eBook, book + workbook bundle, signed paperback).
+// It is a thank-you, not a review request: reviews are asked for separately.
+export const BOOK_THANKS_SUBJECT = "Thank you for buying my book";
+// deno-lint-ignore no-explicit-any
+export function isBookOrder(orderItems: any[]) {
+  return orderItems.some((i) => (Array.isArray(i.products) ? i.products[0] : i.products)?.kind === "book" ||
+    /cut the crap leadership.*\(ebook\)|book \+ workbook|signed paperback/i.test(i.title ?? ""));
+}
+const BOOK_THANKS_NOTE = `You had a lot of places to spend your money and your time. You chose this book. I don't take that lightly.
+
+I wrote *Cut the CRAP Leadership* for leaders who love their people and are tired of what gets in the way of good work: the complacency, the red tape, the assumptions and the politics. My hope is that you see your own team in these pages, and that you close the book believing you can lead with more clarity than when you opened it.`;
+const BOOK_THANKS_DO = `## One thing to do
+
+Don't wait until you finish the book. As you read, pick one thing to cut. One cut, this week.
+
+If something in these pages stays with you, reply and tell me. I would love to hear it.`;
+export function bookThanksBody(o: { name?: string | null; items: string; setup?: string; shipTo?: string[] }) {
+  const first = firstName(o.name);
+  const head = `# Thank you${first !== "there" ? `, ${first}` : ""}.\n\n${BOOK_THANKS_NOTE}`;
+  if (o.shipTo) return `${head}\n\n---\n\nYour order is confirmed:\n\n${o.items}\n\nI'll sign your copy myself and mail it to:\n\n${o.shipTo.join("\n")}\n\nShipping is free by USPS Media Mail. Please allow 1 to 1½ weeks for it to arrive. If anything in that address is wrong, just reply to this email.\n\n${BOOK_THANKS_DO}`;
+  return `${head}\n\n---\n\nYour order is confirmed. Here is what you now have:\n\n${o.items}${o.setup ?? ""}\n\nYour book, and anything else in your order, is waiting in My Academy. You can download it again any time.\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nSign in with this same email address.\n\n${BOOK_THANKS_DO}`;
+}
+
 async function orderEmail(orderId: string) {
-  const { data: o } = await db.from("orders").select("email, user_id, amount_total_cents, shipping, order_items(title)").eq("id", orderId).single();
+  const { data: o } = await db.from("orders").select("email, user_id, amount_total_cents, shipping, order_items(title, products(kind))").eq("id", orderId).single();
   if (!o) return { ok: false };
   const c = await cfg();
   if (o.shipping) return shipEmails(c, orderId, o);
   const items = (o.order_items ?? []).map((i: { title: string }) => `- ${i.title}`).join("\n");
+  const book = isBookOrder(o.order_items ?? []);
   // New customers (never signed in) get a set-your-password button in this same email.
   let setup = "";
   const { data: u } = o.user_id ? await db.auth.admin.getUserById(o.user_id) : { data: null };
   if (u?.user && !u.user.last_sign_in_at) {
     const { data: link } = await db.auth.admin.generateLink({ type: "recovery", email: o.email, options: { redirectTo: `${SITE}/academy/reset.html` } });
     if (link?.properties?.action_link) setup = `\n\nFirst, set your password so you can sign in:\n\n[[Set My Password|${link.properties.action_link}]]`;
+  }
+  if (book) {
+    // Book buyers get Karen's personal thank-you letter, with their download details inside it (one email, not two).
+    const { data: prof } = o.user_id ? await db.from("profiles").select("full_name").eq("id", o.user_id).maybeSingle() : { data: null };
+    const letter = bookThanksBody({ name: prof?.full_name, items, setup });
+    const sent = await send(c, { to: o.email, subject: BOOK_THANKS_SUBJECT, kind: "order",
+      html: layout(c, bodyToHtml(letter), { plain: true, preheader: "A personal note from Dr. Karen Hamilton, and how to get your book." }), text: bodyToText(letter) + SIGN_TXT });
+    if (!sent) await orderProblem({ problem: "Order saved and access given, but the customer's email did not send. They may not know how to sign in.", email: o.email, order_id: orderId, amount_cents: o.amount_total_cents });
+    return { ok: sent };
   }
   const body = `# Thank you. You're in.\n\nYour order is confirmed and your access is ready. Here is what you now have:\n\n${items}${setup}\n\nYour courses and downloads (including any eBook) are waiting in My Academy, and you can download your files again any time.\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nSign in with this same email address. Questions? Just reply to this email.`;
   const ok = await send(c, { to: o.email, subject: "Your Cut the CRAP Leadership access is ready", kind: "order",
@@ -836,9 +871,8 @@ async function shipEmails(c: Cfg, orderId: string, o: any) {
   const a = o.shipping;
   const addr = [a.name, a.line1, a.line2, `${a.city}, ${a.state} ${a.postal_code}`].filter(Boolean);
   const items = (o.order_items ?? []).map((i: { title: string }) => `- ${i.title}`).join("\n");
-  const first = String(a.name ?? "").trim().split(/\s+/)[0] || "there";
-  const body = `# Thank you, ${first}.\n\nYour order is confirmed:\n\n${items}\n\nI'll sign your copy and mail it to:\n\n${addr.join("\n")}\n\nShipping is free by USPS Media Mail. Please allow 1 to 1½ weeks for it to arrive. If anything in that address is wrong, just reply to this email.`;
-  const ok = await send(c, { to: o.email, subject: "Your signed copy of Cut the CRAP Leadership", kind: "order",
+  const body = bookThanksBody({ name: a.name, items, shipTo: addr });
+  const ok = await send(c, { to: o.email, subject: BOOK_THANKS_SUBJECT + " (your signed copy)", kind: "order",
     html: layout(c, bodyToHtml(body), { plain: true }), text: bodyToText(body) + SIGN_TXT });   // receipts stay plain: logo and signature only
   const inner = `<h2 style="margin:0 0 16px;font-family:${SERIF};font-size:28px;font-weight:500;color:${C.head}">Sign and mail: ${esc((o.order_items ?? []).map((i: { title: string }) => i.title).join(", "))}</h2>
 <p style="${P}">Mail to:<br><strong>${addr.map(esc).join("<br>")}</strong></p>
