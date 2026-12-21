@@ -128,7 +128,7 @@ function render(r, debrief) {
   ].map(([k, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${k}</div></div>`).join('')}</div>`;
 
   // 1. CRAP pattern
-  h += `<h2>Where the team says the crap is</h2><div class="card">
+  h += `<h2>Where the team says the CRAP is</h2><div class="card">
     <p style="margin-top:0">From the CRAP self-assessment in the courses. Each person rates statements about how the team works from 1 (rarely true) to 5 (almost always true). <strong>Lower is healthier.</strong> These are discussion guides, not scientific cutoffs.</p>`;
   if (!crapOk) h += `<p class="hidden-note">Not enough people yet. ${base.n || 0} of ${mg} needed have completed the self-assessment.</p>`;
   else {

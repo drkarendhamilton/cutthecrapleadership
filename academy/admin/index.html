@@ -1601,7 +1601,7 @@ const preview = () => { clearTimeout(prevTimer); prevTimer = setTimeout(async ()
   catch (e) { $('#cPrev').srcdoc = `<p style="font-family:sans-serif;padding:20px">${esc(e.message)}</p>`; } }, 500); };
 function openCampaign(c = {}) {
   $('#cId').value = c.id || ''; $('#cSubject').value = c.subject || ''; $('#cPre').value = c.preheader || '';
-  $('#cBody').value = c.body ?? `# A headline that names the problem\n\nHi friend,\n\nStart with one real leadership moment from this week.\n\n## The tool\n\nWhat to do about it, in plain words.\n\n[[Read More|https://cutthecrapleadership.com]]\n\nKeep cutting the crap,\nKaren`;
+  $('#cBody').value = c.body ?? `# A headline that names the problem\n\nHi friend,\n\nStart with one real leadership moment from this week.\n\n## The tool\n\nWhat to do about it, in plain words.\n\n[[Read More|https://cutthecrapleadership.com]]\n\nKeep cutting the CRAP,\nKaren`;
   const locked = c.status === 'sent' || c.status === 'sending';
   ['#cSubject', '#cPre', '#cBody'].forEach(id => $(id).disabled = c.status === 'sent');
   $('#cSave').hidden = $('#cSend').hidden = c.status === 'sent'; $('#cSend').textContent = c.status === 'sending' ? 'Resume Sending…' : 'Send to List…';
