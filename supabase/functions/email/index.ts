@@ -835,6 +835,13 @@ export function bookThanksBody(o: { name?: string | null; items: string; setup?:
   return `${head}\n\n---\n\nYour order is confirmed. Here is what you now have:\n\n${o.items}${o.setup ?? ""}\n\nYour book, and anything else in your order, is waiting in My Academy. You can download it again any time.\n\n[[Go to My Academy|${SITE}/academy/dashboard.html]]\n\nSign in with this same email address.\n\n${BOOK_THANKS_DO}`;
 }
 
+// The letter as HTML, with a small picture of the book beside the opening lines.
+export function bookThanksHtml(letter: string) {
+  const blocks = letter.split(/\n{2,}/);
+  const cover = `<a href="${SITE}"><img src="${SITE}/book-cover-email.jpg" width="112" alt="Cut the CRAP Leadership, the book" style="display:block;width:112px;height:auto;border:1px solid ${BLUSH_LINE}"></a>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 4px"><tr><td width="112" style="width:112px;padding:4px 22px 18px 0;vertical-align:top">${cover}</td><td style="vertical-align:middle">${bodyToHtml(blocks.slice(0, 2).join("\n\n"))}</td></tr></table>${bodyToHtml(blocks.slice(2).join("\n\n"))}`;
+}
+
 async function orderEmail(orderId: string) {
   const { data: o } = await db.from("orders").select("email, user_id, amount_total_cents, shipping, order_items(title, products(kind))").eq("id", orderId).single();
   if (!o) return { ok: false };
@@ -854,7 +861,7 @@ async function orderEmail(orderId: string) {
     const { data: prof } = o.user_id ? await db.from("profiles").select("full_name").eq("id", o.user_id).maybeSingle() : { data: null };
     const letter = bookThanksBody({ name: prof?.full_name, items, setup });
     const sent = await send(c, { to: o.email, subject: BOOK_THANKS_SUBJECT, kind: "order",
-      html: layout(c, bodyToHtml(letter), { plain: true, preheader: "A personal note from Dr. Karen Hamilton, and how to get your book." }), text: bodyToText(letter) + SIGN_TXT });
+      html: layout(c, bookThanksHtml(letter), { plain: true, preheader: "A personal note from Dr. Karen Hamilton, and how to get your book." }), text: bodyToText(letter) + SIGN_TXT });
     if (!sent) await orderProblem({ problem: "Order saved and access given, but the customer's email did not send. They may not know how to sign in.", email: o.email, order_id: orderId, amount_cents: o.amount_total_cents });
     return { ok: sent };
   }
@@ -874,7 +881,7 @@ async function shipEmails(c: Cfg, orderId: string, o: any) {
   const items = (o.order_items ?? []).map((i: { title: string }) => `- ${i.title}`).join("\n");
   const body = bookThanksBody({ name: a.name, items, shipTo: addr });
   const ok = await send(c, { to: o.email, subject: BOOK_THANKS_SUBJECT + " (your signed copy)", kind: "order",
-    html: layout(c, bodyToHtml(body), { plain: true }), text: bodyToText(body) + SIGN_TXT });   // receipts stay plain: logo and signature only
+    html: layout(c, bookThanksHtml(body), { plain: true }), text: bodyToText(body) + SIGN_TXT });   // receipts stay plain: logo and signature only
   const inner = `<h2 style="margin:0 0 16px;font-family:${SERIF};font-size:28px;font-weight:500;color:${C.head}">Sign and mail: ${esc((o.order_items ?? []).map((i: { title: string }) => i.title).join(", "))}</h2>
 <p style="${P}">Mail to:<br><strong>${addr.map(esc).join("<br>")}</strong></p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 22px">${rows({ buyer_email: o.email, paid: `$${(o.amount_total_cents / 100).toFixed(2)}`, customer_email_sent: ok ? "Yes" : "NO, it failed. Please email them." })}</table>
@@ -1055,7 +1062,7 @@ Deno.serve(async (req) => {
           ? { name: "Karen", items, shipTo: ["Sample Reader", "123 Sample Street", "Sampletown, TN 37000"] }
           : { name: "Karen", items, setup: `\n\nFirst, set your password so you can sign in:\n\n[[Set My Password|${SITE}/academy/login.html]]` });
         const ok = await send(c, { to: c.alert_to, subject: "[TEST] " + BOOK_THANKS_SUBJECT + (b.signed ? " (your signed copy)" : ""), kind: "test",
-          html: layout(c, bodyToHtml(letter), { plain: true, preheader: "A personal note from Dr. Karen Hamilton, and how to get your book." }), text: bodyToText(letter) + SIGN_TXT });
+          html: layout(c, bookThanksHtml(letter), { plain: true, preheader: "A personal note from Dr. Karen Hamilton, and how to get your book." }), text: bodyToText(letter) + SIGN_TXT });
         return ok ? json({ ok, to: c.alert_to }) : json({ error: "The test email did not send. See the send log." }, 502);
       }
       case "test_provider": {
