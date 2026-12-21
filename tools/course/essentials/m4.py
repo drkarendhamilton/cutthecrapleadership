@@ -119,6 +119,6 @@ LESSONS.append(dict(title="Course Close: One Cut This Week", kind="video", minut
         "Now the real test: Monday morning. Make one cut, this week. Make it responsibly. Then go back to the people affected and ask whether the work is actually better.",
         "If you want to go deeper, the full course, <em>The Art of Leading with Clarity</em>, takes you through all eight chapters of the book with a tool for each one.",
         "Your certificate is waiting. Claim it, share it, and then go do the work.",
-        "Cut the crap. Keep the care. Do the work."),
+        "Cut the CRAP. Keep the care. Do the work."),
     after="<h3>Claim your certificate</h3><p>Choose <strong>Your certificate</strong> at the bottom of the lesson list. Enter your name exactly as it should appear, then print it or save it as a PDF.</p>",
 )))

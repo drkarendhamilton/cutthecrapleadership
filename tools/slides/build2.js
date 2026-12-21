@@ -260,7 +260,7 @@ async function build(video) {
           gold(sl, 6.7, 0.2, 2.6);
         }
         sl.addImage({ path: LOGO_LIGHT, x: X0, y: 0.6, w: 2.4, h: 0.56 });
-        T(sl, [{ text: 'Cut the crap.', options: { breakLine: true } }, { text: 'Keep the care.', options: { breakLine: true } }, { text: 'Do the work.', options: { color: C.accent5 } }],
+        T(sl, [{ text: 'Cut the CRAP.', options: { breakLine: true } }, { text: 'Keep the care.', options: { breakLine: true } }, { text: 'Do the work.', options: { color: C.accent5 } }],
           { x: X0, y: 1.55, w: 6, h: 2.5, fontFace: THEME.headFontFace, fontSize: 44, italic: true, color: C.background2, valign: 'middle', paraSpaceAfter: 4 });
         T(sl, 'Dr. Karen Hamilton, DSL', { x: X0, y: 4.2, w: 6, h: 0.4, fontSize: 17, color: C.accent3 });
         break; }

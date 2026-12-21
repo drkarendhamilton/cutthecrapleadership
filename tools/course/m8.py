@@ -51,13 +51,13 @@ LESSONS.append(dict(title="Lesson 8.2: How to Hand Work Back Without Abandoning 
 )))
 
 LESSONS.append(dict(title="From the Book: Lead Clear", kind="reading", minutes=6, body=dict(
-    summary="A short reading from Chapter 8 and the Conclusion of Cut the Crap Leadership (pages 78 to 87).",
+    summary="A short reading from Chapter 8 and the Conclusion of Cut the CRAP Leadership (pages 78 to 87).",
     html=P("Let's go back to where we started. Cut complacency that excuses decline. Cut red tape that wastes time without protecting anyone. Cut assumptions that turn guesses into judgments. Cut politics that places appearances above integrity. But never cut standards, fairness or compassion. Those aren't the crap. Those are the reasons we lead.",
            "This work will make you uncomfortable. Name the problem anyway. Don't dress it up, but don't weaponize it either. Care is not the absence of consequences. It's making sure the consequences are honest, proportionate and tied to a legitimate responsibility.",
            "And here's what it pays, for years: teams that trust you because you've earned it, problems named while they're still small enough to fix, talent that stays because the air is finally clear enough to breathe, and a version of yourself you actually recognize.",
            "So don't try to do all of it at once. That's just a new kind of overwhelm. <strong>Pick one.</strong> One cut this week. One rule you'll kill. One assumption you'll turn into a question. One thing you've been softening that you'll finally say plainly. One weight that isn't yours that you'll hand back.",
            "Start with yourself. Before you ask a team to change, check the shortcuts, defensiveness, vague directions and avoidable delays you've brought into the room.")
-         + "<h3>The 30-day rescue audit</h3><p>For the next month, each time someone brings a problem back to you, mark it: a decision only you can make, a situation that needs your oversight, or a task someone else can own with support. If you keep taking back the third kind, change the handoff.</p><p class=\"muted\">Go deeper: Chapter 8 and the Conclusion, plus “Final Field Guide: 90 Days of Visible Change,” in <em>Cut the Crap Leadership</em>.</p>",
+         + "<h3>The 30-day rescue audit</h3><p>For the next month, each time someone brings a problem back to you, mark it: a decision only you can make, a situation that needs your oversight, or a task someone else can own with support. If you keep taking back the third kind, change the handoff.</p><p class=\"muted\">Go deeper: Chapter 8 and the Conclusion, plus “Final Field Guide: 90 Days of Visible Change,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
 LESSONS.append(dict(title="Workplace Scenario: The Report You Keep Rewriting", kind="scenario", minutes=6, body=dict(
@@ -190,6 +190,6 @@ LESSONS.append(dict(title="Course Close: Lead Clear", kind="video", minutes=3, b
         "Cut complacency. Cut red tape. Cut assumptions. Cut politics. But never cut standards, fairness or compassion. Those aren't the crap. Those are the reasons we lead.",
         "Who is paying the price for what you keep tolerating, and what will you have the courage to cut today?",
         "Your certificate is waiting for you. Claim it, share it, and then go do the work.",
-        "Cut the crap. Keep the care. Do the work."),
+        "Cut the CRAP. Keep the care. Do the work."),
     after="<h3>Claim your certificate</h3><p>Choose <strong>Your certificate</strong> at the bottom of the lesson list. Enter your name exactly as it should appear, then print it or save it as a PDF. Share the link with your employer; it shows that your certificate is verified.</p>",
 )))

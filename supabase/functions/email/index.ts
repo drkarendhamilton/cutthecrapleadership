@@ -117,7 +117,7 @@ export function bodyToHtml(body: string) {
     return `<p style="${P}">${lines.map(inline).join("<br>")}</p>`;
   }).join("\n");
 }
-const SIGN_TXT = "\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nPodcast: " + SITE + "/cappuccinos\nYouTube: " + YOUTUBE + "\nLinkedIn: " + LINKEDIN;
+const SIGN_TXT = "\n\nCut the CRAP. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the CRAP Leadership\nPodcast: " + SITE + "/cappuccinos\nYouTube: " + YOUTUBE + "\nLinkedIn: " + LINKEDIN;
 export function bodyToText(body: string) {
   return body.replace(/^!\[([^\]]*)\]\(\S+?\)(?:\{(\S+?)\})?$/gm, (_m, alt, link) => link ? `${alt}: ${link}` : alt).replace(/\[\[(.+?)\|(\S+?)\]\]/g, "$1: $2").replace(/\[([^\]]+)\]\((\S+?)\)/g, "$1 ($2)").replace(/\*\*|^#+ /gm, "");
 }
@@ -155,10 +155,10 @@ function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?:
 <tr><td align="center" style="padding:11px 20px;background:${BLUSH};border-top:1px solid ${BLUSH_LINE};border-bottom:1px solid ${BLUSH_LINE};font-family:${SANS};font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:${C.camelDark}">Then lead with clarity</td></tr>
 <tr><td style="padding:34px 40px 18px">${inner}</td></tr>
 ${o.closing === false || o.plain || /dr-k-pink-sofa-email\.jpg|cappuccinos-cuts-cover-email\.jpg/.test(inner) ? "" : `<tr><td style="padding:0 40px 8px">${PODCAST_BLOCK}</td></tr>`}
-${o.closing === false ? "" : o.sign === "seat" ? SEAT_SIGN : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the crap. Keep the care. Do the work.</p>
+${o.closing === false ? "" : o.sign === "seat" ? SEAT_SIGN : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the CRAP. Keep the care. Do the work.</p>
 <p style="${P};margin:0">Sincerely,</p>
 <img src="${SITE}/academy/assets/signature-email.png" width="300" alt="Dr. Karen Hamilton" style="display:block;width:300px;max-width:85%;height:auto;border:0;margin:8px 0 2px">
-<p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Founder, Cut the Crap Leadership&trade;</p>
+<p style="margin:2px 0 0;font-family:${SANS};font-size:13px;letter-spacing:.04em;color:${C.muted}">Founder, Cut the CRAP Leadership&trade;</p>
 <p style="margin:14px 0 0;font-family:${SANS};font-size:13px;color:${C.muted}"><a href="${SITE}/cappuccinos" style="color:${C.camelDark};text-decoration:underline">Watch the podcast</a> &nbsp;&middot;&nbsp; <a href="${YOUTUBE}" style="color:${C.camelDark};text-decoration:underline">Watch on YouTube</a> &nbsp;&middot;&nbsp; <a href="${LINKEDIN}" style="color:${C.camelDark};text-decoration:underline">Connect on LinkedIn</a></p></td></tr>`}
 <tr><td style="padding:20px 40px 26px;background:${C.satin};border-top:1px solid ${C.line};font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted}">${foot}</td></tr>
 </table></td></tr></table></body></html>`;
@@ -253,7 +253,7 @@ ${bodyToHtml(`[[Open in Business Portal|${link}]]`)}<p style="${P};font-size:13p
     const body = [`# Thank you, ${first}.`,
       `We received the proof for **${row.organization}**. We'll review it within two business days and email your 15% discount code to this address.`,
       "Questions in the meantime? Just reply to this email."].join("\n\n");
-    await send(c, { to: row.email, subject: "We received your mission discount request | Cut the Crap Leadership", kind: "auto-reply",
+    await send(c, { to: row.email, subject: "We received your mission discount request | Cut the CRAP Leadership", kind: "auto-reply",
       html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
   }
   if (type === "lead") {
@@ -396,7 +396,7 @@ async function inquiryReply(c: Cfg, row: Record<string, any>) {
   if (r.booking_url) parts.push(`[[Book a Discovery Call|${r.booking_url}]]`);
   parts.push("Have a question before then? Just reply to this email.");
   const body = parts.join("\n\n");
-  await send(c, { to: row.email, subject: `Thank you for your ${what} inquiry | Cut the Crap Leadership`, kind: "auto-reply",
+  await send(c, { to: row.email, subject: `Thank you for your ${what} inquiry | Cut the CRAP Leadership`, kind: "auto-reply",
     html: layout(c, bodyToHtml(body)), text: bodyToText(body) + SIGN_TXT });
 }
 
@@ -435,7 +435,7 @@ async function missionDecision(c: Cfg, id: string, approve: boolean, reason?: st
     const expires = new Date(); expires.setMonth(expires.getMonth() + months);
     const { error } = await db.from("discount_codes").insert({ code, percent_off: pct, expires_at: expires.toISOString(), stripe_coupon_id: m.stripe_coupon_id });
     if (error) return { ok: false, error: error.message };
-    subject = "Your mission discount code | Cut the Crap Leadership";
+    subject = "Your mission discount code | Cut the CRAP Leadership";
     body = [`# Welcome, ${first}.`,
       `Thank you for the work **${v.organization}** does. Your organization is verified for **${pct}% off** Academy courses, programs and team purchases.`,
       `## Your code: ${code}`,
@@ -443,7 +443,7 @@ async function missionDecision(c: Cfg, id: string, approve: boolean, reason?: st
       `[[Visit the Academy|${SITE}/academy/store.html]]`,
       "Please keep this code within your organization. Questions? Just reply to this email."].join("\n\n");
   } else {
-    subject = "About your mission discount request | Cut the Crap Leadership";
+    subject = "About your mission discount request | Cut the CRAP Leadership";
     body = [`# Thank you, ${first}.`,
       `Thank you for sending the information for **${v.organization}**. We weren't able to verify it for the mission discount yet.`,
       reason ? `**What we need:** ${reason}` : "",
@@ -461,7 +461,7 @@ async function campaignEmail(c: Cfg, camp: { subject: string; preheader?: string
   const body = camp.body.replaceAll("{preferences}", prefs);   // a "Customize My Preferences" button or link in the message
   return {
     html: layout(c, bodyToHtml(body), { preheader: camp.preheader ?? "", unsubscribeUrl: unsub, prefsUrl: prefs, sign }),
-    text: `${bodyToText(body)}${sign === "seat" ? SEAT_SIGN_TXT : `\n\nCut the crap. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the Crap Leadership\nPodcast: ${SITE}/cappuccinos\nYouTube: ${YOUTUBE}\nLinkedIn: ${LINKEDIN}`}\n\n--\n${c.address}\nManage preferences: ${prefs}\nUnsubscribe: ${unsub}`,
+    text: `${bodyToText(body)}${sign === "seat" ? SEAT_SIGN_TXT : `\n\nCut the CRAP. Keep the care. Do the work.\n\nSincerely,\nDr. Karen Hamilton\nFounder, Cut the CRAP Leadership\nPodcast: ${SITE}/cappuccinos\nYouTube: ${YOUTUBE}\nLinkedIn: ${LINKEDIN}`}\n\n--\n${c.address}\nManage preferences: ${prefs}\nUnsubscribe: ${unsub}`,
     headers: token ? { "List-Unsubscribe": `<${FN}?action=unsubscribe&t=${token}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined,
   };
 }
@@ -580,7 +580,7 @@ const LAST_CALL = {
   preheader: "One more knock on the door.",
   body: `Hello, friend,
 
-A couple of weeks ago I sent you a note about my book, Cut the Crap Leadership, and my podcast, Cappuccinos & Cuts with Dr. K.
+A couple of weeks ago I sent you a note about my book, Cut the CRAP Leadership, and my podcast, Cappuccinos & Cuts with Dr. K.
 
 I know how crowded an inbox gets in December, so I am knocking one more time.
 
@@ -838,7 +838,7 @@ async function shipEmails(c: Cfg, orderId: string, o: any) {
   const items = (o.order_items ?? []).map((i: { title: string }) => `- ${i.title}`).join("\n");
   const first = String(a.name ?? "").trim().split(/\s+/)[0] || "there";
   const body = `# Thank you, ${first}.\n\nYour order is confirmed:\n\n${items}\n\nI'll sign your copy and mail it to:\n\n${addr.join("\n")}\n\nShipping is free by USPS Media Mail. Please allow 1 to 1½ weeks for it to arrive. If anything in that address is wrong, just reply to this email.`;
-  const ok = await send(c, { to: o.email, subject: "Your signed copy of Cut the Crap Leadership", kind: "order",
+  const ok = await send(c, { to: o.email, subject: "Your signed copy of Cut the CRAP Leadership", kind: "order",
     html: layout(c, bodyToHtml(body), { plain: true }), text: bodyToText(body) + SIGN_TXT });   // receipts stay plain: logo and signature only
   const inner = `<h2 style="margin:0 0 16px;font-family:${SERIF};font-size:28px;font-weight:500;color:${C.head}">Sign and mail: ${esc((o.order_items ?? []).map((i: { title: string }) => i.title).join(", "))}</h2>
 <p style="${P}">Mail to:<br><strong>${addr.map(esc).join("<br>")}</strong></p>

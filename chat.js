@@ -1,4 +1,4 @@
-/* Cut the Crap Leadership – website FAQ helper.
+/* Cut the CRAP Leadership – website FAQ helper.
    Free, no AI service: answers come from the FAQ list below and live store data.
    Questions it can't answer are saved in the Business Portal as a "Chat question" lead
    (and Dr. K gets the usual new-lead alert).
@@ -71,7 +71,7 @@
     { id: 'book', chip: 'The book', k: ['book', 'buy', 'purchase', 'amazon', 'kindle', 'paperback', 'ebook', 'e-book', 'isbn', 'launch', 'release', 'available', 'copy', 'read'],
       a: function () {
         var links = bookLinks();
-        return '<p><strong>Cut the Crap Leadership: Cut Complacency, Red Tape, Assumptions &amp; Politics, Then Lead with Clarity</strong> by Dr. Karen Hamilton, DSL. Most leadership books tell you what to add; this one shows you what to eliminate.</p>' +
+        return '<p><strong>Cut the CRAP Leadership: Cut Complacency, Red Tape, Assumptions &amp; Politics, Then Lead with Clarity</strong> by Dr. Karen Hamilton, DSL. Most leadership books tell you what to add; this one shows you what to eliminate.</p>' +
           (links.length ? '<p>Get your copy: ' + links.join(' &middot; ') + '</p>'
             : '<p>It is out now in paperback and e-book. ' + a('index.html#buy', 'See where to buy') + '.</p>') +
           '<p>Paperback ISBN 9798145453454. Buying 10 or more? Ask me about <strong>bulk orders</strong>.</p>';
@@ -147,7 +147,7 @@
     { id: 'ceu', label: 'CEUs', k: ['ceu', 'ceus', 'continuing education', 'credit', 'credits', 'pdc', 'pdcs', 'shrm', 'hrci', 'cpe', 'pdu', 'pdus', 'professional development hours', 'recertification', 'license renewal', 'accredited', 'accreditation', 'college credit', 'academic credit'],
       a: '<p>The Academy is professional development, not an accredited school. Courses don&rsquo;t award academic credit, degrees, CEUs or recertification credits.</p><p>Every course ends with a verified <strong>certificate of completion</strong> that shows the course name, its hours and your completion date, and your <strong>professional development transcript</strong> lists every course with its hours and quiz grades. If you want to count them toward professional development hours, a license or a certification, check with your employer or licensing board first. Read our ' + a('disclaimer.html', 'Disclaimer') + '.</p>' },
     { id: 'faith', label: 'Faith', k: ['christian', 'faith', 'religious', 'religion', 'god', 'bible', 'biblical', 'spiritual', 'jesus', 'secular'],
-      a: '<p>No. Cut the Crap Leadership isn&rsquo;t Christian-based. It&rsquo;s principled leadership written for every workplace: businesses, schools, government, nonprofits and ministries.</p><p>Dr. K is a Christian, and in some settings, such as church and ministry groups, she draws on her faith. Everyone is welcome, whatever their beliefs.</p>' },
+      a: '<p>No. Cut the CRAP Leadership isn&rsquo;t Christian-based. It&rsquo;s principled leadership written for every workplace: businesses, schools, government, nonprofits and ministries.</p><p>Dr. K is a Christian, and in some settings, such as church and ministry groups, she draws on her faith. Everyone is welcome, whatever their beliefs.</p>' },
     { id: 'audio', label: 'Audiobook', k: ['audiobook', 'audio book', 'audible', 'audio version', 'listen'],
       a: '<p>Yes, an <strong>audiobook is on the way</strong>. Get the free ' + a('self-assessment.html', 'Self-Assessment') + ' and tick the box for Dr. K&rsquo;s monthly leadership notes, and you&rsquo;ll hear the day it&rsquo;s available.</p>' },
     { id: 'disclaimer', label: 'Disclaimer', k: ['disclaimer', 'therapy', 'therapist', 'counseling', 'counselor', 'diagnosis', 'diagnose', 'medical advice', 'legal advice', 'hr advice', 'professional advice', 'guaranteed results', 'guarantee results', 'guarantee success', 'liability', 'liable'],
@@ -186,7 +186,7 @@
         '<li><strong>Phone or tablet:</strong> everything works on mobile. Tap the ☰ menu button to see the course outline.</li></ul>' +
         '<p>Still stuck? Tap <strong>Talk to a person</strong> and tell us your device, browser and what you see.</p>' },
     { id: 'speaking', chip: 'Speaking', k: ['speak', 'speaker', 'speaking', 'keynote', 'conference', 'event', 'panel', 'fireside', 'breakout', 'talk', 'fee', 'fees', 'honorarium'],
-      a: '<p>Dr. Karen Hamilton speaks <strong>in person or virtually</strong>: keynotes, breakouts, workshop-style sessions, panels and fireside chats. She speaks to leadership teams, conferences, universities, churches and ministries, and nonprofits. Every talk is tailored, and every attendee gets a takeaway handout.</p><p>Signature topics include <em>Cut the Crap: Then Lead With Clarity</em>, <em>Complacency Is a Choice</em>, <em>Busy Isn&rsquo;t Better</em>, <em>Assumptions Cost You People</em>, <em>Integrity Over Politics</em> and <em>Leading Change in Higher Education</em>.</p><p>' + a('speaking.html', 'Topics and booking request &rarr;') + ' Fees depend on the event; Dr. K replies within two business days.</p>' },
+      a: '<p>Dr. Karen Hamilton speaks <strong>in person or virtually</strong>: keynotes, breakouts, workshop-style sessions, panels and fireside chats. She speaks to leadership teams, conferences, universities, churches and ministries, and nonprofits. Every talk is tailored, and every attendee gets a takeaway handout.</p><p>Signature topics include <em>Cut the CRAP: Then Lead With Clarity</em>, <em>Complacency Is a Choice</em>, <em>Busy Isn&rsquo;t Better</em>, <em>Assumptions Cost You People</em>, <em>Integrity Over Politics</em> and <em>Leading Change in Higher Education</em>.</p><p>' + a('speaking.html', 'Topics and booking request &rarr;') + ' Fees depend on the event; Dr. K replies within two business days.</p>' },
     { id: 'workshops', chip: 'Team workshops', k: ['workshop', 'workshops', 'retreat', 'team training', 'team session', 'offsite', 'audit', 'crap audit', 'department', 'board'],
       a: '<p>Hands-on team sessions that turn the book into decisions:</p><ul><li><strong>The CRAP Audit</strong>: your team names its complacency, red tape, assumptions and politics, then decides what to cut first.</li><li><strong>Leadership Team Retreat</strong>: an in-depth reset of priorities and decision-making for senior teams.</li><li><strong>The 30-Day Challenge</strong>: guided sessions with accountability in between.</li></ul><p>Teams leave with a shared language, a prioritized cut list, clear owners and participant workbooks. ' + a('workshops.html', 'Plan a workshop &rarr;') + '</p>' },
     { id: 'coaching', chip: 'Coaching', k: ['coach', 'coaching', 'mentor', 'one-on-one', 'one on one', '1:1', 'cohort', 'executive coaching', 'emerging leader'],
@@ -246,7 +246,7 @@
   var btn = document.createElement('button'); btn.id = 'ctc-chat-btn'; btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'ctc-chat');
   btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask Emily</span>';
   btn.setAttribute('aria-label', 'Ask Emily, the website helper');
-  var box = document.createElement('div'); box.id = 'ctc-chat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Emily, the Cut the Crap Leadership Front Desk helper');
+  var box = document.createElement('div'); box.id = 'ctc-chat'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Emily, the Cut the CRAP Leadership Front Desk helper');
   box.innerHTML = '<header><div><strong>Emily</strong><small>Front Desk &middot; automated helper</small></div><button type="button" aria-label="Close">&times;</button></header>' +
     '<div id="ctc-log" aria-live="polite"></div><div id="ctc-chips"></div>' +
     '<form id="ctc-form" autocomplete="off"><input id="ctc-in" type="text" maxlength="400" placeholder="Type your question…" aria-label="Your question"><button type="submit">Ask</button></form>' +
@@ -328,7 +328,7 @@
     box.classList.toggle('open', v); btn.setAttribute('aria-expanded', v ? 'true' : 'false');
     if (v && !started) {
       started = true; products();
-      say('<p>Hi! I&rsquo;m <strong>Emily</strong>, the automated Front Desk helper for Cut the Crap Leadership. Ask me about the book, the Academy, speaking, workshops, coaching or book clubs. I can also help with <strong>the Academy</strong>, <strong>billing</strong> and <strong>tech problems</strong>. Type a question or tap a topic below.</p>');
+      say('<p>Hi! I&rsquo;m <strong>Emily</strong>, the automated Front Desk helper for Cut the CRAP Leadership. Ask me about the book, the Academy, speaking, workshops, coaching or book clubs. I can also help with <strong>the Academy</strong>, <strong>billing</strong> and <strong>tech problems</strong>. Type a question or tap a topic below.</p>');
       showChips();
     }
     if (v) setTimeout(function () { inp.focus(); }, 50);

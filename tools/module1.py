@@ -21,7 +21,7 @@ lessons.append(dict(title="Welcome to the Course", kind="video", minutes=3, is_p
         "This isn't theory. I've spent more than twenty years leading in universities, government, nonprofits and businesses I helped build. I'll share what worked, and I'll tell you about the times I got it wrong, because those taught me the most.",
         "Every module gives you one tool you can use with your team that same week. You'll check your understanding as you go, and when you finish all eight modules, you'll earn your certificate.",
         "Here's my one request. Don't just watch. Pick one real situation on your team (one meeting, one process, one person you've been meaning to talk to) and bring it with you through this course.",
-        "Cut the crap. Keep the care. Do the work. Let's begin."),
+        "Cut the CRAP. Keep the care. Do the work. Let's begin."),
     after="<h3>How this course works</h3><ul><li><strong>Eight modules.</strong> Each has short videos, a reading, a workplace scenario, a practical tool and a quiz.</li><li><strong>Check yourself.</strong> Quick questions inside the lessons help you see what stuck. They don't count toward your grade.</li><li><strong>Module quizzes.</strong> You need 80% to pass each one. You can retake a quiz as many times as you need.</li><li><strong>Your certificate.</strong> Finish every lesson and pass all eight quizzes to earn your certificate of completion.</li></ul>",
 )))
 
@@ -167,7 +167,7 @@ lessons.append(dict(title="Module 1 Close: This Week's Assignment", kind="video"
         "Here's what I want you to remember. Complacency doesn't look like failure; it looks like “we're doing fine.” You can honor what people built and still ask what it's delivering today. Recognition and accountability belong in the same conversation.",
         "Now, your assignment. This week, run one Coasting Audit with your team. Pick one program, habit or service. Look at the evidence. Then finish the sentence (keep, improve or retire) with an owner and a review date.",
         "In the next module, we cut red tape. It asks whether the very process you trust might be slowing the people you serve.",
-        "I'll see you there. Cut the crap. Keep the care. Do the work."),
+        "I'll see you there. Cut the CRAP. Keep the care. Do the work."),
     after="<h3>This week</h3><p>Run one Coasting Audit with your team. Finish the sentence with an owner and a review date.</p>",
 )))
 

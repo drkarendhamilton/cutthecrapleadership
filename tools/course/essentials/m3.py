@@ -37,12 +37,12 @@ LESSONS.append(dict(title="Lesson 3.2: Reading the Results", kind="video", minut
 )))
 
 LESSONS.append(dict(title="From the Book: The Leader Goes First", kind="reading", minutes=5, body=dict(
-    summary="A short reading from The CRAP Audit section of Cut the Crap Leadership (pages 88 to 92).",
+    summary="A short reading from The CRAP Audit section of Cut the CRAP Leadership (pages 88 to 92).",
     html=P("Before presenting the audit, answer this aloud: <strong>“Here is one thing I have done that made your work harder. Here is what I am changing, and here is when you can hold me to it.”</strong> Then listen.",
            "Don't argue people out of their experience. You asked for the truth. Now show that you can carry it. The purpose of this audit isn't to prove who's wrong. It's to make the team stronger, one honest cut at a time.",
            "Going first means naming your own contribution before you ask anyone else to expose theirs. A vague “mistakes were made” isn't accountability. Name the decision, delay or behavior that created friction, explain its impact without revealing confidential details, and say what you'll change and when the team will see it.",
            "Then invite an honest response: “What am I missing? Where has my leadership made the work harder? What should I stop doing?” Listen without debating every example. And come back with evidence of what changed, not a speech about what you meant to do.")
-         + "<p class=\"muted\">Go deeper: “The CRAP Audit: A Team Assessment That Leads to Action” in <em>Cut the Crap Leadership</em>.</p>",
+         + "<p class=\"muted\">Go deeper: “The CRAP Audit: A Team Assessment That Leads to Action” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
 LESSONS.append(dict(title="Lesson 3.3: The 60-Minute Team Session", kind="video", minutes=5, body=dict(

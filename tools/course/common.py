@@ -33,5 +33,5 @@ def close(course_name, recap, assignment, next_step):
         transcript=P(f"You've finished <em>{course_name}</em>. Well done.", *recap,
                      f"Your assignment: {assignment}", next_step,
                      "Your certificate is waiting. Claim it, share it, and then go do the work.",
-                     "Cut the crap. Keep the care. Do the work."),
+                     "Cut the CRAP. Keep the care. Do the work."),
         after="<h3>Claim your certificate</h3><p>Choose <strong>Your certificate</strong> at the bottom of the lesson list. Enter your name exactly as it should appear, then print it or save it as a PDF.</p>"))

@@ -84,7 +84,7 @@ if (error || !c) {
     <div class="meta">${c.hours ? `${Number(c.hours).toFixed(1).replace(/\.0$/, '')} instructional hours · ` : ''}All modules completed with a passing score of 80% or higher · Completed ${issued}</div>
     <div class="foot">
       <div class="sig"><div class="ink"><img src="${esc(sig.signature_url || 'assets/signature-certificate.png')}" alt="Signature of Dr. Karen D. Hamilton"></div>
-        <div class="line">${esc(signer)}</div><div class="title">${esc(sig.title || 'Founder, Cut the Crap Leadership™ Academy')}</div></div>
+        <div class="line">${esc(signer)}</div><div class="title">${esc(sig.title || 'Founder, Cut the CRAP Leadership™ Academy')}</div></div>
       <div class="seal"><span><b>CUT THE CRAP</b>Keep the care.<br>Do the work.</span></div>
       <div class="sig"><div class="ink"><span class="script" style="font-family:'Cormorant Garamond',serif;font-size:22px">${issued}</span></div>
         <div class="line">Date of completion</div><div class="title">cutthecrapleadership.com</div></div>
@@ -98,7 +98,7 @@ if (error || !c) {
     const { drawBadge, shortTitle } = await import('./assets/badge.js');
     const d = new Date(c.issued_at), verifyUrl = `https://cutthecrapleadership.com/academy/certificate.html?id=${id}`;
     const li = new URL('https://www.linkedin.com/profile/add');
-    Object.entries({ startTask: 'CERTIFICATION_NAME', name: c.course_title, organizationName: 'Cut the Crap Leadership Academy', issueYear: d.getFullYear(), issueMonth: d.getMonth() + 1, certUrl: verifyUrl, certId: id }).forEach(([k, v]) => li.searchParams.set(k, v));
+    Object.entries({ startTask: 'CERTIFICATION_NAME', name: c.course_title, organizationName: 'Cut the CRAP Leadership Academy', issueYear: d.getFullYear(), issueMonth: d.getMonth() + 1, certUrl: verifyUrl, certId: id }).forEach(([k, v]) => li.searchParams.set(k, v));
     const post = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(verifyUrl);
     document.getElementById('out').insertAdjacentHTML('beforeend', `<section class="share" aria-label="Your badge">
       <canvas id="badge" width="1000" height="1000" role="img" aria-label="Completion badge for ${esc(shortTitle(c.course_title))}"></canvas>
