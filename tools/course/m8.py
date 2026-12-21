@@ -52,7 +52,7 @@ LESSONS.append(dict(title="Lesson 8.2: How to Hand Work Back Without Abandoning 
 
 LESSONS.append(dict(title="From the Book: Lead Clear", kind="reading", minutes=6, body=dict(
     summary="A short reading from Chapter 8 and the Conclusion of Cut the CRAP Leadership (pages 78 to 87).",
-    html=P("Let's go back to where we started. Cut complacency that excuses decline. Cut red tape that wastes time without protecting anyone. Cut assumptions that turn guesses into judgments. Cut politics that places appearances above integrity. But never cut standards, fairness or compassion. Those aren't the crap. Those are the reasons we lead.",
+    html=P("Let's go back to where we started. Cut complacency that excuses decline. Cut red tape that wastes time without protecting anyone. Cut assumptions that turn guesses into judgments. Cut politics that places appearances above integrity. But never cut standards, fairness or compassion. Those aren't the CRAP. Those are the reasons we lead.",
            "This work will make you uncomfortable. Name the problem anyway. Don't dress it up, but don't weaponize it either. Care is not the absence of consequences. It's making sure the consequences are honest, proportionate and tied to a legitimate responsibility.",
            "And here's what it pays, for years: teams that trust you because you've earned it, problems named while they're still small enough to fix, talent that stays because the air is finally clear enough to breathe, and a version of yourself you actually recognize.",
            "So don't try to do all of it at once. That's just a new kind of overwhelm. <strong>Pick one.</strong> One cut this week. One rule you'll kill. One assumption you'll turn into a question. One thing you've been softening that you'll finally say plainly. One weight that isn't yours that you'll hand back.",
@@ -187,7 +187,7 @@ LESSONS.append(dict(title="Course Close: Lead Clear", kind="video", minutes=3, b
         "You did it. You've finished all eight modules. I'm proud of you, and I mean that.",
         "Let's go back to where we started. Monday morning is the real test of leadership. You can finish this course inspired, walk into the same meeting, and hear the same excuses. Nothing changes, unless you change what happens next.",
         "So here's my last request. Don't try to do all of it at once. Pick one. One cut, this week. Make it responsibly. Then go back to the people affected and ask whether the work is actually better.",
-        "Cut complacency. Cut red tape. Cut assumptions. Cut politics. But never cut standards, fairness or compassion. Those aren't the crap. Those are the reasons we lead.",
+        "Cut complacency. Cut red tape. Cut assumptions. Cut politics. But never cut standards, fairness or compassion. Those aren't the CRAP. Those are the reasons we lead.",
         "Who is paying the price for what you keep tolerating, and what will you have the courage to cut today?",
         "Your certificate is waiting for you. Claim it, share it, and then go do the work.",
         "Cut the CRAP. Keep the care. Do the work."),

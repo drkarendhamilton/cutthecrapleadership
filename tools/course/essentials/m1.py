@@ -14,7 +14,7 @@ LESSONS.append(dict(title="Welcome to Cut the CRAP Essentials", kind="video", mi
         "Monday morning is the real test of leadership. You can leave a great training inspired, walk into the same meeting, and hear the same excuses. Nothing changes, unless the leader changes what happens next.",
         "This course is short on purpose. In about two hours, you'll learn the core idea of my book: leadership is often a subtraction problem. You'll learn the four obstructions I see again and again, how to measure them on your own team, and how to choose one responsible cut and prove it worked.",
         "You'll find short videos, a reading from the book, a workplace scenario, activities that save your answers, and a quick quiz at the end of each module. Pass the quizzes and you'll earn a certificate.",
-        "One promise before we start: cutting the crap never means cutting people down. We remove the obstacle. We protect the standard. We treat people with dignity.",
+        "One promise before we start: cutting the CRAP never means cutting people down. We remove the obstacle. We protect the standard. We treat people with dignity.",
         "Let's begin."),
     after="<h3>How this course works</h3><ul><li><strong>4 short modules</strong>, about two hours in total.</li><li><strong>Activities</strong> save your answers so you can print them or come back later.</li><li><strong>A short quiz</strong> ends each module. You need 80% to pass, and you can retake it.</li><li><strong>A certificate</strong> when you finish.</li></ul>",
 )))
@@ -38,17 +38,17 @@ LESSONS.append(dict(title="Lesson 1.1: Leadership Is Not Always an Addition Prob
         "And here's the part that's easy to miss: the cost isn't only what fails. It's the good work that never gets the chance to happen. A capable team can work for years under a system that quietly punishes initiative.",
         "So sometimes the responsible move is subtraction. Take away the delay that protects no one, the story you've mistaken for evidence, or the silence that lets a problem grow. Not the safeguard. Not the person. The obstacle."),
     after="<blockquote>Not the safeguard. Not the person. The obstacle.</blockquote><h3>The four obstructions</h3><table><thead><tr><th>C</th><th>R</th><th>A</th><th>P</th></tr></thead><tbody><tr><td><strong>Complacency</strong><br>Comfort has replaced an honest look at results.</td><td><strong>Red tape</strong><br>Steps use energy without adding needed protection.</td><td><strong>Assumptions</strong><br>Unchecked beliefs shape decisions about people or work.</td><td><strong>Politics</strong><br>Image, access or favoritism gets in the way of honest work.</td></tr></tbody></table>",
-    check=[dict(q="What does “cutting the crap” remove?",
+    check=[dict(q="What does “cutting the CRAP” remove?",
                 options=["People who disagree", "Every rule and approval", "The obstacle, while keeping the safeguard and the person's dignity", "Anything that slows you down"],
                 answer=2, right="Exactly. Subtraction targets the obstacle, never the safeguard or the person.",
-                wrong="Not quite. Cutting the crap never means cutting people down or removing needed protections.")],
+                wrong="Not quite. Cutting the CRAP never means cutting people down or removing needed protections.")],
 )))
 
 LESSONS.append(dict(title="Lesson 1.2: Four Questions, and the Leader Goes First", kind="video", minutes=5, body=dict(
     summary="The four-question test that stops a team from talking around a problem.",
     transcript=P(
         "I got my first team at fifteen, running a crew at a theme park before I had the title or the vocabulary for any of it. Since then I've turned failing programs into growing ones, built a university from zero students, and walked more than a hundred people across the finish line of a doctorate.",
-        "Along the way I've sat in every seat in the room: the seat where the crap gets done to you, and the seat where you decide whether to keep doing it to someone else.",
+        "Along the way I've sat in every seat in the room: the seat where the CRAP gets done to you, and the seat where you decide whether to keep doing it to someone else.",
         "Here's the test I keep coming back to. Four questions.",
         "<strong>One: What are we tolerating?</strong> <strong>Two: What is it costing the people we serve?</strong> <strong>Three: What must we stop, repair or protect?</strong> <strong>Four: Who will own the change and report back?</strong>",
         "These aren't another layer of bureaucracy. They're a way to stop talking around the problem.",
