@@ -15,6 +15,7 @@
 //   seat_info / confirm_seat / save_prefs  public (token link) – "Yes, Save Me a Seat!" and preferences pages
 //   import_contacts / send_invites / preview_invite / test_invite  admin – pending-consent contacts and their one invitation
 //   preview_last_call / test_last_call / send_last_call  admin – the one "last call" to invited contacts who never answered
+//   test_book_thanks admin – sends Karen a sample of the book buyer thank-you letter
 //   gift         admin   – thank-you gift: creates the account if needed, grants products, emails how to sign in
 // Deploy with JWT verification OFF. Secrets: SES_SMTP_USER, SES_SMTP_PASS, SES_SMTP_HOST (optional)
 import nodemailer from "npm:nodemailer@6.9.16";
@@ -1047,6 +1048,16 @@ Deno.serve(async (req) => {
       }
       case "send":
         return json(await sendBatch(b.campaign_id));
+      case "test_book_thanks": {
+        // Sends Karen (only) a sample of the book buyer thank-you letter, exactly as a buyer gets it. signed: true = signed paperback version.
+        const items = b.signed ? "- Signed Paperback: Cut the Crap Leadership™" : "- Cut the Crap Leadership™: Then Lead with Clarity (eBook)";
+        const letter = bookThanksBody(b.signed
+          ? { name: "Karen", items, shipTo: ["Sample Reader", "123 Sample Street", "Sampletown, TN 37000"] }
+          : { name: "Karen", items, setup: `\n\nFirst, set your password so you can sign in:\n\n[[Set My Password|${SITE}/academy/login.html]]` });
+        const ok = await send(c, { to: c.alert_to, subject: "[TEST] " + BOOK_THANKS_SUBJECT + (b.signed ? " (your signed copy)" : ""), kind: "test",
+          html: layout(c, bodyToHtml(letter), { plain: true, preheader: "A personal note from Dr. Karen Hamilton, and how to get your book." }), text: bodyToText(letter) + SIGN_TXT });
+        return ok ? json({ ok, to: c.alert_to }) : json({ error: "The test email did not send. See the send log." }, 502);
+      }
       case "test_provider": {
         // Sends one plain test through the named service without changing which one the site uses. Proves the Amazon login works before switching.
         const want: Provider = b.provider === "ses" ? "ses" : "resend";
