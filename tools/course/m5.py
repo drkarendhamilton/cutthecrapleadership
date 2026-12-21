@@ -8,7 +8,7 @@ OBJECTIVES = ["Tell the truth clearly without cruelty or vagueness",
 LESSONS = []
 
 LESSONS.append(dict(title="Module 5 Opening: Clarity Is a Discipline", kind="video", minutes=2, body=dict(
-    summary="Welcome to Part Two. Clearing the crap leaves space. Now we fill it with the truth.",
+    summary="Welcome to Part Two. Clearing the CRAP leaves space. Now we fill it with the truth.",
     transcript=P(
         "Welcome to the second half of the course. Everything you cut in Part One leaves room for something better.",
         "Remove complacency, red tape, assumptions and politics, and you still have a responsibility: tell people what's true, make a fair decision, and do the work that follows. Otherwise, all you've cleared is an empty space where confusion will grow back.",

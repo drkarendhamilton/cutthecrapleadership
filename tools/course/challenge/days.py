@@ -24,7 +24,7 @@ DAYS = {
      "If nobody can say what it protects, that's a finding. If someone can, that protection stays.",
      [F("sentence", "The process or expectation, in one sentence"), F("protects", "What it was designed to protect")]),
  6: ("Check the safeguards", "Identify the safety, legal, contractual, financial, privacy and fairness controls you must keep.",
-     "Cutting the crap never means cutting a safeguard. List them now so they can't get lost later.",
+     "Cutting the CRAP never means cutting a safeguard. List them now so they can't get lost later.",
      [F("safeguards", "Safeguards this change must keep"), F("unsure", "Anything I'm unsure about, and who I'll ask")]),
  7: ("Speak plainly", "Tell the team what you're evaluating, why it matters, and what decision hasn't been made yet.",
      "Saying “no decision has been made” out loud prevents rumors and invites input.",

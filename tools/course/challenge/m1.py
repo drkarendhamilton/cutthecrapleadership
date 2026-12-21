@@ -13,7 +13,7 @@ LESSONS = [
         "A book isn't finished when you agree with it. It's finished when someone on your team experiences better leadership because you changed something. This challenge is how you make that happen.",
         "Here's how it works. You choose one genuine obstruction and one measurable improvement. Each day, you get one short, practical prompt. About ten minutes. At the end of each week, you record your action, the owner, and the review date.",
         "Week one, you find and frame the problem. Week two, you look closer. Week three, you make the cut. Week four, you prove it worked, or you correct it honestly.",
-        "Your team should experience less friction, not more paperwork. And remember: cutting the crap never means cutting people down. We remove the obstruction, protect the essential standard, and treat people with dignity.",
+        "Your team should experience less friction, not more paperwork. And remember: cutting the CRAP never means cutting people down. We remove the obstruction, protect the essential standard, and treat people with dignity.",
         "Let's begin."),
     after="<h3>How the challenge works</h3><ul><li><strong>One</strong> genuine obstruction, <strong>one</strong> measurable improvement.</li><li><strong>One prompt a day</strong>, about ten minutes.</li><li><strong>A checkpoint each week</strong>: action, owner, review date.</li><li><strong>Day 30</strong>: an honest report, and your CRAP snapshot again.</li></ul><p class=\"muted\">Keep real personnel complaints, private records and unresolved allegations out of the challenge. Route those through the appropriate channels.</p>")),
  dict(title="Your CRAP Snapshot: Day 0", kind="activity", minutes=8, body=dict(

@@ -60,10 +60,10 @@ LESSONS.append(cut("Cut 4: Politics", "When relationships, image or access outra
          answer=1, right="Correct. Write the criteria first and apply them the same way to everyone.", wrong="Not quite. Fairness means the criteria come before you know who benefits.")))
 
 LESSONS.append(dict(title="What You Never Cut", kind="video", minutes=4, body=dict(
-    summary="Standards, fairness and compassion aren't the crap. They're the reasons we lead.",
+    summary="Standards, fairness and compassion aren't the CRAP. They're the reasons we lead.",
     transcript=P(
         "Before you pick up the scissors, let's be clear about what's off-limits.",
-        "Never cut standards. Never cut fairness. Never cut compassion. Those aren't the crap. They're the reasons we lead.",
+        "Never cut standards. Never cut fairness. Never cut compassion. Those aren't the CRAP. They're the reasons we lead.",
         "The same goes for safeguards that protect people, money, safety, privacy and fair treatment. Cutting red tape doesn't mean cutting the control that keeps a payment honest or a complaint confidential.",
         "And never cut people's dignity. You can address the behavior, protect the person, take the necessary action, and stay accountable for the result, all at once.",
         "If a cut would make someone less safe, less fairly treated or less able to raise a concern, it isn't a cut. It's a new problem."),
@@ -105,6 +105,6 @@ LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=6, body=dict(
         dict(q="A fair decision is one you can explain:", options=["After it's announced", "Before you know who benefits", "Only to the board", "To your closest allies"], answer=1,
              explain="Write the criteria first, and apply them the same way to everyone."),
         dict(q="Which should you never cut?", options=["Duplicate forms", "Standards, fairness and compassion", "Unexplained approvals", "Outdated habits"], answer=1,
-             explain="Those aren't the crap. They're the reasons we lead."),
+             explain="Those aren't the CRAP. They're the reasons we lead."),
     ],
 )))
