@@ -139,6 +139,7 @@ import { sb, connected, notConnected, initTheme, money, esc, fnUrl, $ } from './
 initTheme($('#theme'));
 const ref = new URLSearchParams(location.search).get('ref') || (() => { try { return sessionStorage.getItem('ctc-ref'); } catch {} })();
 try { if (ref) sessionStorage.setItem('ctc-ref', ref); } catch {}
+{ const c = new URLSearchParams(location.search).get('code'); if (c && /^[A-Za-z0-9_-]{2,40}$/.test(c)) $('#code').value = c.toUpperCase(); }
 if (new URLSearchParams(location.search).get('cancelled')) $('#msg').innerHTML = '<div class="notice">Checkout was cancelled. Nothing was charged.</div>';
 let all = [];
 const GROUPS = [['book','The Book'],['course','Courses'],['program','Programs'],['bundle','Bundles'],['digital','Tools & Workbooks'],['membership','Membership']];

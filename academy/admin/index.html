@@ -1242,7 +1242,7 @@ const loaders = {
   async discounts() {
     const { data } = await sb.from('discount_codes').select('*').order('created_at', { ascending: false });
     $('#dcTable').innerHTML = data?.length ? `<table><thead><tr><th>Code</th><th>Off</th><th>Used</th><th>Status</th><th></th></tr></thead><tbody>${data.map(d => `<tr>
-      <td><strong>${esc(d.code)}</strong></td><td>${d.percent_off ? d.percent_off + '%' : money(d.amount_off_cents)}</td><td>${d.times_used}${d.max_uses ? ' / ' + d.max_uses : ''}</td>
+      <td><strong>${esc(d.code)}</strong>${d.only_slugs?.length ? '<br><span class="muted" style="font-size:12px">Only: ' + esc(d.only_slugs.join(', ')) + '</span>' : ''}</td><td>${d.percent_off ? d.percent_off + '%' : money(d.amount_off_cents)}</td><td>${d.times_used}${d.max_uses ? ' / ' + d.max_uses : ''}</td>
       <td><span class="badge ${d.active ? 'live' : ''}">${d.active ? 'active' : 'off'}</span></td><td><button class="btn small ghost" data-toggle="${d.id}" data-on="${d.active}">${d.active ? 'Turn off' : 'Turn on'}</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No codes yet.</p>';
     $('#dcTable').onclick = async (e) => { const id = e.target.dataset.toggle; if (!id) return;
       await sb.from('discount_codes').update({ active: e.target.dataset.on !== 'true' }).eq('id', id); loaders.discounts(); };
