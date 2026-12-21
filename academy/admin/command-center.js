@@ -2,6 +2,7 @@
    socials, content approvals, deadlines, tool costs, tips & news, and a chat with Claude.
    Everything is read from the signed-in admin's database rows; nothing here sends email or posts. */
 import { sb, fnUrl, money, date, esc, $ } from '../assets/app.js?v=20261204';
+import { salesCounts } from './sales.js?v=20261221a';
 
 const TZ = 'America/Chicago';
 const METRICS = [
@@ -127,6 +128,14 @@ async function load() {
   ].filter(Boolean);
   if (!$('#ccNeeds').innerHTML.includes('notice error')) $('#ccNeeds').innerHTML = `<div class="card"><h3 style="margin-top:0">Needs you</h3>${needs.length
     ? `<ul style="margin:0 0 0 18px;line-height:1.8">${needs.map((n) => `<li>${n}</li>`).join('')}</ul>` : '<p class="muted" style="margin:0">Nothing is waiting on you right now.</p>'}</div>`;
+  // Sales follow-ups and warm people are counted after the card shows, so a hiccup there never hides it.
+  salesCounts().then((n) => {
+    if (!n || !(n.follow + n.warm)) return; const card = $('#ccNeeds .card'); if (!card) return;
+    const li = [n.follow ? `<li><a href="#sales" data-goto="sales">${n.follow} proposal${n.follow === 1 ? '' : 's'} to follow up</a></li>` : '',
+      n.warm ? `<li><a href="#sales" data-goto="sales">${n.warm} warm ${n.warm === 1 ? 'person' : 'people'} worth a personal note</a></li>` : ''].join('');
+    const ul = card.querySelector('ul'); if (ul) ul.insertAdjacentHTML('beforeend', li);
+    else { card.querySelector('p.muted')?.remove(); card.insertAdjacentHTML('beforeend', `<ul style="margin:0 0 0 18px;line-height:1.8">${li}</ul>`); }
+  });
   $('#ccNeeds').onclick = (e) => { const a = e.target.closest('[data-goto]'); if (a) { e.preventDefault(); document.querySelector(`[data-tab="${a.dataset.goto}"]`)?.click(); } };
 
   // ---- Money ----
