@@ -30,7 +30,7 @@ const PROMOS = [{ key: 'bookad-dec2026', name: 'Evergreen book advertisement: Yo
 // carried the spotlight's ref (its QR code). Orders = live website orders that used its code or came from its ref.
 // Amazon and podcast clicks from a printed QR code cannot be traced; KDP does not say where buyers came from.
 const SPOT_KEY = 'community_spotlights';
-const SPOT_STATUS = ['Sent, awaiting response', 'Accepted', 'Published', 'Declined', 'No response'];
+const SPOT_STATUS = ['Drafted, not sent yet', 'Sent, awaiting response', 'Accepted', 'Published', 'Declined', 'No response'];
 const SPOTS = [
   { community: 'Apartment community resident newsletter', contact: 'Community manager (leasing office)', sent_on: '2026-12-20', status: 'Sent, awaiting response', response_on: '', published_on: '', code: 'NEIGHBOR15', ref: 'apartment-spotlight', notes: 'Business Spotlight panel (JPG) emailed by Karen Dec 20.' },
   { community: 'PRIME (Giarratana)', contact: 'Tony Giarratana, President', sent_on: '2026-12-20', status: 'Sent, awaiting response', response_on: '', published_on: '', code: 'PRIME15', ref: 'prime', notes: 'Email with PRIME spotlight panel (JPG + PDF) and QR share graphic. Asked to share with residents.' },
@@ -223,8 +223,8 @@ function drawSpots() {
     return `<tr><td>${dot(c)}<strong>${esc(s.community)}</strong><div class="muted" style="font-size:12px">${esc(s.contact || '')}</div></td><td>${esc(s.status)}</td><td>${day(s.sent_on)}</td><td>${s.response_on ? day(s.response_on) : '<span class="muted">waiting</span>'}</td><td>${s.published_on ? day(s.published_on) : '<span class="muted">not yet</span>'}</td>
       <td>${s.code ? `<code>${esc(s.code)}</code>` : ''}</td><td>${n(visits) || 0}</td><td>${n(paid.length) || 0}${books ? `<div class="muted" style="font-size:12px">${books} book${books === 1 ? '' : 's'}</div>` : ''}</td><td>${money(cents)}</td>
       <td>${s.notes ? `<span class="muted" style="font-size:13px">${esc(s.notes)}</span>` : ''}</td><td><button class="btn small ghost" type="button" data-mrspot="${i}">Update</button></td></tr>`; });
-  const tot = d.spots.length, pub = d.spots.filter(s => s.status === 'Published').length, wait = d.spots.filter(s => s.status === 'Sent, awaiting response').length;
-  $('#mrSpotK').innerHTML = [kpi(n(tot) || '0', 'Spotlights submitted'), kpi(n(wait) || '0', 'Awaiting response'), kpi(n(pub) || '0', 'Published')].join('');
+  const tot = d.spots.length, pub = d.spots.filter(s => s.status === 'Published').length, wait = d.spots.filter(s => s.status === 'Sent, awaiting response').length, drafted = d.spots.filter(s => s.status === 'Drafted, not sent yet').length;
+  $('#mrSpotK').innerHTML = [kpi(n(tot - drafted) || '0', 'Spotlights submitted', drafted ? `${drafted} more drafted, not sent` : ''), kpi(n(wait) || '0', 'Awaiting response'), kpi(n(pub) || '0', 'Published')].join('');
   $('#mrSpots').innerHTML = tbl(['Community', 'Status', 'Sent', 'Response', 'Published', 'Code', 'Website visits', 'Website orders', 'Paid', 'Notes', ''], rows) || '<p class="muted" style="margin:0">No spotlights yet.</p>';
 }
 
@@ -262,7 +262,7 @@ export function initMarketing({ flash }) {
   st.flash = flash;
   $('#mrLogNum').onclick = () => openForm('num');
   $('#mrAddVid').onclick = () => openForm('vid');
-  $('#mrAddSpot').onclick = () => { openForm('spot', { status: SPOT_STATUS[0], sent_on: today() }); st.dlg.id = null; };
+  $('#mrAddSpot').onclick = () => { openForm('spot', { status: SPOT_STATUS[1], sent_on: today() }); st.dlg.id = null; };
   $('#mrDlgSave').onclick = saveForm;
   $('#mrDlgCancel').onclick = () => $('#mrDlg').close();
   $('#marketing').addEventListener('click', (e) => {
