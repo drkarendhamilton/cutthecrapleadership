@@ -20,12 +20,20 @@ window.SITE_CONFIG = {
   // links here, cutthecrapleadership.com/go.html?to=amazon&s=<platform> (or to=kindle) passes through them.
   // Example: 'linkedin': { amazon: 'https://www.amazon.com/dp/B0HW37D82W?maas=...', kindle: 'https://www.amazon.com/dp/B0HV61H2VM?maas=...' }
   // For 'website', also put the two links in buyLinks.amazonPaperback and buyLinks.kindle below.
-  amazonAttribution: {},
+  amazonAttribution: {
+    'youtube-paid': { amazon: 'https://www.amazon.com/dp/B0HW37D82W?maas=maas_adg_92744389D7CAA9419A92A54E7514362E_afap_abs&ref_=aa_maas&tag=maas' },
+    'youtube': { amazon: 'https://www.amazon.com/dp/B0HW37D82W?maas=maas_adg_27A0DFE9CEA908B0B3B2EE3987421008_afap_abs&ref_=aa_maas&tag=maas' },
+    'facebook': { amazon: 'https://www.amazon.com/dp/B0HW37D82W?maas=maas_adg_6A9782A46539EDC83066B9BF5A053EC7_afap_abs&ref_=aa_maas&tag=maas' },
+    'linkedin': { amazon: 'https://www.amazon.com/dp/B0HW37D82W?maas=maas_adg_752878FAED176DD09AC5134DA0A3B450_afap_abs&ref_=aa_maas&tag=maas' },
+    'instagram': { amazon: 'https://www.amazon.com/dp/B0HW37D82W?maas=maas_adg_0824CAC45E809724B8B090E92CBC46EF_afap_abs&ref_=aa_maas&tag=maas' },
+    'website': { amazon: 'https://www.amazon.com/dp/B0HW37D82W?maas=maas_adg_0980C8258501B34AAA493D37A0F9B060_afap_abs&ref_=aa_maas&tag=maas' },
+    'podcast': { amazon: 'https://www.amazon.com/dp/B0HW37D82W?maas=maas_adg_2263A5B09B2FD40A959255EB77B4049F_afap_abs&ref_=aa_maas&tag=maas' },
+  },
 
   // Where to buy. Paste each store link as it goes live; empty = the button is hidden.
   buyLinks: {
     directEbook: '/academy/store.html?view=store',      // the Academy store (ebook + bundle)
-    amazonPaperback: 'https://a.co/d/0bR4w1VQ',
+    amazonPaperback: 'https://www.amazon.com/dp/B0HW37D82W?maas=maas_adg_0980C8258501B34AAA493D37A0F9B060_afap_abs&ref_=aa_maas&tag=maas',   // Attribution link for 'My website' (same paperback page as a.co/d/0bR4w1VQ)
     kindle: 'https://www.amazon.com/dp/B0HV61H2VM',
     appleBooks: '',
     nook: 'https://www.barnesandnoble.com/w/cut-the-crap-leadership-karen-hamilton/1152218950?ean=2940198107793',
