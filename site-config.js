@@ -16,6 +16,12 @@ window.SITE_CONFIG = {
   // Back end: web address of the Google Apps Script attached to the "Contacts & Leads" sheet
   sheetUrl: '',
 
+  // Amazon Attribution links, one set per platform. Empty until Amazon Attribution is set up. When a platform has its
+  // links here, cutthecrapleadership.com/go.html?to=amazon&s=<platform> (or to=kindle) passes through them.
+  // Example: 'linkedin': { amazon: 'https://www.amazon.com/dp/B0HW37D82W?maas=...', kindle: 'https://www.amazon.com/dp/B0HV61H2VM?maas=...' }
+  // For 'website', also put the two links in buyLinks.amazonPaperback and buyLinks.kindle below.
+  amazonAttribution: {},
+
   // Where to buy. Paste each store link as it goes live; empty = the button is hidden.
   buyLinks: {
     directEbook: '/academy/store.html?view=store',      // the Academy store (ebook + bundle)
