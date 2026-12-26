@@ -640,7 +640,7 @@
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))" id="mrSpotK"></div>
         <div class="card" style="overflow-x:auto;margin-top:16px" id="mrSpots"></div>
         <h2 style="margin-top:36px">Paid advertising</h2>
-        <p class="muted" style="max-width:820px">Kept apart from organic YouTube growth and from the CUT THE CRAP IN 2027 campaign. Spend is the amount YouTube actually charged.</p>
+        <p class="muted" style="max-width:820px">Kept apart from organic YouTube growth and from the CUT THE CRAP IN 2027 campaign. Each ad has its own card. Spend is the amount YouTube or Amazon actually charged.</p>
         <div id="mrPaid"></div>
         <h2 style="margin-top:36px">LinkedIn</h2>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))" id="mrLi"></div>
@@ -1061,7 +1061,7 @@ import { initAmazon } from './amazon-marketing.js?v=20261219b';
 import { initAmazonTracking } from './amazon-tracking.js?v=20261222b';
 import { initCampaign } from './campaign-2027.js?v=20261219c';
 import { initSales } from './sales.js?v=20261221a';
-import { initMarketing } from './marketing-results.js?v=20261220t';
+import { initMarketing } from './marketing-results.js?v=20261226a';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
