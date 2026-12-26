@@ -10,8 +10,9 @@
 <body>
 <p>Taking you there. <a id="l" href="/">Continue</a></p>
 <!-- Tracking links. Example: cutthecrapleadership.com/go.html?to=amazon&s=linkedin
-     "to" picks the destination from the fixed list below (nothing else is allowed), "s" says where the link was shared. -->
-<script src="site-config.js?v=14"></script>
+     "to" picks the destination from the fixed list below (nothing else is allowed), "s" says where the link was shared:
+     youtube-paid, youtube, facebook, linkedin, instagram, website, podcast, email. -->
+<script src="site-config.js?v=15"></script>
 <script src="academy/config.js"></script>
 <script src="track.js?v=1"></script>
 <script>
@@ -24,6 +25,10 @@
     reset: '/leadership-reset.html', campaign: '/cut-the-crap-2027.html', speaking: '/speaking.html', workshops: '/workshops.html', bulk: '/bulk-orders.html', home: '/'
   };
   var q = new URLSearchParams(location.search), key = (q.get('to') || 'home').toLowerCase(), url = TO[key] || '/';
+  // Amazon Attribution: when a platform has its own Attribution link in site-config.js, the same shared link passes through it,
+  // so Amazon can report page views and purchases for that platform. No Attribution link yet = the plain Amazon page.
+  var AT = ((window.SITE_CONFIG || {}).amazonAttribution || {})[(q.get('s') || '').toLowerCase()];
+  if ((key === 'amazon' || key === 'kindle') && AT && /^https:\/\/www\.amazon\.com\//.test(AT[key] || '')) url = AT[key];
   if (url.charAt(0) === '/' && (q.get('s') || q.get('c'))) url += '?utm_source=' + encodeURIComponent(q.get('s') || '') + (q.get('c') ? '&utm_campaign=' + encodeURIComponent(q.get('c')) : '');
   document.getElementById('l').href = url;
   if (window.ctcTrack && TO[key]) window.ctcTrack('click', 'link_' + key);
