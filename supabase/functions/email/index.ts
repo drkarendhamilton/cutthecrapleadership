@@ -16,6 +16,8 @@
 //   import_contacts / send_invites / preview_invite / test_invite  admin – pending-consent contacts and their one invitation
 //   preview_last_call / test_last_call / send_last_call  admin – the one "last call" to invited contacts who never answered
 //   test_book_thanks admin – sends Karen a sample of the book buyer thank-you letter
+//   book_review_asks cron – one honest-review ask to website book buyers, about a week after they buy (settings book_review_ask)
+//   test_book_review admin – sends Karen a sample of that review ask
 //   gift         admin   – thank-you gift: creates the account if needed, grants products, emails how to sign in
 // Deploy with JWT verification OFF. Secrets: SES_SMTP_USER, SES_SMTP_PASS, SES_SMTP_HOST (optional)
 import nodemailer from "npm:nodemailer@6.9.16";
@@ -842,6 +844,70 @@ export function bookThanksHtml(letter: string) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 4px"><tr><td width="112" style="width:112px;padding:4px 22px 18px 0;vertical-align:top">${cover}</td><td style="vertical-align:middle">${bodyToHtml(blocks.slice(0, 2).join("\n\n"))}</td></tr></table>${bodyToHtml(blocks.slice(2).join("\n\n"))}`;
 }
 
+// ---------- honest-review ask for book buyers ----------
+// One email, once per buyer, about a week after a website book purchase (signed paperbacks: after the copy has been mailed).
+// Amazon's rules: ask for an honest review, never a good one, and never offer anything in return. Nothing here may change that.
+export const BOOK_REVIEW_SUBJECT = "Would you tell me the truth about the book?";
+export const BOOK_REVIEW_URL = "https://www.amazon.com/review/create-review?asin=B0HV61H2VM";
+export function bookReviewBody(name?: string | null) {
+  const first = firstName(name);
+  return `# One small ask${first !== "there" ? `, ${first}` : ""}.
+
+Thank you again for buying *Cut the CRAP Leadership*. It means a lot to me that you chose it.
+
+Would you leave an honest review on Amazon? Two or three sentences is plenty. Tell the truth about what you thought. That is what helps the next leader decide if the book is for them.
+
+[[Leave an Honest Review|${BOOK_REVIEW_URL}]]
+
+Not finished yet? No rush. Keep this note and come back to it when you are.
+
+This is the only time I will ask.`;
+}
+type ReviewAsk = { enabled?: boolean; days?: number; shipped_days?: number; started_at?: string | null; daily_max?: number };
+// When an order is due its ask: `days` after it was paid, or `shipped_days` after a signed copy was mailed (never before it is mailed).
+export function reviewAskDue(o: { paid_at?: string | null; created_at: string; shipping?: unknown; shipped_at?: string | null }, st: ReviewAsk, now: number) {
+  if (o.shipping) return !!o.shipped_at && now >= new Date(o.shipped_at).getTime() + (st.shipped_days ?? 14) * 86400_000;
+  return now >= new Date(o.paid_at ?? o.created_at).getTime() + (st.days ?? 7) * 86400_000;
+}
+function bookReviewEmail(c: Cfg, name?: string | null) {
+  const body = bookReviewBody(name);
+  return { subject: BOOK_REVIEW_SUBJECT, text: bodyToText(body) + SIGN_TXT,
+    html: layout(c, bodyToHtml(body), { preheader: "Two or three honest sentences on Amazon would help the next leader.",
+      reason: "You are receiving this one note because you bought Cut the CRAP Leadership at cutthecrapleadership.com. It will not be sent again." }) };
+}
+async function bookReviewAsks() {
+  const { data: row } = await db.from("settings").select("value").eq("key", "book_review_ask").maybeSingle();
+  const st: ReviewAsk = row?.value ?? {};
+  if (!st.enabled || !st.started_at) return { ok: true, off: true };
+  const c = await cfg(); const now = Date.now(); let sent = 0;
+  const max = Math.min(Math.max(1, st.daily_max ?? 10), 20);
+  // Only fully paid orders (never refunded ones) placed since the switch was turned on, and not older than 90 days.
+  const since = new Date(Math.max(new Date(st.started_at).getTime(), now - 90 * 86400_000)).toISOString();
+  const { data: orders, error } = await db.from("orders")
+    .select("id, email, user_id, created_at, paid_at, shipping, shipped_at, order_items(title, products(kind))")
+    .eq("status", "paid").is("review_ask_at", null).gte("created_at", since).order("created_at").limit(200);
+  if (error) throw error;
+  const owner = new Set([c.alert_to, c.from_email, c.reply_to].map((e) => String(e ?? "").trim().toLowerCase()));
+  for (const o of orders ?? []) {
+    if (sent >= max) break;
+    const email = String(o.email ?? "").trim().toLowerCase();
+    if (!email || !isBookOrder(o.order_items ?? []) || !reviewAskDue(o, st, now)) continue;
+    const done = () => db.from("orders").update({ review_ask_at: new Date().toISOString() }).eq("id", o.id);
+    // Never Karen's own test orders, never twice to one person, and never someone who left the list or is suppressed.
+    const [{ data: asked }, { data: sub }, { data: blocked }] = await Promise.all([
+      db.from("orders").select("id").ilike("email", email).not("review_ask_at", "is", null).limit(1).maybeSingle(),
+      db.from("subscribers").select("status").ilike("email", email).eq("status", "unsubscribed").limit(1).maybeSingle(),
+      db.from("email_suppressions").select("email").eq("email", email).maybeSingle()]);
+    if (owner.has(email) || asked || sub || blocked) { await done(); continue; }
+    const { data: prof } = o.user_id ? await db.from("profiles").select("full_name").eq("id", o.user_id).maybeSingle() : { data: null };
+    // deno-lint-ignore no-explicit-any
+    const m = bookReviewEmail(c, (o.shipping as any)?.name ?? prof?.full_name);
+    if (await send(c, { to: o.email, kind: "book_review_ask", ...m })) { await done(); sent++; }
+    else break; // provider refused (e.g. daily limit): try again tomorrow
+  }
+  return { ok: true, sent };
+}
+
 async function orderEmail(orderId: string) {
   const { data: o } = await db.from("orders").select("email, user_id, amount_total_cents, shipping, order_items(title, products(kind))").eq("id", orderId).single();
   if (!o) return { ok: false };
@@ -1031,6 +1097,11 @@ Deno.serve(async (req) => {
       case "order_problem":
         if (!isServer(req)) return json({ error: "forbidden" }, 403);
         return json({ ok: await orderProblem(b.detail ?? {}) });
+      case "book_review_asks": {
+        const { data: sec } = await db.from("private_config").select("value").eq("key", "drip_secret").maybeSingle();
+        if (!sec?.value || req.headers.get("x-drip-secret") !== sec.value) return json({ error: "forbidden" }, 403);
+        return json(await bookReviewAsks());
+      }
       case "drip": {
         const { data: sec } = await db.from("private_config").select("value").eq("key", "drip_secret").maybeSingle();
         if (!sec?.value || req.headers.get("x-drip-secret") !== sec.value) return json({ error: "forbidden" }, 403);
@@ -1063,6 +1134,12 @@ Deno.serve(async (req) => {
           : { name: "Karen", items, setup: `\n\nFirst, set your password so you can sign in:\n\n[[Set My Password|${SITE}/academy/login.html]]` });
         const ok = await send(c, { to: c.alert_to, subject: "[TEST] " + BOOK_THANKS_SUBJECT + (b.signed ? " (your signed copy)" : ""), kind: "test",
           html: layout(c, bookThanksHtml(letter), { plain: true, preheader: "A personal note from Dr. Karen Hamilton, and how to get your book." }), text: bodyToText(letter) + SIGN_TXT });
+        return ok ? json({ ok, to: c.alert_to }) : json({ error: "The test email did not send. See the send log." }, 502);
+      }
+      case "test_book_review": {
+        // Sends Karen (only) a sample of the honest-review ask, exactly as a buyer gets it.
+        const m = bookReviewEmail(c, "Karen");
+        const ok = await send(c, { to: c.alert_to, kind: "test", ...m, subject: "[TEST] " + m.subject });
         return ok ? json({ ok, to: c.alert_to }) : json({ error: "The test email did not send. See the send log." }, 502);
       }
       case "test_provider": {
