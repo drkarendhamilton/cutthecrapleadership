@@ -686,6 +686,7 @@
 <style>/* official Amazon badge: unaltered, with clear space around it */ #buy .amz-badge{display:block;align-self:flex-start;padding:14px 0;line-height:0;} #buy .amz-badge img{display:block;width:200px;max-width:100%;height:auto;} #buy .amz-note{margin:-8px 0 10px;font-size:13px;color:var(--muted);}</style>
 <style>/* hero: official Amazon badge (unaltered) next to the out-now line */ .hero-amz{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;margin:0 0 18px;} .hero-amz .out-now{margin:0;} .hero-amz .amz-badge{display:block;padding:10px 0;line-height:0;} .hero-amz .amz-badge img{display:block;width:180px;height:auto;}</style>
 <style>/* leave a review */ .review{background:var(--ivory);padding:10px 0 90px;} .review-card{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start;background:#fff;border:1px solid rgba(168,112,63,.25);padding:48px 44px;} .review-card h2{font-size:42px;margin:10px 0 14px;color:#2a211b;} .review-copy p{color:var(--muted);margin:0 0 26px;line-height:1.7;} .review-help h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;margin:0 0 12px;color:#2a211b;} .review-help ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.65;font-size:15px;} .review-help li{margin-bottom:10px;} .review-help strong{color:#2a211b;font-weight:500;} @media(max-width:900px){.review-card{grid-template-columns:1fr;gap:30px;padding:34px 24px;} .review-card h2{font-size:34px;}}</style>
+<style>/* hero: other e-book stores, in a soft blush pill under the buttons */ .also-on{display:inline-block;margin:18px 0 0;padding:9px 18px;background:#f9ebe8;border:1px solid #efd3ce;border-radius:999px;font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.04em;color:#3b302a;} .also-on a{color:#8a5a31;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(138,90,49,.45);padding-bottom:1px;} .also-on a:hover{color:#2a211b;border-bottom-color:#2a211b;} .hero .also-on + .byline{margin-top:20px;}</style>
 <style>/* launch day: out-now line above the hero title */ .out-now{margin:0 0 14px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;} .out-now a{color:#a8703f;text-decoration:none;border-bottom:1px solid rgba(168,112,63,.4);padding-bottom:2px;} .out-now a:hover{color:#2a211b;}</style>
 <style>/* menu fit: keeps every menu label on one line */ nav ul a { white-space: nowrap; } @media (min-width: 901px) { nav ul { gap: 15px !important; } nav ul a { font-size: 11px; letter-spacing: .13em; } nav .nav-cta { padding: 9px 12px; } nav .logo-img { height: 34px; } } @media (max-width: 1040px) and (min-width: 901px) { nav ul { gap: 11px !important; } nav ul a { font-size: 10px; letter-spacing: .08em; } nav .logo-img { height: 30px; } }</style>
 
@@ -914,6 +915,7 @@
         <a href="#buy" class="btn">Buy the Book &rarr;</a>
         <a href="speaking.html" class="btn ghost">Book Dr. K to Speak</a>
       </div>
+      <p class="also-on">Also on <a data-also="appleBooks" href="#buy">Apple Books</a><span class="also-and"> and </span><a data-also="nook" href="#buy">Barnes &amp; Noble</a></p>
       <p class="byline">By <strong>Dr. Karen Hamilton, DSL</strong></p>
     </div>
     <div class="cover-wrap">
@@ -1277,10 +1279,11 @@
   window.addEventListener('resize',function(){ if(started){ var g=geo(); sc.style.transition='none'; sc.style.transform=g.end; } });
 })();
 </script>
-<script src="site-config.js?v=15"></script>
+<script src="site-config.js?v=16"></script>
 <script>
 (function(){var L=(window.SITE_CONFIG||{}).buyLinks||{};
 document.querySelectorAll('.buy-link').forEach(function(a){var u=L[a.dataset.key];if(!u){a.remove();return;}a.href=u;if(u.indexOf(location.host)<0){a.target='_blank';a.rel='noopener';}a.classList.add('live');var s=a.querySelector('.soon');if(s)s.innerHTML=a.dataset.soon?'Coming soon &rarr;':'Buy &rarr;';});
+document.querySelectorAll('.also-on').forEach(function(p){p.querySelectorAll('a[data-also]').forEach(function(a){var u=L[a.dataset.also];if(!u){a.remove();return;}a.href=u;a.target='_blank';a.rel='noopener';});var n=p.querySelectorAll('a[data-also]').length,j=p.querySelector('.also-and');if(!n){p.remove();return;}if(n<2&&j)j.remove();});
 document.querySelectorAll('.amz-badge').forEach(function(a){var u=L[a.dataset.key];if(!u){var n=a.nextElementSibling;if(n&&n.classList.contains('amz-note'))n.remove();a.remove();return;}a.href=u;a.target='_blank';a.rel='noopener';});
 document.querySelectorAll('#buy .format').forEach(function(f){if(!f.querySelector('.store,.amz-badge'))f.remove();});})();
 </script>
