@@ -769,6 +769,17 @@
   @media (min-width: 901px) and (max-width: 1099px) { nav .logo-img { height: 34px !important; } }
   @media (max-width: 900px) { nav .logo-img { height: 42px !important; } }
 </style>
+<style>/* speaker reel: HeyGen embed in a blush band under the page header */
+  .reel { text-align: center; scroll-margin-top: 56px; }
+  .reel h2 { font-size: clamp(32px, 4vw, 50px); margin: 12px auto 30px; max-width: 780px; }
+  .reel h2 em { color: var(--camel); }
+  .reel-frame { max-width: 940px; margin: 0 auto; padding: 10px; background: #fff; border: 1px solid var(--gold); box-shadow: 0 24px 48px rgba(74,48,26,.14); }
+  .reel-embed { position: relative; aspect-ratio: 16 / 9; width: 100%; background: var(--blush); }
+  .reel-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .reel-note { text-wrap: balance; max-width: 720px; margin: 20px auto 0; font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--muted); }
+  .reel .btn { margin-top: 26px; }
+  @media (max-width: 900px) { .reel { scroll-margin-top: 100px; } .reel-frame { padding: 6px; } .reel h2 { margin-bottom: 22px; } }
+</style>
 </head>
 <body>
 
@@ -820,6 +831,19 @@
     </aside>
   </div>
 </header>
+
+<section class="block alt reel" id="reel" aria-label="Speaker reel">
+  <div class="wrap">
+    <div class="eyebrow">Speaker Reel &middot; 2 minutes</div>
+    <h2 class="display">Meet Dr. K <em>before you book.</em></h2>
+    <div class="reel-frame">
+      <div class="reel-embed">
+        <iframe src="https://app.heygen.com/embeds/ff0adce2f7e74b27819adb1e0b4ff1e8" title="Speaker reel: Dr. Karen Hamilton" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+    <p class="reel-note">* Dr. K&rsquo;s AI digital twin presents this video. The words and ideas are her own, and Dr. K delivers every talk herself.</p>
+  </div>
+</section>
 
 <section class="block">
   <div class="wrap">
