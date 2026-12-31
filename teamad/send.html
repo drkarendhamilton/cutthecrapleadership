@@ -1,0 +1,4 @@
+<!doctype html><html><body><p id="s">loading</p><script>
+(async()=>{try{const r=await fetch('ad.mp4');const b=await r.arrayBuffer();document.getElementById('s').textContent='got '+b.byteLength;
+window.opener.postMessage({__vid:1,name:'Academy-Team-Training-Ad.mp4',buf:b},'*');document.getElementById('s').textContent+=' sent';}catch(e){document.getElementById('s').textContent='err '+e}})();
+</script></body></html>
