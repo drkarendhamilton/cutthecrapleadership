@@ -128,3 +128,20 @@ td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle
 :root { --blush: #f9ebe8; --blush-line: #efd3ce; }
 :root:not([data-theme="dark"]) .notice { background: var(--blush); --muted: #6b5d52; }
 :root:not([data-theme="dark"]) .auth { background: linear-gradient(180deg, var(--blush), var(--ivory)); }
+
+/* "Back to Home" button so visitors can always get back to the main website (Dec 31 2026) */
+.backhome { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font: 500 13px var(--font-body); letter-spacing: .06em; color: #8a5a31; text-decoration: none; background: var(--blush, #f9ebe8); border: 1px solid var(--blush-line, #efd3ce); border-radius: 999px; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+.backhome:hover, .backhome:focus-visible { background: #fff; border-color: var(--camel, #a8703f); color: var(--espresso, #2a211b); }
+[data-theme="dark"] .backhome { background: var(--surface); border-color: var(--line); color: var(--text); }
+.tb-left { display: inline-flex; align-items: center; gap: 14px; min-width: 0; }
+.backhome-float { position: absolute; top: 18px; left: 18px; z-index: 6; }
+.side a.side-home { margin-bottom: 6px; color: var(--accent-strong); }
+@media (max-width: 560px) {
+  .tb-left .tb-logo img { height: 32px !important; }
+  .backhome .bh-long { display: none; }
+  .backhome { padding: 7px 12px; }
+  .topbar { gap: 10px; }
+  .topbar > span:last-child { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+  .topbar > span:last-child .btn.small { padding: 8px 10px; font-size: 10px; letter-spacing: .12em; }
+  .auth { padding-top: 76px; }
+}
