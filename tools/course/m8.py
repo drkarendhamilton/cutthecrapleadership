@@ -18,7 +18,7 @@ LESSONS.append(dict(title="Module 8 Opening: Boundaries and the Long Game", kind
     after="<h3>By the end of this module, you will be able to</h3><ol><li>Tell the difference between service and a missing boundary.</li><li>Hand work back with clear ownership, authority and support.</li><li>Use the Three-Column Handoff, and build your 90-day plan for visible change.</li></ol>",
 )))
 
-LESSONS.append(dict(title="Lesson 8.1: The Debt You Invented", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 8.1: The Debt You Invented", kind="video", minutes=3, body=dict(
     summary="Carrying people who aren't ready isn't loyalty, and constant availability isn't commitment.",
     transcript=P(
         "There's one version of this that nearly defined my career, because it disguises itself as loyalty.",
@@ -34,7 +34,7 @@ LESSONS.append(dict(title="Lesson 8.1: The Debt You Invented", kind="video", min
                 wrong="Not quite. Look for the work that belongs to someone else but keeps coming back to you.")],
 )))
 
-LESSONS.append(dict(title="Lesson 8.2: How to Hand Work Back Without Abandoning People", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 8.2: How to Hand Work Back Without Abandoning People", kind="video", minutes=3, body=dict(
     summary="Delegation transfers the work, not your duty to support it. And sometimes the boundary is leaving.",
     transcript=P(
         "Start with the ownership question. Is this a decision my role must make, an outcome I must oversee, or a task someone else can responsibly do? Those are different. Delegation can't erase duties that belong to a leader.",
@@ -50,7 +50,7 @@ LESSONS.append(dict(title="Lesson 8.2: How to Hand Work Back Without Abandoning 
                 wrong="Not quite. A handoff needs the result, authority, support and a checkpoint.")],
 )))
 
-LESSONS.append(dict(title="From the Book: Lead Clear", kind="reading", minutes=6, body=dict(
+LESSONS.append(dict(title="From the Book: Lead Clear", kind="reading", minutes=2, body=dict(
     summary="A short reading from Chapter 8 and the Conclusion of Cut the CRAP Leadership (pages 78 to 87).",
     html=P("Let's go back to where we started. Cut complacency that excuses decline. Cut red tape that wastes time without protecting anyone. Cut assumptions that turn guesses into judgments. Cut politics that places appearances above integrity. But never cut standards, fairness or compassion. Those aren't the CRAP. Those are the reasons we lead.",
            "This work will make you uncomfortable. Name the problem anyway. Don't dress it up, but don't weaponize it either. Care is not the absence of consequences. It's making sure the consequences are honest, proportionate and tied to a legitimate responsibility.",
@@ -60,7 +60,7 @@ LESSONS.append(dict(title="From the Book: Lead Clear", kind="reading", minutes=6
          + "<h3>The 30-day rescue audit</h3><p>For the next month, each time someone brings a problem back to you, mark it: a decision only you can make, a situation that needs your oversight, or a task someone else can own with support. If you keep taking back the third kind, change the handoff.</p><p class=\"muted\">Go deeper: Chapter 8 and the Conclusion, plus “Final Field Guide: 90 Days of Visible Change,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
-LESSONS.append(dict(title="Workplace Scenario: The Report You Keep Rewriting", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Workplace Scenario: The Report You Keep Rewriting", kind="scenario", minutes=4, body=dict(
     summary="Practice the handoff. Choose what you would do, and see what happens next.",
     setup=P("For months you've been staying late to rewrite Jamie's monthly client report. Jamie is capable, but the reports come in rough, and it's faster to fix them yourself.",
             "You're exhausted, and you've missed two of your own planning deadlines."),
@@ -86,7 +86,7 @@ LESSONS.append(dict(title="Workplace Scenario: The Report You Keep Rewriting", k
     close="<p><strong>The lesson:</strong> a boundary says, “I respect you enough to let you carry what belongs to you, and I respect this mission enough to carry what belongs to me.”</p>",
 )))
 
-LESSONS.append(dict(title="Lesson 8.3: Your Tool, the Three-Column Handoff", kind="video", minutes=4, body=dict(
+LESSONS.append(dict(title="Lesson 8.3: Your Tool, the Three-Column Handoff", kind="video", minutes=2, body=dict(
     summary="Sort your obligations by accountability, not by who asked loudest.",
     transcript=P(
         "Your final tool is the Three-Column Handoff.",
@@ -117,24 +117,24 @@ LESSONS.append(dict(title="Your Turn: The Three-Column Handoff", kind="activity"
     ],
 )))
 
-LESSONS.append(dict(title="Module 8 Quiz", kind="quiz", minutes=10, body=dict(
+LESSONS.append(dict(title="Module 8 Quiz", kind="quiz", minutes=6, body=dict(
     summary="Eight questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What happens when a leader tries to rescue everyone?", options=["The team gets stronger", "The leader and the team both burn out", "Results always improve", "People feel more independent"], answer=1,
+        dict(q="What happens when a leader tries to rescue everyone?", options=["People feel cared for and do more", "The team learns by watching the leader", "Results improve, but only for a while", "The leader and the team both burn out"], answer=3,
              explain="Rescuing burns out the team (who never build the muscle) and the leader (whose well runs dry)."),
-        dict(q="What did Dr. K realize about the “debt” she felt she owed people who developed her?", options=["She owed them promotions", "It was a debt she'd invented; you honor them by becoming excellent", "She should stay in the same role forever", "She owed them her time every night"], answer=1,
+        dict(q="What did Dr. K realize about the “debt” she felt she owed people who developed her?", options=["She had invented it; you honor them by becoming excellent", "She owed them her loyalty for as long as she led", "She could repay it by taking on some of their work", "She owed them a promotion once she had the authority"], answer=0,
              explain="Being developed doesn't obligate you to lower your standards forever out of gratitude."),
-        dict(q="“A depleted leader is not noble; they're just ______.”", options=["tired", "unavailable in slow motion", "dedicated", "underpaid"], answer=1,
+        dict(q="“A depleted leader is not noble; they're just ______.”", options=["carrying what others won't", "dedicated to the very end", "unavailable in slow motion", "waiting for a little help"], answer=2,
              explain="Protect your capacity like a team resource."),
-        dict(q="Which statement is NOT real delegation?", options=["“Here's the result, deadline, your decision rights and our check-in date.”", "“You handle it.”", "“Tell me what support you need.”", "“Bring me an update on Friday.”"], answer=1,
+        dict(q="Which statement is NOT real delegation?", options=["“Tell me what support you need to get this done.”", "“You handle it. I trust you with this one.”", "“Bring me an update on Friday before noon.”", "“Here's the result, the deadline and what you can decide.”"], answer=1,
              explain="“You handle it” isn't delegation. A handoff needs a result, authority, support and a checkpoint."),
-        dict(q="A request truly isn't yours. What's a good boundary sentence?", options=["“I'm so sorry, I just can't, I feel terrible...”", "“I can't take ownership of that, but I can point you to the person or process responsible.”", "“Not my problem.”", "“Fine, I'll do it.”"], answer=1,
+        dict(q="A request truly isn't yours. What's a good boundary sentence?", options=["“That's not my problem, so you'll need to figure it out.”", "“I'm so sorry, I feel terrible, I just can't, please forgive me.”", "“I can't take that on, but I can point you to who's responsible.”", "“I'll do it this time, but next time please ask somebody else.”"], answer=2,
              explain="Offer a boundary instead of an apology marathon."),
-        dict(q="Which column holds work you've delegated but are still accountable for?", options=["Mine to Decide", "Mine to Oversee", "Not Mine to Own", "Someone else's problem"], answer=1,
+        dict(q="Which column holds work you've delegated but are still accountable for?", options=["Not Mine to Own", "Mine Until Friday", "Mine to Decide", "Mine to Oversee"], answer=3,
              explain="Mine to Oversee: someone else does the work; you remain accountable for the outcome."),
-        dict(q="When might stepping away from a role be a leadership decision?", options=["After any disagreement", "When you can no longer serve with integrity, after weighing facts and obligations, and with an orderly transition", "Whenever you're tired", "Never"], answer=1,
+        dict(q="When might stepping away from a role be a leadership decision?", options=["When you're tired, and stepping back quickly feels like the healthiest choice", "When you can't serve with integrity, and you've planned an orderly transition", "When you've disagreed with the people above you and they won't change course", "Never, because a leader who steps away has let down the people they serve"], answer=1,
              explain="Leaving shouldn't be the first reaction, and it doesn't erase duties. It clarifies which remain."),
-        dict(q="What is the course's final advice about making change?", options=["Do everything at once", "Pick one cut, make it responsibly, and check whether the work is better", "Wait for a new budget", "Ask the board first"], answer=1,
+        dict(q="What is the course's final advice about making change?", options=["Pick one cut, make it responsibly, and check whether the work is better", "Make every cut at once, so the team only has to go through it one time", "Wait for the new budget, so the changes you make are fully supported", "Bring the full list to the board and let them decide where to start"], answer=0,
              explain="Don't try to do it all at once. Pick one, start with yourself, and follow through."),
     ],
 )))
@@ -181,7 +181,7 @@ LESSONS.append(dict(title="Course Evaluation", kind="activity", minutes=4, body=
     ],
 )))
 
-LESSONS.append(dict(title="Course Close: Lead Clear", kind="video", minutes=3, body=dict(
+LESSONS.append(dict(title="Course Close: Lead Clear", kind="video", minutes=2, body=dict(
     summary="Dr. K's closing words, and how to claim your certificate.",
     transcript=P(
         "You did it. You've finished all eight modules. I'm proud of you, and I mean that.",

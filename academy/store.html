@@ -24,7 +24,10 @@
   <p id="orgline" style="margin-top:12px;font-size:15px">Buying for a company or organization? <a href="#organizations">See team pricing and what your organization gets &darr;</a></p>
   <section id="organizations" class="card" aria-labelledby="orgh" style="margin-top:22px;background:var(--blush,var(--surface-2));border-color:var(--blush-line,var(--line));border-left:3px solid var(--gold,#c49a5e)">
     <p class="eyebrow">For companies and organizations</p>
-    <h2 id="orgh" style="margin-top:6px">Professional development for your whole team</h2>
+    <h2 id="orgh" style="margin-top:6px">Start here: the 90-Day Team Program</h2>
+    <p class="muted" style="max-width:760px">A live CRAP Audit workshop with your team, a seat in the 90-Day Transformation Program for each leader, and a second audit at Day 90, so you can see what changed.</p>
+    <p style="margin:12px 0 22px"><a class="btn small" href="../workshops.html#team-program">See How It Works</a></p>
+    <h3>Professional development for your whole team</h3>
     <p class="muted" style="max-width:760px">Enroll your leaders, a department or your whole staff. Every team enrollment includes everything in one place:</p>
     <div class="grid" style="gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0 4px">
       <ul style="margin:0;padding-left:20px;line-height:1.75">
@@ -107,7 +110,7 @@
     <div class="grid" style="gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
       <div><h3>Lifetime access</h3><p class="muted">Courses, programs and downloads you buy are yours for as long as the Academy exists, including updates to that course. Learn at your own pace, on any device.</p></div>
       <div><h3>Refunds</h3><p class="muted">Courses and programs: a full refund within 7 days of purchase if you have completed less than 25% of the course. No refunds after 7 days. Digital downloads are final once downloaded. Email <a href="mailto:info@cutthecrapleadership.com">info@cutthecrapleadership.com</a> to request a refund.</p></div>
-      <div><h3>Executive Membership</h3><p class="muted">Billed monthly, with access to every course while your membership is active. Cancel anytime from <strong>My membership</strong> in your dashboard; access continues to the end of the period you have paid for. Partial months are not refunded.</p></div>
+      <div><h3>Executive Membership</h3><p class="muted">Billed monthly, with a <strong>three-month minimum</strong>. You have every course while your membership is active, and it renews each month until you cancel. You can cancel online at any time from <strong>My membership</strong> in your dashboard. If you cancel in the first three months, your membership ends after the third month. After that, it ends when the month you have paid for ends. Partial months are not refunded.</p></div>
       <div><h3>Teams and organizations</h3><p class="muted">Academy courses and programs can be used as professional development training for your staff. Buying for 5 or more people? Team pricing runs from 10% to 25% off by team size (custom quote for 100 or more); request a quote and pay by secure invoice. Churches and ministries, nonprofits, and schools and educators receive 15% off courses, programs and team purchases once verified: <a href="mission-discount.html">upload your proof</a>. <a href="../workshops.html#academy-teams">Request team pricing</a>.</p></div>
       <div><h3>Certificates</h3><p class="muted">Finish every lesson and pass every module quiz to earn a verified certificate of completion. It shows your name and the date you completed the course, and it can&rsquo;t be edited. The Academy is professional development, not an accredited school: certificates, badges and transcripts are not academic credit, a degree, a license or CEUs.</p></div>
       <div><h3>Secure checkout and privacy</h3><p class="muted">Payments are processed by Stripe; your card details never touch our site. We never sell your information. Read our <a href="../privacy.html">Privacy &amp; Data Statement</a>.</p></div>
@@ -145,6 +148,14 @@ if (new URLSearchParams(location.search).get('cancelled')) $('#msg').innerHTML =
 let all = [];
 const GROUPS = [['book','The Book'],['course','Courses'],['program','Programs'],['bundle','Bundles'],['digital','Tools & Workbooks'],['membership','Membership']];
 const KINDS = window.CTC_KINDS;
+// Shared lessons, said up front. Counted from the course files (tools/course): lessons reused word for word.
+const SHARES = (n, total, mod) => `${n} of its ${total} lessons also appear in <em>The Art of Leading with Clarity</em>, Module ${mod}. If you own that course, this one adds more lessons and practice on the same topic.`;
+const OVERLAP = {
+  'say-the-real-thing-course': SHARES(6, 22, 5), 'coach-down-learn-up-course': SHARES(6, 23, 6),
+  'fair-by-design-course': SHARES(6, 22, 4), 'stop-carrying-course': SHARES(6, 21, 8),
+  'three-course-bundle': 'The four focused courses each share 6 lessons with <em>The Art of Leading with Clarity</em>. For the most new material, choose three focused courses, or choose the full course by itself.',
+};
+const MIN_MONTHS = 3; // Executive Membership minimum; keep the same as MIN_MONTHS in supabase/functions/create-checkout
 const card = (p) => {
   const soon = p.status !== 'published' && p.slug !== 'crap-leadership-self-assessment';
   return `<article class="card lift" style="display:flex;flex-direction:column">
@@ -152,7 +163,8 @@ const card = (p) => {
     <h3 style="margin-top:12px">${esc(p.title)}</h3>
     <p class="muted" style="margin:8px 0 12px">${esc(p.subtitle || '')}</p>
     ${p.outline?.length ? `<details style="margin-bottom:14px"><summary style="cursor:pointer;color:var(--accent-strong);font-size:14px">What&rsquo;s inside</summary><ul style="margin:10px 0 0 18px;font-size:14px;line-height:1.6">${p.outline.map(o => `<li style="margin-bottom:6px">${esc(o)}</li>`).join('')}</ul></details>` : ''}
-    <p class="display" style="font-size:30px;margin-top:auto">${p.price_cents ? money(p.price_cents, p.currency) : 'Free'}${p.billing === 'monthly' ? '<span class="muted" style="font-size:15px"> / month</span>' : ''}</p>
+    ${OVERLAP[p.slug] ? `<p class="overlap" style="font-size:14px;line-height:1.55;margin:0 0 14px;padding:10px 12px;background:var(--blush,#f9ebe8);border-left:2px solid var(--camel,#a8703f);color:#2a211b"><strong>Good to know:</strong> ${OVERLAP[p.slug]}</p>` : ''}
+    <p class="display" style="font-size:30px;margin-top:auto">${p.price_cents ? money(p.price_cents, p.currency) : 'Free'}${p.billing === 'monthly' ? '<span class="muted" style="font-size:15px"> / month</span>' : ''}</p>${p.billing === 'monthly' ? `<p class="muted" style="font-size:14px;margin-top:4px">Three-month minimum (${money(p.price_cents * MIN_MONTHS, p.currency)} in total), then month to month.</p>` : ''}
     ${p.slug === 'crap-leadership-self-assessment' ? `<a class="btn" style="margin-top:16px;width:100%;text-align:center" href="../assessment/">Take It Free Online</a>`
      : soon ? `<button class="btn ghost" style="margin-top:16px;width:100%" data-notify="${esc(p.title)}">Notify Me</button>`
            : `<button class="btn" style="margin-top:16px;width:100%" data-slug="${esc(p.slug)}">${p.kind === 'book' ? (p.slug.includes('bundle') ? 'Buy the Bundle' : 'Buy the eBook') : p.slug === 'three-course-bundle' ? 'Choose Your Three' : p.billing === 'monthly' ? 'Join' : !p.price_cents ? 'Get it free' : p.kind === 'digital' ? 'Buy &amp; Download' : 'Enroll'}</button>`}
@@ -214,6 +226,10 @@ if (!connected) notConnected($('#list')); else {
     if (pick) { const box = pick.closest('.bundle-pick'); const n = box.querySelectorAll('input[data-pick]:checked').length;
       box.querySelectorAll('input[data-pick]:not(:checked)').forEach(i => i.disabled = n >= 3);
       box.querySelector('.go').disabled = n !== 3; box.querySelector('.count').textContent = `${n} of 3 chosen`; return; }
+    const agree = e.target.closest('.member-terms .agree');
+    if (agree) { agree.closest('.member-terms').querySelector('.join').disabled = !agree.checked; return; }
+    const join = e.target.closest('button.join');
+    if (join) return checkout(join, [join.dataset.join], { minimumAccepted: true });
     const go = e.target.closest('button.go');
     if (go) { const picks = [...go.closest('.bundle-pick').querySelectorAll('input[data-pick]:checked')].map(i => i.dataset.pick);
       return checkout(go, ['three-course-bundle'], { bundleChoices: picks }); }
@@ -226,6 +242,17 @@ if (!connected) notConnected($('#list')); else {
         ${courses.map(c => `<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px;cursor:pointer"><input type="checkbox" data-pick="${esc(c.slug)}" style="width:auto;margin-top:3px"> <span>${esc(c.title)} <span class="muted">(${money(c.price_cents, c.currency)} value)</span></span></label>`).join('')}
         <p class="muted count" style="font-size:13px;margin:8px 0">0 of 3 chosen</p>
         <button class="btn go" style="width:100%" disabled>Continue to Checkout</button></div>`);
+      b.remove(); return;
+    }
+    // Membership: say the three-month minimum plainly and get a clear yes before checkout.
+    const prod = all.find(p => p.slug === b.dataset.slug);
+    if (prod?.billing === 'monthly') {
+      const each = money(prod.price_cents, prod.currency), total = money(prod.price_cents * MIN_MONTHS, prod.currency);
+      b.insertAdjacentHTML('beforebegin', `<div class="member-terms" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;line-height:1.6">
+        <p style="font-weight:500;margin-bottom:6px">Before you join</p>
+        <ul style="margin:0 0 10px 18px"><li>${each} today, then ${each} each month, plus any sales tax.</li><li>There is a three-month minimum, ${total} in total.</li><li>After that, it renews each month until you cancel.</li><li>You can cancel online at any time from your dashboard. If you cancel in the first three months, your membership ends after the third month.</li></ul>
+        <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.5;color:inherit"><input type="checkbox" class="agree" style="width:auto;margin-top:4px"> <span>I understand the three-month minimum and that my membership renews each month until I cancel.</span></label>
+        <button class="btn join" data-join="${esc(prod.slug)}" style="width:100%;margin-top:12px" disabled>Continue to Checkout</button></div>`);
       b.remove(); return;
     }
     return checkout(b, [b.dataset.slug]);
@@ -244,6 +271,6 @@ if (!connected) notConnected($('#list')); else {
   </form>
 </dialog>
 <script src="/track.js?v=2" defer></script>
-<script src="/chat.js?v=7" defer></script>
+<script src="/chat.js?v=8" defer></script>
 </body>
 </html>

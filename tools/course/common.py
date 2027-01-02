@@ -28,7 +28,7 @@ def evaluation(course_name):
         ]))
 
 def close(course_name, recap, assignment, next_step):
-    return dict(title="Course Close", kind="video", minutes=3, body=dict(
+    return dict(title="Course Close", kind="video", minutes=2, body=dict(
         summary="Dr. K's closing words, and how to claim your certificate.",
         transcript=P(f"You've finished <em>{course_name}</em>. Well done.", *recap,
                      f"Your assignment: {assignment}", next_step,

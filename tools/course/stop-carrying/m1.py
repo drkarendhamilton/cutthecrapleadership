@@ -8,7 +8,7 @@ OBJECTIVES = ["See how rescuing burns out both the team and the leader",
               "Count the real cost of an automatic yes"]
 LESSONS = []
 
-LESSONS.append(dict(title="Welcome: Being Needed Isn't the Same as Being Valuable", kind="video", minutes=3, is_preview=True, body=dict(
+LESSONS.append(dict(title="Welcome: Being Needed Isn't the Same as Being Valuable", kind="video", minutes=2, is_preview=True, body=dict(
     summary="For most of her life, Dr. K was everyone's fixer. This course is what she learned.",
     transcript=P(
         "Hi, I'm Dr. Karen Hamilton. Welcome to <em>Stop Carrying What Isn't Yours</em>.",
@@ -21,7 +21,7 @@ LESSONS.append(dict(title="Welcome: Being Needed Isn't the Same as Being Valuabl
 
 LESSONS.append(reuse(8, 1, "Lesson 1.1: The Debt You Invented"))
 
-LESSONS.append(dict(title="Lesson 1.2: You Can't Empower People While Doing Their Thinking", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 1.2: You Can't Empower People While Doing Their Thinking", kind="video", minutes=2, body=dict(
     summary="When the system quietly organizes itself around the leader's exhaustion.",
     transcript=P(
         "I've spent enough time developing people to know how attractive the rescuer role is.",
@@ -36,7 +36,7 @@ LESSONS.append(dict(title="Lesson 1.2: You Can't Empower People While Doing Thei
                 answer=1, right="Right. Oversight without becoming the permanent production department.", wrong="Not quite. Look for the option that builds the team's ability to meet the standard.")],
 )))
 
-LESSONS.append(dict(title="Lesson 1.3: The Real Cost of an Automatic Yes", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 1.3: The Real Cost of an Automatic Yes", kind="video", minutes=2, body=dict(
     summary="Every yes spends time, attention, credibility or resources that can't be spent twice.",
     transcript=P(
         "An entrepreneur learns quickly that every yes has a cost. Time spent rescuing work someone else could own is time taken from clients, from building the business, from developing people.",
@@ -64,20 +64,20 @@ LESSONS.append(dict(title="Your Turn: Start Your 30-Day Rescue Audit", kind="act
     ],
 )))
 
-LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What braided together in Dr. K's habit of fixing everything?", options=["Speed and skill", "Loving to see people win, and feeling valuable when needed", "Fear and anger", "Ambition and money"], answer=1,
+        dict(q="What braided together in Dr. K's habit of fixing everything?", options=["Working faster than others, and being better at the details", "Fearing she would fail, and resenting the people who did", "Loving to see people win, and feeling valuable when needed", "Wanting to move up, and needing people to notice her work"], answer=2,
              explain="For years she couldn't tell where one ended and the other began."),
-        dict(q="Carrying people who aren't ready for a role:", options=["Is loyalty", "Exposes them and slows everyone around them", "Builds confidence", "Is required by gratitude"], answer=1,
+        dict(q="Carrying people who aren't ready for a role:", options=["Builds their confidence until they catch up", "Gives the rest of the team a good example", "Shows them the loyalty that they've earned", "Exposes them and slows everyone around them"], answer=3,
              explain="It may be avoidance disguised as generosity."),
-        dict(q="Every vacation becomes a string of emergency calls. That's most likely:", options=["Dedication", "A system that can't function without one person", "Normal leadership", "A sign of a strong team"], answer=1,
+        dict(q="Every vacation becomes a string of emergency calls. That's most likely:", options=["A system that can't function without one person", "A leader who is dedicated to doing the job well", "A busy season that will settle down by itself", "A team that respects the leader's judgment"], answer=0,
              explain="What looks like dedication may be a warning light."),
-        dict(q="What's the better question than “How do I stop caring?”", options=["“Who can I blame?”", "“What does responsible support look like when I'm not doing another person's work?”", "“How do I do more?”", "“Who will do it for free?”"], answer=1,
+        dict(q="What's the better question than “How do I stop caring?”", options=["“Who else could I ask to carry this, so I don't have to?”", "“How can I get more done, so that there's enough of me?”", "“What does support look like when I'm not doing their work?”", "“What would happen if I simply stopped helping altogether?”"], answer=2,
              explain="Sometimes the answer is a deadline, training, a hard conversation, or moving the decision."),
-        dict(q="Which is a question to ask before saying yes?", options=["Will they like me?", "What must stop or change to make room?", "Is it interesting?", "Who else said no?"], answer=1,
+        dict(q="Which is a question to ask before saying yes?", options=["Has somebody else already turned it down?", "What must stop or change to make room?", "Will they think less of me if I say no?", "Is this something I'd enjoy working on?"], answer=1,
              explain="If nothing can stop, the answer may be “not now” or “not in that form.”"),
-        dict(q="In the 30-day rescue audit, what's the warning sign?", options=["Making decisions only you can make", "Repeatedly taking back tasks someone else could own", "Overseeing delegated work", "Saying no"], answer=1,
+        dict(q="In the 30-day rescue audit, what's the warning sign?", options=["Making the decisions that only you are able to make", "Telling someone that you can't take on one more thing", "Checking in on the work that you've delegated to others", "Repeatedly taking back tasks someone else could own"], answer=3,
              explain="If you keep taking back the third kind, you're teaching dependency."),
     ],
 )))

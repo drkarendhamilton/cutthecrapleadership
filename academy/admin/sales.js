@@ -294,12 +294,24 @@ function quote() {
   if (!seats) { $('#slQOut').value = ''; $('#slQNote').textContent = 'Enter the number of leaders.'; return; }
   if (!r.ok) { $('#slQOut').value = ''; $('#slQNote').textContent = r.msg; return; }
   $('#slQNote').textContent = `Team discount ${r.pct}%${$('#slQMission').checked ? `, then the ${MISSION_PCT}% mission discount on top (only after their proof is approved)` : ''}. Tennessee sales tax is added where it applies; confirm with your tax preparer.`;
+  const AUDIT = { half: ['half-day', 300000], full: ['full-day', 450000] }[$('#slQAudit').value];
+  // Company offer: audit workshop first, program seats for the leaders, and the same audit again at Day 90.
+  const ninety = AUDIT && /90-Day/i.test(title);
   $('#slQOut').value =
-`${title} for a team of ${seats}
+`${ninety ? `The 90-Day Team Program for ${seats} leaders
+
+Day 1: a live CRAP Audit workshop (${AUDIT[0]}) with your team
+Days 1 to 90: a 90-Day Transformation Program seat for each leader
+Day 90: the same audit again, so you can see what changed
+
+Program seats` : `${title} for a team of ${seats}`}
 
 List price: ${money(unit)} per person
 Team rate (${r.pct}% off for ${seats} people): ${money(r.afterTeam)} per person${$('#slQMission').checked ? `\nMission discount (${MISSION_PCT}% for churches, nonprofits and schools): ${money(r.each)} per person` : ''}
-Total for ${seats} people: ${money(r.total)} (list ${money(r.list)})
+Total for ${seats} people: ${money(r.total)} (list ${money(r.list)})${AUDIT ? `
+
+CRAP Audit workshop, ${AUDIT[0]}: from ${money(AUDIT[1])}, plus travel
+Seats and workshop together: from ${money(r.total + AUDIT[1])}, plus travel` : ''}
 
 Each person gets their own sign-in, a certificate of completion and a badge. You get reports that show who finished what. Sales tax is added where it applies. This quote is good for 30 days.
 

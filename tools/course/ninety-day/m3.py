@@ -6,7 +6,7 @@ OBJECTIVES = ["Check whether the change works without constant intervention",
               "Make sure managers apply the same expectation and people know where to raise concerns",
               "Adjust based on evidence, not on defending the original idea"]
 LESSONS = [
- dict(title="Days 31 to 60: Make It Hold", kind="video", minutes=3, body=dict(
+ dict(title="Days 31 to 60: Make It Hold", kind="video", minutes=2, body=dict(
     summary="The next thirty days decide whether this becomes a standard or fades into another announcement.",
     transcript=P(
         "The first thirty days tested the cut. The next thirty decide whether it becomes a new standard, or fades into another announcement.",

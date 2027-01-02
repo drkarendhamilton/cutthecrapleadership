@@ -19,7 +19,7 @@ LESSONS.append(dict(title="Module 5 Opening: Clarity Is a Discipline", kind="vid
     after="<h3>By the end of this module, you will be able to</h3><ol><li>Tell the truth clearly, without cruelty or vagueness.</li><li>Choose the right conversation: coaching, accountability or a sensitive report.</li><li>Use the Truth-to-Action Conversation and follow it all the way to action.</li></ol>",
 )))
 
-LESSONS.append(dict(title="Lesson 5.1: The Price of Being Too Nice, and Too Harsh", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 5.1: The Price of Being Too Nice, and Too Harsh", kind="video", minutes=3, body=dict(
     summary="Warmth can't replace a standard, and “brutal honesty” isn't courage.",
     transcript=P(
         "Early in my career, I wanted people to know I cared. I was accessible. I gave second chances. I worked hard to keep relationships intact. And I learned something I wish I'd known sooner: warmth cannot replace a standard.",
@@ -36,7 +36,7 @@ LESSONS.append(dict(title="Lesson 5.1: The Price of Being Too Nice, and Too Hars
                 wrong="Not quite. Look for the answer with a fact, an impact, a question and a next step.")],
 )))
 
-LESSONS.append(dict(title="Lesson 5.2: Three Conversations, Three Different Purposes", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 5.2: Three Conversations, Three Different Purposes", kind="video", minutes=3, body=dict(
     summary="Coaching, accountability and a sensitive report each need a different approach.",
     transcript=P(
         "Here's a mistake I see all the time: using one style of conversation for every situation.",
@@ -52,7 +52,7 @@ LESSONS.append(dict(title="Lesson 5.2: Three Conversations, Three Different Purp
                 wrong="Not quite. A concern about conduct like this isn't ordinary coaching. It needs a fair, formal process.")],
 )))
 
-LESSONS.append(dict(title="From the Book: The Moment After You Say It", kind="reading", minutes=6, body=dict(
+LESSONS.append(dict(title="From the Book: The Moment After You Say It", kind="reading", minutes=2, body=dict(
     summary="A short reading from Chapter 5 of Cut the CRAP Leadership (pages 51 to 60).",
     html=P("A difficult conversation has two parts: what the leader says, and what happens after the words land. Many leaders prepare the opening sentence, deliver it, and then either retreat or talk too much. The employee leaves confused about the expectation, and the leader mistakes relief for resolution.",
            "Begin with the behavior and its impact, then stop long enough to hear the answer. You may discover an obstacle, a misunderstanding, or a problem that does require accountability. Don't decide the motive before the conversation starts.",
@@ -62,7 +62,7 @@ LESSONS.append(dict(title="From the Book: The Moment After You Say It", kind="re
          + "<h3>Before the conversation ends, ask yourself</h3><ul><li>Have I told the truth?</li><li>Have I respected this person?</li><li>Have I listened?</li><li>Have I set an action I will actually take?</li></ul><p class=\"muted\">Go deeper: Chapter 5, “Say the Real Thing,” in <em>Cut the CRAP Leadership</em>, and the Difficult Conversation Field Guide in Part Three.</p>",
 )))
 
-LESSONS.append(dict(title="Workplace Scenario: The Missed Deadline", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Workplace Scenario: The Missed Deadline", kind="scenario", minutes=4, body=dict(
     summary="Practice the conversation. Choose what you would say, and see what happens next.",
     setup=P("Alex is a well-liked, capable team member. Alex's monthly report has come in late for the second month in a row, and the team couldn't finish its review on time either month.",
             "You've been putting off the conversation because Alex has a lot going on and everyone likes working with Alex."),
@@ -90,7 +90,7 @@ LESSONS.append(dict(title="Workplace Scenario: The Missed Deadline", kind="scena
     close="<p><strong>The lesson:</strong> the question isn't whether you had the courage to speak. It's whether the person knows the standard, the next step, and the date you'll revisit the result.</p>",
 )))
 
-LESSONS.append(dict(title="Lesson 5.3: Your Tool, the Truth-to-Action Conversation", kind="video", minutes=4, body=dict(
+LESSONS.append(dict(title="Lesson 5.3: Your Tool, the Truth-to-Action Conversation", kind="video", minutes=2, body=dict(
     summary="Five steps: fact, impact, listen, action, follow-through.",
     transcript=P(
         "Your tool for this module is the Truth-to-Action Conversation. Five steps.",
@@ -124,24 +124,24 @@ LESSONS.append(dict(title="Your Turn: Plan Your Truth-to-Action Conversation", k
     ],
 )))
 
-LESSONS.append(dict(title="Module 5 Quiz", kind="quiz", minutes=10, body=dict(
+LESSONS.append(dict(title="Module 5 Quiz", kind="quiz", minutes=6, body=dict(
     summary="Eight questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What did Dr. K learn from softening feedback too much?", options=["It preserved dignity", "It preserved confusion, and the work stayed undone", "It always works with high performers", "It's the best way to keep people"], answer=1,
+        dict(q="What did Dr. K learn from softening feedback too much?", options=["It preserved confusion, and the work stayed undone", "It works well with people who perform at a high level", "It keeps good people from leaving before they're ready", "It preserved dignity, and the work slowly improved"], answer=0,
              explain="Softened feedback left the person believing everything was fine. She'd confused being liked with being trusted."),
-        dict(q="Why isn't “brutal honesty” courage?", options=["It's too slow", "It damages dignity and calls it transparency", "It's against the law", "It's too formal"], answer=1,
+        dict(q="Why isn't “brutal honesty” courage?", options=["It takes too long to get to the real point", "It damages dignity and calls it transparency", "It only works on people who trust you already", "It leaves out the consequence the person faces"], answer=1,
              explain="If you have to destroy someone's dignity to prove you're telling the truth, you've missed the point."),
-        dict(q="Which of these is NOT one of the three sentences a leader must be able to say?", options=["“I was wrong.”", "“I don't know.”", "“I need to make this right.”", "“I'm always right.”"], answer=3,
+        dict(q="Which of these is NOT one of the three sentences a leader must be able to say?", options=["“I'm always right.”", "“I don't know.”", "“I need to make this right.”", "“I was wrong.”"], answer=0,
              explain="The three are: I was wrong. I don't know. I need to make this right."),
-        dict(q="Expectations were clear, support was given, and a commitment was missed. Which conversation is this?", options=["Coaching", "Accountability", "Sensitive report", "Performance celebration"], answer=1,
+        dict(q="Expectations were clear, support was given, and a commitment was missed. Which conversation is this?", options=["Celebration", "Sensitive report", "Accountability", "Coaching"], answer=2,
              explain="That's accountability: name the measurable gap and agree on a reliable plan."),
-        dict(q="What is the right first response to a report of possible misconduct?", options=["Investigate it yourself in a hallway chat", "Decide who's right", "Thank them, take it seriously, document it and route it to the proper process", "Tell them to handle it themselves"], answer=2,
+        dict(q="What is the right first response to a report of possible misconduct?", options=["Look into it quietly yourself before you involve anyone else", "Thank them, document it and route it to the proper process", "Ask both people to sit down together and work through it", "Tell them you'll keep it between you until there's more proof"], answer=1,
              explain="A sensitive report needs a fair, formal process and protection against retaliation."),
-        dict(q="In the Truth-to-Action Conversation, what comes right after stating the fact?", options=["The consequence", "The impact", "The deadline", "The apology"], answer=1,
+        dict(q="In the Truth-to-Action Conversation, what comes right after stating the fact?", options=["The deadline", "The consequence", "The apology", "The impact"], answer=3,
              explain="Fact, impact, listen, action, follow-through."),
-        dict(q="What does “negotiate the action, not the truth” mean?", options=["The facts are open to debate", "Keep the facts and standard firm, and work out the plan and support together", "Let the employee set the standard", "Avoid the facts if they upset people"], answer=1,
+        dict(q="What does “negotiate the action, not the truth” mean?", options=["Let the facts stay open until both of you can agree on them", "Leave out the facts that upset people and focus on next steps", "Hold the facts and standard firm, and work out the plan together", "Let the employee set the standard, since they'll carry the work"], answer=2,
              explain="The truth stays; the plan, support and timing are what you work out together."),
-        dict(q="When is a difficult conversation complete?", options=["When you've said the hard thing", "When both people feel relieved", "When there's an action, an owner and a review date, and you follow up", "When HR is informed"], answer=2,
+        dict(q="When is a difficult conversation complete?", options=["When it's been written up and HR has a copy of it on file", "When both people leave the room feeling relieved and respected", "When you've finally said the hard thing you've been putting off", "When there's an action, an owner and a review date, and you follow up"], answer=3,
              explain="Naming is the first act of courage. Follow-through is the next."),
     ],
 )))

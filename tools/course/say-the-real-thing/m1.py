@@ -21,7 +21,7 @@ LESSONS.append(dict(title="Welcome: Clarity Is a Discipline", kind="video", minu
 
 LESSONS.append(reuse(5, 1, "Lesson 1.1: The Price of Being Too Nice, and Too Harsh"))
 
-LESSONS.append(dict(title="Lesson 1.2: The Words People Can Actually Act On", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 1.2: The Words People Can Actually Act On", kind="video", minutes=3, body=dict(
     summary="Compassion confused with ambiguity, and why assertiveness and listening belong together.",
     transcript=P(
         "A leader can talk for twenty minutes and still never tell a person what needs to change.",
@@ -35,7 +35,7 @@ LESSONS.append(dict(title="Lesson 1.2: The Words People Can Actually Act On", ki
                 answer=1, right="Right. Compassion confused with ambiguity leaves the problem in place.", wrong="Not quite. Think about what the person walks away believing.")],
 )))
 
-LESSONS.append(dict(title="Lesson 1.3: Words Without Action Are Noise", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 1.3: Words Without Action Are Noise", kind="video", minutes=2, body=dict(
     summary="A conversation opens the door. Action shows whether you meant it.",
     transcript=P(
         "Stop confusing a difficult conversation with a completed responsibility.",
@@ -62,20 +62,20 @@ LESSONS.append(dict(title="Your Turn: My Conversation Habits", kind="activity", 
     ],
 )))
 
-LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What did Dr. K learn from softening feedback too much?", options=["It protected the relationship", "It preserved confusion, and the work stayed undone", "It always motivates people", "It's the kindest approach"], answer=1,
+        dict(q="What did Dr. K learn from softening feedback too much?", options=["It protected the relationship, and the work improved", "It motivated people who were already doing their best", "It gave people the time they needed to work it out", "It preserved confusion, and the work stayed undone"], answer=3,
              explain="She'd confused being liked with being trusted."),
-        dict(q="Why isn't “brutal honesty” courage?", options=["It's too slow", "It damages dignity and calls it transparency", "It's illegal", "It's too formal"], answer=1,
+        dict(q="Why isn't “brutal honesty” courage?", options=["It takes more time than most leaders have", "It only works with people who know you well", "It damages dignity and calls it transparency", "It makes the message too formal to hear"], answer=2,
              explain="If you have to destroy someone's dignity to prove you're telling the truth, you've missed the point."),
-        dict(q="Assertiveness without listening can become:", options=["Leadership", "Intimidation", "Avoidance", "Coaching"], answer=1,
+        dict(q="Assertiveness without listening can become:", options=["Coaching", "Intimidation", "Avoidance", "Confidence"], answer=1,
              explain="And listening without standards can become avoidance. Strong leaders use both."),
-        dict(q="Which is honest about the limits of your role?", options=["Promising complete confidentiality on a serious complaint", "Investigating a harassment allegation yourself", "Routing a serious allegation to the organization's designated process", "Inventing a new disciplinary step"], answer=2,
+        dict(q="Which is honest about the limits of your role?", options=["Routing a serious allegation to the designated process", "Looking into a harassment allegation by yourself first", "Promising to keep a serious complaint just between you two", "Creating a new disciplinary step to fit the situation"], answer=0,
              explain="Saying the real thing includes being honest about what you can and can't decide."),
-        dict(q="What does “words without action are noise” mean?", options=["Talk less in meetings", "A conversation isn't finished until the agreed action happens", "Only act, never talk", "Write everything down"], answer=1,
+        dict(q="What does “words without action are noise” mean?", options=["Nothing counts until it's been written down and signed", "People only listen when there's a consequence attached", "The conversation isn't finished until the agreed action happens", "Leaders should spend less time talking and more time working"], answer=2,
              explain="The conversation opens the door. Action shows whether you meant it."),
-        dict(q="What's the outside-the-room test?", options=["Could someone who wasn't there understand the instruction and act on it?", "Would HR approve?", "Did everyone in the room agree?", "Was the meeting short?"], answer=0,
+        dict(q="What's the outside-the-room test?", options=["Could someone who wasn't there understand it and act on it?", "Would someone who wasn't there agree with what you decided?", "Did everyone who was there agree to keep it in the room?", "Did everyone who was there feel good about how it went?"], answer=0,
              explain="If they couldn't act on it, it isn't clear yet."),
     ],
 )))

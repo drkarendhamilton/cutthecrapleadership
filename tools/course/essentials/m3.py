@@ -7,7 +7,7 @@ OBJECTIVES = ["Run the CRAP Audit with your team safely and anonymously",
               "Lead a 60-minute team session that ends with one owned action"]
 LESSONS = []
 
-LESSONS.append(dict(title="Lesson 3.1: How to Run the CRAP Audit", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.1: How to Run the CRAP Audit", kind="video", minutes=2, body=dict(
     summary="A practical conversation about how the team works, not a personality test or a weapon.",
     transcript=P(
         "You've taken the CRAP snapshot yourself. Now let's take it to your team.",
@@ -22,7 +22,7 @@ LESSONS.append(dict(title="Lesson 3.1: How to Run the CRAP Audit", kind="video",
                 answer=2, right="Right. It's about systems and habits, not people.", wrong="Not quite. The audit is never a label for people or a performance tool.")],
 )))
 
-LESSONS.append(dict(title="Lesson 3.2: Reading the Results", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.2: Reading the Results", kind="video", minutes=3, body=dict(
     summary="Averages, ranges and the one concern that can't wait.",
     transcript=P(
         "For each letter, average its three statements, leaving out any N/O answers. If fewer than two statements in a letter have usable scores, mark it “not enough information.”",
@@ -36,7 +36,7 @@ LESSONS.append(dict(title="Lesson 3.2: Reading the Results", kind="video", minut
                 answer=2, right="Correct. A serious concern deserves escalation, whatever the average.", wrong="Not quite. A single serious concern can't wait, and should never be investigated in a group.")],
 )))
 
-LESSONS.append(dict(title="From the Book: The Leader Goes First", kind="reading", minutes=5, body=dict(
+LESSONS.append(dict(title="From the Book: The Leader Goes First", kind="reading", minutes=2, body=dict(
     summary="A short reading from The CRAP Audit section of Cut the CRAP Leadership (pages 88 to 92).",
     html=P("Before presenting the audit, answer this aloud: <strong>“Here is one thing I have done that made your work harder. Here is what I am changing, and here is when you can hold me to it.”</strong> Then listen.",
            "Don't argue people out of their experience. You asked for the truth. Now show that you can carry it. The purpose of this audit isn't to prove who's wrong. It's to make the team stronger, one honest cut at a time.",
@@ -45,7 +45,7 @@ LESSONS.append(dict(title="From the Book: The Leader Goes First", kind="reading"
          + "<p class=\"muted\">Go deeper: “The CRAP Audit: A Team Assessment That Leads to Action” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
-LESSONS.append(dict(title="Lesson 3.3: The 60-Minute Team Session", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.3: The 60-Minute Team Session", kind="video", minutes=3, body=dict(
     summary="A minute-by-minute agenda you can run next week.",
     transcript=P(
         "Here's the session I recommend, in six ten-minute blocks.",
@@ -73,18 +73,18 @@ LESSONS.append(dict(title="Your Turn: Plan Your Team Session", kind="activity", 
     ],
 )))
 
-LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=4, body=dict(
     summary="Five questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="How should team members score the audit?", options=["Out loud in the meeting", "Privately, and anonymously where possible", "In pairs", "Through their manager"], answer=1,
+        dict(q="How should team members score the audit?", options=["In pairs, so that no one has to score alone", "Privately, and anonymously where possible", "Through their manager, who adds the context", "Out loud, so that everyone hears the scores"], answer=1,
              explain="Private, anonymous scoring protects honesty, especially where trust is low."),
-        dict(q="Someone hasn't seen enough to judge a statement. What should they mark?", options=["1", "3", "N/O", "Skip the audit"], answer=2,
+        dict(q="Someone hasn't seen enough to judge a statement. What should they mark?", options=["1, for strongly disagree", "3, for the middle", "N/O, for not observed", "5, for strongly agree"], answer=2,
              explain="N/O (not observed), not 1, so the average isn't distorted."),
-        dict(q="Why report the range and the number of responses, not just the average?", options=["It looks more professional", "An average can hide very different experiences", "It's required by law", "It makes the scores higher"], answer=1,
+        dict(q="Why report the range and the number of responses, not just the average?", options=["An average is too hard for most teams to read", "A range makes the final scores look higher", "A range shows which person gave the low score", "An average can hide very different experiences"], answer=3,
              explain="Half the team at 1 and half at 5 averages to 3, and tells you almost nothing."),
-        dict(q="What does the leader do before presenting the audit?", options=["Explain why the scores don't matter", "Name one thing they did that made the team's work harder, and what they'll change", "Review everyone's past performance", "Ask HR to attend"], answer=1,
+        dict(q="What does the leader do before presenting the audit?", options=["Explain that the scores are opinions and shouldn't be taken to heart", "Ask who gave the lowest scores, so that those concerns are heard first", "Name one thing they did that made the work harder, and what they'll change", "Remind the team how far they've come since the last time they did this"], answer=2,
              explain="The leader goes first."),
-        dict(q="How should the 60-minute session end?", options=["With a vote on who's to blame", "With one cut, an owner, a measure, a review date, and an action the leader owns", "With a new policy", "With a party"], answer=1,
+        dict(q="How should the 60-minute session end?", options=["With one cut, an owner, a measure and a review date", "With a new policy that covers everything discussed", "With a vote on which problem matters most to people", "With a promise to look at every item on the list"], answer=0,
              explain="Commit and close: a written summary, support, a review date, and the leader's own action."),
     ],
 )))

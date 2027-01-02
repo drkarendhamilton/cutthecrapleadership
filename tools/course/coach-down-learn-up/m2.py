@@ -10,7 +10,7 @@ LESSONS = []
 
 LESSONS.append(reuse(6, 5, "Lesson 2.1: The Twenty-Minute Coaching Conversation"))
 
-LESSONS.append(dict(title="Lesson 2.2: Ask a Question You Don't Already Know the Answer To", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 2.2: Ask a Question You Don't Already Know the Answer To", kind="video", minutes=2, body=dict(
     summary="Two performances that pass for coaching, and what real coaching sounds like.",
     transcript=P(
         "There's a performance that passes for listening: the leader asks a question while quietly building a rebuttal.",
@@ -27,7 +27,7 @@ LESSONS.append(dict(title="Lesson 2.2: Ask a Question You Don't Already Know the
 
 LESSONS.append(reuse(6, 3))
 
-LESSONS.append(dict(title="Lesson 2.3: Closing with a Decision Right", kind="video", minutes=4, body=dict(
+LESSONS.append(dict(title="Lesson 2.3: Closing with a Decision Right", kind="video", minutes=2, body=dict(
     summary="Clarity is what turns coaching into capability.",
     transcript=P(
         "A coaching conversation that ends with “Great talk” hasn't finished its job. The person needs to know what they're now allowed to decide.",
@@ -44,7 +44,7 @@ LESSONS.append(dict(title="Lesson 2.3: Closing with a Decision Right", kind="vid
 
 LESSONS.append(reuse(6, 4, "Practice 1: “Just Tell Me What to Do”"))
 
-LESSONS.append(dict(title="Practice 2: The Leading Question", kind="scenario", minutes=5, body=dict(
+LESSONS.append(dict(title="Practice 2: The Leading Question", kind="scenario", minutes=3, body=dict(
     summary="Catch yourself steering instead of coaching.",
     setup=P("Priya is proposing a new process for onboarding volunteers. You've already decided you prefer a different approach. You start asking questions."),
     steps=[
@@ -69,20 +69,20 @@ LESSONS.append(dict(title="Practice 2: The Leading Question", kind="scenario", m
 
 LESSONS.append(reuse(6, 6, "Your Turn: Plan a Coaching Conversation"))
 
-LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What happens in the first five minutes of the coaching conversation?", options=["The leader gives advice", "The person explains the situation in their own words", "A written evaluation", "Small talk"], answer=1,
+        dict(q="What happens in the first five minutes of the coaching conversation?", options=["The leader reviews how the person has been doing", "The person explains the situation in their own words", "The leader shares advice while it's still fresh", "The two of you catch up, so the person can relax"], answer=1,
              explain="Resist the reflex to rescue after the first sentence."),
-        dict(q="What's wrong with prompting until the employee repeats your answer?", options=["Nothing", "It looks like coaching but builds no judgment", "It takes too long", "It's against policy"], answer=1,
+        dict(q="What's wrong with prompting until the employee repeats your answer?", options=["It works, but only with experienced employees", "It takes longer than most leaders can afford", "It gives the employee too much control over it", "It looks like coaching but builds no judgment"], answer=3,
              explain="Ask a question you don't already know the answer to."),
-        dict(q="An employee says, “Just tell me what to do.” A good response is:", options=["“Fine, do this.”", "“I'll support the decision, but first I want to hear your recommendation.”", "“Figure it out yourself.”", "“Why are you asking me?”"], answer=1,
+        dict(q="An employee says, “Just tell me what to do.” A good response is:", options=["“That's fine. Here's what I'd do, step by step, if I were you.”", "“You're ready for this one, so go and figure it out yourself.”", "“I'll support you, but first I want to hear your recommendation.”", "“Why are you asking me, when you already know how to do it?”"], answer=2,
              explain="Avoid a power struggle and give them the dignity of an opinion."),
-        dict(q="What does a decision right include?", options=["A job title", "What they may decide, the boundaries, when to escalate, and a review date", "A bonus", "A promise of success"], answer=1,
+        dict(q="What does a decision right include?", options=["What they may decide, the limits, when to escalate and a review date", "Their job title, their team, their salary and who they report to", "A promise of support, a deadline, a budget and a bonus if it works", "Your advice, your preferred answer and a date to report the result"], answer=0,
              explain="“You may decide ___ within these boundaries. If ___ happens, escalate. We'll check on ___.”"),
-        dict(q="How do you check a coaching conversation was clear?", options=["Ask if they understood", "Ask them to summarize the next move in their own words", "Send a memo", "Assume they got it"], answer=1,
+        dict(q="How do you check a coaching conversation was clear?", options=["Ask them whether everything you said made sense", "Ask them to say the next move in their own words", "Send them a memo that covers what you decided", "Give them a few days, and see what they do next"], answer=1,
              explain="If they can say it back, it's clear."),
-        dict(q="How is coaching measured?", options=["By how often people thank you", "By what people can do when you're not in the room", "By meeting length", "By the number of questions asked"], answer=1,
+        dict(q="How is coaching measured?", options=["By how much time you spend with each person", "By how many good questions you learn to ask", "By how often people tell you that it helped them", "By what people can do when you're not in the room"], answer=3,
              explain="Coaching is measured by capability, not gratitude."),
     ],
 )))

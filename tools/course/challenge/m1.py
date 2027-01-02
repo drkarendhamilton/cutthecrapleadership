@@ -6,7 +6,7 @@ OBJECTIVES = ["Choose one genuine obstruction and one measurable improvement",
               "Take a CRAP snapshot to compare at Day 30",
               "Set up an accountability partner and check-in rhythm"]
 LESSONS = [
- dict(title="Welcome to the 30-Day Challenge", kind="video", minutes=3, is_preview=True, body=dict(
+ dict(title="Welcome to the 30-Day Challenge", kind="video", minutes=2, is_preview=True, body=dict(
     summary="One obstruction, one improvement, thirty short days.",
     transcript=P(
         "Hi, I'm Dr. Karen Hamilton. Welcome to the 30-Day Cut the CRAP Leadership Challenge.",

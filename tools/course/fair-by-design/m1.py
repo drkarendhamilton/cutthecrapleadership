@@ -21,7 +21,7 @@ LESSONS.append(dict(title="Welcome: Positions of Trust Belong to the Mission", k
 
 LESSONS.append(reuse(4, 1, "Lesson 1.1: When Loyalty Becomes Silence"))
 
-LESSONS.append(dict(title="Lesson 1.2: Four Obstacles, One Decision", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 1.2: Four Obstacles, One Decision", kind="video", minutes=2, body=dict(
     summary="How complacency, red tape, assumptions and politics can meet in one ordinary choice.",
     transcript=P(
         "Watch how all four obstacles can show up in one ordinary decision, like choosing who gets a leadership role.",
@@ -36,7 +36,7 @@ LESSONS.append(dict(title="Lesson 1.2: Four Obstacles, One Decision", kind="vide
                 answer=2, right="Right. Asking about criteria isn't an accusation. It's the work.", wrong="Not quite. Fair questions about process protect everyone, including the leader.")],
 )))
 
-LESSONS.append(dict(title="Lesson 1.3: The Meeting After the Meeting", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 1.3: The Meeting After the Meeting", kind="video", minutes=2, body=dict(
     summary="When the real decision happens among a few insiders after the official one.",
     transcript=P(
         "There's a kind of politics that almost never appears on an agenda.",
@@ -64,20 +64,20 @@ LESSONS.append(dict(title="Your Turn: Where Influence Shows Up Here", kind="acti
     ],
 )))
 
-LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="Where does politics show up, according to this course?", options=["Only in elections", "Anywhere relationships, access or influence threaten to outrank sound judgment", "Only at the executive level", "Only in government"], answer=1,
+        dict(q="Where does politics show up, according to this course?", options=["Anywhere relationships or influence threaten to outrank sound judgment", "Only at the executive level, where budgets and titles get decided", "Anywhere two people want different things and neither will back down", "Only in government, where people have to campaign for their positions"], answer=0,
              explain="Politics doesn't begin or end with an election."),
-        dict(q="Who do positions of trust belong to?", options=["The people who earned loyalty", "The mission and the people the organization serves", "The board", "Whoever has the most influence"], answer=1,
+        dict(q="Who do positions of trust belong to?", options=["The board, which has the power to take them back", "The people who earned them by staying loyal", "The mission and the people the organization serves", "The leader, for as long as they hold the title"], answer=2,
              explain="A seat at the table isn't a reward for loyalty."),
-        dict(q="Healthy loyalty:", options=["Protects the appearance of harmony", "Tells the truth because the mission and people matter", "Keeps concerns quiet", "Defends the leader no matter what"], answer=1,
+        dict(q="Healthy loyalty:", options=["Defends the leader in public, no matter what they've done", "Saves its concerns until the leader asks to hear them", "Protects the appearance of harmony when things are tense", "Tells the truth because the mission and people matter"], answer=3,
              explain="Unhealthy loyalty demands silence. Healthy loyalty tells the truth."),
-        dict(q="Complaints dropped after people who raised concerns were told to be “team players.” What does that mean?", options=["Problems were solved", "The reporting pathway failed", "Morale improved", "The team got better"], answer=1,
+        dict(q="Complaints dropped after people who raised concerns were told to be “team players.” What does that mean?", options=["The team learned to get along", "The reporting pathway failed", "The problems were finally solved", "The complaints were never serious"], answer=1,
              explain="Numbers can improve only because people stopped reporting."),
-        dict(q="Which is one of the four questions that are “the work”?", options=["Who will be upset?", "Would the decision be the same if a different person were involved?", "How will this look?", "Who's on our side?"], answer=1,
+        dict(q="Which is one of the four questions that are “the work”?", options=["Would the people closest to us be upset with this decision?", "Would this decision look good to the people above us?", "Would we be able to change this decision later if we had to?", "Would the decision be the same if it were a different person?"], answer=3,
              explain="Criteria, who benefits, disclosed conflicts, and the swap question."),
-        dict(q="What's the strongest challenge to politics?", options=["A stronger faction", "A fair process", "Going public", "Staying quiet"], answer=1,
+        dict(q="What's the strongest challenge to politics?", options=["A fair process", "A stronger faction", "A public statement", "A popular leader"], answer=0,
              explain="Make reasoning fair, visible where appropriate, and consistent under pressure."),
     ],
 )))

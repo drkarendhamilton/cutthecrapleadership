@@ -17,7 +17,7 @@ LESSONS.append(dict(title="Module 6 Opening: Coach Down, Learn Up", kind="video"
     after="<h3>By the end of this module, you will be able to</h3><ol><li>Coach instead of rescue, so people leave more capable, not more dependent.</li><li>Learn from the people closest to the work, including through reverse mentoring.</li><li>Use the Leadership Listening Guide in a twenty-minute coaching conversation.</li></ol>",
 )))
 
-LESSONS.append(dict(title="Lesson 6.1: Rescuing Feels Generous. Coaching Builds People.", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 6.1: Rescuing Feels Generous. Coaching Builds People.", kind="video", minutes=3, body=dict(
     summary="Why handing people the answer makes you the bottleneck, and what to ask instead.",
     transcript=P(
         "I'm a fixer. I can usually see the problem, I usually know the solution, and it's honestly faster in the moment to just tell you.",
@@ -33,7 +33,7 @@ LESSONS.append(dict(title="Lesson 6.1: Rescuing Feels Generous. Coaching Builds 
                 wrong="Not quite. Rescuing builds dependence and abandoning builds nothing. Coaching asks first.")],
 )))
 
-LESSONS.append(dict(title="Lesson 6.2: Experience Isn't the Same as Being Current", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 6.2: Experience Isn't the Same as Being Current", kind="video", minutes=3, body=dict(
     summary="Letting your people teach you, and reverse mentoring without the theater.",
     transcript=P(
         "Now the second half, the one most leaders never claim: letting your people teach you.",
@@ -49,7 +49,7 @@ LESSONS.append(dict(title="Lesson 6.2: Experience Isn't the Same as Being Curren
                 wrong="Not quite. It's not about who's always right; it's about admitting what you may not know yet.")],
 )))
 
-LESSONS.append(dict(title="From the Book: The Coaching Meeting You Can Copy", kind="reading", minutes=6, body=dict(
+LESSONS.append(dict(title="From the Book: The Coaching Meeting You Can Copy", kind="reading", minutes=2, body=dict(
     summary="A short reading from Chapter 6 of Cut the CRAP Leadership (pages 61 to 68).",
     html=P("Open with one question: <strong>“What is the decision you need to make?”</strong> Let the person describe the issue without interruption. Ask what success would look like, what facts they have, which options they've considered, and what risks they see.",
            "Before you give advice, ask: <strong>“What would you recommend if you were responsible for this decision?”</strong> That sentence isn't a trap. It gives the employee the dignity of an opinion. Respond to the idea with reasons, not a display of rank.",
@@ -58,7 +58,7 @@ LESSONS.append(dict(title="From the Book: The Coaching Meeting You Can Copy", ki
          + "<h3>Close with a decision right</h3><blockquote>“You may decide ___ within these boundaries. If ___ happens, escalate to me. We'll check results on ___.”</blockquote><p><strong>Leader's gut check:</strong> can that employee now explain the decision, the facts behind it, the authority they have, and when they must escalate? Can they handle the next similar problem without waiting for you?</p><p class=\"muted\">Go deeper: Chapter 6, “Ask, Then Let Them Teach You,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
-LESSONS.append(dict(title="Workplace Scenario: “Just Tell Me What to Do”", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Workplace Scenario: “Just Tell Me What to Do”", kind="scenario", minutes=4, body=dict(
     summary="Practice the coaching conversation. Choose what you would say, and see what happens next.",
     setup=P("Taylor, a supervisor on your team for a year, has to choose a vendor for a routine supply contract well within Taylor's approved budget.",
             "Taylor walks in: “I've got three quotes. Can you just tell me which one to pick?” You have a strong opinion."),
@@ -86,7 +86,7 @@ LESSONS.append(dict(title="Workplace Scenario: “Just Tell Me What to Do”", k
     close="<p><strong>The lesson:</strong> the test is whether your people can make sound decisions when you're not in the room.</p>",
 )))
 
-LESSONS.append(dict(title="Lesson 6.3: Your Tool, the Leadership Listening Guide", kind="video", minutes=4, body=dict(
+LESSONS.append(dict(title="Lesson 6.3: Your Tool, the Leadership Listening Guide", kind="video", minutes=2, body=dict(
     summary="A twenty-minute coaching conversation in four parts.",
     transcript=P(
         "Your tool for this module is the Leadership Listening Guide: a twenty-minute coaching conversation in four parts.",
@@ -118,24 +118,24 @@ LESSONS.append(dict(title="Your Turn: Plan a Coaching Conversation", kind="activ
     ],
 )))
 
-LESSONS.append(dict(title="Module 6 Quiz", kind="quiz", minutes=10, body=dict(
+LESSONS.append(dict(title="Module 6 Quiz", kind="quiz", minutes=6, body=dict(
     summary="Eight questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What happens when a leader keeps handing people the answer?", options=["The team gets stronger", "The leader becomes a bottleneck and the team more dependent", "Decisions get better", "People feel more confident"], answer=1,
+        dict(q="What happens when a leader keeps handing people the answer?", options=["The leader becomes the bottleneck and the team depends on them", "The leader earns trust, because people know who to go to", "The team grows more confident, because the answers are right", "The team gets faster, because no one has to wait for clarity"], answer=0,
              explain="Rescuing feels generous but builds dependence. Coaching scales."),
-        dict(q="When should you teach or direct instead of coach?", options=["Never", "When the person lacks training, or there's urgent safety or legal risk", "Whenever you're busy", "Only with new hires"], answer=1,
+        dict(q="When should you teach or direct instead of coach?", options=["When you're short on time and already know what the answer should be", "When the person lacks training, or there's urgent safety or legal risk", "When the person is new and hasn't earned your confidence just yet", "When the person has asked you the same question more than one time"], answer=1,
              explain="Coaching isn't withholding help. Teach first when skills are missing; direct when risk demands it."),
-        dict(q="What did Dr. K's young staff member teach her?", options=["That experience doesn't matter", "That being current isn't the same as being experienced", "How to use social media", "How to write a strategy"], answer=1,
+        dict(q="What did Dr. K's young staff member teach her?", options=["Experience stops mattering once technology changes", "Young staff need more direction than they'll admit", "Being current isn't the same as being experienced", "Social media should be handled by younger staff"], answer=2,
              explain="She was more current, not more experienced, and in that moment those weren't the same thing."),
-        dict(q="How should reverse mentoring pairs be chosen?", options=["By age", "By seniority", "By the learning need and a real problem", "Randomly"], answer=2,
+        dict(q="How should reverse mentoring pairs be chosen?", options=["By who already gets along with whom", "By seniority, starting with executives", "By age, pairing the oldest and youngest", "By the learning need and a real problem"], answer=3,
              explain="Don't build it on stereotypes. Let the learning need set the partnership."),
-        dict(q="Which question gives an employee the dignity of an opinion?", options=["“Why didn't you ask me sooner?”", "“What would you recommend if you were responsible for this decision?”", "“Are you sure about that?”", "“Who told you to do that?”"], answer=1,
+        dict(q="Which question gives an employee the dignity of an opinion?", options=["“What would you recommend if this decision were yours?”", "“Why didn't you come to me about this any sooner?”", "“Would you like me to just take care of it for you?”", "“Are you sure you've thought through all of this?”"], answer=0,
              explain="Asking for their recommendation invites thinking, not obedience disguised as development."),
-        dict(q="In the 20-minute conversation, what happens in the last five minutes?", options=["The leader decides", "The employee states the next action, owner and review date", "Small talk", "A written evaluation"], answer=1,
+        dict(q="In the 20-minute conversation, what happens in the last five minutes?", options=["The leader sums it up and tells them what to do next", "The leader writes an evaluation while it's still fresh", "The two of you agree to think about it and talk again", "The employee states the next action, owner and review date"], answer=3,
              explain="Let them state the next step in their own words. That's how you know it's clear."),
-        dict(q="What is a “decision right”?", options=["A legal document", "A clear statement of what someone may decide, the boundaries, when to escalate and when you'll check", "A promotion", "A vote"], answer=1,
+        dict(q="What is a “decision right”?", options=["The rule that says the most senior person in the room makes the final call", "What someone may decide, the limits, when to escalate and when you'll check", "A promise that you'll support whatever the person decides, no matter what", "A vote the team takes when no one is sure who should make the decision"], answer=1,
              explain="“You may decide ___ within these boundaries. If ___ happens, escalate. We'll check on ___.”"),
-        dict(q="What is the real test of coaching?", options=["How often people thank you", "Whether people can make sound decisions when you're not in the room", "How many meetings you hold", "Whether people agree with you"], answer=1,
+        dict(q="What is the real test of coaching?", options=["Whether you meet with each person on a regular schedule", "Whether people thank you and tell you the conversation helped", "Whether people make sound decisions when you're not in the room", "Whether people come to agree with the way you see things"], answer=2,
              explain="Coaching is measured by what people can do when you're not there."),
     ],
 )))

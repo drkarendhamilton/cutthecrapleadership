@@ -8,7 +8,7 @@ OBJECTIVES = ["Respond to a serious concern without prejudging innocence or guil
               "Decide whether to stay and challenge or step away, responsibly"]
 LESSONS = []
 
-LESSONS.append(dict(title="Lesson 3.1: Neither Innocent nor Guilty Before the Facts", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.1: Neither Innocent nor Guilty Before the Facts", kind="video", minutes=3, body=dict(
     summary="Two familiar wrong responses, and the response that holds care and due process together.",
     transcript=P(
         "Politics becomes most dangerous when the issue is serious: alleged harassment, coercion, boundary violations, conflicts of interest, retaliation, or the handling of entrusted money.",
@@ -23,7 +23,7 @@ LESSONS.append(dict(title="Lesson 3.1: Neither Innocent nor Guilty Before the Fa
                 answer=2, right="Right. No prejudgment either way, and a fair process.", wrong="Not quite. Both dismissal and assumed guilt replace evidence with personality.")],
 )))
 
-LESSONS.append(dict(title="Lesson 3.2: Conflicts of Interest and Entrusted Money", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.2: Conflicts of Interest and Entrusted Money", kind="video", minutes=2, body=dict(
     summary="Relationships and finances need the same discipline: disclosure, records and independent review.",
     transcript=P(
         "Two kinds of concerns come up again and again: relationships that create a conflict, and questions about money.",
@@ -37,7 +37,7 @@ LESSONS.append(dict(title="Lesson 3.2: Conflicts of Interest and Entrusted Money
                 answer=2, right="Right. Neither sensationalize nor silence it. Use records and review.", wrong="Not quite. Both overreacting and ignoring it replace evidence with personality.")],
 )))
 
-LESSONS.append(dict(title="Lesson 3.3: When the Seat at the Table Costs Too Much", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.3: When the Seat at the Table Costs Too Much", kind="video", minutes=3, body=dict(
     summary="Stay and challenge, or step away? Dr. K's story, and the questions to ask first.",
     transcript=P(
         "I once held a volunteer leadership seat in a civic organization because I believed community leadership mattered. I wanted the members to exercise their own judgment and do the work they were entrusted to do.",
@@ -52,7 +52,7 @@ LESSONS.append(dict(title="Lesson 3.3: When the Seat at the Table Costs Too Much
                 answer=1, right="Right. Leaving can be responsible, but it doesn't erase your duties.", wrong="Not quite. Look for the answer that fulfills your responsibilities first.")],
 )))
 
-LESSONS.append(dict(title="Practice: The Friend and the Contract", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Practice: The Friend and the Contract", kind="scenario", minutes=4, body=dict(
     summary="The concern involves someone you like.",
     setup=P("You chair a selection committee for a $40,000 vendor contract. One bidder is owned by your close friend from college. Separately, a staff member tells you privately that a committee member may have shared the other bids with your friend's company."),
     steps=[
@@ -91,20 +91,20 @@ LESSONS.append(dict(title="Capstone: Make One Decision Fair by Design", kind="ac
     ],
 )))
 
-LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="“That person would never do that” is a problem because it:", options=["Is rude", "Prejudges innocence", "Prejudges guilt", "Is too formal"], answer=1,
+        dict(q="“That person would never do that” is a problem because it:", options=["Invites retaliation", "Prejudges innocence", "Prejudges guilt", "Breaks confidentiality"], answer=1,
              explain="And “Everyone knows what they're like” prejudges guilt. Neither is an investigation."),
-        dict(q="What does care look like when a serious concern involves someone powerful?", options=["Covering for them", "Refusing to let power decide who deserves due process", "Announcing a verdict quickly", "Staying out of it"], answer=1,
+        dict(q="What does care look like when a serious concern involves someone powerful?", options=["Giving the team a quick answer so that people can move on", "Protecting their reputation until the facts come out", "Staying out of it, because it isn't yours to decide", "Refusing to let power decide who deserves due process"], answer=3,
              explain="Care isn't covering for people."),
-        dict(q="A workplace relationship creates a possible conflict. What's the answer?", options=["End the relationship", "Ignore it if it's consensual", "Disclosure, managing supervisory power, recusal where needed, and fair treatment", "Gossip about it"], answer=2,
+        dict(q="A workplace relationship creates a possible conflict. What's the answer?", options=["Disclosure, recusal where needed, and fair treatment", "Keeping it private, so that no one is embarrassed", "Leaving it alone, as long as it's consensual", "Ending the relationship, or one of the two jobs"], answer=0,
              explain="Consensual relationships can still create conflicts that must be managed."),
-        dict(q="A financial discrepancy involves a respected person. What should you avoid?", options=["Preserving records", "Independent review", "Ignoring it because of who they are", "Following reporting procedures"], answer=2,
+        dict(q="A financial discrepancy involves a respected person. What should you avoid?", options=["Keeping the records exactly as they are", "Asking for an independent review of it", "Following the reporting procedure", "Ignoring it because of who they are"], answer=3,
              explain="And don't announce fraud just because a discrepancy exists."),
-        dict(q="Why did Dr. K step away from her volunteer leadership seat?", options=["She was asked to leave", "She couldn't serve with the independence she believed the role required", "She was too busy", "Her term ended"], answer=1,
+        dict(q="Why did Dr. K step away from her volunteer leadership seat?", options=["She couldn't serve with the independence the role required", "She'd finished her term and somebody else was elected", "She'd been asked to leave after a public disagreement", "She had too many other commitments to give it enough time"], answer=0,
              explain="A seat at the table isn't worth selling your judgment."),
-        dict(q="Before stepping away from a role, what should you check?", options=["Whether anyone will notice", "Whether you've used the right channels, kept an accurate record, and fulfilled duties you still owe", "Whether it will hurt your reputation", "Nothing"], answer=1,
+        dict(q="Before stepping away from a role, what should you check?", options=["Whether leaving now will hurt your reputation or your next opportunity", "Whether the people who stay behind will understand why you had to go", "Whether you've used the right channels and met the duties you still owe", "Whether enough people agree with you to leave at the very same time"], answer=2,
              explain="Stepping away doesn't erase duties. It clarifies which remain."),
     ],
 )))

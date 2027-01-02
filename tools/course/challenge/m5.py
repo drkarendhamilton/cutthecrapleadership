@@ -12,7 +12,7 @@ LESSONS += [
     intro=P("Think about the last 30 days. Score each statement the same way you did on Day 0. Save to see your before-and-after scores."),
     assessment="final", fields=assessment_fields())),
  evaluation("the 30-Day Challenge"),
- dict(title="Challenge Complete: What Happens Next", kind="video", minutes=3, body=dict(
+ dict(title="Challenge Complete: What Happens Next", kind="video", minutes=2, body=dict(
     summary="Dr. K's closing words, the 90-day follow-through, and your certificate.",
     transcript=P(
         "You did it. Thirty days. Well done.",

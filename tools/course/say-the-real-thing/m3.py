@@ -8,7 +8,7 @@ OBJECTIVES = ["Receive a hard truth about your own leadership without defending 
               "Speak up responsibly when the stakes are high"]
 LESSONS = []
 
-LESSONS.append(dict(title="Lesson 3.1: When the Truth Comes Back Toward You", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.1: When the Truth Comes Back Toward You", kind="video", minutes=2, body=dict(
     summary="A leader who asks for honest feedback must be able to receive it.",
     transcript=P(
         "If you tell others to accept honest feedback, you have to be willing to receive it.",
@@ -24,7 +24,7 @@ LESSONS.append(dict(title="Lesson 3.1: When the Truth Comes Back Toward You", ki
                 answer=1, right="Right. Inquiry first. Then a commitment you can show.", wrong="Not quite. The moment calls for inquiry, not a defense.")],
 )))
 
-LESSONS.append(dict(title="Lesson 3.2: The First Conversation Happens Inside the Leader", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.2: The First Conversation Happens Inside the Leader", kind="video", minutes=3, body=dict(
     summary="Am I reacting to a fact or a fear? And the three sentences every leader must be able to say.",
     transcript=P(
         "One of the people who has sharpened my leadership is Dr. Janice Blakemore Gresser, a valued mentor and accountability partner. Her LOVE Method is her work, and I mention it with gratitude and clear credit.",
@@ -39,7 +39,7 @@ LESSONS.append(dict(title="Lesson 3.2: The First Conversation Happens Inside the
                 answer=1, right="Right. The first conversation happens inside the leader.", wrong="Not quite. Look for the question that examines your own motive.")],
 )))
 
-LESSONS.append(dict(title="Lesson 3.3: When the Stakes Get Higher", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.3: When the Stakes Get Higher", kind="video", minutes=3, body=dict(
     summary="Speaking up responsibly about sensitive concerns, and what it can cost.",
     transcript=P(
         "I've spoken up more than once, in different fields and in my own businesses. Sometimes that meant challenging a process. Sometimes it meant raising a concern about how a decision was being made, or whether people were being treated fairly.",
@@ -53,7 +53,7 @@ LESSONS.append(dict(title="Lesson 3.3: When the Stakes Get Higher", kind="video"
                 answer=2, right="Right. Fair process, whatever the person's position.", wrong="Not quite. Neither silence nor broadcasting is responsible.")],
 )))
 
-LESSONS.append(dict(title="Practice 3: “You Change Priorities Without Telling Us”", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Practice 3: “You Change Priorities Without Telling Us”", kind="scenario", minutes=4, body=dict(
     summary="The hard truth is about you this time.",
     setup=P("In your team meeting, a respected team member says in front of everyone: “Honestly, you keep changing priorities without telling us what to stop. We redid the launch plan three times last month.”",
             "You remember why each change was necessary. The room goes quiet."),
@@ -96,20 +96,20 @@ LESSONS.append(dict(title="Capstone: My 30-Day Clarity Plan", kind="activity", m
     ],
 )))
 
-LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="Someone criticizes your leadership. What does the moment call for?", options=["A speech about how hard leadership is", "Inquiry: ask for an example and listen", "A defense of your intent", "Silence"], answer=1,
+        dict(q="Someone criticizes your leadership. What does the moment call for?", options=["Inquiry: ask for an example, and listen", "Clarity: explain what you meant to do", "Patience: say nothing until it passes", "Context: explain how hard the job can be"], answer=0,
              explain="Listen for a fact you can check, then make a commitment you can show."),
-        dict(q="How should you use your intent when you receive feedback?", options=["To prove the feedback is wrong", "To explain, without erasing the impact they experienced", "Not at all", "As the main point"], answer=1,
+        dict(q="How should you use your intent when you receive feedback?", options=["To open the conversation, so they hear your side of it first", "To keep it out of the conversation, because it never matters", "To explain it, without erasing the impact they experienced", "To show them that what they felt isn't what really happened"], answer=2,
              explain="Clarify your intent without using it to erase the impact."),
-        dict(q="Which is NOT one of the three sentences a leader must be able to say?", options=["“I was wrong.”", "“I don't know.”", "“I need to make this right.”", "“I'm always in control.”"], answer=3,
+        dict(q="Which is NOT one of the three sentences a leader must be able to say?", options=["“I need to make this right.”", "“I'm always in control.”", "“I was wrong.”", "“I don't know.”"], answer=1,
              explain="I was wrong. I don't know. I need to make this right."),
-        dict(q="Whose work is the LOVE Method?", options=["Dr. K's", "Dr. Janice Blakemore Gresser's", "Robert Greenleaf's", "It's anonymous"], answer=1,
+        dict(q="Whose work is the LOVE Method?", options=["Robert Greenleaf's", "No one knows who wrote it", "Dr. Janice Blakemore Gresser's", "Dr. Karen Hamilton's"], answer=2,
              explain="Dr. K credits the LOVE Method to her mentor, Dr. Janice Blakemore Gresser."),
-        dict(q="A credible concern involves an influential person. What must a leader avoid?", options=["Using the proper process", "Dismissing it because it's inconvenient", "Protecting against retaliation", "Getting qualified guidance"], answer=1,
+        dict(q="A credible concern involves an influential person. What must a leader avoid?", options=["Protecting the person who raised it", "Following the process you'd use for anyone", "Asking someone qualified for guidance", "Dismissing it because it's inconvenient"], answer=3,
              explain="Never jump to a verdict, and never dismiss a credible concern because of who it involves."),
-        dict(q="What's the difference between speaking up and gossip?", options=["Volume", "Speaking up is tied to evidence, duty and the appropriate action", "Gossip is private", "There is no difference"], answer=1,
+        dict(q="What's the difference between speaking up and gossip?", options=["Speaking up is tied to evidence, duty and the right action", "Speaking up is done in public, and gossip is done in private", "Speaking up is about big problems, and gossip is about small ones", "Speaking up comes from leaders, and gossip comes from the team"], answer=0,
              explain="Truth spoken responsibly is communication tied to evidence, duty and appropriate action."),
     ],
 )))

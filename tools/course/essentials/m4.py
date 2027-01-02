@@ -7,7 +7,7 @@ OBJECTIVES = ["Choose the smallest useful cut within your authority",
               "Complete a team action plan with a 30- and 90-day follow-through"]
 LESSONS = []
 
-LESSONS.append(dict(title="Lesson 4.1: Choose the Smallest Useful Cut", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 4.1: Choose the Smallest Useful Cut", kind="video", minutes=2, body=dict(
     summary="Don't try to do it all at once. Pick one.",
     transcript=P(
         "By now you've probably spotted more than one obstruction. Good. Now resist the urge to fix all of them.",
@@ -21,7 +21,7 @@ LESSONS.append(dict(title="Lesson 4.1: Choose the Smallest Useful Cut", kind="vi
                 answer=1, right="Right. Real, within your authority, safe and testable.", wrong="Not quite. Start with something small enough to test and prove in thirty days.")],
 )))
 
-LESSONS.append(dict(title="Lesson 4.2: A Measure That Tells the Truth", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 4.2: A Measure That Tells the Truth", kind="video", minutes=2, body=dict(
     summary="Choose the metric because it's honest, not because it makes the change look good.",
     transcript=P(
         "Every cut needs a way to know whether it worked. And the measure you choose says a lot about your integrity.",
@@ -36,7 +36,7 @@ LESSONS.append(dict(title="Lesson 4.2: A Measure That Tells the Truth", kind="vi
                 answer=1, right="Exactly. A real outcome, with a baseline, and a check for new problems.", wrong="Not quite. Choose a measure of the actual outcome, not of how the change looks.")],
 )))
 
-LESSONS.append(dict(title="Workplace Scenario: The Cut That Looked Good", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Workplace Scenario: The Cut That Looked Good", kind="scenario", minutes=4, body=dict(
     summary="Practice the follow-through. Choose what you would do, and see what happens next.",
     setup=P("Your team removed a second sign-off on routine supply orders. Thirty days later, orders go out two days faster and the team is thrilled.",
             "But one person quietly mentions that two orders went to the wrong vendor this month."),
@@ -79,18 +79,18 @@ LESSONS.append(dict(title="Your Turn: Your Team Action Plan", kind="activity", m
     ],
 )))
 
-LESSONS.append(dict(title="Module 4 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 4 Quiz", kind="quiz", minutes=4, body=dict(
     summary="Five questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What's the best approach when you spot several obstructions?", options=["Fix them all at once", "Pick one cut you can test and prove", "Wait for a new budget", "Hire a consultant"], answer=1,
+        dict(q="What's the best approach when you spot several obstructions?", options=["Pick one cut you can test and prove", "Fix them all while energy is high", "Wait until the new budget is set", "Start with the one that's hardest"], answer=0,
              explain="Trying to do it all at once is just a new kind of overwhelm."),
-        dict(q="Which is NOT a quality of a good first cut?", options=["Real", "Within your authority", "Removes a needed safeguard", "Testable in thirty days"], answer=2,
+        dict(q="Which is NOT a quality of a good first cut?", options=["Is within your authority", "Removes a needed safeguard", "Solves a problem that's real", "Can be tested in thirty days"], answer=1,
              explain="A good cut keeps every safeguard that matters."),
-        dict(q="How should you choose a measure?", options=["Pick one that makes the change look good", "Pick one that tells the truth about the outcome", "Use whatever's easiest to collect", "Skip measuring"], answer=1,
+        dict(q="How should you choose a measure?", options=["Pick one that tells the truth about the outcome", "Pick the one that's easiest for the team to collect", "Pick one that makes the change look successful", "Pick the one that leadership already likes to see"], answer=0,
              explain="Choose it because it tells the truth."),
-        dict(q="What happens at 90 days?", options=["Nothing; the change is done", "Adopt, revise or reverse the change, tell the team why, and repeat the audit", "Start a new committee", "Write a report for the file"], answer=1,
+        dict(q="What happens at 90 days?", options=["Write a report for the file and wait for the next audit", "Close the project out and move on to something different", "Hand the change to a committee that can keep watching it", "Adopt, revise or reverse the change, and tell the team why"], answer=3,
              explain="Decide based on evidence, explain why, and audit again."),
-        dict(q="Finishing with a folder of completed forms and no changed behavior is:", options=["Success", "New red tape in the name of cutting it", "Required documentation", "A good start"], answer=1,
+        dict(q="Finishing with a folder of completed forms and no changed behavior is:", options=["A good start that will pay off later on", "The documentation every change requires", "New red tape in the name of cutting it", "Proof that the team took the audit seriously"], answer=2,
              explain="Use what helps. Cut what doesn't."),
     ],
 )))
@@ -111,7 +111,7 @@ LESSONS.append(dict(title="Course Evaluation", kind="activity", minutes=3, body=
     ],
 )))
 
-LESSONS.append(dict(title="Course Close: One Cut This Week", kind="video", minutes=3, body=dict(
+LESSONS.append(dict(title="Course Close: One Cut This Week", kind="video", minutes=2, body=dict(
     summary="Dr. K's closing words, what's next, and how to claim your certificate.",
     transcript=P(
         "You've finished <em>Cut the CRAP Essentials</em>. Well done.",

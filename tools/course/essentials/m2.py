@@ -7,8 +7,8 @@ OBJECTIVES = ["Recognize complacency, red tape, assumptions and politics in ever
               "Know what you never cut: standards, fairness and compassion"]
 LESSONS = []
 
-def cut(title, summary, paras, question, look, check):
-    return dict(title=title, kind="video", minutes=5, body=dict(summary=summary, transcript=P(*paras),
+def cut(title, summary, paras, question, look, check, minutes=2):
+    return dict(title=title, kind="video", minutes=minutes, body=dict(summary=summary, transcript=P(*paras),
         after=f"<h3>Look for</h3><p>{look}</p><h3>Ask</h3><blockquote>{question}</blockquote>", check=[check]))
 
 LESSONS.append(cut("Cut 1: Complacency", "When comfort replaces an honest look at results.", [
@@ -59,7 +59,7 @@ LESSONS.append(cut("Cut 4: Politics", "When relationships, image or access outra
          options=["One the most senior person supports", "One you can explain before you know who benefits", "One that keeps everyone happy", "One made quickly"],
          answer=1, right="Correct. Write the criteria first and apply them the same way to everyone.", wrong="Not quite. Fairness means the criteria come before you know who benefits.")))
 
-LESSONS.append(dict(title="What You Never Cut", kind="video", minutes=4, body=dict(
+LESSONS.append(dict(title="What You Never Cut", kind="video", minutes=2, body=dict(
     summary="Standards, fairness and compassion aren't the CRAP. They're the reasons we lead.",
     transcript=P(
         "Before you pick up the scissors, let's be clear about what's off-limits.",
@@ -70,7 +70,7 @@ LESSONS.append(dict(title="What You Never Cut", kind="video", minutes=4, body=di
     after="<table><thead><tr><th>Cut</th><th>Never cut</th></tr></thead><tbody><tr><td>The delay that protects no one</td><td>Legal, safety, financial and ethical safeguards</td></tr><tr><td>The story you mistook for evidence</td><td>Fair treatment and due process</td></tr><tr><td>The silence that lets a problem grow</td><td>Confidential, safe ways to raise concerns</td></tr><tr><td>The habit that coasts on last year</td><td>Respect for the people who built it</td></tr></tbody></table>",
 )))
 
-LESSONS.append(dict(title="Workplace Scenario: Which Cut Is It?", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Workplace Scenario: Which Cut Is It?", kind="scenario", minutes=4, body=dict(
     summary="Three quick situations. Name the obstruction, and choose the best response.",
     setup=P("You're a new department head. In your first two weeks, three things land on your desk."),
     steps=[
@@ -93,18 +93,18 @@ LESSONS.append(dict(title="Workplace Scenario: Which Cut Is It?", kind="scenario
     close="<p><strong>The lesson:</strong> naming the obstruction is the first step. The response still has to protect safeguards, fairness and dignity.</p>",
 )))
 
-LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=4, body=dict(
     summary="Five questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="“We've always done it this way” is most often a sign of:", options=["Complacency", "Red tape", "Assumptions", "Politics"], answer=0,
+        dict(q="“We've always done it this way” is most often a sign of:", options=["Assumptions", "Red tape", "Complacency", "Politics"], answer=2,
              explain="Complacency coasts on what used to work."),
-        dict(q="Before cutting a process step, what should you ask?", options=["Who complained?", "What does this step protect?", "How old is it?", "Can we cut it today?"], answer=1,
+        dict(q="Before cutting a process step, what should you ask?", options=["Who complained about this step?", "How old is this step by now?", "What does this step protect?", "Could we drop this step today?"], answer=2,
              explain="Some steps are safeguards. Keep the protection; simplify the path."),
-        dict(q="Which question exposes an assumption?", options=["Who benefits?", "How do we know?", "What did it cost?", "Who owns it?"], answer=1,
+        dict(q="Which question exposes an assumption?", options=["Who benefits?", "Who owns this?", "What did it cost?", "How do we know?"], answer=3,
              explain="Separate what was observed from the story built around it."),
-        dict(q="A fair decision is one you can explain:", options=["After it's announced", "Before you know who benefits", "Only to the board", "To your closest allies"], answer=1,
+        dict(q="A fair decision is one you can explain:", options=["To the people who agree with you", "After everyone has accepted it", "Before you know who benefits", "Once the results have come in"], answer=2,
              explain="Write the criteria first, and apply them the same way to everyone."),
-        dict(q="Which should you never cut?", options=["Duplicate forms", "Standards, fairness and compassion", "Unexplained approvals", "Outdated habits"], answer=1,
+        dict(q="Which should you never cut?", options=["Standards, fairness and compassion", "Habits that have been here for years", "Approvals that no one can explain", "Forms that ask for the same facts"], answer=0,
              explain="Those aren't the CRAP. They're the reasons we lead."),
     ],
 )))
