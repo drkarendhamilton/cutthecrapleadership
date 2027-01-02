@@ -16,7 +16,7 @@ REVEAL_JS = REVEAL_JS[:REVEAL_JS.index('</script>') + 9]
 
 NAV_LINKS = [('about.html', 'About'), ('blog.html', 'Blog')]
 # grouped under the Work With Me button (dropdown on desktop, listed in the phone menu)
-SUB_LINKS = [('speaking.html', 'Speaking'), ('workshops.html', 'Workshops'), ('coaching.html', 'Coaching'),
+SUB_LINKS = [('speaking.html', 'Speaking'), ('workshops.html', 'Workshops'), ('pilot.html', 'Free Pilot'), ('coaching.html', 'Coaching'),
              ('book-clubs.html', 'Book Clubs'), ('book-now.html', 'Book a Call')]
 
 
