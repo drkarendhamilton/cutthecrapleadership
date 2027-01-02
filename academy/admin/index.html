@@ -269,7 +269,7 @@
         </div>
         <div class="card" style="margin-top:30px;max-width:760px">
           <h3>Inquiry auto-replies (prices)</h3>
-          <p class="muted" style="font-size:14px">When someone asks about speaking, workshops or coaching, they get a thank-you email with these prices and your discovery-call link. Prices are never shown on the website. One item per line: <em>Name | Price | Note</em></p>
+          <p class="muted" style="font-size:14px">When someone asks about speaking, workshops or coaching, they get a thank-you email with these prices and your discovery-call link. Prices are never shown on the website. To change a price, go to <a href="#sales">Sales, then Prices</a>, and this email follows.</p>
           <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="irOn" style="width:auto"> Send automatic replies</label>
           <label for="irBook">Discovery call booking link</label><input id="irBook">
           <div id="irSvcs"></div>
@@ -704,13 +704,24 @@
         <h2 style="margin-top:36px">Pipeline by offer</h2>
         <p class="muted" style="max-width:800px">Open requests for speaking, workshops, coaching, team training and bulk books. Course and tool buyers skip the pipeline and buy at the store.</p>
         <div class="card" style="overflow-x:auto"><div id="slPipe"></div></div>
+        <h2 style="margin-top:36px" id="slClientPages">Proposals, agreements and payments</h2>
+        <p class="muted" style="max-width:800px">Each client gets one private page with your proposal, the agreement, a place to sign and a button to pay by card. Nothing goes out until you press Send.</p>
+        <p><a class="btn small" href="proposal.html">New Proposal</a></p>
+        <div class="card" style="overflow-x:auto"><div id="slDeals"></div></div>
+        <h2 style="margin-top:36px">Prices</h2>
+        <p class="muted" style="max-width:800px">This is your one price list. Change a price here and the automatic email, your drafts, team quotes and new proposals all follow. These prices never show on the website.</p>
+        <div class="card" style="overflow-x:auto"><div id="slPrices"></div><button class="btn small" id="slPSave" type="button" style="margin-top:18px">Save Prices</button></div>
+        <details class="card" style="margin-top:18px"><summary style="cursor:pointer">Agreement wording</summary>
+          <div class="notice" style="margin:14px 0">For you only: this is a solid working draft, not legal advice. Have a Tennessee business attorney read it when you can. Clients don&rsquo;t see this note.</div>
+          <textarea id="slAgree" rows="22" aria-label="Agreement wording"></textarea>
+          <p style="margin:12px 0 0"><button class="btn small" id="slASave" type="button">Save Agreement</button></p></details>
         <h2 style="margin-top:36px">Team quote helper</h2>
         <p class="muted" style="max-width:800px">Builds a quote for Academy seats from your team discounts: 10% for 5 to 9 people, 15% for 10 to 24, 20% for 25 to 49, 25% for 50 to 99. Copy it into your reply. To bill it, create the invoice in Stripe.</p>
         <div class="card" id="slQuote"><div class="row">
           <div style="flex:1 1 260px"><label for="slQProduct">Course or program</label><select id="slQProduct"></select></div>
           <div style="flex:0 1 150px"><label for="slQSeats">Leaders</label><input id="slQSeats" type="number" min="1" max="999" placeholder="12"></div>
           <div style="flex:0 1 260px"><label for="slQMission">Mission discount</label><label style="text-transform:none;letter-spacing:0;font-size:14px;margin:0;display:flex;gap:8px;align-items:center"><input id="slQMission" type="checkbox" style="width:auto"> Approved church, nonprofit or school</label></div>
-          <div style="flex:0 1 300px"><label for="slQAudit">CRAP Audit workshop</label><select id="slQAudit"><option value="">Not included</option><option value="half">Half day, from $3,000 plus travel</option><option value="full">Full day, from $4,500 plus travel</option></select></div></div>
+          <div style="flex:0 1 300px"><label for="slQAudit">CRAP Audit workshop</label><select id="slQAudit"><option value="">Not included</option><option value="half">Half day</option><option value="full">Full day</option></select></div></div>
           <p class="muted" style="font-size:13px;margin:12px 0 6px" id="slQNote"></p>
           <textarea id="slQOut" rows="11" readonly aria-label="Team quote"></textarea>
           <p style="margin:12px 0 0"><button class="btn small" id="slQCopy" type="button">Copy Quote</button></p></div>
@@ -1098,13 +1109,13 @@
 
 <script type="module">
 import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, $ } from '../assets/app.js?v=20261204';
-import { initCommandCenter } from './command-center.js?v=20261221a';
+import { initCommandCenter } from './command-center.js?v=20270102a';
 import { initStudio } from './studio.js?v=20261217a';
 import { initAmazon } from './amazon-marketing.js?v=20261219b';
 import { initAmazonTracking } from './amazon-tracking.js?v=20261222b';
 import { initCampaign } from './campaign-2027.js?v=20261219c';
 import { initPilots } from './pilots.js?v=20270102b';
-import { initSales } from './sales.js?v=20270102';
+import { initSales } from './sales.js?v=20270102c';
 import { initMarketing } from './marketing-results.js?v=20261226a';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };
@@ -1371,7 +1382,7 @@ const loaders = {
     const [{ data: ex }, { data: inc }, { data: ord }, { data: pr }] = await Promise.all([
       sb.from('expenses').select('*').gte('spent_on', from).lt('spent_on', to).order('spent_on', { ascending: false }),
       sb.from('other_income').select('*').gte('received_on', from).lt('received_on', to).order('received_on', { ascending: false }),
-      sb.from('orders').select('id, email, amount_total_cents, tax_cents, buyer_state, status, paid_at, stripe_payment_intent').eq('livemode', true).in('status', ['paid', 'partially_refunded']).gte('paid_at', from).lt('paid_at', to).order('paid_at'),
+      sb.from('orders').select('id, email, amount_total_cents, tax_cents, buyer_state, referral_source, status, paid_at, stripe_payment_intent').eq('livemode', true).in('status', ['paid', 'partially_refunded']).gte('paid_at', from).lt('paid_at', to).order('paid_at'),
       sb.from('monthly_profit').select('*').gte('month', from).lt('month', to)]);
     const [{ data: tset }, { data: tx }] = await Promise.all([
       sb.from('settings').select('value').eq('key', 'sales_tax').maybeSingle(),
@@ -1435,11 +1446,13 @@ function taxOwed(o) {
 }
 function renderTax(mname) {
   const st = bk.tax.state || 'TN', sum = (a, f) => a.reduce((s, r) => s + f(r), 0);
-  const tn = bk.ord.filter(o => o.buyer_state === st), unknown = bk.ord.filter(o => !o.buyer_state);
+  const services = bk.ord.filter(o => o.referral_source === 'client_page'), goods = bk.ord.filter(o => o.referral_source !== 'client_page');
+  const tn = goods.filter(o => o.buyer_state === st), unknown = goods.filter(o => !o.buyer_state);
   const owed = sum(tn, o => taxOwed(o).cents);
   const moved = sum(bk.tx.filter(t => t.kind === 'set_aside'), t => t.amount_cents);
   const paid = sum(bk.tx.filter(t => t.kind === 'paid_state'), t => t.amount_cents);
   $('#taxMode').textContent = bk.tax.collect_at_checkout ? 'Stripe is adding tax at checkout.' : `Tax is not being added at checkout yet, so these amounts are estimates at ${bk.tax.rate_percent}% of each Tennessee sale.`;
+  if (services.length) $('#taxMode').textContent += ` ${services.length} workshop, speaking or coaching payment${services.length > 1 ? 's are' : ' is'} not counted here, because no sales tax was charged on those services. Confirm this with your tax preparer.`;
   { const now = new Date(), y = now.getMonth() === 0 && now.getDate() <= 20 ? now.getFullYear() : now.getFullYear() + 1;
     $('#taxDue').innerHTML = `<strong>Next Tennessee return due: January 20, ${y}</strong> (you file once a year, for January to December ${y - 1}). File and pay on <a href="https://tntap.tn.gov/eservices/" target="_blank" rel="noopener">TNTAP</a>, even if there were no Tennessee sales. Pay the "Tennessee tax owed" for ${y - 1}.`; }
   $('#taxKpis').innerHTML = [[`Tennessee tax owed ${bk.y}`, money(owed)], ['Moved to tax savings', money(moved)], ['Still to set aside', money(Math.max(owed - moved, 0))], ['Paid to Tennessee', money(paid)]]
@@ -1746,13 +1759,11 @@ async function loadIR() {
   $('#irOn').checked = !!irVal.enabled; $('#irBook').value = irVal.booking_url || ''; $('#irFoot').value = irVal.footer_note || '';
   $('#irSvcs').innerHTML = IR.map(([k, l]) => { const v = irVal[k] || { items: [] }; return `<h4 style="margin:20px 0 4px">${l}</h4>
     <label for="ir_${k}_intro">Opening sentence</label><textarea id="ir_${k}_intro" rows="2">${esc(v.intro || '')}</textarea>
-    <label for="ir_${k}_items">Prices</label><textarea id="ir_${k}_items" rows="5">${esc((v.items || []).map(i => i.join(' | ')).join('\n'))}</textarea>
     <label for="ir_${k}_note">Small note (travel, etc.)</label><input id="ir_${k}_note" value="${esc(v.note || '')}">`; }).join('');
 }
 $('#irSave').onclick = async () => {
   const value = { ...irVal, enabled: $('#irOn').checked, booking_url: $('#irBook').value.trim(), footer_note: $('#irFoot').value.trim() };
-  for (const [k, l] of IR) value[k] = { label: irVal[k]?.label || l.toLowerCase(), intro: $(`#ir_${k}_intro`).value.trim(), note: $(`#ir_${k}_note`).value.trim(),
-    items: $(`#ir_${k}_items`).value.split('\n').map(x => x.split('|').map(y => y.trim())).filter(a => a[0]).map(a => [a[0], a[1] || '', a[2] || '']) };
+  for (const [k, l] of IR) value[k] = { label: irVal[k]?.label || l.toLowerCase(), intro: $(`#ir_${k}_intro`).value.trim(), note: $(`#ir_${k}_note`).value.trim() };
   const { error } = await sb.from('settings').upsert({ key: 'inquiry_replies', value }); error ? flash(error.message, 'error') : (irVal = value, flash('Auto-replies saved.')); };
 const _emailLoader = loaders.email; loaders.email = async () => { await _emailLoader(); loadIR(); };
 

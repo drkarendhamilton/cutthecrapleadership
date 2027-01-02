@@ -5,6 +5,7 @@
    copied or opened in her own mail app, and she presses Send herself.
    Rules kept: only people who came to her first; closed leads, unsubscribes and bounces stay out. */
 import { sb, money, date, esc, $ } from '../assets/app.js?v=20261204';
+import { loadPrices, usd, GROUPS } from '../assets/service-prices.js?v=20270102';
 
 const TZ = 'America/Chicago';
 const FREE_MAIL = /@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|aol|icloud|me|mac|comcast|att|sbcglobal|bellsouth|verizon|proton|protonmail|pm|gmx|mail|duck)\./i;
@@ -12,8 +13,12 @@ const PIPE_KINDS = /speak|workshop|coach|book(ing)?\s*request|training|keynote|t
 const TYPE_LABEL = { course: 'Course', speaking: 'Speaking', organization: 'Organization' };
 const SIGNAL_LABEL = { assessment: 'Took the Self-Assessment', buyer: 'Bought from the store', finisher: 'Finished a course' };
 const TEAM_TIERS = [[100, null], [50, 25], [25, 20], [10, 15], [5, 10]]; // Karen's Dec 15 team discounts
-const MISSION_PCT = 15;
 const SIGN = 'Dr. Karen Hamilton';
+/* Prices come from the one price list, never typed into a draft by hand. */
+let PRICES = { items: [], deposit_pct: 50, mission_pct: 15 };
+export const setPrices = (p) => { PRICES = p; };
+const cents = (key) => PRICES.items.find((i) => i.key === key)?.price_cents || 0;
+const pr = (key) => cents(key) ? usd(cents(key)) : '[price]';
 
 let st = { flash: () => {}, d: null, draft: null };
 const ctDate = (d = new Date()) => d.toLocaleDateString('en-CA', { timeZone: TZ });
@@ -87,7 +92,7 @@ Thank you for thinking of me for ${p.event || '[event name]'}. I'd be glad to le
 
 I speak to leaders in every field about cutting what gets in the way of good work: complacency, red tape, assumptions and politics. People leave with something they can do on Monday morning, not just something that sounded good in the room.
 
-My keynotes start at $3,500 plus travel in person, and $2,000 for a virtual session. To send you the right topic and a firm quote, I need four things:
+My keynotes start at ${pr('keynote')} plus travel in person, and ${pr('keynote_virtual')} for a virtual session. To send you the right topic and a firm quote, I need four things:
 
 1. The date, the place, and whether it is in person or online
 2. Who will be in the room, and about how many
@@ -106,7 +111,7 @@ Before I send options, let me ask the question I ask every leader first. What is
 
 Your answer tells me where to start. Some teams need to learn to say the real thing. Some need to stop carrying what isn't theirs. Some need the whole reset.
 
-So you can plan: workshops start at $3,000 for a half day and $4,500 for a full day, plus travel. Academy seats for teams of five or more come with a group rate. Send me three things and I will reply with a clear recommendation and a firm quote:
+So you can plan: workshops start at ${pr('half_day')} for a half day and ${pr('full_day')} for a full day, plus travel. Academy seats for teams of five or more come with a group rate. Send me three things and I will reply with a clear recommendation and a firm quote:
 
 1. How many leaders
 2. In person, online, or self-paced in the Academy
@@ -199,7 +204,7 @@ export function teamQuote({ seats, unitCents, mission }) {
   if (!tier) return { ok: false, msg: 'Team pricing starts at 5 people. A smaller group enrolls at the list price in the Academy store.' };
   if (tier[1] == null) return { ok: false, msg: '100 or more people is a custom quote. Write this one yourself.' };
   const pct = tier[1], afterTeam = Math.round(unitCents * (100 - pct) / 100);
-  const each = mission ? Math.round(afterTeam * (100 - MISSION_PCT) / 100) : afterTeam;
+  const each = mission ? Math.round(afterTeam * (100 - PRICES.mission_pct) / 100) : afterTeam;
   return { ok: true, pct, afterTeam, each, total: each * seats, list: unitCents * seats };
 }
 
@@ -209,23 +214,27 @@ async function load() {
   st.err = null;
   const since = (n) => new Date(Date.now() - n * 864e5).toISOString();
   const monthStart = ctDate().slice(0, 8) + '01';
-  const [leads, orders, certs, subs, suppress, touches, products, profiles, settings] = await Promise.all([
+  const [leads, allOrders, certs, subs, suppress, touches, products, profiles, settings, deals] = await Promise.all([
     q(sb.from('leads').select('*').gte('created_at', since(365)).order('created_at', { ascending: false })),
-    q(sb.from('orders').select('id, email, user_id, status, amount_total_cents, paid_at, created_at, order_items(title)').eq('livemode', true).in('status', ['paid', 'partially_refunded']).gte('created_at', since(90))),
+    q(sb.from('orders').select('id, email, user_id, status, amount_total_cents, paid_at, created_at, referral_source, order_items(title)').eq('livemode', true).in('status', ['paid', 'partially_refunded']).gte('created_at', since(90))),
     q(sb.from('certificates').select('id, user_id, full_name, issued_at, courses(title)').gte('issued_at', since(60))),
     q(sb.from('subscribers').select('email, status')),
     q(sb.from('email_suppressions').select('email')),
     q(sb.from('sales_touches').select('email, signal, action, created_at')),
     q(sb.from('products').select('title, price_cents, kind, status').eq('status', 'published').in('kind', ['course', 'program', 'bundle']).order('price_cents')),
     q(sb.from('profiles').select('id, email, full_name, role')),
-    q(sb.from('settings').select('key, value').eq('key', 'command_center')),
+    q(sb.from('settings').select('key, value').in('key', ['command_center', 'service_prices', 'client_agreement'])),
+    q(sb.from('client_deals').select('id, token, created_at, client_name, organization, status, total_cents, paid_cents, valid_until, signed_at').order('created_at', { ascending: false }).limit(50)),
   ]);
+  const orders = allOrders.filter((o) => o.referral_source !== 'client_page');   // workshop and coaching clients are not store buyers
+  const set = (k) => settings.find((x) => x.key === k)?.value;
+  if (set('service_prices')) PRICES = set('service_prices');
   const byId = Object.fromEntries(profiles.map((p) => [p.id, p]));
   orders.forEach((o) => { o.name = byId[o.user_id]?.full_name || ''; });
   certs.forEach((c) => { c.email = byId[c.user_id]?.email || ''; c.course = c.courses?.title || ''; });
   const adminEmails = profiles.filter((p) => p.role === 'admin').map((p) => p.email);
-  const goal = settings[0]?.value?.monthly_goal_cents ?? 300000;
-  st.d = { leads, orders, products, goal, monthStart,
+  const goal = set('command_center')?.monthly_goal_cents ?? 300000;
+  st.d = { leads, orders, products, goal, deals, agreement: set('client_agreement'), monthStart,
     warm: buildWarm({ leads, orders, certs, subs, suppress, touches, adminEmails }), follow: buildFollowups(leads) };
 }
 
@@ -238,7 +247,7 @@ export async function salesCounts() {
 function draw() {
   const d = st.d, m = d.monthStart;
   $('#slErr').innerHTML = st.err ? (/does not exist|schema cache|column/i.test(st.err)
-    ? '<div class="notice error">The Sales tab isn&rsquo;t set up yet. Run migration <code>0045_sales_system.sql</code> in the Supabase SQL editor, then reload.</div>'
+    ? '<div class="notice error">The Sales tab isn&rsquo;t set up yet. Run migrations <code>0045_sales_system.sql</code> and <code>0053_service_prices_and_client_pages.sql</code> in the Supabase SQL editor, then reload.</div>'
     : `<div class="notice error">${esc(st.err)}</div>`) : '';
   // Month in numbers
   const inMonth = (iso) => iso && ctDate(new Date(iso)) >= m;
@@ -278,13 +287,49 @@ function draw() {
       <td>${esc(l.kind)}<br><span class="muted" style="font-size:13px">${date(l.created_at)}</span></td>
       <td><select data-sltype="${l.id}" aria-label="Lead type">${Object.entries(TYPE_LABEL).map(([v, n]) => `<option value="${v}" ${v === t ? 'selected' : ''}>${n}</option>`).join('')}</select></td>
       <td><span class="badge">${esc(l.status)}</span>${l.event_on ? '<br><span style="font-size:13px">' + date(l.event_on + 'T12:00') + '</span>' : ''}</td>
-      <td style="white-space:nowrap">${['new', 'contacted'].includes(l.status) ? `<button class="btn small" type="button" data-slreply="${l.id}">Draft Reply</button> <button class="btn small ghost" type="button" data-slprop="${l.id}">Proposal Sent</button>` : ''}</td></tr>`).join('')}</tbody></table>`
+      <td style="white-space:nowrap">${['new', 'contacted'].includes(l.status) ? `<button class="btn small" type="button" data-slreply="${l.id}">Draft Reply</button> <a class="btn small" href="proposal.html?lead=${l.id}">Make Proposal</a> <button class="btn small ghost" type="button" data-slprop="${l.id}">Proposal Sent</button>` : ''}</td></tr>`).join('')}</tbody></table>`
       : '<p class="muted" style="margin:0">Nothing open.</p>');
   }).join('');
 
+  drawPrices();
+  // Client pages
+  const D = { draft: 'Draft', sent: 'Sent, waiting for a signature', signed: 'Signed, waiting for payment', deposit_paid: 'Deposit paid', paid: 'Paid in full', cancelled: 'Cancelled' };
+  $('#slDeals').innerHTML = d.deals.length ? `<table><thead><tr><th>Client</th><th>Where it stands</th><th>Total</th><th>Paid</th><th></th></tr></thead><tbody>${d.deals.map((x) => `<tr><td><strong>${esc(x.organization || x.client_name)}</strong><br><span class="muted" style="font-size:13px">${esc(x.client_name)}, ${date(x.created_at)}</span></td><td>${x.status === 'sent' && x.valid_until < ctDate() ? 'Expired without a signature' : D[x.status]}</td><td>${usd(x.total_cents)}</td><td>${usd(x.paid_cents)}</td><td><a class="btn small ghost" href="proposal.html?id=${x.id}">Open</a></td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="margin:0">No proposals yet.</p>';
   // Team quote helper
+  for (const [v, k, n] of [['half', 'half_day', 'Half'], ['full', 'full_day', 'Full']]) $(`#slQAudit option[value="${v}"]`).textContent = `${n} day, from ${pr(k)} plus travel`;
   if (!$('#slQProduct').options.length) $('#slQProduct').innerHTML = d.products.map((p) => `<option value="${p.price_cents}">${esc(p.title)} (${money(p.price_cents)})</option>`).join('');
   quote();
+}
+
+/* The price list editor. Saving here is the only place a service price is ever changed. */
+function drawPrices() {
+  const box = $('#slPrices'); if (box.dataset.dirty) return;
+  box.innerHTML = Object.entries(GROUPS).map(([g, name]) => `<h3 style="margin:18px 0 6px">${name}</h3><table><thead><tr><th>Service</th><th>Price ($)</th><th>Starting at</th><th>Small note</th><th>Offer it</th></tr></thead><tbody>${PRICES.items.map((i, n) => i.group !== g ? '' : `<tr data-n="${n}">
+      <td><input data-f="label" value="${esc(i.label)}" aria-label="Service name"></td>
+      <td style="width:130px"><input data-f="price" type="number" min="1" step="0.01" value="${i.price_cents / 100}" aria-label="Price of ${esc(i.label)}">${i.per ? `<span class="muted" style="font-size:12px">${esc(i.per)}</span>` : ''}</td>
+      <td><input data-f="starting_at" type="checkbox" style="width:auto" ${i.starting_at ? 'checked' : ''} aria-label="Show as starting at"></td>
+      <td><input data-f="note" value="${esc(i.note || '')}" aria-label="Note"></td>
+      <td><input data-f="active" type="checkbox" style="width:auto" ${i.active !== false ? 'checked' : ''} aria-label="Offer this service"></td></tr>`).join('')}</tbody></table>`).join('');
+  if (!$('#slAgree').dataset.dirty) $('#slAgree').value = st.d.agreement?.body || '';
+}
+async function savePrices() {
+  const items = PRICES.items.map((i) => ({ ...i }));
+  for (const tr of $('#slPrices').querySelectorAll('tr[data-n]')) {
+    const i = items[+tr.dataset.n], f = (k) => tr.querySelector(`[data-f="${k}"]`);
+    i.label = f('label').value.trim(); i.price_cents = Math.round(parseFloat(f('price').value) * 100); i.note = f('note').value.trim();
+    i.starting_at = f('starting_at').checked; i.active = f('active').checked;
+    if (!i.label || !(i.price_cents > 0)) return st.flash('Every service needs a name and a price above zero.', 'error');
+  }
+  const value = { ...PRICES, items }, { error } = await sb.from('settings').upsert({ key: 'service_prices', value });
+  if (error) return st.flash(esc(error.message), 'error');
+  PRICES = value; delete $('#slPrices').dataset.dirty; draw();
+  st.flash('Prices saved. The automatic email, your drafts, team quotes and new proposals use them now. Proposals you already sent keep their price.');
+}
+async function saveAgreement() {
+  const body = $('#slAgree').value.trim(); if (body.length < 500) return st.flash('That looks too short to be the whole agreement, so it was not saved.', 'error');
+  const value = { version: new Date().toISOString().slice(0, 16), body }, { error } = await sb.from('settings').upsert({ key: 'client_agreement', value });
+  if (error) return st.flash(esc(error.message), 'error');
+  st.d.agreement = value; delete $('#slAgree').dataset.dirty; st.flash('Agreement saved. New proposals use this wording. Proposals you already sent keep theirs.');
 }
 
 function quote() {
@@ -293,8 +338,8 @@ function quote() {
   const r = teamQuote({ seats, unitCents: unit, mission: $('#slQMission').checked });
   if (!seats) { $('#slQOut').value = ''; $('#slQNote').textContent = 'Enter the number of leaders.'; return; }
   if (!r.ok) { $('#slQOut').value = ''; $('#slQNote').textContent = r.msg; return; }
-  $('#slQNote').textContent = `Team discount ${r.pct}%${$('#slQMission').checked ? `, then the ${MISSION_PCT}% mission discount on top (only after their proof is approved)` : ''}. Tennessee sales tax is added where it applies; confirm with your tax preparer.`;
-  const AUDIT = { half: ['half-day', 300000], full: ['full-day', 450000] }[$('#slQAudit').value];
+  $('#slQNote').textContent = `Team discount ${r.pct}%${$('#slQMission').checked ? `, then the ${PRICES.mission_pct}% mission discount on top (only after their proof is approved)` : ''}. Tennessee sales tax is added where it applies; confirm with your tax preparer.`;
+  const AUDIT = { half: ['half-day', cents('half_day')], full: ['full-day', cents('full_day')] }[$('#slQAudit').value];
   // Company offer: audit workshop first, program seats for the leaders, and the same audit again at Day 90.
   const ninety = AUDIT && /90-Day/i.test(title);
   $('#slQOut').value =
@@ -307,7 +352,7 @@ Day 90: the same audit again, so you can see what changed
 Program seats` : `${title} for a team of ${seats}`}
 
 List price: ${money(unit)} per person
-Team rate (${r.pct}% off for ${seats} people): ${money(r.afterTeam)} per person${$('#slQMission').checked ? `\nMission discount (${MISSION_PCT}% for churches, nonprofits and schools): ${money(r.each)} per person` : ''}
+Team rate (${r.pct}% off for ${seats} people): ${money(r.afterTeam)} per person${$('#slQMission').checked ? `\nMission discount (${PRICES.mission_pct}% for churches, nonprofits and schools): ${money(r.each)} per person` : ''}
 Total for ${seats} people: ${money(r.total)} (list ${money(r.list)})${AUDIT ? `
 
 CRAP Audit workshop, ${AUDIT[0]}: from ${money(AUDIT[1])}, plus travel
@@ -353,6 +398,9 @@ export function initSales({ flash }) {
     if (ds.slpdate && e.target.value) return upd(ds.slpdate, { proposal_on: e.target.value }, 'Date saved.');
     if (e.target.closest('#slQuote')) quote();
   });
+  $('#slPrices').addEventListener('input', () => { $('#slPrices').dataset.dirty = '1'; });
+  $('#slAgree').oninput = () => { $('#slAgree').dataset.dirty = '1'; };
+  $('#slPSave').onclick = savePrices; $('#slASave').onclick = saveAgreement;
   $('#slQSeats').oninput = quote;
   $('#slQCopy').onclick = () => $('#slQOut').value && copy($('#slQOut').value);
   $('#slDCopy').onclick = () => copy(`Subject: ${$('#slDSubject').value}\n\n${$('#slDBody').value}`);
