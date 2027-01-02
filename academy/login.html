@@ -64,8 +64,8 @@ $('#form').onsubmit = async (e) => {
   $('#submit').disabled = false;
   if (r.error) return msg(r.error.message, 'error');
   if (mode === 'up' && !r.data.session) return msg('Check your email to confirm your account, then sign in.', 'ok');
-  const { data: p } = await sb.from('profiles').select('role').eq('id', r.data.user.id).single();
-  location.href = next && next.startsWith('/') ? next : (p?.role === 'admin' ? 'admin/index.html' : 'dashboard.html');
+  // Student Sign In always opens the student dashboard, for admins too. Portal pages send their own ?next=.
+  location.href = next && /^\/(?![\/\\])/.test(next) ? next : 'dashboard.html';
 };
 </script>
 <script src="/chat.js?v=7" defer></script>
