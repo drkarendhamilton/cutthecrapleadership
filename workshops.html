@@ -772,6 +772,7 @@ if (location.hash === '#pilot') location.replace('pilot.html' + location.search)
   @media (min-width: 901px) and (max-width: 1099px) { nav .logo-img { height: 34px !important; } }
   @media (max-width: 900px) { nav .logo-img { height: 42px !important; } }
 </style>
+<link rel="stylesheet" href="photos.css?v=1">
 </head>
 <body>
 
@@ -781,9 +782,9 @@ if (location.hash === '#pilot') location.replace('pilot.html' + location.search)
     <a href="./" class="logo" aria-label="Cut the CRAP Leadership home"><img class="logo-img" src="logo-flat.png" alt="Cut the CRAP Leadership" width="640" height="167"></a>
     <button class="menu-btn" type="button" aria-label="Open menu" onclick="this.closest('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
     <ul>
-      <li><a href="./#book">The Book</a></li>
-      <li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="./#podcast">Podcast</a></li>
-      <li class="has-sub sign-in"><a href="academy/store.html?view=store" aria-haspopup="true">Store</a><ul class="nav-sub" aria-label="Store"><li><a href="academy/store.html?view=store">Books &amp; Tools</a></li><li><a href="shop.html">Shirts &amp; Mugs</a></li></ul></li>
+      <li><a href="book.html">The Book</a></li>
+      <li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="podcast.html">Podcast</a></li>
+      <li><a href="academy/store.html?view=store">Store</a></li>
       <li><a href="academy/store.html">Academy</a></li>
       <li class="has-sub sign-in"><a href="academy/login.html" aria-haspopup="true">Sign In</a><ul class="nav-sub" aria-label="Sign in"><li><a href="academy/login.html">Student Sign In</a></li><li><a href="academy/login.html?for=manager">Manager Sign In</a></li></ul></li>
       <li class="has-sub"><a href="book-now.html" class="nav-cta" aria-haspopup="true">Work With Me</a><ul class="nav-sub" aria-label="Work with Dr. K"><li><a href="speaking.html">Speaking</a></li><li><a href="workshops.html" aria-current="page" class="is-current">Workshops</a></li><li><a href="pilot.html">Free Pilot</a></li><li><a href="coaching.html">Coaching</a></li><li><a href="book-clubs.html">Book Clubs</a></li><li><a href="book-now.html">Send a Request</a></li></ul></li>
@@ -797,7 +798,7 @@ if (location.hash === '#pilot') location.replace('pilot.html' + location.search)
       <div class="eyebrow">Team Workshops</div>
       <h1 class="display">Find your team&rsquo;s CRAP. <em>Then cut it.</em></h1>
       <p class="lede">Hands-on sessions that turn the book into decisions your team actually makes.</p>
-      <div class="ctas"><a href="#team-program" class="btn">The 90-Day Team Program</a><a href="#formats" class="btn ghost" style="color:var(--espresso)">Workshop Formats</a><a href="#academy-teams" class="btn ghost" style="color:var(--espresso)">Academy for Teams</a></div>
+      <div class="ctas"><a href="#team-program" class="btn">The 90-Day Team Program</a><a href="#formats" class="btn ghost" style="color:var(--espresso)">Workshop Formats</a></div>
     </div>
     <aside class="side reveal">
       <h3>Your team leaves with</h3>
@@ -814,24 +815,24 @@ if (location.hash === '#pilot') location.replace('pilot.html' + location.search)
 
 <section class="block" id="team-program" style="background:#f9ebe8;border-top:1px solid #efd3ce;border-bottom:1px solid #efd3ce">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">01</span><span class="sec-line"></span>For Companies and Organizations</div>
+    <div class="head-photo"><div class="section-head reveal"><div class="eyebrow"><span class="sec-num">01</span><span class="sec-line"></span>For Companies and Organizations</div>
       <h2 class="display" style="margin-top:12px;">The 90-Day Team Program.</h2>
-      <p style="max-width:720px;margin-top:14px">One workshop can start a good conversation. This program keeps it going. Your team finds its CRAP together, your leaders do the work for 90 days, and then you measure again to see what changed.</p></div>
+      <p style="max-width:720px;margin-top:14px">One workshop can start a good conversation. This program keeps it going. Your team finds its CRAP together, your leaders do the work for 90 days, and then you measure again to see what changed.</p></div><figure class="stock"><img src="media/stock/team-working-together.jpg" alt="A team reviewing papers and laptops together" width="1200" height="900" loading="lazy" decoding="async"></figure></div>
     <div class="cards stagger">
       <div class="card-x"><div class="k">Day 1</div><h3>The CRAP Audit workshop</h3><p>A live session with your team. Everyone scores the audit privately, you look at the results together, and you choose one cut to make first.</p></div>
       <div class="card-x"><div class="k">Days 1 to 90</div><h3>A program seat for each leader</h3><p>Each leader gets a seat in the 90-Day Transformation Program. It includes the full course, The Art of Leading with Clarity, the Executive Leadership Toolkit, the companion workbook and checkpoints at Day 30 and Day 60.</p></div>
       <div class="card-x"><div class="k">Day 90</div><h3>The same audit, again</h3><p>Your team takes the same audit a second time. You see the scores side by side, and you decide what to keep, what to change and what to cut next.</p></div>
     </div>
     <div class="reveal" style="margin-top:32px"><p style="max-width:760px">Results depend on your team and the work you put in, so we don&rsquo;t promise a number. We promise an honest look at your before and after.</p>
-      <div class="ctas" style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a href="#inquire" class="btn" data-format="90-Day Team Program (CRAP Audit workshop + Academy seats)">Ask About the Program</a><a href="#academy-teams" class="btn ghost" style="color:var(--espresso)">Team Pricing for Seats</a></div></div>
+      <div class="ctas" style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a href="#inquire" class="btn" data-format="90-Day Team Program (CRAP Audit workshop + Academy seats)">Ask About the Program</a><a href="team-training.html#pricing" class="btn ghost" style="color:var(--espresso)">Team Pricing for Seats</a></div></div>
     <div id="pilot" class="reveal" style="margin-top:56px;padding-top:32px;border-top:1px solid #efd3ce;scroll-margin-top:90px"><p style="max-width:760px"><strong style="font-weight:500">College department, nonprofit or ministry?</strong> We&rsquo;re giving up to five organizations the online training at no cost. <a href="pilot.html" style="color:var(--camel-dark)">See the free pilot</a>.</p></div>
   </div>
 </section>
 
 <section class="block" id="formats">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">02</span><span class="sec-line"></span>Workshop Formats</div>
-      <h2 class="display" style="margin-top:12px;">Built around your team.</h2></div>
+    <div class="head-photo"><div class="section-head reveal"><div class="eyebrow"><span class="sec-num">02</span><span class="sec-line"></span>Workshop Formats</div>
+      <h2 class="display" style="margin-top:12px;">Built around your team.</h2></div><figure class="stock"><img src="media/stock/workshop-sticky-notes.jpg" alt="Coworkers looking at sticky notes on a wall during a workshop" width="1200" height="900" loading="lazy" decoding="async"></figure></div>
     <div class="cards stagger">
       <div class="card-x"><div class="k">Focused</div><h3>The CRAP Audit</h3><p>Built on the team assessment in the book: your team names its complacency, red tape, assumptions, and politics, then decides what to cut first.</p></div>
       <div class="card-x"><div class="k">Deep dive</div><h3>Leadership Team Retreat</h3><p>An in-depth session for senior teams to reset priorities, decision-making, and how they work together.</p></div>
@@ -842,47 +843,13 @@ if (location.hash === '#pilot') location.replace('pilot.html' + location.search)
   </div>
 </section>
 
-<section class="block alt" id="academy-teams">
-  <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">03</span><span class="sec-line"></span>Professional Development</div>
-      <h2 class="display" style="margin-top:12px;">Training for your whole organization.</h2>
-      <p style="max-width:720px;margin-top:14px">Not every team can get everyone in one room on the same day. The Cut the CRAP Leadership&trade; Academy brings the same framework to your people as professional development they can finish on their own schedule. Every course is built for three uses: <strong>individual leaders</strong> growing on their own, <strong>organizations</strong> training a team, and <strong>professional development</strong> for leaders and staff.</p></div>
-    <div class="cards stagger">
-      <div class="card-x"><div class="k">For your staff</div><h3>Courses as professional development</h3><p>Enroll a leadership team, a department, or your whole staff. Each person gets their own Academy sign-in and works through the lessons at their own pace, on any device.</p></div>
-      <div class="card-x"><div class="k">Built to finish</div><h3>Certificates of completion</h3><p>Learners who finish every lesson and pass every module quiz earn a verified certificate of completion for their professional development records. Courses do not award formal CEUs.</p></div>
-      <div class="card-x"><div class="k">Better together</div><h3>Pair it with a workshop</h3><p>Start with a live CRAP Audit, then let the Academy keep the work going between sessions. Add copies of the book for every participant.</p></div>
-    </div>
-    <div class="reveal" style="margin-top:44px;max-width:860px;border-top:1px solid rgba(196,154,94,0.35);padding-top:34px">
-      <div class="eyebrow">For leaders and HR</div>
-      <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;margin:10px 0 12px">Organization health reports</h3>
-      <p>When your organization enrolls a team, your designated leaders get an Organization Health report built from the course work. It shows where your people say the CRAP is (complacency, red tape, assumptions or politics), which ideas are sticking, what your leaders committed to change, and suggested next steps. Team managers see their own team, and you can print or save any report as a PDF.</p>
-      <ul style="margin:14px 0 0;padding-left:20px;line-height:1.8">
-        <li><strong>Built for organizational health, not for judging people.</strong> Reports show group results only.</li>
-        <li><strong>Private by design.</strong> Individual answers and written reflections are never shared, and a group result appears only when at least five people contributed.</li>
-        <li><strong>Progress you can document.</strong> Course progress, hours and completion for each learner, for professional development records.</li>
-      </ul>
-      <p style="margin-top:14px">Want help turning the results into action? Dr. Karen Hamilton can walk your leadership team through the findings and recommend the right workshop or coaching.</p>
-    </div>
-    <div class="reveal" style="margin-top:40px;max-width:760px">
-      <div class="eyebrow">Team pricing</div>
-      <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;margin:10px 0 12px">The larger your team, the lower the price per person</h3>
-      <ul style="margin:0 0 16px;padding-left:20px;line-height:1.8">
-        <li><strong>5 to 9 people:</strong> 10% off every course</li>
-        <li><strong>10 to 24 people:</strong> 15% off every course</li>
-        <li><strong>25 to 49 people:</strong> 20% off every course</li>
-        <li><strong>50 to 99 people:</strong> 25% off every course</li>
-        <li><strong>100 or more people:</strong> a custom quote for your organization</li>
-      </ul>
-      <p><strong>One place for all of it.</strong> Every team enrollment includes a sign-in for each learner, lessons people actually finish, certificates and LinkedIn badges, a My Team page for managers, Organization Health reports for your leaders, and help turning the results into action. When you ask about team training, you get an email right away with what&rsquo;s included and the course prices, and when your team is set up, your leaders get a welcome email with everything they need to start.</p>
-      <p style="margin-top:14px">Enrolling 5 or more people? We prepare a quote for your group and you pay by secure invoice. Churches and ministries, nonprofits, and schools and educators receive 15% off once verified. <a href="academy/mission-discount.html">Upload your proof here</a>. All of the courses are open now, so your team can start as soon as you&rsquo;re ready.</p>
-      <div class="ctas" style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a href="#inquire" class="btn">Request Team Pricing</a><a href="academy/store.html" class="btn ghost" style="color:var(--espresso)">See the Courses</a></div>
-    </div>
-  </div>
+<section class="block alt" id="academy-teams" style="padding-top:44px !important;padding-bottom:44px !important">
+  <div class="wrap"><div class="team-strip"><div><div class="eyebrow">Online Team Training</div><h2 class="display" style="font-size:34px;margin:8px 0 6px">Can&rsquo;t get everyone in one room?</h2><p>The Academy brings the same framework to your whole staff, on their own schedule, with team pricing for five or more.</p></div><a href="team-training.html" class="btn">See Team Training</a></div></div>
 </section>
 
 <section class="block">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">04</span><span class="sec-line"></span>How It Works</div>
+    <div class="section-head reveal"><div class="eyebrow"><span class="sec-num">03</span><span class="sec-line"></span>How It Works</div>
       <h2 class="display" style="margin-top:12px;">From conversation to clarity.</h2></div>
     <div class="steps stagger">
       <div><h3>Listen</h3><p>Send a request about your team, goals, and what&rsquo;s getting in the way. We reply within two business days.</p></div>
@@ -913,11 +880,11 @@ if (location.hash === '#pilot') location.replace('pilot.html' + location.search)
   <div class="wrap">
     <div class="gf-top">
       <p class="gf-line">Cut the CRAP. Keep the care.<br><em>Do the work.</em></p>
-      <a href="./#buy" class="btn">Buy the Book</a>
+      <a href="book.html#buy" class="btn">Buy the Book</a>
     </div>
     <div class="gf-mid">
       <a href="./#" class="logo" aria-label="Cut the CRAP Leadership home"><img class="logo-img-ft" src="logo-3d.png" alt="Cut the CRAP Leadership" width="1000" height="234"></a>
-      <div class="gf-nav"><a href="about.html">About</a><a href="speaking.html">Speaking</a><a href="workshops.html">Workshops</a><a href="coaching.html">Coaching</a><a href="book-clubs.html">Book Clubs</a><a href="self-assessment.html">Free Self-Assessment</a><a href="blog.html">Blog</a><a href="./#podcast">Podcast</a><a href="academy/store.html?view=store">Store</a><a href="shop.html">Shirts &amp; Mugs</a><a href="academy/store.html">Academy</a><a href="media-kit.html">Media Kit</a><a href="book-now.html">Work With Me</a></div>
+      <div class="gf-nav"><a href="book.html">The Book</a><a href="about.html">About</a><a href="speaking.html">Speaking</a><a href="workshops.html">Workshops</a><a href="team-training.html">Team Training</a><a href="coaching.html">Coaching</a><a href="book-clubs.html">Book Clubs</a><a href="self-assessment.html">Free Self-Assessment</a><a href="blog.html">Blog</a><a href="podcast.html">Podcast</a><a href="academy/store.html?view=store">Store</a><a href="academy/store.html">Academy</a><a href="media-kit.html">Media Kit</a><a href="book-now.html">Work With Me</a></div>
       <div class="gf-social"><a href="https://www.youtube.com/channel/UC2I4Iaj7enA2HZBRs8jnZ7A?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Follow Cut the CRAP Leadership on YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><span>Follow us on YouTube</span></a><a href="https://www.linkedin.com/in/dr-karen-hamilton-dsl-07b77133/" target="_blank" rel="noopener" aria-label="Connect with Dr. Karen Hamilton on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>Connect on LinkedIn</span></a><a href="https://www.linkedin.com/company/cut-the-crap-leadership/" target="_blank" rel="noopener" aria-label="Follow Cut the CRAP Leadership on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>Follow our LinkedIn Page</span></a></div>
     </div>
     <div class="gf-bottom">
@@ -957,7 +924,7 @@ if (location.hash === '#pilot') location.replace('pilot.html' + location.search)
 <script src="academy/config.js"></script>
 <script src="/track.js?v=2" defer></script>
 <script src="forms.js"></script>
-<script src="/chat.js?v=8" defer></script>
+<script src="/chat.js?v=9" defer></script>
 <script>
 // "Ask About the Program" picks that format in the request form.
 document.addEventListener('click', function (e) { var b = e.target.closest('a[data-format]'); if (b) document.getElementById('f-format-5101').value = b.getAttribute('data-format'); });
