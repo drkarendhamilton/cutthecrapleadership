@@ -59,6 +59,31 @@ async function grantAll(userId: string, productIds: string[], orderId: string, s
   }
 }
 
+async function recordClientPayment(s: Stripe.Checkout.Session, email: string, livemode: boolean) {
+  const dealId = s.metadata!.deal_id, amount = s.amount_total ?? 0, addr = s.customer_details?.address;
+  // Every step can run again safely if Stripe sends this twice.
+  const { error } = await db.from("client_payments").upsert({ session_id: s.id, deal_id: dealId, amount_cents: amount, livemode }, { onConflict: "session_id", ignoreDuplicates: true });
+  if (error) throw error;
+  const { data: pays, error: pe } = await db.from("client_payments").select("amount_cents").eq("deal_id", dealId);
+  const { data: deal, error: de } = await db.from("client_deals").select("total_cents").eq("id", dealId).single();
+  if (pe || de) throw pe ?? de;
+  const paid = pays!.reduce((t, x) => t + x.amount_cents, 0);
+  const { error: ue } = await db.from("client_deals").update({ paid_cents: paid, status: paid >= deal!.total_cents ? "paid" : "deposit_paid" }).eq("id", dealId);
+  if (ue) throw ue;
+  const { data: had } = await db.from("orders").select("id").eq("stripe_session_id", s.id).maybeSingle();
+  if (!had) {
+    const { data: order, error: oe } = await db.from("orders").insert({ user_id: null, email, status: "paid", amount_total_cents: amount, currency: s.currency ?? "usd",
+      stripe_session_id: s.id, stripe_payment_intent: (s.payment_intent as string) ?? null, referral_source: "client_page", livemode, paid_at: new Date().toISOString(),
+      tax_cents: 0, buyer_state: addr?.country === "US" ? (addr.state ?? null) : addr?.country ? "XX" : null, buyer_postal: addr?.postal_code ?? null }).select("id").single();
+    if (oe) throw oe;
+    const items = await stripe.checkout.sessions.listLineItems(s.id, { limit: 5 });
+    await db.from("order_items").insert({ order_id: order.id, product_id: null, title: items.data[0]?.description ?? "Client payment", unit_cents: amount, quantity: 1 });
+    const key = (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_SECRET_KEY"))!;
+    await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/email`, { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "deal_email", deal_id: dealId, type: "paid", amount_cents: amount }) }).catch((e) => console.error("client payment email", e));
+  }
+}
+
 Deno.serve(async (req) => {
   const sig = req.headers.get("stripe-signature");
   const raw = await req.text();
@@ -78,6 +103,8 @@ Deno.serve(async (req) => {
       const s = event.data.object as Stripe.Checkout.Session;
       if (s.payment_status !== "paid") return new Response("Not paid yet", { status: 200 });
       const email = s.customer_details?.email ?? s.customer_email!;
+      // Client pages (workshops, speaking, coaching): record the payment. No Academy account or course access.
+      if (s.metadata?.deal_id) { await recordClientPayment(s, email, event.livemode); return new Response("ok", { status: 200 }); }
       const productIds = (s.metadata?.product_ids ?? "").split(",").filter(Boolean);
       // Signed paperback orders are mailed; they need no Academy account.
       const { data: shipProds } = await db.from("products").select("id").in("id", productIds).eq("ships", true);
@@ -128,7 +155,12 @@ Deno.serve(async (req) => {
       const full = c.amount_refunded >= c.amount;
       const { data: order } = await db.from("orders")
         .update({ status: full ? "refunded" : "partially_refunded" })
-        .eq("stripe_payment_intent", c.payment_intent as string).select("id").maybeSingle();
+        .eq("stripe_payment_intent", c.payment_intent as string).select("id, stripe_session_id, referral_source").maybeSingle();
+      // A full refund to a workshop, speaking or coaching client closes their page, so it can't ask them to pay again.
+      if (order?.referral_source === "client_page" && full) {
+        const { data: pay } = await db.from("client_payments").select("deal_id").eq("session_id", order.stripe_session_id).maybeSingle();
+        if (pay) await db.from("client_deals").update({ status: "cancelled" }).eq("id", pay.deal_id);
+      }
       if (order && full) await db.from("entitlements").update({ active: false }).eq("order_id", order.id);
       await db.from("audit_log").insert({ action: "order.refunded", detail: { order_id: order?.id, full } });
     }

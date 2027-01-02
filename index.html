@@ -910,6 +910,16 @@
   .cc-link svg { color: var(--camel-dark); flex: none; }
   .cc-link .cc-l2 { font-weight: 400; color: var(--blush-ink); }
 </style>
+<style>/* Meet Dr. K, right under the hero */
+  .meet { background: var(--ivory); padding: 58px 0 64px; }
+  .meet-grid { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 64px; align-items: center; }
+  .meet-photo { aspect-ratio: 1 / 1; overflow: hidden; max-width: 460px; width: 100%; justify-self: center; box-shadow: 0 30px 60px -30px rgba(42,33,27,.45); }
+  .meet-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+  .meet h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(38px,4.6vw,58px); line-height: 1.08; color: var(--espresso); margin: 14px 0 16px; }
+  .meet p { font-size: 18px; line-height: 1.7; margin: 0 0 26px; max-width: 520px; }
+  .meet-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  @media (max-width: 860px) { .meet { padding: 42px 0 48px; } .meet-grid { grid-template-columns: 1fr; gap: 28px; } .meet-photo { max-width: 100%; } .meet-btns .btn { flex: 1 1 100%; text-align: center; } }
+</style>
 </head>
 <body>
 
@@ -960,6 +970,18 @@
 </header>
 
 <div class="cutline" aria-hidden="true"><div class="wrap"><div class="cl-track"><div class="cl-cut"></div><div class="cl-label">Cut here</div><div class="cl-sc"><svg class="sc" viewBox="0 0 200 100" aria-hidden="true"><defs><linearGradient id="SCs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6df"/><stop offset=".5" stop-color="#e3c38a"/><stop offset="1" stop-color="#a8743c"/></linearGradient><linearGradient id="SCr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d9a3"/><stop offset=".55" stop-color="#c49a5e"/><stop offset="1" stop-color="#8a5a31"/></linearGradient></defs><g class="jaw up"><path d="M58 65 L92 51" stroke="url(#SCr2)" stroke-width="9" stroke-linecap="round"/><ellipse cx="36" cy="74" rx="25" ry="16" transform="rotate(-20 36 74)" fill="none" stroke="url(#SCr2)" stroke-width="9"/><ellipse cx="35" cy="72.5" rx="20.5" ry="11.5" transform="rotate(-20 35 72.5)" fill="none" stroke="#fff3d6" stroke-width="1.4" opacity=".5"/><path d="M86 50.5 L196 24.2 Q200.5 23.6 197.6 26.6 L102 56.5 Z" fill="url(#SCs2)" stroke="#8a5a31" stroke-width=".7" stroke-linejoin="round"/><path d="M104 48.6 L194 26" stroke="#ffffff" stroke-width="1.1" opacity=".85"/></g><g class="jaw dn"><g transform="translate(0 100) scale(1 -1)"><path d="M58 65 L92 51" stroke="url(#SCr2)" stroke-width="9" stroke-linecap="round"/><ellipse cx="36" cy="74" rx="25" ry="16" transform="rotate(-20 36 74)" fill="none" stroke="url(#SCr2)" stroke-width="9"/><ellipse cx="35" cy="72.5" rx="20.5" ry="11.5" transform="rotate(-20 35 72.5)" fill="none" stroke="#fff3d6" stroke-width="1.4" opacity=".5"/><path d="M86 50.5 L196 24.2 Q200.5 23.6 197.6 26.6 L102 56.5 Z" fill="url(#SCs2)" stroke="#8a5a31" stroke-width=".7" stroke-linejoin="round"/><path d="M104 48.6 L194 26" stroke="#ffffff" stroke-width="1.1" opacity=".85"/></g></g><circle cx="95" cy="50" r="5.2" fill="url(#SCs2)" stroke="#8a5a31" stroke-width="1.1"/><circle cx="95" cy="50" r="1.5" fill="#8a5a31"/></svg></div></div></div></div>
+<section class="meet" aria-labelledby="meet-h">
+  <div class="wrap meet-grid">
+    <div class="meet-photo"><img src="media/podcast/dr-k-cappuccinos-cuts-sofa.jpg?v=4" alt="Dr. Karen Hamilton in a soft pink sweater on a leather sofa" width="960" height="1200"></div>
+    <div>
+      <div class="eyebrow">Meet Dr. K</div>
+      <h2 id="meet-h">Hi, I&rsquo;m Dr. K.</h2>
+      <p>I&rsquo;m an executive leadership consultant and coach, a university chancellor, a professor and an author. I help leaders see what is really getting in the way, and do something about it.</p>
+      <div class="meet-btns"><a href="about.html" class="btn soft">Read My Story</a><a href="book-now.html" class="btn">Work With Me</a></div>
+    </div>
+  </div>
+</section>
+
 <section id="book">
   <div class="bg-crap" aria-hidden="true">CRAP &middot; CRAP &middot; CRAP</div>
   <div class="wrap">
@@ -1033,12 +1055,12 @@
   <div class="wrap">
     <div class="ways-head">
       <div class="eyebrow">More from Dr. K</div>
-      <h2 id="ex-h">Watch, learn and get to know her</h2>
+      <h2 id="ex-h">Watch, learn and read</h2>
     </div>
     <div class="ex-grid">
-      <a class="ex" href="podcast.html"><img src="media/podcast/dr-k-cappuccinos-cuts-sofa.jpg?v=4" alt="Dr. K in a soft pink top on a leather sofa in a bright caf&eacute;" width="960" height="1200" loading="lazy" style="object-position:50% 12%"><span class="ex-b"><h3>The Podcast</h3><p>Cappuccinos &amp; Cuts with Dr. K. Grab a cup and hear the leadership talk nobody wants to say out loud.</p><span class="btn soft">Watch the Show</span></span></a>
+      <a class="ex" href="podcast.html"><img src="media/podcast/dr-k-cappuccinos-cuts-sofa-wide.jpg" alt="Dr. K on a leather sofa in a bright caf&eacute;" width="1600" height="893" loading="lazy"><span class="ex-b"><h3>The Podcast</h3><p>Cappuccinos &amp; Cuts with Dr. K. Grab a cup and hear the leadership talk nobody wants to say out loud.</p><span class="btn soft">Watch the Show</span></span></a>
       <a class="ex" href="academy/store.html"><img src="media/stock/woman-studying-at-desk.jpg" alt="A woman taking an online course at her desk" loading="lazy"><span class="ex-b"><h3>The Academy</h3><p>Self-paced courses and programs for you, or for your whole team.</p><span class="btn soft">See the Courses</span></span></a>
-      <a class="ex" href="about.html"><img src="karen.jpg?v=9" alt="Dr. Karen Hamilton" width="1280" height="1920" loading="lazy" style="object-position:50% 10%"><span class="ex-b"><h3>Meet Dr. K</h3><p>Dr. Karen Hamilton, DSL. Leadership consultant and coach, chancellor, professor and author.</p><span class="btn soft">Read Her Story</span></span></a>
+      <a class="ex" href="blog.html"><img src="media/leadership-notes.jpg" alt="Leadership Notes from Dr. K" width="1080" height="720" loading="lazy"><span class="ex-b"><h3>Leadership Notes</h3><p>Short, no-fluff articles you can read in a few minutes and use the same day.</p><span class="btn soft">Read the Blog</span></span></a>
     </div>
   </div>
 </section>
