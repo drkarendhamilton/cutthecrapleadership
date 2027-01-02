@@ -8,7 +8,7 @@ OBJECTIVES = ["See how rescuing creates dependence and makes you the bottleneck"
               "Decide when to coach, when to teach and when to direct"]
 LESSONS = []
 
-LESSONS.append(dict(title="Welcome: The Security Not to Be the Smartest Person in the Room", kind="video", minutes=3, is_preview=True, body=dict(
+LESSONS.append(dict(title="Welcome: The Security Not to Be the Smartest Person in the Room", kind="video", minutes=2, is_preview=True, body=dict(
     summary="Two habits that grow from the same root: coach your people, and let them coach you.",
     transcript=P(
         "Hi, I'm Dr. Karen Hamilton. Welcome to <em>Ask, Then Let Them Teach You</em>.",
@@ -21,7 +21,7 @@ LESSONS.append(dict(title="Welcome: The Security Not to Be the Smartest Person i
 
 LESSONS.append(reuse(6, 1, "Lesson 1.1: Rescuing Feels Generous. Coaching Builds People."))
 
-LESSONS.append(dict(title="Lesson 1.2: Questions That Make People Stronger", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 1.2: Questions That Make People Stronger", kind="video", minutes=2, body=dict(
     summary="A good coaching question transfers responsibility for thinking without abandoning the person.",
     transcript=P(
         "My doctoral work on coaching kept coming back to the power of good questions.",
@@ -37,7 +37,7 @@ LESSONS.append(dict(title="Lesson 1.2: Questions That Make People Stronger", kin
                 answer=1, right="Right. Constant escalation can be a habit you've taught, not a sign of care.", wrong="Not quite. Consider what your own habits have taught the team to do.")],
 )))
 
-LESSONS.append(dict(title="Lesson 1.3: Teach, Coach or Direct?", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 1.3: Teach, Coach or Direct?", kind="video", minutes=2, body=dict(
     summary="Coaching isn't a clever way to pass off leadership responsibility.",
     transcript=P(
         "Let's not romanticize coaching.",
@@ -51,7 +51,7 @@ LESSONS.append(dict(title="Lesson 1.3: Teach, Coach or Direct?", kind="video", m
                 answer=1, right="Right. Teach first when the skill or information is missing.", wrong="Not quite. Coaching assumes the person already has what they need to succeed.")],
 )))
 
-LESSONS.append(dict(title="Practice: The Overwhelmed New Supervisor", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Practice: The Overwhelmed New Supervisor", kind="scenario", minutes=4, body=dict(
     summary="Choose between teaching, coaching and directing.",
     setup=P("Sam was promoted to supervisor three weeks ago. Sam comes to you looking exhausted: “Two of my team called out, the schedule is a mess, and a customer just complained about a safety issue in the warehouse. I don't know where to start.”"),
     steps=[
@@ -86,20 +86,20 @@ LESSONS.append(dict(title="Your Turn: My Rescue Audit", kind="activity", minutes
     ],
 )))
 
-LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What happens the tenth time a leader hands someone the answer?", options=["They become an expert", "They become more dependent, and the leader becomes the bottleneck", "They get promoted", "Nothing changes"], answer=1,
+        dict(q="What happens the tenth time a leader hands someone the answer?", options=["They trust the leader more and start to bring better questions", "They finally learn the pattern and begin to answer it by themselves", "They get frustrated and go looking for the answer somewhere else", "They depend on the leader more, and the leader becomes the bottleneck"], answer=3,
              explain="Rescuing feels generous but builds dependence."),
-        dict(q="What did Dr. K do with the doctoral candidate who was stuck?", options=["Gave her the answer", "Asked what she'd tried and what she thought was going on", "Assigned more reading", "Moved her to another advisor"], answer=1,
+        dict(q="What did Dr. K do with the doctoral candidate who was stuck?", options=["Moved her to an advisor who knew more about her subject", "Asked what she'd tried and what she thought was going on", "Gave her more reading and asked her to come back in a week", "Gave her the answer so she could keep her momentum going"], answer=1,
              explain="She talked herself to an answer she now owned."),
-        dict(q="Which question transfers responsibility for thinking?", options=["“Why didn't you ask sooner?”", "“What options have you considered, and what might each cost?”", "“Do you want me to do it?”", "“Who told you to do that?”"], answer=1,
+        dict(q="Which question transfers responsibility for thinking?", options=["“What options have you considered, and what might each cost?”", "“Who told you that this was the right way to do it?”", "“Why didn't you come to me before it reached this point?”", "“Would it be easier if I just handled this one for you?”"], answer=0,
              explain="Good questions build judgment and show you how it's developing."),
-        dict(q="When should a leader direct instead of coach?", options=["When they're busy", "Urgent hazards, unlawful conduct, risk to vulnerable people, or decisions reserved for their role", "Whenever someone asks", "Never"], answer=1,
+        dict(q="When should a leader direct instead of coach?", options=["When the leader has a busy week and already knows what the answer is", "When the person has less experience than everybody else on the team", "When there's urgent hazard, unlawful conduct or risk to vulnerable people", "When the person asks for an answer and seems frustrated by questions"], answer=2,
              explain="Coaching isn't a way to pass off leadership responsibility."),
-        dict(q="Someone lacks the training to do a task safely. What do you owe them?", options=["Coaching questions", "Instruction and support", "A warning", "Nothing until they ask"], answer=1,
+        dict(q="Someone lacks the training to do a task safely. What do you owe them?", options=["Instruction and support", "Space to figure it out", "Questions that make them think", "A warning before they start"], answer=0,
              explain="If the conditions for competent action are missing, questions alone won't fix it."),
-        dict(q="Which is an ethical coaching boundary?", options=["Keep the purpose of the conversation vague", "Never disguise a formal performance investigation as casual coaching", "Promise everything stays private", "Coach only people you like"], answer=1,
+        dict(q="Which is an ethical coaching boundary?", options=["Coach only the people who've shown they want to grow", "Always promise that what's said will stay between you", "Never disguise a formal investigation as casual coaching", "Keep the purpose vague, so the person will stay relaxed"], answer=2,
              explain="Be clear about the purpose, your authority, and what must be escalated."),
     ],
 )))

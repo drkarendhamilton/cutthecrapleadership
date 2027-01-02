@@ -5,7 +5,7 @@ POS = 1
 OBJECTIVES = ["Recognize the signs of complacency on your team", "Ask for current evidence while respecting past effort", "Run a Coasting Audit and decide to keep and improve, repair, or review for redesign"]
 lessons = []
 
-lessons.append(dict(title="Welcome to the Course", kind="video", minutes=3, is_preview=True, body=dict(
+lessons.append(dict(title="Welcome to the Course", kind="video", minutes=4, is_preview=True, body=dict(
     summary="Leadership as subtraction: what this course is, how it works, and the one thing to bring with you.",
     transcript=P(
         "Hi, I'm Dr. Karen Hamilton. Welcome to <em>Cut the CRAP Leadership: The Art of Leading with Clarity</em>.",
@@ -32,7 +32,7 @@ lessons.append(dict(title="Module 1 Opening: Coasting on Last Year's Win", kind=
     after="<h3>By the end of this module, you will be able to</h3><ol><li>Recognize the signs of complacency on your team.</li><li>Ask for current evidence while respecting past effort.</li><li>Run a Coasting Audit and decide to keep and improve, repair, or review for redesign.</li></ol>",
 )))
 
-lessons.append(dict(title="Lesson 1.1: What Complacency Really Looks Like", kind="video", minutes=4, body=dict(
+lessons.append(dict(title="Lesson 1.1: What Complacency Really Looks Like", kind="video", minutes=3, body=dict(
     summary="Why “we're doing fine” may be the most dangerous sentence in your organization, and three signs to listen for.",
     transcript=P(
         "Let's start with a hard truth. Complacency rarely looks like a problem.",
@@ -50,7 +50,7 @@ lessons.append(dict(title="Lesson 1.1: What Complacency Really Looks Like", kind
                 wrong="Not quite. Look for the answer where yesterday's success is standing in for today's evidence.")],
 )))
 
-lessons.append(dict(title="Lesson 1.2: When Yesterday's Reputation Meets Today's Results", kind="video", minutes=5, body=dict(
+lessons.append(dict(title="Lesson 1.2: When Yesterday's Reputation Meets Today's Results", kind="video", minutes=4, body=dict(
     summary="How to honor what people built and still ask what it delivers today, plus the time Dr. K waited too long.",
     transcript=P(
         "A hard question is not a personal insult. It only becomes personal when we confuse the work with our worth.",
@@ -70,7 +70,7 @@ lessons.append(dict(title="Lesson 1.2: When Yesterday's Reputation Meets Today's
                 wrong="Not quite. The goal is to protect dignity and the standard at the same time, without delay.")],
 )))
 
-lessons.append(dict(title="Workplace Scenario: The Program Everyone Loves", kind="scenario", minutes=6, body=dict(
+lessons.append(dict(title="Workplace Scenario: The Program Everyone Loves", kind="scenario", minutes=5, body=dict(
     summary="Practice the conversation. Choose what you would say, and see what happens next.",
     setup=P("You lead a department. Its oldest program was started twelve years ago by a well-loved colleague who still runs it. It has a great reputation, but over the last two years enrollment has dropped by a third, and fewer participants finish.",
             "At the budget meeting, the program director asks for a 10% increase “to get back to where we were.” Everyone in the room is watching you."),
@@ -98,7 +98,7 @@ lessons.append(dict(title="Workplace Scenario: The Program Everyone Loves", kind
     close="<p><strong>The lesson:</strong> you can honor what people built without promising to preserve it forever. Caring leadership does not confuse compassion with avoidance.</p>",
 )))
 
-lessons.append(dict(title="Lesson 1.3: Your Tool, the Coasting Audit", kind="video", minutes=5, body=dict(
+lessons.append(dict(title="Lesson 1.3: Your Tool, the Coasting Audit", kind="video", minutes=3, body=dict(
     summary="The four-step tool you'll use with your team this week.",
     transcript=P(
         "Now let's put this to work. Your tool for this module is the Coasting Audit.",
@@ -134,24 +134,24 @@ lessons.append(dict(title="Your Turn: Run a Coasting Audit", kind="activity", mi
     ],
 )))
 
-lessons.append(dict(title="Module 1 Quiz", kind="quiz", minutes=10, body=dict(
+lessons.append(dict(title="Module 1 Quiz", kind="quiz", minutes=6, body=dict(
     summary="Eight questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="According to this module, what is complacency?", options=["A lack of talent on the team", "Decline that hasn't shown up on the report yet", "Moving too fast without a plan", "A team that disagrees too often"], answer=1,
+        dict(q="According to this module, what is complacency?", options=["Decline that hasn't shown up on the report yet", "A shortage of talent that no one wants to admit", "Moving too fast on a plan no one has tested", "A team that argues more than it delivers"], answer=0,
              explain="Complacency looks like stability, but it is decline that hasn't shown up on the report yet."),
-        dict(q="Why are the words “we're doing fine” so dangerous?", options=["They are usually false", "They are usually true, right up until they're not", "They insult the people who built the work", "They are against company policy"], answer=1,
+        dict(q="Why are the words “we're doing fine” so dangerous?", options=["They're usually a lie told to protect someone", "They insult the people who built the work", "They're usually true, right up until they're not", "They tell the team it's allowed to slow down"], answer=2,
              explain="The danger is that they are usually true, until suddenly they aren't, and by then a year is lost."),
-        dict(q="Which is NOT one of the three signs of complacency?", options=["The best stories are told in the past tense", "Busy is measured instead of results", "Problems repeat because no one challenges the approach", "People ask for current evidence"], answer=3,
+        dict(q="Which is NOT one of the three signs of complacency?", options=["People ask for current evidence", "Busy is measured instead of results", "The best stories are told in the past tense", "Repeated problems go unchallenged"], answer=0,
              explain="Asking for current evidence is the cure, not a sign."),
-        dict(q="A long-time manager asks for more funding based on the program's history. What should the leader do?", options=["Approve it to protect morale", "Deny it without discussion", "Honor the history and ask for current evidence and a plan", "Ask the team to vote"], answer=2,
+        dict(q="A long-time manager asks for more funding based on the program's history. What should the leader do?", options=["Approve it now, because the program has earned that trust", "Deny it, because past results should never count", "Put it to a team vote so no one feels singled out", "Honor the history and ask for current evidence and a plan"], answer=3,
              explain="Honor the history, then ask what is working now, what is not, and what they recommend."),
-        dict(q="In Dr. K's story about the accomplished colleague, what was her mistake?", options=["She confronted the person too harshly", "She let past achievements keep her from addressing the present performance problem", "She promoted the person too quickly", "She shared confidential information"], answer=1,
+        dict(q="In Dr. K's story about the accomplished colleague, what was her mistake?", options=["She promoted the person before they were ready for the role", "She let past achievements keep her from addressing present performance", "She confronted the person in front of the team instead of privately", "She shared what the person told her in confidence with others"], answer=1,
              explain="She respected the person's history and waited too long, while others carried work they shouldn't have."),
-        dict(q="On a priority board, what is the “What people are carrying” column for?", options=["Ranking employees by workload", "A performance measure", "A reminder that pressure lands on human beings", "Listing tasks to delegate"], answer=2,
+        dict(q="On a priority board, what is the “What people are carrying” column for?", options=["To track hours so the workload can be measured", "To list the tasks that are ready to be delegated", "To remind leaders that pressure lands on human beings", "To rank employees by how much work they can handle"], answer=2,
              explain="It isn't a metric. It reminds leaders that performance without care undermines itself."),
-        dict(q="Your Coasting Audit shows the model itself no longer meets the need. Which label fits?", options=["Keep and improve", "Repair", "Review for redesign", "No action needed"], answer=2,
+        dict(q="Your Coasting Audit shows the model itself no longer meets the need. Which label fits?", options=["Protect as it is", "Review for redesign", "Repair the process", "Keep and improve"], answer=1,
              explain="Review for redesign is for when the model itself no longer meets the need."),
-        dict(q="When is a Coasting Audit finished?", options=["When everyone agrees there is a problem", "When the meeting ends on time", "When the team can complete the keep, improve or retire sentence with an owner and a review date", "When the program is cancelled"], answer=2,
+        dict(q="When is a Coasting Audit finished?", options=["When everyone in the room agrees on which problem matters the most", "When the scores are in and the results are shared with leadership", "When the program that scored the lowest has been cancelled for good", "When the keep, improve or retire sentence has an owner and a review date"], answer=3,
              explain="If your team can't finish that sentence, with an owner and a review date, you haven't finished the audit."),
     ],
 )))
@@ -176,7 +176,7 @@ lessons.insert(1, dict(title="Before You Begin: Your CRAP Self-Assessment", kind
     fields=assessment_fields(),
 )))
 
-lessons.insert([i for i, L in enumerate(lessons) if L["kind"] == "scenario"][0], dict(title="From the Book: When a Successful Season Becomes a Shield", kind="reading", minutes=6, body=dict(
+lessons.insert([i for i, L in enumerate(lessons) if L["kind"] == "scenario"][0], dict(title="From the Book: When a Successful Season Becomes a Shield", kind="reading", minutes=2, body=dict(
     summary="A short reading from Chapter 1 of Cut the CRAP Leadership (pages 12 to 21).",
     html=P("One of the easiest traps for an accomplished leader is using an old win to answer a new problem. The organization may have earned its reputation honestly. The founder may have built something extraordinary. None of that answers the question in front of us: <strong>are we still serving people as well as we should today?</strong>",
            "A leader can appreciate the past without letting it become a shield against the present. Gratitude for someone's contribution and accountability for today's responsibilities are not opposites. They belong in the same conversation.",

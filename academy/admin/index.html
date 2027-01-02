@@ -704,7 +704,8 @@
         <div class="card" id="slQuote"><div class="row">
           <div style="flex:1 1 260px"><label for="slQProduct">Course or program</label><select id="slQProduct"></select></div>
           <div style="flex:0 1 150px"><label for="slQSeats">Leaders</label><input id="slQSeats" type="number" min="1" max="999" placeholder="12"></div>
-          <div style="flex:0 1 260px"><label for="slQMission">Mission discount</label><label style="text-transform:none;letter-spacing:0;font-size:14px;margin:0;display:flex;gap:8px;align-items:center"><input id="slQMission" type="checkbox" style="width:auto"> Approved church, nonprofit or school</label></div></div>
+          <div style="flex:0 1 260px"><label for="slQMission">Mission discount</label><label style="text-transform:none;letter-spacing:0;font-size:14px;margin:0;display:flex;gap:8px;align-items:center"><input id="slQMission" type="checkbox" style="width:auto"> Approved church, nonprofit or school</label></div>
+          <div style="flex:0 1 300px"><label for="slQAudit">CRAP Audit workshop</label><select id="slQAudit"><option value="">Not included</option><option value="half">Half day, from $3,000 plus travel</option><option value="full">Full day, from $4,500 plus travel</option></select></div></div>
           <p class="muted" style="font-size:13px;margin:12px 0 6px" id="slQNote"></p>
           <textarea id="slQOut" rows="11" readonly aria-label="Team quote"></textarea>
           <p style="margin:12px 0 0"><button class="btn small" id="slQCopy" type="button">Copy Quote</button></p></div>
@@ -1061,7 +1062,7 @@ import { initStudio } from './studio.js?v=20261217a';
 import { initAmazon } from './amazon-marketing.js?v=20261219b';
 import { initAmazonTracking } from './amazon-tracking.js?v=20261222b';
 import { initCampaign } from './campaign-2027.js?v=20261219c';
-import { initSales } from './sales.js?v=20261221a';
+import { initSales } from './sales.js?v=20270102';
 import { initMarketing } from './marketing-results.js?v=20261226a';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
 const flash = (t, cls = 'ok') => { $('#flash').innerHTML = `<div class="notice ${cls}">${t}</div>`; setTimeout(() => $('#flash').innerHTML = '', 5000); };

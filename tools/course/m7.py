@@ -18,7 +18,7 @@ LESSONS.append(dict(title="Module 7 Opening: What You Tolerate Becomes Your Stan
     after="<h3>By the end of this module, you will be able to</h3><ol><li>Recognize how standards drift through the exceptions leaders permit.</li><li>Apply the standard with equal hands, starting with yourself.</li><li>Use the Standards Audit to test one standard that protects people, resources or trust.</li></ol>",
 )))
 
-LESSONS.append(dict(title="Lesson 7.1: How Standards Drift", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 7.1: How Standards Drift", kind="video", minutes=3, body=dict(
     summary="Compromise rarely announces itself. One day you discover the boundary has moved.",
     transcript=P(
         "Here's how standards drift. A complaint is called “drama” before anyone has listened. A workplace relationship is excused because the people involved are well liked. Financial records are treated as optional because the purpose is charitable. A policy applies to junior staff but somehow bends around executives.",
@@ -34,7 +34,7 @@ LESSONS.append(dict(title="Lesson 7.1: How Standards Drift", kind="video", minut
                 wrong="Not quite. Think about the message the difference in treatment sends to everyone watching.")],
 )))
 
-LESSONS.append(dict(title="Lesson 7.2: The Standard Must Apply to Me First", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 7.2: The Standard Must Apply to Me First", kind="video", minutes=3, body=dict(
     summary="Checks and balances on the leader, and owning the promotion that wasn't ready.",
     transcript=P(
         "I've never believed the person at the top should be the one person nobody can question.",
@@ -50,7 +50,7 @@ LESSONS.append(dict(title="Lesson 7.2: The Standard Must Apply to Me First", kin
                 wrong="Not quite. Avoidance and blame both skip the leader's own responsibility.")],
 )))
 
-LESSONS.append(dict(title="From the Book: The Exception Everyone Notices", kind="reading", minutes=6, body=dict(
+LESSONS.append(dict(title="From the Book: The Exception Everyone Notices", kind="reading", minutes=2, body=dict(
     summary="A short reading from Chapter 7 of Cut the CRAP Leadership (pages 69 to 77).",
     html=P("An organization's values are tested less by the speeches leaders give than by the exceptions they permit.",
            "Imagine a professional organization that proudly displays “integrity” in its lobby. An employee notices an inconsistent approval and asks about it. She's told to stop stirring things up. Another employee hears that exchange and says nothing when a separate problem appears. This is how silence spreads: not always through an order, but through observation. People see the reaction and learn what honesty costs.",
@@ -59,7 +59,7 @@ LESSONS.append(dict(title="From the Book: The Exception Everyone Notices", kind=
          + "<h3>The tolerance check (ask privately, about patterns, never names)</h3><blockquote>“What behavior do we say we don't tolerate but still make excuses for?”</blockquote><p>Choose one pattern you can address safely. Define the standard in observable terms, agree on a reporting route and a decision-maker, and set a check-in date.</p><p class=\"muted\">Go deeper: Chapter 7, “Guard the Standard,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
-LESSONS.append(dict(title="Workplace Scenario: The Complaint About the Star", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Workplace Scenario: The Complaint About the Star", kind="scenario", minutes=4, body=dict(
     summary="Practice the decision. Choose what you would do, and see what happens next.",
     setup=P("Morgan is your top performer and well liked by senior leadership. A newer employee quietly tells you that Morgan regularly belittles them in meetings and once made a comment that made them very uncomfortable.",
             "A colleague who overhears says, “Morgan? No way. That's just drama.”"),
@@ -87,7 +87,7 @@ LESSONS.append(dict(title="Workplace Scenario: The Complaint About the Star", ki
     close="<p><strong>The lesson:</strong> refuse both shortcuts, treating the allegation as proven and dismissing it because of someone's reputation. The standard has to work when the person is popular.</p>",
 )))
 
-LESSONS.append(dict(title="Lesson 7.3: Your Tool, the Standards Audit", kind="video", minutes=4, body=dict(
+LESSONS.append(dict(title="Lesson 7.3: Your Tool, the Standards Audit", kind="video", minutes=2, body=dict(
     summary="Test one standard: is it clear, findable, and applied the same way to everyone?",
     transcript=P(
         "Your tool for this module is the Standards Audit.",
@@ -119,29 +119,29 @@ LESSONS.append(dict(title="Your Turn: The Standards Audit", kind="activity", min
     ],
 )))
 
-LESSONS.append(dict(title="Module 7 Quiz", kind="quiz", minutes=10, body=dict(
+LESSONS.append(dict(title="Module 7 Quiz", kind="quiz", minutes=6, body=dict(
     summary="Eight questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="According to this module, what becomes a team's real standard?", options=["What's written in the handbook", "What leaders tolerate", "What the board approves", "What's posted in the lobby"], answer=1,
+        dict(q="According to this module, what becomes a team's real standard?", options=["What leaders tolerate", "What the board approves", "What new hires are taught", "What the handbook says"], answer=0,
              explain="What you tolerate becomes your standard, even when the policy on the wall says something else."),
-        dict(q="Why is drift so dangerous?", options=["It happens all at once", "Compromise rarely announces itself; the boundary moves one small exception at a time", "It only affects executives", "It's easy to spot"], answer=1,
+        dict(q="Why is drift so dangerous?", options=["It's caused by people who mean to do harm", "It usually happens all at once, with no warning", "It only affects the people at the very top", "The boundary moves one small exception at a time"], answer=3,
              explain="The first exception seems small enough to excuse. Then another follows."),
-        dict(q="When different situations really do justify different responses, what should a leader do?", options=["Keep the reasons private", "Document the distinctions and the reasons", "Treat everyone exactly the same regardless", "Let the most senior person decide"], answer=1,
+        dict(q="When different situations really do justify different responses, what should a leader do?", options=["Let the most senior person make the call", "Treat everyone the same way regardless", "Document the distinctions and the reasons", "Keep the reasons private to avoid conflict"], answer=2,
              explain="If circumstances differ, document why. If they don't, correct the inconsistency."),
-        dict(q="What did Dr. K do about her own leadership to apply the standard to herself?", options=["Nothing; leaders don't need checks", "Put checks and balances around her work and admitted mistakes openly", "Hired a public relations firm", "Avoided feedback"], answer=1,
+        dict(q="What did Dr. K do about her own leadership to apply the standard to herself?", options=["Kept her mistakes private so the team wouldn't lose its confidence", "Put checks and balances around her work and admitted her mistakes", "Hired someone outside the organization to manage how she was seen", "Asked her team to trust her, because she had earned it over the years"], answer=1,
              explain="Board accountability, quarterly reviews, one-on-ones and trusted challengers, plus admitting when she was wrong."),
-        dict(q="A serious concern reaches you. Which question belongs on the escalation card?", options=["Who is the most popular person involved?", "Is anyone facing an immediate safety or retaliation risk?", "Can we keep this quiet?", "Who should we blame?"], answer=1,
+        dict(q="A serious concern reaches you. Which question belongs on the escalation card?", options=["Is anyone facing an immediate safety or retaliation risk?", "How many people already know about this concern?", "Is the person who raised it usually reliable or not?", "How do we keep this from getting outside the team?"], answer=0,
              explain="Check for immediate risk, the applicable policy, who has authority, and what records to preserve."),
-        dict(q="A popular employee expects an exception. What's your response?", options=["Grant it quietly", "Explain the same standard and review path you'd use for anyone", "Announce it publicly", "Ignore the request"], answer=1,
+        dict(q="A popular employee expects an exception. What's your response?", options=["Say you'll think about it, and hope that they let it go", "Turn it down in front of the team so that everyone gets the message", "Explain the same standard and review path you'd use for anyone", "Grant it quietly this one time, and ask them not to mention it"], answer=2,
              explain="The standard must work when the person is popular."),
-        dict(q="What are the two shortcuts a leader must refuse when a complaint names a respected person?", options=["Documenting and reviewing", "Treating it as proven, and dismissing it because of reputation", "Listening and thanking", "Escalating and recording"], answer=1,
+        dict(q="What are the two shortcuts a leader must refuse when a complaint names a respected person?", options=["Thanking the person, or asking them what they saw firsthand", "Telling the right official, or protecting against retaliation", "Writing it down too early, or sending it on for a review", "Treating it as proven, or dismissing it because of reputation"], answer=3,
              explain="Refuse both: no instant verdict, and no dismissal because of reputation."),
-        dict(q="What is the closing question of this module?", options=["Who is to blame?", "Would the least powerful person here believe the standard protects them too?", "How do we avoid lawsuits?", "Who is our best performer?"], answer=1,
+        dict(q="What is the closing question of this module?", options=["Would the person who wrote this standard still agree with it today?", "Would the least powerful person here believe the standard protects them?", "Would our attorney be comfortable defending this standard if asked?", "Would our strongest performer stay here if we enforced this standard?"], answer=1,
              explain="A standard that only protects powerful people isn't one the whole organization can trust."),
     ],
 )))
 
-LESSONS.append(dict(title="Module 7 Close: This Week's Assignment", kind="video", minutes=2, body=dict(
+LESSONS.append(dict(title="Module 7 Close: This Week's Assignment", kind="video", minutes=1, body=dict(
     summary="What to remember, and your assignment for this week.",
     transcript=P(
         "You've finished Module 7. Well done.",

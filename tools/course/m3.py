@@ -7,7 +7,7 @@ OBJECTIVES = ["Separate what you observed from the story you built around it",
               "Use the Assumption Check before a decision that affects someone's opportunity"]
 LESSONS = []
 
-LESSONS.append(dict(title="Module 3 Opening: Acting on What You Never Checked", kind="video", minutes=3, body=dict(
+LESSONS.append(dict(title="Module 3 Opening: Acting on What You Never Checked", kind="video", minutes=2, body=dict(
     summary="What an assumption really costs, from someone who has been on the receiving end.",
     transcript=P(
         "I was the youngest person in the room, and I could watch them do the math.",
@@ -19,7 +19,7 @@ LESSONS.append(dict(title="Module 3 Opening: Acting on What You Never Checked", 
     after="<h3>By the end of this module, you will be able to</h3><ol><li>Separate what you observed from the story you built around it.</li><li>Replace labels about people with fair, open questions.</li><li>Use the Assumption Check before a decision that affects someone's opportunity.</li></ol>",
 )))
 
-LESSONS.append(dict(title="Lesson 3.1: How Do You Know?", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.1: How Do You Know?", kind="video", minutes=3, body=dict(
     summary="The one question that stops an assumption cold, learned from guiding more than a hundred doctoral candidates.",
     transcript=P(
         "I learned to cut this habit in the most demanding classroom I know: chairing doctoral candidates, more than a hundred of them, all the way to the finish line.",
@@ -36,7 +36,7 @@ LESSONS.append(dict(title="Lesson 3.1: How Do You Know?", kind="video", minutes=
                 wrong="Not quite. Look for the statement you could verify without guessing what's in someone's head.")],
 )))
 
-LESSONS.append(dict(title="Lesson 3.2: The Labels We Inherit", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.2: The Labels We Inherit", kind="video", minutes=3, body=dict(
     summary="Generations, late starters and “difficult” people: when a label does the work a conversation should do.",
     transcript=P(
         "Let me name the assumption costing organizations the most right now, because it's so common people don't even notice it. Generations.",
@@ -53,7 +53,7 @@ LESSONS.append(dict(title="Lesson 3.2: The Labels We Inherit", kind="video", min
                 wrong="Not quite. The answer that tests the concern instead of assigning a motive is the strongest.")],
 )))
 
-LESSONS.append(dict(title="From the Book: When a Label Becomes a Decision", kind="reading", minutes=6, body=dict(
+LESSONS.append(dict(title="From the Book: When a Label Becomes a Decision", kind="reading", minutes=2, body=dict(
     summary="A short reading from Chapter 3 of Cut the CRAP Leadership (pages 31 to 38).",
     html=P("A supervisor describes an employee as “difficult.” In the next meeting, the label becomes the explanation for every delay. Nobody asks what the employee actually said, what expectation was written down, or whether the work was properly resourced. Soon the person is left out of an assignment, and that exclusion is offered as proof they weren't ready. This is how an untested interpretation turns into an organizational fact.",
            "Then check the explanations you prefer. Do you believe resistance reflects attitude because it would be inconvenient to discover a flaw in your plan? Are you calling someone inexperienced because they speak differently from you? Have you confused confidence with capability, or quietness with agreement?",
@@ -62,7 +62,7 @@ LESSONS.append(dict(title="From the Book: When a Label Becomes a Decision", kind
          + "<h3>The assumption interview</h3><ol><li>What am I assuming?</li><li>What have I actually seen?</li><li>What would change my mind?</li><li>Have I asked the person?</li><li>Am I applying the same standard to everyone?</li></ol><p class=\"muted\">Go deeper: Chapter 3, “Cut Assumptions,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
-LESSONS.append(dict(title="Workplace Scenario: The Quiet Employee", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Workplace Scenario: The Quiet Employee", kind="scenario", minutes=4, body=dict(
     summary="Practice the decision. Choose what you would do, and see what happens next.",
     setup=P("You're choosing who will lead a new project. A colleague says, “Don't pick Jordan. Jordan never speaks up in meetings. Clearly not engaged.”",
             "Jordan has been on your team for two years. You realize you don't actually know much about Jordan's work beyond those meetings."),
@@ -90,7 +90,7 @@ LESSONS.append(dict(title="Workplace Scenario: The Quiet Employee", kind="scenar
     close="<p><strong>The lesson:</strong> cut the label, do the fact-check, and let the decision survive daylight.</p>",
 )))
 
-LESSONS.append(dict(title="Lesson 3.3: Your Tool, the Assumption Check", kind="video", minutes=4, body=dict(
+LESSONS.append(dict(title="Lesson 3.3: Your Tool, the Assumption Check", kind="video", minutes=2, body=dict(
     summary="Four steps to test a belief before it becomes a decision.",
     transcript=P(
         "Your tool for this module is the Assumption Check.",
@@ -124,24 +124,24 @@ LESSONS.append(dict(title="Your Turn: The Assumption Check", kind="activity", mi
     ],
 )))
 
-LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=10, body=dict(
+LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=6, body=dict(
     summary="Eight questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What is an assumption, as defined in this module?", options=["An educated guess that is always useful", "A conclusion accepted before the evidence has been checked", "A rule written by HR", "A feeling about the future"], answer=1,
+        dict(q="What is an assumption, as defined in this module?", options=["An educated guess that experience has proven right", "A concern someone has but is afraid to raise", "A rule the team follows without writing it down", "A conclusion accepted before the evidence is checked"], answer=3,
              explain="An assumption is a conclusion accepted before the relevant evidence has been checked."),
-        dict(q="Why does Dr. K say being underestimated is inefficient, not just insulting?", options=["It leads to longer meetings", "Time spent deciding someone can't is time the work sits waiting", "It violates policy", "It makes people quit immediately"], answer=1,
+        dict(q="Why does Dr. K say being underestimated is inefficient, not just insulting?", options=["It makes talented people quit before they ever get started", "Time spent deciding someone can't is time the work sits waiting", "It creates more meetings to talk about who should do the work", "It forces the leader to do the work alone in the end"], answer=1,
              explain="Every minute spent deciding someone couldn't was a minute the actual work sat waiting."),
-        dict(q="What question did Dr. K ask her doctoral candidates over and over?", options=["What do you think?", "How do you know?", "When will you finish?", "Who agrees with you?"], answer=1,
+        dict(q="What question did Dr. K ask her doctoral candidates over and over?", options=["Who agrees with you?", "When will you finish?", "How do you know?", "What do you think?"], answer=2,
              explain="“How do you know?” stops an assumption cold and keeps the work honest."),
-        dict(q="Which is a fair way to rewrite the label “difficult”?", options=["Challenging personality", "Not a culture fit", "Raised two objections about the deadline", "Has an attitude"], answer=2,
+        dict(q="Which is a fair way to rewrite the label “difficult”?", options=["Has a hard time being a team player", "Raised two objections about the deadline", "Brings a challenging personality to work", "Isn't the best fit for our culture"], answer=1,
              explain="A description you can check replaces a label you can't."),
-        dict(q="What happens once a leader assigns a motive before asking a question?", options=["The problem is solved faster", "Every behavior starts to look like proof", "The team trusts the leader more", "Nothing changes"], answer=1,
+        dict(q="What happens once a leader assigns a motive before asking a question?", options=["Every behavior starts to look like proof", "The person starts to explain themselves", "The real reason comes out a lot faster", "The team sees the leader as decisive"], answer=0,
              explain="Once a motive is assigned, every behavior begins to look like proof."),
-        dict(q="If your evidence about a person is thin, the consequences should be:", options=["Heavy, to be safe", "Light, until the evidence is stronger", "Decided by a vote", "Postponed forever"], answer=1,
+        dict(q="If your evidence about a person is thin, the consequences should be:", options=["The same as if the evidence were strong", "Decided by the people who know them", "Light, until the evidence is stronger", "Heavy, so that no one is put at risk"], answer=2,
              explain="If the evidence is thin, the consequences should not be heavy."),
-        dict(q="In the Assumption Check, what must you do before deciding?", options=["Get your manager's approval", "Name at least one other reasonable explanation", "Document the label in the file", "Wait 90 days"], answer=1,
+        dict(q="In the Assumption Check, what must you do before deciding?", options=["Write your conclusion in the person's file", "Wait ninety days to see if it happens again", "Get your own manager to agree with your view", "Name at least one other reasonable explanation"], answer=3,
              explain="Identify an alternative explanation and the evidence that would tell them apart."),
-        dict(q="You realize your first judgment affected someone's assignment unfairly. What should you do?", options=["Quietly change your opinion", "Correct the record wherever the conclusion traveled and tell the person", "Wait for them to bring it up", "Apologize but leave the decision as is"], answer=1,
+        dict(q="You realize your first judgment affected someone's assignment unfairly. What should you do?", options=["Correct the record wherever it traveled and tell the person", "Apologize in private and leave the decision the way it is", "Wait for them to bring it up so you don't embarrass them", "Change your opinion quietly and treat them better from now on"], answer=0,
              explain="An apology that leaves the damage in place is not accountability. Correct the record."),
     ],
 )))

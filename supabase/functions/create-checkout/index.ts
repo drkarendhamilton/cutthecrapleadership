@@ -15,6 +15,76 @@ const cors = {
 const json = (b: unknown, status = 200) =>
   new Response(JSON.stringify(b), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
+// Executive Membership minimum (Karen, Jan 2027): three monthly payments, then month to month.
+// Keep the same as MIN_MONTHS in academy/store.html. The number is stored on each subscription when
+// it starts, so anyone who joined before this rule (no number stored) keeps the old terms.
+const MIN_MONTHS = 3;
+const LIVE = ["active", "trialing", "past_due", "unpaid"];
+
+// Same day of the month, n months later (Jan 31 + 1 month = Feb 28), which is how Stripe bills.
+function addMonths(unix: number, n: number): number {
+  const d = new Date(unix * 1000), day = d.getUTCDate();
+  const x = new Date(d); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() + n);
+  x.setUTCDate(Math.min(day, new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate()));
+  return Math.floor(x.getTime() / 1000);
+}
+// When the minimum ends, or null if this subscription has none.
+function minimumEnds(sub: Stripe.Subscription): number | null {
+  const n = parseInt(sub.metadata?.min_months ?? "", 10);
+  return n > 0 ? addMonths(sub.start_date, n) : null;
+}
+async function findMembership(email: string) {
+  const people = await stripe.customers.list({ email, limit: 20 });
+  for (const c of people.data) {
+    const subs = await stripe.subscriptions.list({ customer: c.id, status: "all", limit: 20 });
+    const sub = subs.data.find((s) => LIVE.includes(s.status));
+    if (sub) return { customer: c.id, sub };
+  }
+  return { customer: people.data[0]?.id ?? null, sub: null };
+}
+// Ends the membership exactly when the last month of the minimum ends. A schedule is used because a plain
+// future cancel date makes Stripe prorate the final month; this way each month bills in full and month four never bills.
+async function endAtMinimum(sub: Stripe.Subscription, min: number) {
+  const sched = await stripe.subscriptionSchedules.create({ from_subscription: sub.id });
+  try {
+    const now = sched.phases[0];
+    await stripe.subscriptionSchedules.update(sched.id, {
+      end_behavior: "cancel", proration_behavior: "none",
+      phases: [{
+        start_date: now.start_date, end_date: min, proration_behavior: "none",
+        items: now.items.map((i) => ({ price: typeof i.price === "string" ? i.price : i.price.id, quantity: i.quantity ?? 1 })),
+        ...(now.automatic_tax?.enabled ? { automatic_tax: { enabled: true } } : {}),
+        ...(now.discounts?.length ? { discounts: now.discounts.map((d) => (d.discount ? { discount: String(d.discount) } : { coupon: String(d.coupon) })) } : {}),
+      }],
+    });
+  } catch (e) {
+    await stripe.subscriptionSchedules.release(sched.id).catch(() => {}); // never leave a half-made schedule behind
+    throw e;
+  }
+}
+// During the minimum the billing page can update a card and show invoices; cancelling happens in the dashboard,
+// so the end date is right. One saved Stripe setup is made the first time and reused.
+async function billingOnlyPortal(): Promise<string> {
+  const list = await stripe.billingPortal.configurations.list({ active: true, limit: 100 });
+  const found = list.data.find((c) => c.metadata?.ctc === "billing_only");
+  if (found) return found.id;
+  const made = await stripe.billingPortal.configurations.create({
+    business_profile: { headline: "Cut the CRAP Leadership Academy" },
+    features: { invoice_history: { enabled: true }, payment_method_update: { enabled: true }, subscription_cancel: { enabled: false } },
+    metadata: { ctc: "billing_only" },
+  });
+  return made.id;
+}
+const view = (sub: Stripe.Subscription) => {
+  const min = minimumEnds(sub), now = Date.now() / 1000;
+  return {
+    found: true,
+    renews_at: sub.current_period_end,
+    minimum_ends: min && min > now ? min : null,
+    ends_at: sub.cancel_at ?? (sub.cancel_at_period_end ? sub.current_period_end : sub.schedule ? min : null),
+  };
+};
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -35,10 +105,28 @@ Deno.serve(async (req) => {
   // Members manage or cancel their subscription in Stripe's customer portal.
   if (body.action === "portal") {
     if (!email) return json({ error: "Please sign in first.", signIn: true }, 401);
-    const found = await stripe.customers.list({ email, limit: 1 });
-    if (!found.data.length) return json({ error: "We couldn't find a membership for this account." }, 404);
-    const portal = await stripe.billingPortal.sessions.create({ customer: found.data[0].id, return_url: `${SITE}/academy/dashboard.html` });
+    const { customer, sub } = await findMembership(email);
+    if (!customer) return json({ error: "We couldn't find a membership for this account." }, 404);
+    const min = sub ? minimumEnds(sub) : null;
+    const portal = await stripe.billingPortal.sessions.create({ customer, return_url: `${SITE}/academy/dashboard.html`,
+      ...(min && min > Date.now() / 1000 ? { configuration: await billingOnlyPortal() } : {}) });
     return json({ url: portal.url });
+  }
+  // Dashboard > My membership: show the dates, cancel online, or change your mind.
+  if (["membership", "membership_cancel", "membership_keep"].includes(body.action)) {
+    if (!email) return json({ error: "Please sign in first.", signIn: true }, 401);
+    const { sub } = await findMembership(email);
+    if (!sub) return json({ found: false });
+    if (body.action === "membership") return json(view(sub));
+    if (body.action === "membership_keep") {
+      if (sub.schedule) await stripe.subscriptionSchedules.release(String(sub.schedule), { preserve_cancel_date: false });
+      else if (sub.cancel_at_period_end) await stripe.subscriptions.update(sub.id, { cancel_at_period_end: false });
+    } else if (!sub.schedule && !sub.cancel_at && !sub.cancel_at_period_end) { // not already set to end
+      const min = minimumEnds(sub);
+      if (min && min - 3600 > sub.current_period_end) await endAtMinimum(sub, min); // later months of the minimum still to come
+      else await stripe.subscriptions.update(sub.id, { cancel_at_period_end: true }); // ends when the paid month ends
+    }
+    return json(view(await stripe.subscriptions.retrieve(sub.id)));
   }
   if (!Array.isArray(slugs) || slugs.length === 0 || slugs.length > 10) return json({ error: "Choose 1 to 10 products." }, 400);
 
@@ -85,6 +173,11 @@ Deno.serve(async (req) => {
 
   const subscription = products.some((p) => p.billing !== "one_time");
   if (subscription && products.length > 1) return json({ error: "Memberships are purchased on their own." }, 400);
+
+  // The three-month minimum has to be agreed to on the store page before checkout opens.
+  const minimum = subscription && products[0].billing === "monthly";
+  if (minimum && body.minimumAccepted !== true)
+    return json({ error: "Please refresh the page and agree to the three-month minimum before you join." }, 400);
 
   let discounts: Stripe.Checkout.SessionCreateParams.Discount[] | undefined;
   if (discountCode) {
@@ -140,6 +233,10 @@ Deno.serve(async (req) => {
         delivery_estimate: { minimum: { unit: "business_day", value: 5 }, maximum: { unit: "business_day", value: 8 } } } }],
     } : {}),
     allow_promotion_codes: discounts ? undefined : false,
+    ...(minimum ? {
+      subscription_data: { metadata: { min_months: String(MIN_MONTHS), minimum_accepted_at: new Date().toISOString() } },
+      custom_text: { submit: { message: `Three-month minimum, billed monthly. After that, your membership renews each month until you cancel. You can cancel online at any time from your Academy dashboard; if you cancel in the first three months, it ends after the third month.` } },
+    } : {}),
     metadata: {
       user_id: userId ?? "",
       product_ids: products.map((p) => p.id).join(","),

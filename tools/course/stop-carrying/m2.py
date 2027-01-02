@@ -11,7 +11,7 @@ LESSONS = []
 LESSONS.append(reuse(8, 2, "Lesson 2.1: How to Hand Work Back Without Abandoning People"))
 LESSONS.append(reuse(8, 5, "Lesson 2.2: Your Tool, the Three-Column Handoff"))
 
-LESSONS.append(dict(title="Lesson 2.3: Resetting Expectations Gracefully", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 2.3: Resetting Expectations Gracefully", kind="video", minutes=2, body=dict(
     summary="The hardest boundary comes after you've trained people to expect unlimited access to you.",
     transcript=P(
         "The hardest boundary often comes after you've trained people to expect unlimited access to you.",
@@ -28,7 +28,7 @@ LESSONS.append(dict(title="Lesson 2.3: Resetting Expectations Gracefully", kind=
 
 LESSONS.append(reuse(8, 4, "Practice 1: The Report You Keep Rewriting"))
 
-LESSONS.append(dict(title="Practice 2: The Request That Isn't Yours", kind="scenario", minutes=5, body=dict(
+LESSONS.append(dict(title="Practice 2: The Request That Isn't Yours", kind="scenario", minutes=4, body=dict(
     summary="Say a clear no without an apology marathon.",
     setup=P("A peer in another department asks you to take over planning their team's annual conference because “you're so good at events.” You've done it twice before as a favor. It isn't part of your role, and your own team has a major deadline the same month."),
     steps=[
@@ -53,20 +53,20 @@ LESSONS.append(dict(title="Practice 2: The Request That Isn't Yours", kind="scen
 
 LESSONS.append(reuse(8, 6, "Your Turn: The Three-Column Handoff"))
 
-LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="Which is a complete handoff?", options=["“You handle it.”", "Result, standard, deadline, decision rights, support, escalation point and review date", "“Let me know if you need help.”", "“Do it, and I'll fix it after.”"], answer=1,
+        dict(q="Which is a complete handoff?", options=["“Do what you can, and I'll fix whatever's left at the end.”", "Result, deadline, decision rights, support and review date", "“You handle it. I trust you, so do it however you like.”", "“Let me know if you need any help once you get started.”"], answer=1,
              explain="“You handle it” isn't delegation."),
-        dict(q="What are the three columns?", options=["Urgent, important, later", "Mine to Decide, Mine to Oversee, Not Mine to Own", "Easy, medium, hard", "Mine, yours, theirs"], answer=1,
+        dict(q="What are the three columns?", options=["Urgent Today, Important Soon, Nice to Have", "Do It Now, Do It Later, Give It to Someone Else", "Mine to Decide, Mine to Oversee, Not Mine to Own", "My Work, Your Work, Work We Do Together"], answer=2,
              explain="Sort by accountability, not by who asked loudest."),
-        dict(q="Does delegation erase your accountability?", options=["Yes, completely", "No; delegation transfers the work, not your duty to oversee and support it", "Only for small tasks", "Only if HR approves"], answer=1,
+        dict(q="Does delegation erase your accountability?", options=["Only when the person is newer than the rest of the team", "Only when it's written into the person's job description", "Yes; once they've accepted it, the result is theirs", "No; you still have a duty to oversee and support it"], answer=3,
              explain="Some duties stay yours to oversee even when someone else does the work."),
-        dict(q="How should you reset expectations after years of unlimited access?", options=["Disappear without explanation", "Explain what you'll own, what they'll own, and when you're available", "Keep doing everything", "Send a policy memo"], answer=1,
+        dict(q="How should you reset expectations after years of unlimited access?", options=["Explain what you'll own, what they'll own, and when you're available", "Send a policy to the whole team, so that no one feels singled out", "Keep helping the people who need you most, and cut off the rest", "Stop answering for a while, and let them get used to it slowly"], answer=0,
              explain="A firm boundary can still be gracious."),
-        dict(q="What's the practical boundary test?", options=["Do they like the arrangement?", "Can they act with the information, authority and support you've given?", "Is the work done your way?", "Did they say thank you?"], answer=1,
+        dict(q="What's the practical boundary test?", options=["Is the work being done the way that you would have done it?", "Can they act with the information, authority and support they have?", "Are they comfortable with the way the work's been divided up?", "Have they told you that they appreciate being trusted with it?"], answer=1,
              explain="If not, the handoff is incomplete. If yes, let competence grow."),
-        dict(q="What's wrong with an “apology marathon”?", options=["It's too short", "It undoes your boundary", "It's too formal", "Nothing"], answer=1,
+        dict(q="What's wrong with an “apology marathon”?", options=["It makes you look unprepared", "It's too short to be sincere", "It undoes your boundary", "It keeps them from responding"], answer=2,
              explain="Offer a boundary instead of an apology marathon."),
     ],
 )))

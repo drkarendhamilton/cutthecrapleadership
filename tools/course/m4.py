@@ -18,7 +18,7 @@ LESSONS.append(dict(title="Module 4 Opening: When Influence Outranks Integrity",
     after="<h3>By the end of this module, you will be able to</h3><ol><li>Recognize when relationships, access or appearances are outranking fairness.</li><li>Make decisions you can explain before you know who benefits.</li><li>Use the Influence and Integrity Check, including the swap test.</li></ol>",
 )))
 
-LESSONS.append(dict(title="Lesson 4.1: When Loyalty Becomes Silence", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 4.1: When Loyalty Becomes Silence", kind="video", minutes=3, body=dict(
     summary="Healthy loyalty tells the truth. Unhealthy loyalty protects the appearance of harmony.",
     transcript=P(
         "Long before I wrote this book, I wrote about organizational silence in my doctoral work. It troubled me then, and it still does.",
@@ -34,7 +34,7 @@ LESSONS.append(dict(title="Lesson 4.1: When Loyalty Becomes Silence", kind="vide
                 wrong="Not quite. Ask what happened to the people who were raising the concern.")],
 )))
 
-LESSONS.append(dict(title="Lesson 4.2: A Fair Decision Is One You Can Explain Before You Know Who Benefits", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 4.2: A Fair Decision Is One You Can Explain Before You Know Who Benefits", kind="video", minutes=3, body=dict(
     summary="Write the criteria first, and handle concerns with care and due process.",
     transcript=P(
         "Here's a useful standard for promotions, contracts, appointments and any opportunity you control: <strong>write the criteria before the preferred candidate appears.</strong> If you can't describe what qualifies someone without naming the person, you may not have a defensible process.",
@@ -50,7 +50,7 @@ LESSONS.append(dict(title="Lesson 4.2: A Fair Decision Is One You Can Explain Be
                 wrong="Not quite. If the criteria come after the candidate, the candidate is shaping the criteria.")],
 )))
 
-LESSONS.append(dict(title="From the Book: When Someone Challenges Your Decision", kind="reading", minutes=6, body=dict(
+LESSONS.append(dict(title="From the Book: When Someone Challenges Your Decision", kind="reading", minutes=2, body=dict(
     summary="A short reading from Chapter 4 of Cut the CRAP Leadership (pages 39 to 49).",
     html=P("You make a decision, explain it to the team, and someone asks a question you didn't expect. The room changes. A few people watch your face instead of your answer. Suddenly you have a choice between protecting the decision and protecting your reputation. They aren't always the same thing.",
            "A leader driven by politics treats the question as a threat: “We've already decided,” or “You should have brought this to me privately.” Used automatically, those responses teach the team that speaking up is dangerous.",
@@ -60,7 +60,7 @@ LESSONS.append(dict(title="From the Book: When Someone Challenges Your Decision"
          + "<h3>Keep a clean record</h3><p>Write down the date, the concern, the standard that applies, who is authorized to respond, the next step and any follow-up promised. Separate what you saw yourself from what others reported. Don't embellish, and don't leave out inconvenient facts.</p><p class=\"muted\">Go deeper: Chapter 4, “Cut Politics,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
-LESSONS.append(dict(title="Workplace Scenario: The Well-Connected Candidate", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Workplace Scenario: The Well-Connected Candidate", kind="scenario", minutes=4, body=dict(
     summary="Practice the decision. Choose what you would do, and see what happens next.",
     setup=P("A high-visibility project lead role opens on your team. Two people want it. Sam golfs with your boss and is well liked by senior leaders. Priya has the strongest documented results in exactly the skills the project needs.",
             "Your boss stops by: “Sam would be a great fit, don't you think?”"),
@@ -90,7 +90,7 @@ LESSONS.append(dict(title="Workplace Scenario: The Well-Connected Candidate", ki
     close="<p><strong>The lesson:</strong> keep the process fair, keep the care, then do the work. A decision you couldn't explain if the names were reversed is not a decision you should make.</p>",
 )))
 
-LESSONS.append(dict(title="Lesson 4.3: Your Tool, the Influence and Integrity Check", kind="video", minutes=4, body=dict(
+LESSONS.append(dict(title="Lesson 4.3: Your Tool, the Influence and Integrity Check", kind="video", minutes=2, body=dict(
     summary="A private decision card and the swap test.",
     transcript=P(
         "Your tool for this module is the Influence and Integrity Check.",
@@ -123,24 +123,24 @@ LESSONS.append(dict(title="Your Turn: The Influence and Integrity Check", kind="
     ],
 )))
 
-LESSONS.append(dict(title="Module 4 Quiz", kind="quiz", minutes=10, body=dict(
+LESSONS.append(dict(title="Module 4 Quiz", kind="quiz", minutes=6, body=dict(
     summary="Eight questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="According to this module, where does politics show up?", options=["Only in elections", "Only in government", "Anywhere relationships, access or influence outrank sound judgment", "Only at the executive level"], answer=2,
+        dict(q="According to this module, where does politics show up?", options=["Mostly in government, elections and publicly funded organizations", "Mostly at the executive level, where the big decisions are made", "Anywhere relationships, access or influence outrank sound judgment", "Anywhere people disagree strongly about what should happen next"], answer=2,
              explain="Politics shows up anywhere relationships, access or influence threaten to outrank sound judgment."),
-        dict(q="What is healthy loyalty?", options=["Protecting the leader's image", "Keeping every concern quiet", "Telling the truth because the mission and the people matter", "Agreeing in public, disagreeing in private"], answer=2,
+        dict(q="What is healthy loyalty?", options=["Agreeing in public and saving the disagreement for private", "Telling the truth because the mission and the people matter", "Keeping concerns to yourself until you're asked about them", "Protecting the leader's image when people are watching closely"], answer=1,
              explain="Healthy loyalty tells the truth because the mission and the people matter."),
-        dict(q="Complaints fell after people were told to be “team players.” What does that most likely show?", options=["Better service", "A broken reporting pathway", "A stronger culture", "Better hiring"], answer=1,
+        dict(q="Complaints fell after people were told to be “team players.” What does that most likely show?", options=["A team that trusts its leaders", "Better hiring and training", "A real drop in problems", "A broken reporting pathway"], answer=3,
              explain="The numbers improved only because the reporting pathway failed."),
-        dict(q="When should criteria for an opportunity be written?", options=["After interviews", "Before the preferred candidate appears", "When someone appeals", "They don't need to be written"], answer=1,
+        dict(q="When should criteria for an opportunity be written?", options=["After the interviews, when you know the pool", "When someone asks why they weren't chosen", "Before the preferred candidate appears", "Once the team agrees on who should get it"], answer=2,
              explain="If you can't describe what qualifies someone without naming them, you may not have a defensible process."),
-        dict(q="Someone reports unwelcome conduct by an influential colleague. What's the right first response?", options=["Decide quickly who is right", "Dismiss it to protect the team", "Take it seriously, don't speculate, follow the process and protect the people involved", "Discuss it at the next team meeting"], answer=2,
+        dict(q="Someone reports unwelcome conduct by an influential colleague. What's the right first response?", options=["Take it seriously, follow the process and protect the people involved", "Bring it to the next team meeting so that everything is in the open", "Hold off until a second person reports the same thing about them", "Talk to both people yourself and decide quickly who is telling the truth"], answer=0,
              explain="Care and due process belong in the same room: protect people, prevent retaliation, route to the proper process."),
-        dict(q="A team member challenges your decision with facts you didn't have. What should you do?", options=["Remind them the decision is final", "Thank them, name what you'll verify, and set a deadline to review", "Ask them to raise it privately next time", "Reverse the decision immediately"], answer=1,
+        dict(q="A team member challenges your decision with facts you didn't have. What should you do?", options=["Thank them, and explain that the decision has already been made", "Reverse the decision right away so the team knows you listened", "Ask them to bring it to you privately next time, not in the meeting", "Thank them, name what you'll verify, and set a deadline to review"], answer=3,
              explain="When new facts emerge, verify them on a real timeline and share the outcome."),
-        dict(q="What is the swap test?", options=["Rotating decision-makers", "Asking whether the standard would change if a different person were involved", "Swapping two candidates' roles", "Trading favors fairly"], answer=1,
+        dict(q="What is the swap test?", options=["Asking whether the standard would change for a different person", "Trading one approval for another so that both sides win", "Having two candidates try each other's roles for a week", "Rotating who makes the decision so no one holds it too long"], answer=0,
              explain="If the standard would change for someone less or more connected, stop and review."),
-        dict(q="Where do serious ethical or legal concerns belong?", options=["The rumor network", "Informal punishment", "Authorized professionals and proper channels", "Social media"], answer=2,
+        dict(q="Where do serious ethical or legal concerns belong?", options=["With the whole team, so that nothing is hidden", "With authorized professionals and proper channels", "With trusted coworkers who can confirm the story", "With the leader, who can handle it informally"], answer=1,
              explain="Serious concerns go to authorized, impartial channels, not rumor or informal punishment."),
     ],
 )))

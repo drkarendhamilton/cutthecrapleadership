@@ -27,7 +27,7 @@ LESSONS.append(dict(title="Before You Begin: Your CRAP Snapshot", kind="activity
     fields=assessment_fields(),
 )))
 
-LESSONS.append(dict(title="Lesson 1.1: Leadership Is Not Always an Addition Problem", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 1.1: Leadership Is Not Always an Addition Problem", kind="video", minutes=2, body=dict(
     summary="Why the most responsible move is sometimes to take something away.",
     transcript=P(
         "When something isn't working, most of us reach for something new. Another committee. Another approval. Another slogan. Another training session.",
@@ -44,7 +44,7 @@ LESSONS.append(dict(title="Lesson 1.1: Leadership Is Not Always an Addition Prob
                 wrong="Not quite. Cutting the CRAP never means cutting people down or removing needed protections.")],
 )))
 
-LESSONS.append(dict(title="Lesson 1.2: Four Questions, and the Leader Goes First", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 1.2: Four Questions, and the Leader Goes First", kind="video", minutes=2, body=dict(
     summary="The four-question test that stops a team from talking around a problem.",
     transcript=P(
         "I got my first team at fifteen, running a crew at a theme park before I had the title or the vocabulary for any of it. Since then I've turned failing programs into growing ones, built a university from zero students, and walked more than a hundred people across the finish line of a doctorate.",
@@ -62,7 +62,7 @@ LESSONS.append(dict(title="Lesson 1.2: Four Questions, and the Leader Goes First
                 wrong="Not quite. Before asking anything of the team, the leader goes first.")],
 )))
 
-LESSONS.append(dict(title="From the Book: The Job Is Subtraction", kind="reading", minutes=6, body=dict(
+LESSONS.append(dict(title="From the Book: The Job Is Subtraction", kind="reading", minutes=2, body=dict(
     summary="A short reading from The Big Idea and the Introduction of Cut the CRAP Leadership (pages 8 to 10).",
     html=P("Most leadership books ask you to add something: another habit, another meeting, another framework. This one asks a harder question. What's already in the way, and what will you stop doing about it?",
            "Complacency, unnecessary red tape, unchecked assumptions and politics rarely look like problems from the inside. They hide in traditions everyone respects, in forms nobody questions, in confident opinions and in relationships we value. That's exactly why they last.",
@@ -84,18 +84,18 @@ LESSONS.append(dict(title="Your Turn: Where Am I Most Comfortable?", kind="activ
     ],
 )))
 
-LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 1 Quiz", kind="quiz", minutes=4, body=dict(
     summary="Five questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What is the core idea of this course?", options=["Leaders should add more structure", "Leadership is often a subtraction problem", "Rules should be eliminated", "Teams need more meetings"], answer=1,
+        dict(q="What is the core idea of this course?", options=["Leadership is mostly a personality problem", "Strong teams need fewer rules and no limits", "Leadership is often a subtraction problem", "Good leaders add structure before people"], answer=2,
              explain="Sometimes the responsible move is to take away what's in the way, not add more."),
-        dict(q="What do the letters C, R, A and P stand for?", options=["Courage, Respect, Accountability, Purpose", "Complacency, Red tape, Assumptions, Politics", "Culture, Rules, Authority, Power", "Clarity, Results, Action, People"], answer=1,
+        dict(q="What do the letters C, R, A and P stand for?", options=["Complacency, Red tape, Assumptions, Politics", "Courage, Respect, Accountability, Purpose", "Conflict, Resistance, Absence, Pressure", "Culture, Rules, Authority, Power"], answer=0,
              explain="The four obstructions: Complacency, Red tape, Assumptions and Politics."),
-        dict(q="Besides what fails, what is the hidden cost of these obstructions?", options=["Higher salaries", "The good work that never gets the chance to happen", "More paperwork", "Fewer meetings"], answer=1,
+        dict(q="Besides what fails, what is the hidden cost of these obstructions?", options=["The meetings it takes to explain what went wrong", "The good work that never gets the chance to happen", "The extra salaries it takes to cover the delays", "The paperwork that piles up at the end of the year"], answer=1,
              explain="A capable team can work for years under a system that quietly punishes initiative."),
-        dict(q="Which is one of the four leadership questions?", options=["Who is to blame?", "What are we tolerating?", "How do we look to the board?", "What did we do last year?"], answer=1,
+        dict(q="Which is one of the four leadership questions?", options=["What are we tolerating?", "What did we do last year?", "How will this look to others?", "Who let this happen?"], answer=0,
              explain="What are we tolerating? What is it costing? What must we stop, repair or protect? Who will own it?"),
-        dict(q="What does “the leader goes first” mean?", options=["The leader speaks first in meetings", "The leader corrects their own conduct before demanding better from others", "The leader makes every decision", "The leader takes the credit"], answer=1,
+        dict(q="What does “the leader goes first” mean?", options=["They speak first in the meeting so the direction is clear", "They take the first turn at every task they plan to assign", "They make the hard decisions so the team doesn't have to", "They correct their own conduct before asking better of others"], answer=3,
              explain="As the head goes, so goes the body."),
     ],
 )))

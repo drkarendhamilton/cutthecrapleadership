@@ -102,14 +102,32 @@ if (!connected) { notConnected($('#courses')); } else {
         if (error) { $('#dlMsg').textContent = 'That file is not available yet. Please email info@cutthecrapleadership.com and we will send it right away.'; return; }
         $('#dlMsg').textContent = ''; location.href = data.signedUrl; };
     }
-    // Members can manage or cancel their subscription in Stripe's portal.
+    // Members see their dates, cancel online here, and use Stripe's page for cards and invoices.
     const member = (ents || []).some(e => e.products?.kind === 'membership');
     if (member) {
-      $('#orders').insertAdjacentHTML('beforebegin', `<section style="margin-top:48px"><h2>My membership</h2><div class="card" style="margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><p style="flex:1;min-width:220px">Your Executive Membership gives you every course while you're a member, plus new resources each month.</p><button class="btn ghost" id="portal">Manage or Cancel Membership</button></div><p class="muted" id="portalMsg" style="margin-top:8px"></p></section>`);
+      $('#orders').insertAdjacentHTML('beforebegin', `<section style="margin-top:48px" id="membership"><h2>My membership</h2><div class="card" style="margin-top:14px"><p>Your Executive Membership gives you every course while you're a member, plus new resources each month.</p><p id="memInfo" style="margin-top:8px"></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" id="portal">Manage or Cancel Membership</button><button class="btn ghost" id="memCancel" style="display:none">Cancel Membership</button><button class="btn" id="memKeep" style="display:none">Keep My Membership</button></div></div><p class="muted" id="portalMsg" role="status" aria-live="polite" style="margin-top:8px"></p></section>`);
+      const call = async (action) => { const { data: { session } } = await sb.auth.getSession();
+        const r = await fetch(fnUrl('create-checkout'), { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: window.ACADEMY_CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + session.access_token }, body: JSON.stringify({ action }) });
+        return r.json().catch(() => ({})); };
+      const HELP = 'Please email info@cutthecrapleadership.com and we will help right away.';
+      const day = (t) => new Date(t * 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      let mem = null;
+      const showMem = (m) => { if (!m?.found) return; mem = m;
+        $('#memInfo').innerHTML = m.ends_at ? `<strong>Your membership ends on ${day(m.ends_at)}.</strong> You keep every course until then.`
+          : m.minimum_ends ? `Your three-month minimum runs through <strong>${day(m.minimum_ends)}</strong>. After that, your membership renews each month until you cancel.`
+          : `Your membership renews on <strong>${day(m.renews_at)}</strong>.`;
+        $('#portal').textContent = 'Card and Invoices'; $('#memCancel').style.display = m.ends_at ? 'none' : ''; $('#memKeep').style.display = m.ends_at ? '' : 'none'; };
+      call('membership').then(showMem).catch(() => {});
       $('#portal').onclick = async () => { $('#portal').disabled = true; $('#portalMsg').textContent = 'Opening your billing page…';
-        const { data: { session } } = await sb.auth.getSession();
-        const r = await fetch(fnUrl('create-checkout'), { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: window.ACADEMY_CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + session.access_token }, body: JSON.stringify({ action: 'portal' }) });
-        const j = await r.json().catch(() => ({})); if (j.url) location.href = j.url; else { $('#portalMsg').textContent = j.error || 'Please email info@cutthecrapleadership.com and we will help right away.'; $('#portal').disabled = false; } };
+        const j = await call('portal').catch(() => ({})); if (j.url) location.href = j.url; else { $('#portalMsg').textContent = j.error || HELP; $('#portal').disabled = false; } };
+      $('#memCancel').onclick = async () => {
+        const end = Math.max(mem.minimum_ends || 0, mem.renews_at);
+        if (!window.confirm(`Cancel your membership? ${mem.minimum_ends && mem.minimum_ends > mem.renews_at ? `Your three-month minimum runs through ${day(mem.minimum_ends)}, so your monthly payments continue until then.` : 'You will not be charged again.'} You keep every course until ${day(end)}.`)) return;
+        $('#memCancel').disabled = true; $('#portalMsg').textContent = 'One moment…';
+        const j = await call('membership_cancel').catch(() => ({})); $('#memCancel').disabled = false;
+        if (j.found) { showMem(j); $('#portalMsg').textContent = 'Your cancellation is saved.'; } else $('#portalMsg').textContent = j.error || HELP; };
+      $('#memKeep').onclick = async () => { $('#memKeep').disabled = true; const j = await call('membership_keep').catch(() => ({})); $('#memKeep').disabled = false;
+        if (j.found) { showMem(j); $('#portalMsg').textContent = 'Thank you for staying. Your membership continues.'; } else $('#portalMsg').textContent = j.error || HELP; };
     }
     const { data: orders } = await sb.from('orders').select('created_at, amount_total_cents, currency, status, order_items(title)').order('created_at', { ascending: false });
     $('#orderList').innerHTML = orders?.length ? `<table><thead><tr><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>${
@@ -118,6 +136,6 @@ if (!connected) { notConnected($('#courses')); } else {
   }
 }
 </script>
-<script src="/chat.js?v=7" defer></script>
+<script src="/chat.js?v=8" defer></script>
 </body>
 </html>

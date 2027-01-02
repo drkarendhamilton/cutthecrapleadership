@@ -53,6 +53,13 @@
   .video .fs { position: absolute; top: 10px; right: 10px; z-index: 3; background: rgba(42,33,27,.6); color: #fff; border: 0; border-radius: 4px; padding: 6px 10px; font: 500 11px Jost, sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: opacity .2s; }
   .video.guarded:hover .fs, .video .fs:focus { opacity: 1; }
   .video.guarded video::-webkit-media-controls-fullscreen-button { display: none; }
+  .speed { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 14px 0 22px; font-size: 14px; }
+  .speed .lbl { color: var(--muted); margin-right: 2px; }
+  .speed button { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; font: 500 14px Jost, sans-serif; cursor: pointer; min-width: 52px; }
+  .speed button:hover:not(:disabled) { border-color: var(--camel); }
+  .speed button[aria-pressed="true"] { background: var(--blush, #f9ebe8); border-color: var(--camel); color: #2a211b; }
+  .speed button:disabled { opacity: .5; cursor: not-allowed; }
+  .speed .tip { color: var(--muted); font-size: 13px; }
   .video.guarded:fullscreen { aspect-ratio: auto; border: 0; }
   .video.guarded:fullscreen .wm { font-size: 16px; }
   .video .soon { padding: 24px; color: var(--muted); }
@@ -317,6 +324,23 @@ function startSeatClock(l, watch) {
    - the student's name and email drift faintly along the top of the picture, so a screen recording
      shows whose account it came from (this stays on in full screen)
    - when the 15-minute link runs out, a fresh one is made and the video carries on */
+// Playback speed: up to 1.5x on a first watch, and 2x once the lesson is complete.
+// Progress still counts because only small forward steps are measured (see trackWatch).
+const SPEEDS = [1, 1.25, 1.5, 2], FIRST_WATCH_MAX = 1.5;
+function speedControl(l) {
+  const v = $('#lesson video'); if (!v) return;
+  const KEY = 'ctc-speed', open2x = () => done.has(l.id) || adminPreview, max = () => open2x() ? 2 : FIRST_WATCH_MAX;
+  let want = 1; try { want = +localStorage.getItem(KEY) || 1; } catch {}
+  const row = document.createElement('div'); row.className = 'speed'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Video speed');
+  v.closest('.video').insertAdjacentElement('afterend', row);
+  const draw = () => { row.innerHTML = `<span class="lbl">Speed</span>${SPEEDS.map(r => `<button type="button" data-rate="${r}" aria-pressed="${v.playbackRate === r}"${r > max() ? ' disabled' : ''}>${r}x</button>`).join('')}${open2x() ? '' : '<span class="tip">2x opens after you finish this lesson.</span>'}`; };
+  const set = (r) => { const x = Math.min(r, max()); v.defaultPlaybackRate = x; v.playbackRate = x; draw(); };
+  row.onclick = (e) => { const b = e.target.closest('button[data-rate]'); if (!b || b.disabled) return;
+    const r = +b.dataset.rate; try { localStorage.setItem(KEY, String(r)); } catch {} set(r); row.querySelector(`[data-rate="${r}"]`)?.focus(); };
+  v.addEventListener('ratechange', () => { if (v.playbackRate > max()) v.playbackRate = max(); draw(); });
+  v.addEventListener('loadedmetadata', () => set(v.playbackRate > 1 ? v.playbackRate : want)); // also after a link is renewed
+  set(want);
+}
 function guardPlayer(l) {
   const v = $('#lesson video'), box = v.closest('.video'); box.classList.add('guarded');
   ['contextmenu', 'dragstart'].forEach(ev => box.addEventListener(ev, (e) => e.preventDefault()));
@@ -412,6 +436,7 @@ function render(l) {
     io.observe($('#lesson .navrow'));
   }
   if (b.video_path && $('#lesson video')) guardPlayer(l);
+  speedControl(l);
   const watch = l.kind === 'video' && b.video_url ? trackWatch(l, gate) : null;
   startSeatClock(l, watch);
   gate.refresh();

@@ -7,7 +7,7 @@ OBJECTIVES = ["Adopt, revise or reverse the change, and explain why",
               "Repeat the audit and compare it with your baseline",
               "Recognize the people who made it work, and start the next cycle"]
 LESSONS = [
- dict(title="Days 61 to 90: Decide and Repeat", kind="video", minutes=3, body=dict(
+ dict(title="Days 61 to 90: Decide and Repeat", kind="video", minutes=2, body=dict(
     summary="Adopt, revise or reverse. Tell the team why. Then begin the next audit.",
     transcript=P(
         "At Day 90, you decide whether to adopt the change, revise it or reverse it. And you tell the team why.",
@@ -39,7 +39,7 @@ LESSONS = [
             dict(id="harm", label="Anyone still experiencing harm? What will we do?"),
             dict(id="next", label="The next cut, and the next 90-day review date")])),
  evaluation("the 90-Day Transformation Program"),
- dict(title="Program Complete", kind="video", minutes=3, body=dict(
+ dict(title="Program Complete", kind="video", minutes=2, body=dict(
     summary="Dr. K's closing words, and your certificate.",
     transcript=P(
         "You've finished the 90-Day Transformation Program. Well done.",

@@ -11,7 +11,7 @@ LESSONS = []
 LESSONS.append(reuse(4, 2, "Lesson 2.1: A Fair Decision Is One You Can Explain Before You Know Who Benefits"))
 LESSONS.append(reuse(4, 5, "Lesson 2.2: Your Tool, the Influence and Integrity Check"))
 
-LESSONS.append(dict(title="Lesson 2.3: The Courage of a Clean Record", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 2.3: The Courage of a Clean Record", kind="video", minutes=3, body=dict(
     summary="In high-conflict situations, the record matters as much as the meeting.",
     transcript=P(
         "When things get tense, the record becomes as important as the meeting.",
@@ -29,7 +29,7 @@ LESSONS.append(dict(title="Lesson 2.3: The Courage of a Clean Record", kind="vid
 LESSONS.append(reuse(4, 3))
 LESSONS.append(reuse(4, 4, "Practice 1: The Well-Connected Candidate"))
 
-LESSONS.append(dict(title="Practice 2: The Question in Front of Everyone", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Practice 2: The Question in Front of Everyone", kind="scenario", minutes=4, body=dict(
     summary="Someone challenges your decision in a team meeting.",
     setup=P("You announce that the new client account is going to Team B. Riley from Team A asks, in front of everyone: “How was that decided? Team B's lead is your former colleague.”",
             "The room watches your face."),
@@ -57,20 +57,20 @@ LESSONS.append(dict(title="Practice 2: The Question in Front of Everyone", kind=
 
 LESSONS.append(reuse(4, 6, "Your Turn: The Influence and Integrity Check"))
 
-LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="When should you write the criteria for a promotion or opportunity?", options=["After choosing the candidate", "Before the preferred candidate appears", "Only if someone complains", "Never; use judgment"], answer=1,
+        dict(q="When should you write the criteria for a promotion or opportunity?", options=["After you've met everyone who applied", "Only when two candidates are very close", "Before the preferred candidate appears", "As soon as someone questions the choice"], answer=2,
              explain="If you can't describe what qualifies someone without naming them, you may not have a defensible process."),
-        dict(q="What is the swap test?", options=["Rotating jobs", "Asking whether the decision would change if a different person were involved", "Trading favors", "Switching reviewers"], answer=1,
+        dict(q="What is the swap test?", options=["Having two people trade jobs to see who does it better", "Offering one side a favor in return for their support", "Switching reviewers halfway through, so that no one is biased", "Asking if the decision would change for a different person"], answer=3,
              explain="If the standard would change with the name, stop and review."),
-        dict(q="What should a clean record keep separate?", options=["Good news and bad news", "What you observed and what others reported", "Facts and dates", "Email and meeting notes"], answer=1,
+        dict(q="What should a clean record keep separate?", options=["What you observed and what others reported", "What went well and what needs improvement", "What was said in email and what was said aloud", "What happened this year and what happened last"], answer=0,
              explain="Separate firsthand observations, reports, and what's unverified."),
-        dict(q="Someone questions your decision with facts you didn't have. What should you do?", options=["Defend the decision", "Thank them, say what you'll verify, and share the outcome by a set date", "Reverse it immediately", "Ask them to stop"], answer=1,
+        dict(q="Someone questions your decision with facts you didn't have. What should you do?", options=["Reverse it on the spot, so that no one can say you weren't listening", "Thank them, say what you'll verify, and share the outcome by a set date", "Ask them to hold on to it until the decision has had time to work", "Thank them, and explain why the decision was right when you made it"], answer=1,
              explain="People judge the climate for honesty by what happens after someone speaks."),
-        dict(q="Which self-check applies when you raise a concern?", options=["Am I raising this to protect people, or to settle a personal score?", "Will this make me look good?", "Who's on my side?", "Can I win?"], answer=0,
+        dict(q="Which self-check applies when you raise a concern?", options=["Am I raising this with enough people already on my side?", "Am I raising this in a way that guarantees I'll be right?", "Am I raising this to protect people, or to settle a score?", "Am I raising this early enough to get credit for finding it?"], answer=2,
              explain="Integrity can't be a rule only for people we dislike."),
-        dict(q="What does “use influence responsibly” mean?", options=["Avoid all relationships", "Build relationships without selling your judgment", "Use influence to win", "Never disagree"], answer=1,
+        dict(q="What does “use influence responsibly” mean?", options=["Keep relationships out of your work completely", "Agree in the room, and work on people afterward", "Use your relationships to win when it matters", "Build relationships without selling your judgment"], answer=3,
              explain="Cutting politics isn't naive about influence; it refuses to trade judgment for it."),
     ],
 )))

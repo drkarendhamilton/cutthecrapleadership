@@ -8,7 +8,7 @@ OBJECTIVES = ["Protect your capacity as a team resource",
               "Leave well: orderly transitions and the duties that remain"]
 LESSONS = []
 
-LESSONS.append(dict(title="Lesson 3.1: Protect Your Capacity Like a Team Resource", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.1: Protect Your Capacity Like a Team Resource", kind="video", minutes=2, body=dict(
     summary="A depleted leader isn't noble; they're just unavailable in slow motion.",
     transcript=P(
         "Here's what the fixer never tells you, because they haven't admitted it yet: there's a bottom to the well.",
@@ -22,7 +22,7 @@ LESSONS.append(dict(title="Lesson 3.1: Protect Your Capacity Like a Team Resourc
                 answer=1, right="Right. Burnout doesn't just cost you; it costs everyone relying on you.", wrong="Not quite. Think about who's affected when the leader runs dry.")],
 )))
 
-LESSONS.append(dict(title="Lesson 3.2: When Stepping Away Is a Leadership Decision", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.2: When Stepping Away Is a Leadership Decision", kind="video", minutes=3, body=dict(
     summary="Not every table is yours to keep sitting at, and how to leave well.",
     transcript=P(
         "Sometimes a boundary means leaving a role or a relationship.",
@@ -39,7 +39,7 @@ LESSONS.append(dict(title="Lesson 3.2: When Stepping Away Is a Leadership Decisi
 
 LESSONS.append(reuse(8, 3, "From the Book: Lead Clear"))
 
-LESSONS.append(dict(title="Practice: Stay or Go?", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Practice: Stay or Go?", kind="scenario", minutes=4, body=dict(
     summary="Decide whether to stay and challenge, or step away.",
     setup=P("You volunteer as treasurer of a community nonprofit you love. For the third time, the board chair has asked you to approve a reimbursement without receipts. You've raised it twice in meetings, and nothing changed."),
     steps=[
@@ -79,20 +79,20 @@ LESSONS.append(dict(title="Capstone: My Boundaries Plan", kind="activity", minut
     ],
 )))
 
-LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="“A depleted leader is not noble; they're just ______.”", options=["tired", "unavailable in slow motion", "dedicated", "busy"], answer=1,
+        dict(q="“A depleted leader is not noble; they're just ______.”", options=["carrying what others won't", "unavailable in slow motion", "dedicated to the very end", "waiting for a little help"], answer=1,
              explain="Protect your capacity like a team resource."),
-        dict(q="Why didn't anyone notice when Dr. K hit bottom?", options=["She told no one on purpose", "A competent fixer looks fine right up until they aren't", "No one cared", "She was on vacation"], answer=1,
+        dict(q="Why didn't anyone notice when Dr. K hit bottom?", options=["She was away when it happened, and told them later on", "Her team was too busy with their own work to look up", "A competent fixer looks fine right up until they aren't", "She had told people, but none of them took her seriously"], answer=2,
              explain="People drawing from the well rarely notice the level dropping."),
-        dict(q="Rest, family, faith and reflection are:", options=["Signs a leader has stopped caring", "Part of what makes thoughtful leadership possible", "Optional extras", "Only for retirement"], answer=1,
+        dict(q="Rest, family, faith and reflection are:", options=["Part of what makes thoughtful leadership possible", "Signs that a leader is starting to lose their drive", "Rewards that a leader earns once the work is done", "Private matters that have nothing to do with leading"], answer=0,
              explain="You can be generous without promising unlimited access."),
-        dict(q="Before stepping away from a role, what should you distinguish?", options=["Friends from enemies", "Ordinary difficulty from repeated violations", "Paid from volunteer work", "Easy from hard tasks"], answer=1,
+        dict(q="Before stepping away from a role, what should you distinguish?", options=["Paid responsibilities from volunteer ones", "Tasks you enjoy from the ones that drain you", "The people who like you from those who don't", "Ordinary difficulty from repeated violations"], answer=3,
              explain="Leaving shouldn't be the first reaction to every disagreement."),
-        dict(q="Which is part of leaving well?", options=["Public accusations", "An orderly transition and safeguarded records", "Taking the files", "Leaving without notice"], answer=1,
+        dict(q="Which is part of leaving well?", options=["An orderly transition and safeguarded records", "Copies of the files, in case you need them later", "A quick exit, so that no one tries to stop you", "A full account of what everyone else did wrong"], answer=0,
              explain="Stepping away clarifies which duties remain."),
-        dict(q="A strong boundary explains:", options=["Only what you'll stop doing", "What you'll no longer do, and what you'll keep honoring", "Why the other person is wrong", "Nothing; it speaks for itself"], answer=1,
+        dict(q="A strong boundary explains:", options=["What you need from them before you'll help them again", "What you'll no longer do, and why they made you do it", "What you've done for them already, and what it cost you", "What you'll no longer do, and what you'll keep honoring"], answer=3,
              explain="That's what makes it responsible, not abandonment."),
     ],
 )))

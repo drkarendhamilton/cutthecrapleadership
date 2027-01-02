@@ -8,7 +8,7 @@ OBJECTIVES = ["Understand how the 90 days, the full course and the Toolkit fit t
               "Go first: name your own contribution before asking anything of the team"]
 LESSONS = []
 
-LESSONS.append(dict(title="Welcome to the 90-Day Transformation Program", kind="video", minutes=4, is_preview=True, body=dict(
+LESSONS.append(dict(title="Welcome to the 90-Day Transformation Program", kind="video", minutes=3, is_preview=True, body=dict(
     summary="Ninety days, one honest cut at a time, measured from a real baseline.",
     transcript=P(
         "Hi, I'm Dr. Karen Hamilton. Welcome to the 90-Day Transformation Program.",
@@ -25,7 +25,7 @@ LESSONS.append(dict(title="Your Personal CRAP Snapshot: Day 0", kind="activity",
     assessment="baseline", fields=assessment_fields(),
 )))
 
-LESSONS.append(dict(title="How to Run the Team CRAP Audit", kind="reading", minutes=8, body=dict(
+LESSONS.append(dict(title="How to Run the Team CRAP Audit", kind="reading", minutes=2, body=dict(
     summary="From the Executive Leadership Toolkit: running the audit safely, and the 60-minute session.",
     html=P("This audit isn't a personality test, a label for employees, or a weapon for performance reviews. It's a practical conversation about how the team operates. <strong>You take it too.</strong>",
            "Choose one team or workstream and a common review period, usually the last 60 to 90 days. Each person scores the twelve statements privately. Collect scores anonymously wherever possible, especially where trust is low. A facilitator from outside the reporting line can help. Discuss patterns, never who gave which score.",

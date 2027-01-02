@@ -10,7 +10,7 @@ LESSONS = []
 
 LESSONS.append(reuse(6, 2, "Lesson 3.1: Experience Isn't the Same as Being Current"))
 
-LESSONS.append(dict(title="Lesson 3.2: Reverse Mentoring Without Theater", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.2: Reverse Mentoring Without Theater", kind="video", minutes=2, body=dict(
     summary="Let the learning need set the partnership, choose a real problem, and close the loop.",
     transcript=P(
         "In my earlier work on multigenerational leadership, I explored reverse mentoring as a way to move insight in both directions. The principle still works, but I wouldn't build it on stereotypes about who knows technology or who understands people.",
@@ -24,7 +24,7 @@ LESSONS.append(dict(title="Lesson 3.2: Reverse Mentoring Without Theater", kind=
                 answer=2, right="Right. Not stereotypes; a real need.", wrong="Not quite. Pairing by age or seniority builds on stereotypes.")],
 )))
 
-LESSONS.append(dict(title="Lesson 3.3: Staying Teachable", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 3.3: Staying Teachable", kind="video", minutes=2, body=dict(
     summary="People rarely teach upward if every correction becomes a threat.",
     transcript=P(
         "I've tried to build my whole leadership around staying teachable.",
@@ -38,7 +38,7 @@ LESSONS.append(dict(title="Lesson 3.3: Staying Teachable", kind="video", minutes
                 answer=1, right="Right. If input goes nowhere, people stop offering it.", wrong="Not quite. Think about what keeps people willing to teach you.")],
 )))
 
-LESSONS.append(dict(title="Practice: The New Tool Nobody Wants", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Practice: The New Tool Nobody Wants", kind="scenario", minutes=4, body=dict(
     summary="Set up learning in both directions without turning it into a contest.",
     setup=P("Your veteran operations manager, Dana, is struggling with a new scheduling system and quietly working around it. Chris, hired eight months ago, uses it easily. Dana has twenty years of knowledge about which clients need special handling."),
     steps=[
@@ -77,20 +77,20 @@ LESSONS.append(dict(title="Capstone: My Coach Down, Learn Up Plan", kind="activi
     ],
 )))
 
-LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 3 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What does reverse mentoring require a leader to admit?", options=["Younger people are always right", "Experience isn't the same as being current", "Technology matters most", "The leader should step aside"], answer=1,
+        dict(q="What does reverse mentoring require a leader to admit?", options=["Technology matters more than judgment", "Younger people usually see things clearly", "It's time to step aside for someone new", "Experience isn't the same as being current"], answer=3,
              explain="Someone can be less experienced and more current."),
-        dict(q="How should reverse mentoring partners be chosen?", options=["By age", "By the learning need and a real problem", "By seniority", "At random"], answer=1,
+        dict(q="How should reverse mentoring partners be chosen?", options=["By the learning need and a real problem", "By age, so that each generation is heard", "By seniority, so that leaders go first", "At random, so that no one feels singled out"], answer=0,
              explain="Don't build it on stereotypes about who knows what."),
-        dict(q="What made the young leader Dr. K recommended stand out?", options=["His vision", "He listened and built others' ideas into strategy", "His drive", "His title"], answer=1,
+        dict(q="What made the young leader Dr. K recommended stand out?", options=["He had a bold vision and never once backed away from it", "He listened and built others' ideas into the strategy", "He had already held the title at another organization", "He outworked everybody else who was in the room"], answer=1,
              explain="He never acted as though he was the only person worth learning from."),
-        dict(q="Why might people stop teaching their leader?", options=["They're too busy", "Every correction becomes a threat, or their input goes nowhere", "They don't care", "Teaching is HR's job"], answer=1,
+        dict(q="Why might people stop teaching their leader?", options=["They'd rather the leader learn it in formal training", "They assume the leader already knows all of it by now", "They're busy, and teaching up isn't part of their job", "Correcting them feels risky, or the input goes nowhere"], answer=3,
              explain="People rarely teach upward if correction is risky or ignored."),
-        dict(q="What did Dr. K do when her program steering committee suggested changes?", options=["Defended her draft", "Changed the program, and asked them to keep telling her what she was missing", "Ignored them politely", "Formed another committee"], answer=1,
+        dict(q="What did Dr. K do when her program steering committee suggested changes?", options=["Formed a second committee to study what the first one had suggested", "Changed the program, and asked them to keep telling her what she missed", "Explained the research behind her draft until the committee agreed", "Thanked them warmly, and kept the program the way that she'd drafted it"], answer=1,
              explain="The programs got stronger every time she let the room teach her."),
-        dict(q="Coach down and learn up both grow from:", options=["A big budget", "The security not to need to be the smartest person in the room", "Strict rules", "A strong title"], answer=1,
+        dict(q="Coach down and learn up both grow from:", options=["The discipline to have an answer ready before anyone asks you", "The patience to wait until people are ready to hear from you", "The security not to need to be the smartest person in the room", "The authority that comes with a strong title and a clear role"], answer=2,
              explain="That security is the one thing an insecure leader can never fake."),
     ],
 )))

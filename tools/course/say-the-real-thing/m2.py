@@ -13,7 +13,7 @@ LESSONS.append(reuse(5, 5, "Lesson 2.2: Your Tool, the Truth-to-Action Conversat
 LESSONS.append(reuse(5, 3))
 LESSONS.append(reuse(5, 4, "Practice 1: The Missed Deadline"))
 
-LESSONS.append(dict(title="Practice 2: The Respected High Performer", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Practice 2: The Respected High Performer", kind="scenario", minutes=4, body=dict(
     summary="The standard has to hold when the person has an impressive reputation.",
     setup=P("Jordan has been your best salesperson for six years and is admired across the company. Lately, Jordan has been skipping the required client follow-up notes. Two newer reps were written up last quarter for the same thing.",
             "Your own manager says, “Jordan brings in the numbers. Don't rock the boat.”"),
@@ -39,7 +39,7 @@ LESSONS.append(dict(title="Practice 2: The Respected High Performer", kind="scen
     close="<p><strong>The lesson:</strong> use the same standard you would use for someone without an impressive reputation.</p>",
 )))
 
-LESSONS.append(dict(title="From the Field Guide: Six Openings to Practice", kind="reading", minutes=6, body=dict(
+LESSONS.append(dict(title="From the Field Guide: Six Openings to Practice", kind="reading", minutes=2, body=dict(
     summary="Opening lines from The Difficult Conversation Field Guide in Part Three of the book (pages 98 to 100).",
     html=P("A script is a starting point, not a substitute for judgment. Practice one sentence aloud, adapt it to your own voice, and record the agreed next step.")
        + "<h3>Missed commitments</h3><blockquote>“We agreed this would be finished on ___. It wasn't, and the delay affected ___. Help me understand what got in the way. We need a plan you can own and a date we can check.”</blockquote><p><strong>Then:</strong> ask what support was missing, agree on a corrective step, and put the next check-in in writing.</p>"
@@ -53,20 +53,20 @@ LESSONS.append(dict(title="From the Field Guide: Six Openings to Practice", kind
 
 LESSONS.append(reuse(5, 6, "Your Turn: Plan Your Truth-to-Action Conversation"))
 
-LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=6, body=dict(
+LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=5, body=dict(
     summary="Six questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="Expectations were clear, support was given, and a commitment was missed. Which conversation is this?", options=["Coaching", "Accountability", "Sensitive report", "Celebration"], answer=1,
+        dict(q="Expectations were clear, support was given, and a commitment was missed. Which conversation is this?", options=["Coaching", "Accountability", "Celebration", "Sensitive report"], answer=1,
              explain="Name the measurable gap and agree on a reliable plan."),
-        dict(q="An employee reports possible harassment. What's the right first response?", options=["Coach the accused informally", "Thank them, take it seriously, document it and route it to the proper process", "Decide who's right", "Wait to see if it happens again"], answer=1,
+        dict(q="An employee reports possible harassment. What's the right first response?", options=["Ask questions until you're sure of what happened, then act", "Have a quiet word with the person they've named, to coach them", "Thank them, document it and route it to the proper process", "Keep an eye on it, and step in if it happens a second time"], answer=2,
              explain="A sensitive report needs a fair, formal process and protection against retaliation."),
-        dict(q="Put the Truth-to-Action steps in order.", options=["Action, fact, impact, listen, follow-through", "Fact, impact, listen, action, follow-through", "Listen, fact, action, impact, follow-through", "Impact, fact, follow-through, action, listen"], answer=1,
+        dict(q="Put the Truth-to-Action steps in order.", options=["Fact, impact, listen, action, follow-through", "Listen, fact, action, impact, follow-through", "Impact, fact, follow-through, action, listen", "Action, fact, impact, listen, follow-through"], answer=0,
              explain="Fact, impact, listen, action, follow-through."),
-        dict(q="What does “negotiate the action, not the truth” mean?", options=["The facts are open to debate", "The facts and standard stay firm; the plan, support and timing are worked out together", "Let the employee set the standard", "Skip the facts if they upset people"], answer=1,
+        dict(q="What does “negotiate the action, not the truth” mean?", options=["The facts stay open until both people can agree on what happened", "The leader leaves out the facts that are likely to upset the person", "The employee sets the standard, and the leader sets the deadline", "The standard stays firm; the plan and support are worked out together"], answer=3,
              explain="The truth stays. The plan is what you build together."),
-        dict(q="A top performer ignores a rule others were disciplined for. What's fair?", options=["Let it go; results matter most", "Use the same standard you'd use for anyone, and fix the rule for everyone if it's flawed", "Discipline them more harshly to make a point", "Ask HR to handle it quietly"], answer=1,
+        dict(q="A top performer ignores a rule others were disciplined for. What's fair?", options=["Ask HR to handle it quietly, so you don't lose the relationship", "Discipline them harder, so the whole team sees you're serious", "Hold them to the same standard, and fix the rule if it's flawed", "Let it go this time, because their results are carrying the team"], answer=2,
              explain="The standard has to hold when the person is admired."),
-        dict(q="What's the best way to check the conversation was clear?", options=["Ask if they have questions", "Ask them to say the next step back in their own words", "Send a long email", "Assume silence means agreement"], answer=1,
+        dict(q="What's the best way to check the conversation was clear?", options=["Send them a detailed email that covers what you discussed", "Ask them to say the next step back in their own words", "Watch their face, and assume that a nod means they agree", "Ask them whether they have any questions before they go"], answer=1,
              explain="If they can't say it back, your message may not have been clear enough."),
     ],
 )))

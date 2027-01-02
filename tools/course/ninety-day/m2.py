@@ -6,7 +6,7 @@ OBJECTIVES = ["Turn the team's top pattern into one specific, safe cut",
               "Set a baseline measure that tells the truth",
               "Report honestly at Day 30"]
 LESSONS = [
- dict(title="Days 1 to 30: Identify and Test", kind="video", minutes=3, body=dict(
+ dict(title="Days 1 to 30: Identify and Test", kind="video", minutes=2, body=dict(
     summary="Your first thirty days: one cut, one owner, one honest measure.",
     transcript=P(
         "The first thirty days help you identify and test a cut.",

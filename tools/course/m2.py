@@ -19,7 +19,7 @@ LESSONS.append(dict(title="Module 2 Opening: Process That Outlived Its Purpose",
     after="<h3>By the end of this module, you will be able to</h3><ol><li>Tell the difference between a safeguard and a stumbling block.</li><li>Challenge a process without starting a war or cutting a needed control.</li><li>Use the One-Sentence Rule Test to simplify one process safely.</li></ol>",
 )))
 
-LESSONS.append(dict(title="Lesson 2.1: Safeguard or Stumbling Block?", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 2.1: Safeguard or Stumbling Block?", kind="video", minutes=3, body=dict(
     summary="Not every process is sacred, and not every process is stupid. How to tell them apart.",
     transcript=P(
         "One of the most damaging leadership shortcuts is treating every process as either sacred or stupid. Neither position is serious.",
@@ -35,7 +35,7 @@ LESSONS.append(dict(title="Lesson 2.1: Safeguard or Stumbling Block?", kind="vid
                 wrong="Not quite. Look for the step that protects money, people, privacy, safety or fairness.")],
 )))
 
-LESSONS.append(dict(title="Lesson 2.2: How to Challenge a Rule Without Starting a War", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 2.2: How to Challenge a Rule Without Starting a War", kind="video", minutes=3, body=dict(
     summary="The first sentence that respects the purpose, and the hidden red tape of unclear authority.",
     transcript=P(
         "People who own a process may hear your request for change as criticism of their competence. So your first sentence matters.",
@@ -51,7 +51,7 @@ LESSONS.append(dict(title="Lesson 2.2: How to Challenge a Rule Without Starting 
                 wrong="Not quite. Neither blind loyalty nor a shortcut. Find the actual requirement and who can interpret it.")],
 )))
 
-LESSONS.append(dict(title="From the Book: The Form That Protects No One", kind="reading", minutes=6, body=dict(
+LESSONS.append(dict(title="From the Book: The Form That Protects No One", kind="reading", minutes=3, body=dict(
     summary="A short reading from Chapter 2 of Cut the CRAP Leadership (pages 22 to 30).",
     html=P("Imagine a workforce participant who completes a request online, repeats the same information for an intake specialist, and then waits for approval from a manager who has never met them. Everyone involved is polite. No single employee is doing anything wrong. And still the experience is slow, and nobody can explain why the third step exists.",
            "The first reaction may be to eliminate the approval. Resist that impulse until you know what it protects. Some approvals prevent misuse of funds, protect personal information or meet obligations the organization can't ignore. The problem isn't that controls exist. The problem is that many leaders never ask whether each control still does its job.",
@@ -60,7 +60,7 @@ LESSONS.append(dict(title="From the Book: The Form That Protects No One", kind="
          + "<h3>A meeting script for the process everyone hates</h3><p><strong>Leader:</strong> “I keep hearing this approval takes too long. Walk me through the steps and tell me where the time goes.”</p><p><strong>Process owner:</strong> “Part of it is a required review. The rest is people repeating the same information.”</p><p><strong>Leader:</strong> “Then we keep the required review and test how to eliminate the duplicate entry. By our next review I want three facts: time saved, errors caught, and whether anyone lost access or protection.”</p><p class=\"muted\">Go deeper: Chapter 2, “Cut Red Tape,” in <em>Cut the CRAP Leadership</em>.</p>",
 )))
 
-LESSONS.append(dict(title="Workplace Scenario: Three Forms, One Frustrated Client", kind="scenario", minutes=6, body=dict(
+LESSONS.append(dict(title="Workplace Scenario: Three Forms, One Frustrated Client", kind="scenario", minutes=4, body=dict(
     summary="Practice the decision. Choose what you would do, and see what happens next.",
     setup=P("You manage a community program. Clients fill out an online request, then repeat the same details to an intake specialist, then wait about ten days for a manager to sign an approval.",
             "Your front-line staff are frustrated, and a client just posted a complaint online. Your newest supervisor says, “Let's just stop doing the approval. It's pure red tape.”"),
@@ -88,7 +88,7 @@ LESSONS.append(dict(title="Workplace Scenario: Three Forms, One Frustrated Clien
     close="<p><strong>The lesson:</strong> the goal isn't to win an argument against bureaucracy. It's to make good work easier to do correctly.</p>",
 )))
 
-LESSONS.append(dict(title="Lesson 2.3: Your Tool, the One-Sentence Rule Test", kind="video", minutes=5, body=dict(
+LESSONS.append(dict(title="Lesson 2.3: Your Tool, the One-Sentence Rule Test", kind="video", minutes=3, body=dict(
     summary="Put the process on one page and label every step.",
     transcript=P(
         "Your tool for this module is the One-Sentence Rule Test.",
@@ -122,24 +122,24 @@ LESSONS.append(dict(title="Your Turn: The One-Sentence Rule Test", kind="activit
     ],
 )))
 
-LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=10, body=dict(
+LESSONS.append(dict(title="Module 2 Quiz", kind="quiz", minutes=6, body=dict(
     summary="Eight questions. You need 80% to pass. You can retake it as often as you like.",
     questions=[
-        dict(q="What does a legitimate process do?", options=["Keeps everyone busy", "Protects something that matters, like safety, money, privacy, fairness or the law", "Makes sure every decision goes to the top", "Proves the organization is professional"], answer=1,
+        dict(q="What does a legitimate process do?", options=["Makes sure every decision is seen by the person at the top", "Keeps the work moving at the same pace for every department", "Protects something that matters, like safety, money or fairness", "Shows the public that the organization is run professionally"], answer=2,
              explain="A legitimate process protects something that matters. A needless one uses up attention without adding protection."),
-        dict(q="What is Dr. K's rule before cutting a control?", options=["Cut it if it slows you down", "Never touch a control", "First understand the risk it manages and who has authority to change it", "Ask the newest employee"], answer=2,
+        dict(q="What is Dr. K's rule before cutting a control?", options=["Ask the people it slows down whether they'd like to see it cut", "Leave it alone, because every control was put there for a reason", "Remove it for thirty days and see whether anyone notices it's gone", "Understand the risk it manages and who has authority to change it"], answer=3,
              explain="Never cut a control just because it slows you down. Understand the risk and the authority first."),
-        dict(q="Which phrase best describes responsible red-tape cutting?", options=["Cut accountability, not delay", "Cut duplication, not accountability", "Cut every form you can", "Cut whatever compliance allows"], answer=1,
+        dict(q="Which phrase best describes responsible red-tape cutting?", options=["Cut duplication, not accountability", "Cut accountability, not people", "Cut whatever compliance allows", "Cut approvals, not meetings"], answer=0,
              explain="Cut duplication, not accountability. Cut delay, not due process."),
-        dict(q="Someone says, “We've always done it this way.” What should you ask?", options=["Who started it?", "When was the process last tested?", "Why are you resisting?", "Can we do it faster?"], answer=1,
+        dict(q="Someone says, “We've always done it this way.” What should you ask?", options=["Who decided to do it this way?", "Can we find a way to do it faster?", "Why are you resisting the change?", "When was the process last tested?"], answer=3,
              explain="Ask when the process was last tested, without attacking the person."),
-        dict(q="What is the “hidden red tape of unclear authority”?", options=["Too many lawyers", "A decision several people discuss but none believes they can make", "A lost form", "A slow computer system"], answer=1,
+        dict(q="What is the “hidden red tape of unclear authority”?", options=["A rule that only the legal team understands well enough to apply", "A decision several people discuss but none believes they can make", "A leader who keeps every approval on their own desk", "A form that gets sent to the wrong department over and over"], answer=1,
              explain="Sometimes the longest delay is a decision nobody knows they're allowed to make."),
-        dict(q="In the One-Sentence Rule Test, what does the QUESTION label mean?", options=["A required control", "A necessary step done inefficiently", "Duplication whose purpose cannot be identified", "A step that needs a meeting"], answer=2,
+        dict(q="In the One-Sentence Rule Test, what does the QUESTION label mean?", options=["Duplication whose purpose no one can identify", "A step that needs a meeting before it's used", "A necessary step that's done inefficiently", "A required control that no one may change"], answer=0,
              explain="QUESTION is for steps whose purpose nobody can identify. Get approval before removing them."),
-        dict(q="Dr. K's small programs taught her that sometimes the problem is:", options=["Too few controls", "Too many meetings", "Too much paperwork", "Too many volunteers"], answer=0,
+        dict(q="Dr. K's small programs taught her that sometimes the problem is:", options=["Too much paperwork", "Too many volunteers", "Too few controls", "Too many meetings"], answer=2,
              explain="Sometimes the problem is too few controls. Trust deserves a paper trail."),
-        dict(q="How do you know a process change worked?", options=["People feel happier", "It looks leaner on the org chart", "Time, errors and rework improved, and no one lost access or protection", "The leader says so"], answer=2,
+        dict(q="How do you know a process change worked?", options=["The team says the new process feels better than the old one", "Time, errors and rework improved, and no one lost protection", "The leader who asked for the change is satisfied with it", "The steps were cut in half and the chart looks much leaner"], answer=1,
              explain="A faster process that creates new risk isn't an improvement. Measure time, errors, rework and protection."),
     ],
 )))
