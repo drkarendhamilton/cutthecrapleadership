@@ -772,12 +772,41 @@
 </style>
 <link rel="stylesheet" href="photos.css?v=1">
 <style>/* shop page */
+  /* the café counter */
+  .cafe { position: relative; background: #2a211b url("media/podcast/dr-k-cappuccinos-cuts-sofa-wide.jpg") 50% 14% / cover no-repeat; min-height: 640px; display: flex; align-items: center; overflow: hidden; }
+  .cafe .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 300px); justify-content: space-between; align-items: center; gap: 24px; }
+  .cafe .board { background: #f9ebe8; border: 1px solid #efd3ce; padding: 38px 34px; }
+  .cafe h1 { font-size: clamp(44px, 4.6vw, 62px); line-height: 1.02; margin: 12px 0 16px; color: var(--espresso); } .cafe h1 em { color: var(--camel-dark); }
+  .cafe .board p { font-size: 17px; margin-bottom: 24px; color: #5a4c41; }
+  .cafe .ctas { display: flex; flex-wrap: wrap; gap: 12px; } .cafe .btn { padding: 17px 24px !important; }
+  .bubble { position: relative; background: #fff; border-radius: 26px; padding: 28px 28px 24px; align-self: start; min-height: 196px; display: flex; flex-direction: column; justify-content: center; }
+  .bubble::before { content: ""; position: absolute; left: -17px; top: 74px; border: 14px solid transparent; border-right: 18px solid #fff; border-left: 0; }
+  .bubble .say { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 29px; line-height: 1.16; color: var(--espresso); transition: opacity .35s; }
+  .bubble .by { margin-top: 12px; color: #9a6a1d; font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; }
+  .tape { background: #f9ebe8; border-bottom: 1px solid #efd3ce; overflow: hidden; white-space: nowrap; padding: 17px 0; }
+  .tape div { display: inline-block; animation: tape 48s linear infinite; } .tape:hover div { animation-play-state: paused; }
+  .tape span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 25px; color: var(--espresso); } .tape svg { width: 24px; height: 18px; margin: 0 26px; vertical-align: -2px; stroke: #b07f35; fill: none; stroke-width: 1.5; }
+  @keyframes tape { to { transform: translateX(-50%); } }
+  .order { text-align: center; } .order .shop-sub { margin-left: auto; margin-right: auto; }
+  .days { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 30px auto 34px; max-width: 900px; }
+  .days button { font: 400 17px 'Jost', sans-serif; color: var(--espresso); background: #f9ebe8; border: 1px solid #efd3ce; border-radius: 40px; padding: 13px 24px; cursor: pointer; transition: background .25s, color .25s; }
+  .days button:hover { border-color: #b07f35; } .days button[aria-pressed="true"] { background: var(--camel-dark); border-color: var(--camel-dark); color: #fff; }
+  .pour { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid #efd3ce; display: grid; grid-template-columns: 340px 1fr; text-align: left; align-items: center; } .pour img { width: 100%; height: auto; display: block; }
+  .pour > div { padding: 30px 38px; } .pour h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 36px; line-height: 1.1; color: var(--espresso); margin: 10px 0 10px; } .pour p { margin-bottom: 20px; }
+  .pour.in img { animation: pop .5s cubic-bezier(.2,1.5,.5,1); } @keyframes pop { from { transform: scale(.9) rotate(-4deg); opacity: .3; } }
+  .item img, .split-item img { transition: transform .45s cubic-bezier(.2,1.4,.5,1); } .item { overflow: hidden; } .item:hover img { transform: rotate(-3deg) scale(1.05); }
+  .item .wink { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; line-height: 1.25; color: var(--camel-dark); margin: 0 0 8px; } .mugs .item .wink { font-size: 18px; }
+  @media (max-width: 900px) { .cafe { display: block; min-height: 0; background: #f9ebe8; } .cafe::before { content: ""; display: block; aspect-ratio: 4/3.5; background: url("media/podcast/dr-k-cappuccinos-cuts-sofa-wide.jpg") 52% 0 / cover no-repeat; }
+    .cafe .wrap { display: flex; flex-direction: column; gap: 0; } .bubble { order: -1; width: 100%; min-height: 138px; margin-top: -34px; padding: 22px 24px; border: 1px solid #efd3ce; } .bubble .say { font-size: 25px; } .bubble::before { left: 50%; top: -18px; border: 14px solid transparent; border-bottom: 18px solid #fff; border-top: 0; }
+    .cafe .board { border: 0; padding: 28px 0 40px; width: 100%; } .pour { grid-template-columns: 1fr; } .pour > div { padding: 24px; } .days button { font-size: 16px; padding: 12px 18px; } .item .wink { font-size: 18px; } }
+  @media (prefers-reduced-motion: reduce) { .tape div, .pour.in img { animation: none; } .item:hover img { transform: none; } }
+
   .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 34px; }
     .shop-grid > * { min-width: 0; }
   .block .wrap > h2.display { font-size: clamp(34px, 4.4vw, 50px); }
   .item { background: #fff; border: 1px solid #efd3ce; text-decoration: none; display: flex; flex-direction: column; transition: transform .4s, box-shadow .4s; }
   .item:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(74,48,26,.12); }
-  .item img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; }
+  .item img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #f9ebe8; }
   .item .t { padding: 22px 26px 26px; border-top: 1px solid #efd3ce; display: flex; flex-direction: column; flex: 1; }
   .item h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 27px; line-height: 1.15; color: var(--espresso); }
   .item p { font-size: 16px; color: #6b5d52; margin: 4px 0 16px; }
@@ -785,7 +814,7 @@
   .split-item { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; } .split-item > * { min-width: 0; } .split-item img { width: 100%; height: auto; display: block; border: 1px solid #efd3ce; } .price { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--espresso); margin: 14px 0 22px; } @media (max-width: 760px) { .split-item { grid-template-columns: 1fr; gap: 26px; } .shop-grid.mugs { grid-template-columns: 1fr !important; } }
   .shop-grid.mugs { grid-template-columns: repeat(4, 1fr); gap: 20px; } .mugs .item .t { padding: 18px 18px 22px; } .mugs .item h3 { font-size: 22px; } .mugs .item .go { letter-spacing: .14em; } .split-item h2.display { font-size: clamp(32px, 3.8vw, 46px); line-height: 1.12; } @media (min-width: 761px) and (max-width: 1000px) { .shop-grid.mugs { grid-template-columns: repeat(2, 1fr); } }
   .shop-sub { max-width: 640px; margin-top: 12px; }
-  @media (max-width: 760px) { .shop-grid { grid-template-columns: 1fr; gap: 14px; } .item { flex-direction: row; align-items: stretch; } .item img { width: 44%; flex: none; object-fit: cover; } .item .t { padding: 18px; border-top: 0; border-left: 1px solid #efd3ce; justify-content: center; } .item h3 { font-size: 23px; } .item .go { margin-top: 0; font-size: 11px; letter-spacing: .12em; } }
+  @media (max-width: 760px) { .shop-grid { grid-template-columns: 1fr; gap: 14px; } .item { flex-direction: row; align-items: stretch; } .item img { width: 44%; flex: none; object-fit: contain; } .item .t { padding: 18px; border-top: 0; border-left: 1px solid #efd3ce; justify-content: center; } .item h3 { font-size: 23px; } .item .go { margin-top: 0; font-size: 11px; letter-spacing: .12em; } }
 </style>
 </head>
 <body>
@@ -805,22 +834,43 @@
     </ul>
   </div>
 </nav>
+<a class="back-home" href="./" style="display:block;background:#f9ebe8;border-bottom:1px solid #efd3ce;color:#6f4722;text-decoration:none;text-align:center;font:500 13px/1.3 Jost,sans-serif;letter-spacing:.08em;padding:11px 16px">&larr; Back to Website Home</a>
 
-<header class="page-hero">
-  <div class="wrap" >
-    <div>
+<header class="cafe">
+  <div class="wrap">
+    <div class="board">
       <div class="eyebrow">Shirts &amp; Mugs</div>
-      <h1 class="display">Good coffee. <em>Honest leadership.</em></h1>
-      <p class="lede">Something to wear to the café, and something to drink from when the meeting runs long. Every piece is made when you order it and shipped straight to you.</p>
-      <div class="ctas"><a href="#signature" class="btn">Shop the Shirts</a><a href="#mugs" class="btn ghost">Shop the Mugs</a></div>
+      <h1 class="display">Welcome in. <em>What are you having?</em></h1>
+      <p>Wear what you were thinking in the meeting. Sip from it in the next one.</p>
+      <div class="ctas"><a href="#order" class="btn">Help Me Pick</a><a href="#signature" class="btn ghost">See It All</a></div>
     </div>
-    <div><img src="media/shop/hero.jpg" alt="The Sweet Pea signature shirt with the deep pink and espresso Cappuccinos &amp; Cuts shirts" width="1000" height="1000" style="width:100%;height:auto;border:1px solid #efd3ce"></div>
+    <div class="bubble" aria-hidden="true"><div class="say" id="say">&ldquo;Sweet pea, they gave you a promotion, not a throne.&rdquo;</div><div class="by">&ndash; Dr. K</div></div>
   </div>
 </header>
+<div class="tape" aria-hidden="true"><div><span>Sweet pea, they gave you a promotion, not a throne.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>Too much foam, not enough coffee.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>Stir it or cut it.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>No fake sugar for me.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>That is a refill problem.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>Check the grounds.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>That is decaf leadership.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>Taste it before you judge the cup.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>Sweet pea, they gave you a promotion, not a throne.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>Too much foam, not enough coffee.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>Stir it or cut it.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>No fake sugar for me.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>That is a refill problem.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>Check the grounds.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>That is decaf leadership.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg><span>Taste it before you judge the cup.</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 8h17v5a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM22 10h3a3 3 0 0 1 0 6h-4M3 22.5h21M10 5c-1-1.500 1-2 0-4M16 5c-1-1.500 1-2 0-4"/></svg></div></div>
 
-<section class="block" id="signature">
+<section class="block order" id="order">
+  <div class="wrap">
+    <div class="eyebrow">Order up</div>
+    <h2 class="display" style="margin-top:12px;">What kind of day is it?</h2>
+    <p class="shop-sub">Tell Dr. K, and she&rsquo;ll slide the right thing across the counter.</p>
+    <div class="days" role="group" aria-label="What kind of day is it?">
+      <button type="button" data-d="0" aria-pressed="true">Somebody got a new title</button>
+      <button type="button" data-d="1" aria-pressed="false">That meeting was all talk</button>
+      <button type="button" data-d="2" aria-pressed="false">We&rsquo;re still &ldquo;circling back&rdquo;</button>
+      <button type="button" data-d="3" aria-pressed="false">I need a refill</button>
+      <button type="button" data-d="4" aria-pressed="false">I&rsquo;m buying for my boss</button>
+    </div>
+    <div class="pour" id="pour" aria-live="polite">
+      <img src="media/shop/signature-sweet-pea.jpg?v=2" alt="" width="1000" height="1000">
+      <div><div class="eyebrow">Dr. K recommends</div><h3>The Sweet Pea shirt</h3><p>They gave you a promotion, not a throne. Somebody has to say it, so let the shirt do it.</p><a class="btn" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/sweet-pea-signature-womens-t-shirt" data-shop="signature-sweet-pea">I&rsquo;ll Take It</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="signature">
   <div class="wrap split-item">
-    <a href="https://cut-the-crap-leadership-shop.fourthwall.com/products/sweet-pea-signature-womens-t-shirt" data-shop="signature-sweet-pea"><img src="media/shop/signature-sweet-pea.jpg" alt="Women&rsquo;s light pink T-shirt with Dr. K on a leather sofa and the words: Sweet pea, they gave you a promotion, not a throne." width="1000" height="1000"></a>
+    <a href="https://cut-the-crap-leadership-shop.fourthwall.com/products/sweet-pea-signature-womens-t-shirt" data-shop="signature-sweet-pea"><img src="media/shop/signature-sweet-pea.jpg?v=2" alt="Women&rsquo;s light pink T-shirt with Dr. K on a leather sofa and the words: Sweet pea, they gave you a promotion, not a throne." width="1000" height="1000"></a>
     <div>
       <div class="eyebrow">The signature shirt</div>
       <h2 class="display" style="margin-top:12px;">&ldquo;Sweet pea, they gave you a promotion, <em>not a throne.</em>&rdquo;</h2>
@@ -831,41 +881,41 @@
   </div>
 </section>
 
-<section class="block alt" id="show">
+<section class="block" id="show">
   <div class="wrap">
     <div class="eyebrow">Cappuccinos &amp; Cuts with Dr. K</div>
     <h2 class="display" style="margin-top:12px;">&ldquo;Too much foam, not enough coffee.&rdquo;</h2>
     <p class="shop-sub">Women&rsquo;s shirts in a soft women&rsquo;s cut, S to 3XL.</p>
     <div class="shop-grid">
-      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-womens-t-shirt-light-pink-and-tan" data-shop="womens-light-pink"><img src="media/shop/womens-light-pink.jpg" alt="Women&rsquo;s light pink T-shirt that says &ldquo;Too much foam, not enough coffee.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Light Pink</h3><p>$30</p><span class="go">Choose Your Size</span></span></a>
-      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-womens-t-shirt-dark-pink" data-shop="womens-deep-pink"><img src="media/shop/womens-deep-pink.jpg" alt="Women&rsquo;s deep pink T-shirt that says &ldquo;Too much foam, not enough coffee.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Deep Pink</h3><p>$30</p><span class="go">Choose Your Size</span></span></a>
-      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-womens-t-shirt-light-pink-and-tan" data-shop="womens-tan"><img src="media/shop/womens-tan.jpg" alt="Women&rsquo;s stone tan T-shirt that says &ldquo;Too much foam, not enough coffee.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Stone Tan</h3><p>$30</p><span class="go">Choose Your Size</span></span></a>
+      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-womens-t-shirt-light-pink-and-tan?variant=6cbd3154-8ac1-4b6c-ace2-d86bd4eedb89" data-shop="womens-light-pink"><img src="media/shop/womens-light-pink.jpg?v=2" alt="Women&rsquo;s light pink T-shirt that says &ldquo;Too much foam, not enough coffee.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Light Pink</h3><span class="wink">For the sweet one who notices everything.</span><p>$30</p><span class="go">Choose Your Size</span></span></a>
+      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-womens-t-shirt-dark-pink" data-shop="womens-deep-pink"><img src="media/shop/womens-deep-pink.jpg?v=2" alt="Women&rsquo;s deep pink T-shirt that says &ldquo;Too much foam, not enough coffee.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Deep Pink</h3><span class="wink">For the one who says it out loud.</span><p>$30</p><span class="go">Choose Your Size</span></span></a>
+      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-womens-t-shirt-light-pink-and-tan" data-shop="womens-tan"><img src="media/shop/womens-tan.jpg?v=2" alt="Women&rsquo;s stone tan T-shirt that says &ldquo;Too much foam, not enough coffee.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Stone Tan</h3><span class="wink">For the one who already fixed it.</span><p>$30</p><span class="go">Choose Your Size</span></span></a>
     </div>
     <h2 class="display" style="margin-top:64px;">&ldquo;Stir it or cut it.&rdquo;</h2>
     <p class="shop-sub">Men&rsquo;s shirts in a classic unisex cut. Extended sizes vary by color.</p>
     <div class="shop-grid">
-      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-t-shirt-ivory-and-tan" data-shop="mens-ivory"><img src="media/shop/mens-ivory.jpg" alt="Men&rsquo;s ivory T-shirt that says &ldquo;Stir it or cut it.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Ivory</h3><p>$30</p><span class="go">Choose Your Size</span></span></a>
-      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-t-shirt-ivory-and-tan" data-shop="mens-tan"><img src="media/shop/mens-tan.jpg" alt="Men&rsquo;s tan T-shirt that says &ldquo;Stir it or cut it.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Tan</h3><p>$30</p><span class="go">Choose Your Size</span></span></a>
-      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-t-shirt-espresso" data-shop="mens-espresso"><img src="media/shop/mens-espresso.jpg" alt="Men&rsquo;s espresso brown T-shirt that says &ldquo;Stir it or cut it.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Espresso</h3><p>$30</p><span class="go">Choose Your Size</span></span></a>
+      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-t-shirt-ivory-and-tan?variant=01f7e70b-2290-476c-90c5-b14bb32df6df" data-shop="mens-ivory"><img src="media/shop/mens-ivory.jpg?v=2" alt="Men&rsquo;s ivory T-shirt that says &ldquo;Stir it or cut it.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Ivory</h3><span class="wink">For the man with a clean agenda.</span><p>$30</p><span class="go">Choose Your Size</span></span></a>
+      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-t-shirt-ivory-and-tan" data-shop="mens-tan"><img src="media/shop/mens-tan.jpg?v=2" alt="Men&rsquo;s tan T-shirt that says &ldquo;Stir it or cut it.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Tan</h3><span class="wink">For the man who ends meetings early.</span><p>$30</p><span class="go">Choose Your Size</span></span></a>
+      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-t-shirt-espresso" data-shop="mens-espresso"><img src="media/shop/mens-espresso.jpg?v=2" alt="Men&rsquo;s espresso brown T-shirt that says &ldquo;Stir it or cut it.&rdquo; signed Dr. K in gold, with the Cappuccinos &amp; Cuts logo" width="760" height="760" loading="lazy"><span class="t"><h3>Espresso</h3><span class="wink">Strong, dark and decisive.</span><p>$30</p><span class="go">Choose Your Size</span></span></a>
     </div>
   </div>
 </section>
 
-<section class="block" id="mugs">
+<section class="block alt" id="mugs">
   <div class="wrap">
     <div class="eyebrow">For your desk</div>
-    <h2 class="display" style="margin-top:12px;">Mugs</h2>
+    <h2 class="display" style="margin-top:12px;">Now for the coffee.</h2>
     <p class="shop-sub">Glossy mugs in 11, 15 or 20 ounces, with the logo on both sides. The blush mugs have a white rim and handle.</p>
     <div class="shop-grid mugs">
-      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-mug" data-shop="mug-cappuccinos-cuts"><img src="media/shop/mug-cappuccinos-cuts.jpg" alt="White mug with the gold Cappuccinos &amp; Cuts with Dr. K logo" width="760" height="760" loading="lazy"><span class="t"><h3>Cappuccinos &amp; Cuts, White</h3><p>From $18</p><span class="go">Choose Your Size</span></span></a>
-      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-mug-blush" data-shop="mug-cappuccinos-cuts-blush"><img src="media/shop/mug-cappuccinos-cuts-blush.jpg" alt="Blush mug with the gold Cappuccinos &amp; Cuts with Dr. K logo" width="760" height="760" loading="lazy"><span class="t"><h3>Cappuccinos &amp; Cuts, Blush</h3><p>From $18</p><span class="go">Choose Your Size</span></span></a>
-      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cut-the-crap-leadership-mug-deep-gold" data-shop="mug-cut-the-crap"><img src="media/shop/mug-cut-the-crap.jpg" alt="White mug with the Cut the CRAP Leadership logo, gold scissors and Dr. K in gold" width="760" height="760" loading="lazy"><span class="t"><h3>Cut the CRAP Leadership, White</h3><p>From $18</p><span class="go">Choose Your Size</span></span></a>
-      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cut-the-crap-leadership-mug-blush" data-shop="mug-blush"><img src="media/shop/mug-blush.jpg" alt="Blush mug with the Cut the CRAP Leadership logo, gold scissors and Dr. K in gold" width="760" height="760" loading="lazy"><span class="t"><h3>Cut the CRAP Leadership, Blush</h3><p>From $18</p><span class="go">Choose Your Size</span></span></a>
+      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-mug" data-shop="mug-cappuccinos-cuts"><img src="media/shop/mug-cappuccinos-cuts.jpg?v=2" alt="White mug with the gold Cappuccinos &amp; Cuts with Dr. K logo" width="760" height="760" loading="lazy"><span class="t"><h3>Cappuccinos &amp; Cuts, White</h3><span class="wink">The house pour.</span><p>From $18</p><span class="go">Choose Your Size</span></span></a>
+      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cappuccinos-cuts-mug-blush" data-shop="mug-cappuccinos-cuts-blush"><img src="media/shop/mug-cappuccinos-cuts-blush.jpg?v=2" alt="Blush mug with the gold Cappuccinos &amp; Cuts with Dr. K logo" width="760" height="760" loading="lazy"><span class="t"><h3>Cappuccinos &amp; Cuts, Blush</h3><span class="wink">The house pour, dressed up.</span><p>From $18</p><span class="go">Choose Your Size</span></span></a>
+      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cut-the-crap-leadership-mug-deep-gold" data-shop="mug-cut-the-crap"><img src="media/shop/mug-cut-the-crap.jpg?v=2" alt="White mug with the Cut the CRAP Leadership logo, gold scissors and Dr. K in gold" width="760" height="760" loading="lazy"><span class="t"><h3>Cut the CRAP Leadership, White</h3><span class="wink">Sets the tone by 8 a.m.</span><p>From $18</p><span class="go">Choose Your Size</span></span></a>
+      <a class="item" href="https://cut-the-crap-leadership-shop.fourthwall.com/products/cut-the-crap-leadership-mug-blush" data-shop="mug-blush"><img src="media/shop/mug-blush.jpg?v=2" alt="Blush mug with the Cut the CRAP Leadership logo, gold scissors and Dr. K in gold" width="760" height="760" loading="lazy"><span class="t"><h3>Cut the CRAP Leadership, Blush</h3><span class="wink">Sweet color. Straight talk.</span><p>From $18</p><span class="go">Choose Your Size</span></span></a>
     </div>
   </div>
 </section>
 
-<section class="block alt">
+<section class="block">
   <div class="wrap">
     <div class="cards">
       <div class="card-x"><div class="k">Made for you</div><h3>Printed to order</h3><p>Orders usually ship 3 to 5 days after you place them.</p></div>
@@ -922,5 +972,23 @@
 <script src="academy/config.js"></script>
 <script src="/track.js?v=2" defer></script>
 <script src="/chat.js?v=9" defer></script>
+<script>
+(function(){
+  var F="https://cut-the-crap-leadership-shop.fourthwall.com/products/", says=["Sweet pea, they gave you a promotion, not a throne.", "Too much foam, not enough coffee.", "Stir it or cut it."], el=document.getElementById('say'), i=0;
+  if(el && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function(){ i=(i+1)%3; el.style.opacity=0; setTimeout(function(){ el.textContent='\u201c'+says[i]+'\u201d'; el.style.opacity=1; },350); },4200);
+  var P=[
+   ['signature-sweet-pea','The Sweet Pea shirt','They gave you a promotion, not a throne. Somebody has to say it, so let the shirt do it.','sweet-pea-signature-womens-t-shirt'],
+   ['womens-deep-pink','The Too Much Foam shirt','An hour of talking and nobody decided a thing. This one says it for you.','cappuccinos-cuts-womens-t-shirt-dark-pink'],
+   ['mens-espresso','The Stir It or Cut It shirt','Make the decision or let it go. Either way, somebody had better pick up a spoon.','cappuccinos-cuts-t-shirt-espresso'],
+   ['mug-cappuccinos-cuts-blush','The blush café mug','It comes in 20 ounces, because some days have two meetings before lunch.','cappuccinos-cuts-mug-blush'],
+   ['mug-cut-the-crap','The Cut the CRAP mug','A kind hint in gold letters. Leave it on the desk and walk away slowly.','cut-the-crap-leadership-mug-deep-gold']
+  ], box=document.getElementById('pour');
+  document.querySelectorAll('.days button').forEach(function(b){ b.addEventListener('click',function(){
+    document.querySelectorAll('.days button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
+    var p=P[+b.dataset.d], a=box.querySelector('a'); box.querySelector('img').src='media/shop/'+p[0]+'.jpg?v=2'; box.querySelector('h3').textContent=p[1]; box.querySelector('p').textContent=p[2]; a.href=F+p[3]; a.setAttribute('data-shop',p[0]);
+    box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
+  }); });
+})();
+</script>
 </body>
 </html>
