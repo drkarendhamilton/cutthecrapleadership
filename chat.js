@@ -125,6 +125,7 @@
       a: '<p>The <strong>free 90-Day Team Program pilot</strong> is online leadership training for 5 to 10 leaders in one organization. There&rsquo;s nothing to buy.</p><ul>' +
         '<li><strong>Signing in:</strong> open your welcome letter, press <strong>Set My Password</strong> and choose a password. The button works for 14 days. After that, use <strong>Forgot password?</strong> on the ' + a('academy/login.html', 'sign-in page') + '.</li>' +
         '<li><strong>Time:</strong> about 8 hours over 90 days, at your own pace. Nothing is live.</li>' +
+        '<li><strong>Professional development:</strong> you earn a certificate and a record of hours to submit toward the year. Your organization decides what it accepts, and there are no CEUs.</li>' +
         '<li><strong>Managers:</strong> use ' + a('academy/login.html?for=manager', 'Manager Sign In') + ' to follow your team and choose daily, weekly, every two weeks or no emails.</li>' +
         '<li><strong>The one thing we ask:</strong> written permission to use your organization&rsquo;s name and logo.</li></ul>' +
         '<p>' + a('pilot-guide.html', 'Open the Welcome Guide &rarr;') + '</p>' },
