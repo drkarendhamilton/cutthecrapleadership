@@ -18,11 +18,29 @@
 </div><p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; <span data-year>2026</span><script>document.currentScript.previousElementSibling.textContent=Math.max(2026,new Date().getFullYear())</script> Dr. Karen Hamilton. Cut the CRAP Leadership&trade; is a trademark of Dr. Karen Hamilton. <a href="../disclaimer.html" style="color:inherit">Disclaimer</a></p>
 </main>
 <script type="module">
-import { sb, connected, $ } from './assets/app.js?v=20261204';
+import { sb, connected, fnUrl, esc, $ } from './assets/app.js?v=20261204';
+/* #welcome=... comes from a pilot team's welcome letter. Nothing happens until the person presses the button,
+   so a mail scanner that opens the link can't use it up. */
+const h = new URLSearchParams(location.hash.slice(1)), token = h.get('welcome');
+const home = h.get('for') === 'manager' ? 'team.html' : 'dashboard.html', signIn = h.get('for') === 'manager' ? 'login.html?for=manager' : 'login.html';
+const say = (t, c) => { $('#msg').innerHTML = `<div class="notice ${c}">${t}</div>`; };
+if (token) { document.title = 'Set your password | Cut the CRAP Leadership\u2122 Academy'; $('h1').textContent = 'Welcome. Set your password.'; $('label[for=pw]').textContent = 'Choose a password (10+ characters)'; $('#f button').textContent = 'Save and Sign In'; }
 $('#f').onsubmit = async (e) => {
   e.preventDefault(); if (!connected) return;
-  const { error } = await sb.auth.updateUser({ password: $('#pw').value });
-  $('#msg').innerHTML = error ? `<div class="notice error">${error.message}</div>` : '<div class="notice ok">Saved. <a href="dashboard.html">Go to your dashboard</a>.</div>';
+  const password = $('#pw').value, btn = $('#f button');
+  if (!token) {
+    const { error } = await sb.auth.updateUser({ password });
+    return error ? say(esc(error.message), 'error') : say('Saved. <a href="dashboard.html">Go to your dashboard</a>.', 'ok');
+  }
+  btn.disabled = true;
+  try {
+    const r = await fetch(fnUrl('email'), { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: window.ACADEMY_CONFIG.supabaseAnonKey }, body: JSON.stringify({ action: 'pilot_setup', token, password }) });
+    const j = await r.json();
+    if (!j.ok) return say(j.error === 'expired' ? `This link has expired or was already used. <a href="${signIn}">Go to the sign-in page</a>, type your email and choose \u201cForgot password?\u201d` : esc(j.error || 'That did not save. Please try again.'), 'error');
+    const { error } = await sb.auth.signInWithPassword({ email: j.email, password });
+    if (error) return say(`Your password is saved. <a href="${signIn}">Sign in here</a>.`, 'ok');
+    location.href = home;
+  } catch { say('We could not reach the Academy. Check your connection and try again.', 'error'); } finally { btn.disabled = false; }
 };
 </script>
 </body>

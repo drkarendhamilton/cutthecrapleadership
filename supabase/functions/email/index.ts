@@ -16,6 +16,8 @@
 //   import_contacts / send_invites / preview_invite / test_invite  admin – pending-consent contacts and their one invitation
 //   preview_last_call / test_last_call / send_last_call  admin – the one "last call" to invited contacts who never answered
 //   test_book_thanks admin – sends Karen a sample of the book buyer thank-you letter
+//   preview_pilot / pilot_welcome  admin – welcome letters for a free pilot team: creates the accounts, the team and the seats
+//   pilot_setup  public (signed link, 14 days, first sign-in only) – a new pilot learner chooses a password
 //   gift         admin   – thank-you gift: creates the account if needed, grants products, emails how to sign in
 // Deploy with JWT verification OFF. Secrets: SES_SMTP_USER, SES_SMTP_PASS, SES_SMTP_HOST (optional)
 import nodemailer from "npm:nodemailer@6.9.16";
@@ -156,7 +158,7 @@ function layout(c: Cfg, inner: string, o: { preheader?: string; unsubscribeUrl?:
 <tr><td align="center" style="padding:28px 36px 18px"><a href="${SITE}"><img src="${SITE}/email-logo.png" width="260" alt="Cut the CRAP Leadership" style="display:block;width:260px;max-width:80%;height:auto;border:0;background:#FBF7F1"></a></td></tr>
 <tr><td align="center" style="padding:11px 20px;background:${BLUSH};border-top:1px solid ${BLUSH_LINE};border-bottom:1px solid ${BLUSH_LINE};font-family:${SANS};font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:${C.camelDark}">Then lead with clarity</td></tr>
 <tr><td style="padding:34px 40px 18px">${inner}</td></tr>
-${o.closing === false || o.plain || /dr-k-pink-sofa-email\.jpg|cappuccinos-cuts-cover-email\.jpg/.test(inner) ? "" : `<tr><td style="padding:0 40px 8px">${PODCAST_BLOCK}</td></tr>`}
+${o.closing === false || o.plain || /dr-k-pink-sofa-email\.jpg|dr-k-navy-email\.jpg|cappuccinos-cuts-cover-email\.jpg/.test(inner) ? "" : `<tr><td style="padding:0 40px 8px">${PODCAST_BLOCK}</td></tr>`}
 ${o.closing === false ? "" : o.sign === "seat" ? SEAT_SIGN : `<tr><td style="padding:0 40px 30px"><p style="margin:0 0 18px;font-family:${SERIF};font-size:20px;font-style:italic;color:${C.head}">Cut the CRAP. Keep the care. Do the work.</p>
 <p style="${P};margin:0">Sincerely,</p>
 <img src="${SITE}/academy/assets/signature-email.png" width="300" alt="Dr. Karen Hamilton" style="display:block;width:300px;max-width:85%;height:auto;border:0;margin:8px 0 2px">
@@ -735,7 +737,8 @@ async function courseReminders() {
   return { ok: true, sent, reset };
 }
 
-// Team progress report: one email per manager (every_days in settings team_reports), a section per team.
+// Team progress report: one email per manager, a section per team. The manager picks
+// how often on My Team (1, 7 or 14 days); until then every_days in settings team_reports applies. Runs daily.
 // Progress and time only. Never answers, check-ins or reflections.
 type Digest = { full_name: string | null; email: string; course_title: string | null; lessons_done: number; lessons_total: number;
   active_minutes: number; last_activity: string | null; completed_at: string | null };
@@ -762,8 +765,8 @@ async function teamReportEmail(c: Cfg, st: Record<string, any>, mgr: { full_name
   const inner = `<h2 style="margin:0 0 14px;font-family:${SERIF};font-size:30px;font-weight:500;line-height:1.2;color:${C.head}">Your team's progress</h2>
 <p style="${P}">Hi ${esc(firstName(mgr.full_name))},</p>${bodyToHtml(String(st.intro ?? ""))}
 ${parts.map(({ t, x }) => `<h3 style="margin:26px 0 4px;font-family:${SERIF};font-size:22px;font-weight:600;color:${C.head}">${esc(t.team_name)} &middot; ${esc(t.org_name)}</h3><p style="margin:0 0 10px;font-family:${SANS};font-size:13px;color:${C.muted}">${esc(x.summary)}</p>${x.html}`).join("")}
-${bodyToHtml(`[[See My Team|${SITE}/academy/team.html]]`)}${bodyToHtml(String(st.closing ?? ""))}`;
-  const text = `Your team's progress\n\nHi ${firstName(mgr.full_name)},\n\n${bodyToText(String(st.intro ?? ""))}\n\n${parts.map(({ t, x }) => `${t.team_name} (${t.org_name})\n${x.summary}\n${x.text}`).join("\n\n")}\n\nSee My Team: ${SITE}/academy/team.html\n\n${bodyToText(String(st.closing ?? ""))}${SIGN_TXT}\n\n--\n${c.address}\nStop these reports: ${off}`;
+${bodyToHtml(`[[See My Team|${SITE}/academy/login.html?for=manager]]`)}<p style="margin:0 0 18px;font-family:${SANS};font-size:13px;color:${C.muted}">You can choose daily, weekly or every two weeks on My Team.</p>${bodyToHtml(String(st.closing ?? ""))}`;
+  const text = `Your team's progress\n\nHi ${firstName(mgr.full_name)},\n\n${bodyToText(String(st.intro ?? ""))}\n\n${parts.map(({ t, x }) => `${t.team_name} (${t.org_name})\n${x.summary}\n${x.text}`).join("\n\n")}\n\nSee My Team: ${SITE}/academy/team.html\n\n${bodyToText(String(st.closing ?? ""))}${SIGN_TXT}\n\n--\n${c.address}\nChange how often you get this: ${SITE}/academy/login.html?for=manager\nStop these reports: ${off}`;
   return {
     subject: teams.length === 1 ? `Team progress: ${teams[0].team_name}` : "Your teams' progress",
     html: layout(c, inner, { preheader: parts.map(({ t, x }) => `${t.team_name}: ${x.summary}`).join(" | "), unsubscribeUrl: off, unsubscribeLabel: "Stop these team reports",
@@ -781,12 +784,14 @@ async function teamReports(force = false) {
   if (!st.enabled && !force) return { ok: true, off: true };
   const { data: rec, error } = await db.rpc("team_report_recipients");
   if (error) throw error;
-  const every = Math.max(1, Number(st.every_days) || 14), now = Date.now(); const c = await cfg();
+  const usual = Math.max(1, Number(st.every_days) || 14), now = Date.now(); const c = await cfg();
+  const monday = new Date().toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Chicago" }) === "Mon";
   const byMgr = new Map<string, any[]>();
   for (const r of rec ?? []) byMgr.set(r.user_id, [...(byMgr.get(r.user_id) ?? []), r]);
   let sent = 0;
   for (const [uid, list] of byMgr) {
-    const m0 = list[0];
+    const m0 = list[0], every = Number(m0.every_days) || usual;
+    if (every > 1 && !monday && !force) continue;   // only daily reports go out on other days
     if (m0.last_at && now - new Date(m0.last_at).getTime() < every * 86400_000 - 12 * 3600_000) continue;
     if (sent >= 40) break;
     const teams = [];
@@ -936,6 +941,129 @@ async function giftEmail(c: Cfg, to: string, name: string | null, slugs: string[
   return ok ? { ok, to, granted: items.map((p) => p.title) } : { ok: false, error: "Access was given, but the email did not send. See the send log." };
 }
 
+// ---------- free 90-Day Team Program pilot: one step signs up a whole team and sends each person their welcome letter ----------
+const PILOT_PRODUCT = "90-day-transformation-program", SETUP_DAYS = 14;
+// "Dr. Jane Lee" is greeted as Dr. Lee, "Jane Lee" as Jane.
+export function greetName(full: string) {
+  const w = full.trim().split(/\s+/).filter(Boolean);
+  return /^(dr|rev|prof|pastor|bishop|elder|minister)\.?$/i.test(w[0] ?? "") && w.length > 1 ? `${w[0]} ${w[w.length - 1]}` : w[0] || "there";
+}
+const longDay = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
+const addDays = (d: string, n: number) => new Date(Date.parse(d + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+export function pilotLetter(o: { name: string; email: string; org: string; start: string; manager: boolean; learner: boolean; managerName: string; setup?: string }) {
+  const org = o.org.replace(/[*[\]]/g, ""), who = o.managerName.replace(/[*[\]]/g, "");
+  const signIn = `${SITE}/academy/login.html${o.manager ? "?for=manager" : ""}`, page = o.manager ? "My Team" : "My Dashboard";
+  const steps = o.setup
+    ? `- **Step 1.** Press the button below and choose a password of at least 10 characters. The button works for ${SETUP_DAYS} days.\n- **Step 2.** You will land on ${page}${o.manager ? ", where you can follow everyone's progress" : ". Read and accept the Academy Terms of Use"}.\n- **Step 3.** ${o.learner ? `${o.manager ? "Choose My Dashboard in the menu, then open" : "Open"} The 90-Day Transformation Program and start with the first lesson.` : "Choose how often you want progress emails: daily, weekly, every two weeks or none."}\n\n[[Set My Password|${o.setup}]]\n\nAfter today, [sign in here](${signIn}) with this email address: ${o.email}. If the button has expired, go to that page, type your email and choose "Forgot password?"`
+    : `You already have an Academy account with this email address: ${o.email}. Sign in the way you always do.${o.learner ? " The 90-Day Transformation Program is waiting in My Dashboard." : ""}\n\n[[Sign In|${signIn}]]\n\nCan't remember your password? Choose "Forgot password?" on the sign-in page.`;
+  const body = [`# Welcome, ${greetName(o.name).replace(/[*[\]]/g, "")}.`, `![Dr. Karen Hamilton](${SITE}/dr-k-navy-email.jpg)`,
+    o.manager ? `I'm so glad ${org} said yes. You are the manager for your team, so this letter shows you how to sign in and how to follow your team's progress.`
+      : `I'm so glad you're here. ${org} chose you for the 90-Day Team Program, and your seat is ready. It's free, and there is nothing to buy.`,
+    `**Your team's Day 1 is ${longDay(o.start)}. Day 90 is ${longDay(addDays(o.start, 89))}.** You can sign in today and look around.`,
+    "## How to sign in", steps,
+    o.manager ? "## What you can do as the manager" : "",
+    o.manager ? "- **See your team's progress.** My Team shows lessons, hours, quizzes passed and completion for each person.\n- **Choose your emails.** On My Team, pick daily, weekly, every two weeks or none.\n- **See the group results.** Organization Health shows where complacency, red tape, assumptions and politics slow your team down, and how every number was worked out. Scores appear once at least five people have answered.\n- **Use what you learn.** Decide what to fix first, choose your next staff training topic, and show your board what changed." : "",
+    o.learner ? "## What to expect" : "",
+    o.learner ? "- **About 8 hours over 90 days,** at your own pace, on a computer, tablet or phone.\n- **Short video lessons, practical activities and quizzes.** You can retake a quiz as often as you like.\n- **A starting score and a Day 90 score,** so you can see what changed.\n- **A certificate of completion** when you finish." : "",
+    "## Your answers stay private", `${o.manager ? "You" : who ? `Your manager, ${who},` : "Your manager"} can see progress, hours, quizzes passed and completion. Nobody at ${org} can see ${o.manager ? "another person's" : "your"} self-assessment answers or written reflections. They count only in group results, and only when at least five people have answered.`,
+    "## Questions?", `The [Welcome Guide](${SITE}/pilot-guide.html) has every step and the answers people ask for most. Emily, our automated website helper, can answer questions there any time. To reach a person, just reply to this email.`,
+    "## One thing to do this week", o.learner ? `Set aside 30 minutes on your calendar for Day 1.${o.manager ? " Then finish the first module before you ask your team to. The leader goes first." : " One honest half hour is how the work starts."}`
+      : "Tell your team why you said yes, and give them time on the calendar to do it well."].filter(Boolean).join("\n\n");
+  return { subject: o.manager ? `Your team is ready: how to sign in and follow ${org}` : `Your seat is ready: the 90-Day Team Program with ${org}`, body };
+}
+const pilotEmail = (c: Cfg, m: { subject: string; body: string }, org: string) => ({ subject: m.subject, text: bodyToText(m.body) + SIGN_TXT,
+  html: layout(c, bodyToHtml(m.body), { preheader: "Your sign-in steps, what to expect and where to ask questions.", reason: `You are receiving this because ${org} signed you up for the 90-Day Team Program in the Cut the CRAP Leadership Academy.` }) });
+
+// The password button in a welcome letter. It is signed, lasts 14 days, and stops working once the person has signed in.
+async function setupSig(uid: string, exp: number) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode("pilot-setup:" + SERVICE), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${uid}.${exp}`))), (x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function pilotSetup(token: string, password: string) {
+  const gone = { ok: false, error: "expired" };
+  const m = token.match(/^([0-9a-f-]{36})\.(\d{10})\.([0-9a-f]{64})$/); if (!m) return gone;
+  const want = await setupSig(m[1], Number(m[2])); let diff = 0;
+  for (let i = 0; i < 64; i++) diff |= want.charCodeAt(i) ^ m[3].charCodeAt(i);
+  if (diff || Number(m[2]) * 1000 < Date.now()) return gone;
+  const { data: u } = await db.auth.admin.getUserById(m[1]);
+  if (!u?.user?.email || u.user.last_sign_in_at) return gone;
+  if (password.length < 10 || password.length > 72) return { ok: false, error: "Passwords need 10 to 72 characters." };
+  const { error } = await db.auth.admin.updateUserById(m[1], { password });
+  return error ? { ok: false, error: error.message } : { ok: true, email: u.user.email };
+}
+
+// deno-lint-ignore no-explicit-any
+async function pilotWelcome(c: Cfg, b: any) {
+  const clean = (x: unknown) => String(x ?? "").replace(/\s+/g, " ").trim().slice(0, 120);
+  const { data: p } = await db.from("pilots").select("*").eq("id", b.pilot_id).maybeSingle();
+  if (!p) return { ok: false, error: "Save this organization in the tracker first." };
+  if (["declined", "finished"].includes(p.status)) return { ok: false, error: "This organization isn't starting the program. Check its status." };
+  if (!p.listing_ok_on) return { ok: false, error: "Add the date they said yes in writing to using their name and logo first." };
+  if (!p.start_on) return { ok: false, error: "Add the start date first." };
+  const mgr = { name: clean(b.manager?.name), email: clean(b.manager?.email).toLowerCase(), manager: true, learner: b.manager?.learner !== false };
+  // deno-lint-ignore no-explicit-any
+  const rest = (Array.isArray(b.leaders) ? b.leaders : []).map((x: any) => ({ name: clean(x?.name), email: clean(x?.email).toLowerCase(), manager: false, learner: true })).filter((x: { email: string }) => x.email !== mgr.email);
+  const people = [mgr, ...rest].filter((x, i, a) => a.findIndex((y) => y.email === x.email) === i);
+  if (people.some((x) => !x.name || !/^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(x.email))) return { ok: false, error: "Every person needs a name and a valid email address." };
+  const seats = people.filter((x) => x.learner).length;
+  if (seats < 5 || seats > 10) return { ok: false, error: `The pilot is for 5 to 10 leaders. This list has ${seats}.` };
+
+  const { data: main } = await db.from("products").select("id").eq("slug", PILOT_PRODUCT).maybeSingle();
+  if (!main) return { ok: false, error: "The 90-Day program was not found in Products." };
+  const { data: grants } = await db.from("product_grants").select("granted_product_id").eq("product_id", main.id);
+  const products = [main.id, ...(grants ?? []).map((g) => g.granted_product_id)];
+
+  let orgId = p.org_id as string | null;
+  if (!orgId) {
+    const { data: o, error } = await db.from("organizations").insert({ name: p.organization, contact: p.contact_email }).select("id").single();
+    if (error) return { ok: false, error: error.message };
+    orgId = o.id;
+    const { error: le } = await db.from("pilots").update({ org_id: orgId }).eq("id", p.id);
+    if (le) return { ok: false, error: le.message };
+  }
+  let { data: team } = await db.from("teams").select("id").eq("org_id", orgId).order("created_at").limit(1).maybeSingle();
+  if (!team) {
+    const { data: t, error } = await db.from("teams").insert({ org_id: orgId, name: "Leadership Team" }).select("id").single();
+    if (error) return { ok: false, error: error.message };
+    team = t;
+  }
+  const { data: on } = await db.from("team_members").select("user_id").eq("team_id", team!.id);
+  const already = new Set((on ?? []).map((x) => x.user_id));
+  const results: { name: string; email: string; status: string; detail?: string }[] = [];
+  for (const x of people) {
+    const say = (status: string, detail?: string) => results.push({ name: x.name, email: x.email, status, detail });
+    const { data: prof } = await db.from("profiles").select("id").eq("email", x.email).maybeSingle();
+    let uid = prof?.id as string | undefined;
+    if (!uid) {
+      const { data, error } = await db.auth.admin.createUser({ email: x.email, email_confirm: true, user_metadata: { full_name: x.name } });
+      if (!data?.user) { say("failed", "The account could not be created: " + (error?.message ?? "")); continue; }
+      uid = data.user.id;
+    }
+    if (already.has(uid) && !b.resend) { say("skipped", "Already on the team"); continue; }
+    if (x.learner) {
+      const { error: e1 } = await db.from("entitlements").upsert(products.map((product_id) => ({ user_id: uid, product_id, source: "admin_grant", active: true })), { onConflict: "user_id,product_id", ignoreDuplicates: true });
+      const { error: e2 } = await db.from("entitlements").update({ active: true, source: "admin_grant" }).eq("user_id", uid).eq("active", false).in("product_id", products);
+      if (e1 || e2) { say("failed", (e1 ?? e2)!.message); continue; }
+    }
+    const { data: u } = await db.auth.admin.getUserById(uid!);
+    let setup: string | undefined;
+    if (u?.user && !u.user.last_sign_in_at) {
+      const exp = Math.floor(Date.now() / 1000) + SETUP_DAYS * 86400;
+      setup = `${SITE}/academy/reset.html#welcome=${uid}.${exp}.${await setupSig(uid!, exp)}${x.manager ? "&for=manager" : ""}`;
+    }
+    const m = pilotEmail(c, pilotLetter({ ...x, org: p.organization, start: p.start_on, managerName: mgr.name, setup }), p.organization);
+    // On the team last, and only once the letter went out, so pressing the button again retries anyone it missed.
+    if (!await send(c, { to: x.email, kind: "pilot-welcome", ...m })) { say("failed", "The letter did not send. See the send log."); continue; }
+    const { error: te } = await db.from("team_members").upsert({ team_id: team!.id, user_id: uid, role: x.manager ? "manager" : "member" });
+    say(te ? "failed" : "sent", te ? "The letter was sent, but adding them to the team failed: " + te.message : undefined);
+  }
+  const sent = results.filter((r) => r.status === "sent").length;
+  if (sent) await db.from("pilots").update({ leaders: seats, welcomed_on: new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }), updated_at: new Date().toISOString(),
+    ...(["invited", "interested"].includes(p.status) ? { status: "accepted" } : {}) }).eq("id", p.id);
+  await db.from("audit_log").insert({ action: "pilot.welcome", detail: { pilot: p.id, sent, failed: results.filter((r) => r.status === "failed").length } }).then(() => {}, () => {});
+  return { ok: true, results };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   const url = new URL(req.url);
@@ -984,6 +1112,8 @@ Deno.serve(async (req) => {
         await logEvent(data, "resubscribed");
         return json({ ok: !!data });
       }
+      case "pilot_setup":
+        return json(await pilotSetup(String(b.token ?? ""), String(b.password ?? "")));
       case "seat_info": {
         // What the confirmation and preferences pages show. Only the person holding the link from their own email can read it.
         if (!TOKEN.test(b.token ?? "")) return json({ error: "bad link" }, 400);
@@ -1169,6 +1299,16 @@ Deno.serve(async (req) => {
       case "mission_decision": {
         if (!/^[0-9a-f-]{36}$/i.test(b.id ?? "")) return json({ error: "bad request" }, 400);
         const r = await missionDecision(c, b.id, b.decision === "approve", b.reason ? String(b.reason).slice(0, 600) : undefined);
+        return r.ok ? json(r) : json(r, 400);
+      }
+      case "preview_pilot": {
+        const org = String(b.org || "Sample Organization").slice(0, 120), start = /^\d{4}-\d{2}-\d{2}$/.test(b.start ?? "") ? b.start : "2027-01-25";
+        const m = pilotEmail(c, pilotLetter({ name: b.manager ? "Jordan Lee" : "Alex Morgan", email: "name@example.com", org, start, manager: !!b.manager, learner: true, managerName: String(b.manager_name || "Jordan Lee"), setup: `${SITE}/academy/login.html` }), org);
+        return json({ html: m.html, subject: m.subject });
+      }
+      case "pilot_welcome": {
+        if (!/^[0-9a-f-]{36}$/i.test(b.pilot_id ?? "")) return json({ error: "bad request" }, 400);
+        const r = await pilotWelcome(c, b);
         return r.ok ? json(r) : json(r, 400);
       }
       case "gift": {

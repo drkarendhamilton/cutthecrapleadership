@@ -21,6 +21,13 @@
   .barline .val { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); margin-top: 8px; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .how { border-left: 3px solid var(--line); padding: 2px 0 2px 14px; margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); } .how strong { color: var(--text); }
+  .axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 4px; margin-right: 34px; }
+  .stmts { display: grid; gap: 24px; } .stmts .barrow { grid-template-columns: minmax(200px, 1fr) minmax(200px, 1fr); margin-top: 10px; } .stmts h3 { margin: 0; } .stmts .sum { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .cell-bar { display: block; height: 10px; border-radius: 0 4px 4px 0; background: var(--camel); min-width: 2px; } .cell-box { width: 130px; max-width: 100%; }
+  @media (max-width: 860px) { .stmts .barrow { grid-template-columns: 1fr; gap: 6px; } }
+  .oh .card { overflow-x: auto; } .shell > div { min-width: 0; }
+  @media print { .oh .card { overflow: visible; } .bar, .cell-bar, .legend i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .barrow, .how { break-inside: avoid; } }
   .scale { font-size: 12px; color: var(--muted); margin-top: 10px; }
   .hidden-note { color: var(--muted); font-style: italic; }
   .steps li { margin-bottom: 10px; line-height: 1.6; }
@@ -89,12 +96,15 @@ if (!connected) notConnected($('#report')); else {
   else {
     $('#scope').innerHTML = scopes.map((s, i) => `<option value="${i}">${esc(s.org_name)}${s.team_name ? ' · ' + esc(s.team_name) : ' · Whole organization'}</option>`).join('');
     if (isAdmin) $('#modeWrap').hidden = false;
+    let turn = 0;
     const draw = async () => {
       const s = scopes[+$('#scope').value];
       $('#report').innerHTML = '<p class="muted">Loading…</p>';
-      const { data: r, error } = await sb.rpc('org_health', { p_org: s.org_id, p_team: s.team_id });
+      const mine = ++turn, who = { p_org: s.org_id, p_team: s.team_id };
+      const [{ data: r, error }, { data: detail }] = await Promise.all([sb.rpc('org_health', who), sb.rpc('org_health_detail', who)]);
+      if (mine !== turn) return;
       if (error) { $('#report').innerHTML = `<div class="notice error">${esc(error.message)}</div>`; return; }
-      render(r, isAdmin && $('#mode').value === 'debrief');
+      render(r, isAdmin && $('#mode').value === 'debrief', detail || {});
     };
     $('#scope').onchange = draw; $('#mode').onchange = draw; draw();
   }
@@ -103,17 +113,32 @@ if (!connected) notConnected($('#report')); else {
 function bars(rows) { // rows: [{label, sub, start, now}] values on 1..5
   const w = (x) => x == null ? 0 : Math.max(2, 100 * (x - 1) / 4);
   return `<div class="bars" role="table" aria-label="CRAP averages">${rows.map(r => `<div class="barrow" role="row">
-    <div class="lbl" role="rowheader"><strong>${r.label}</strong><small>${band(r.now ?? r.start)}</small></div>
+    <div class="lbl" role="rowheader"><strong>${r.label}</strong><small>${band(r.now ?? r.start)}${r.start != null && r.now != null ? '<br>' + moved(r.start, r.now) : ''}</small></div>
     <div class="track" role="cell">
-      ${r.start != null ? `<div class="barline" title="At the start: ${r.start}"><div class="bar start" style="width:${w(r.start)}%"></div><span class="val">${r.start.toFixed(1)}</span></div>` : ''}
-      ${r.now != null ? `<div class="barline" title="Now: ${r.now}"><div class="bar now" style="width:${w(r.now)}%"></div><span class="val">${r.now.toFixed(1)}</span></div>` : ''}
-    </div></div>`).join('')}</div>`;
+      ${r.start != null ? `<div class="barline" title="At the start: ${r.start}"><div class="bar start" style="width:calc((100% - 34px) * ${w(r.start) / 100})"></div><span class="val">${r.start.toFixed(1)}</span></div>` : ''}
+      ${r.now != null ? `<div class="barline" title="Now: ${r.now}"><div class="bar now" style="width:calc((100% - 34px) * ${w(r.now) / 100})"></div><span class="val">${r.now.toFixed(1)}</span></div>` : ''}
+    </div></div>`).join('')}<div class="barrow" aria-hidden="true"><div></div><div class="axis"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div></div>`;
 }
 function hbars(rows, max) { // single-series counts
-  return `<div class="bars">${rows.map(r => `<div class="barrow"><div class="lbl">${r.label}</div><div class="barline" title="${r.label}: ${r.value}"><div class="bar one" style="width:${max ? Math.max(2, 100 * r.value / max) : 2}%"></div><span class="val">${r.text ?? r.value}</span></div></div>`).join('')}</div>`;
+  return `<div class="bars">${rows.map(r => `<div class="barrow"><div class="lbl">${r.label}</div><div class="barline" title="${r.label}: ${r.value}"><div class="bar one" style="width:calc((100% - 190px) * ${max ? Math.max(0.01, r.value / max) : 0.01})"></div><span class="val">${r.text ?? r.value}</span></div></div>`).join('')}</div>`;
 }
 
-function render(r, debrief) {
+const how = (html) => `<p class="how"><strong>How we got these numbers.</strong> ${html}</p>`;
+const ppl = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
+// Whole tenths, so the change always agrees with the two numbers printed beside it.
+const moved = (a, b) => { const d = Math.round(b * 10) - Math.round(a * 10); return d === 0 ? 'No change' : `${d < 0 ? 'Down' : 'Up'} ${(Math.abs(d) / 10).toFixed(1)}, ${d < 0 ? 'healthier' : 'more obstruction'}`; };
+// Each letter's three statements, and the sum behind the letter's average.
+function statements(detail, hasNow) {
+  const b = detail.items?.baseline, f = hasNow ? detail.items?.final : null;
+  if (!b) return '';
+  const sum = (t, x) => x ? `${t}: ${x.n} answers add up to ${x.total}, and ${x.total} ÷ ${x.n} = ${x.avg.toFixed(1)}.` : '';
+  return `<h3 style="margin-top:30px">Each score, statement by statement</h3><div class="stmts" style="margin-top:14px">${Object.entries(LETTERS).map(([k, name]) => `<div><h3>${k} · ${name}</h3>
+    <p class="sum">${[sum('Start', detail.letters?.baseline?.[k]), hasNow ? sum('End', detail.letters?.final?.[k]) : ''].filter(Boolean).join(' ') || 'One of these statements has too few answers, so we do not show the sum.'}</p>
+    ${[1, 2, 3].map(i => { const a = b[k + i], z = f?.[k + i], w = (x) => Math.max(2, 100 * (x - 1) / 4);
+      return `<div class="barrow"><div class="lbl">${esc(ITEMS[k + i])}${a && z ? `<small>${moved(a.avg, z.avg)}</small>` : ''}</div><div class="track">${[[a, 'start', 'At the start'], [z, 'now', 'At the end']].filter(([x]) => x).map(([x, c, t]) => `<div class="barline" title="${t}: average ${x.avg.toFixed(1)} from ${ppl(x.n)}"><div class="bar ${c}" style="width:calc((100% - 34px) * ${w(x.avg) / 100})"></div><span class="val">${x.avg.toFixed(1)}</span></div>`).join('') || '<span class="hidden-note">Too few answers to show</span>'}</div></div>`; }).join('')}</div>`).join('')}</div>`;
+}
+
+function render(r, debrief, detail = {}) {
   const mg = r.min_group; document.querySelectorAll('.mg').forEach(e => e.textContent = mg);
   const scope = r.team ? `${r.organization} · ${r.team}` : r.organization;
   $('#h1').textContent = debrief ? 'Consultant Debrief' : 'Organization Health Report';
@@ -130,6 +155,17 @@ function render(r, debrief) {
     ['Courses completed', `${r.completions} of ${r.enrollments}`], ['Hours of learning', r.hours], ['Active in last 30 days', r.active_30d]
   ].map(([k, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${k}</div></div>`).join('')}</div>`;
 
+  h += how(`People in scope is everyone on the ${r.team ? 'team' : 'organization’s teams'}. Started means someone finished a lesson or spent time in one. A course counts as completed when every lesson in it is done. Hours count only while a lesson is open and active. The last box counts people who had a lesson open in the past 30 days.`);
+  const cs = (r.courses || []).filter(c => c.enrolled);
+  if (cs.length) h += `<h2>Progress by course</h2><div class="card"><p style="margin-top:0">The average share of each course that enrolled people have finished.</p>${hbars(cs.map(c => ({ label: esc(c.title.split(':')[0]), value: c.avg_progress, text: `${c.avg_progress}% · ${c.completed} of ${c.enrolled} finished` })), 100)}${how('For each person, lessons finished divided by lessons in the course. Then we average everyone enrolled, including people who have not started.')}</div>`;
+
+  // How to use it: put the answer to "what do we do with this" ahead of the charts
+  h += `<h2>How your organization can use these results</h2><div class="card"><ol class="steps" style="margin-bottom:0">
+    <li><strong>Choose one thing to fix first.</strong> Start with the highest score below. Pick one process, rule or habit behind it, and give it an owner and a review date.</li>
+    <li><strong>Plan staff development.</strong> Use the check-in results to choose the topics your leaders need more practice with.</li>
+    <li><strong>Hold one honest team conversation.</strong> Share the group scores and ask, “What is behind this number?” Listen before you explain.</li>
+    <li><strong>Show what changed.</strong> Compare the start and the end, and take the report to your board or senior leaders. Include what did not move.</li></ol></div>`;
+
   // 1. CRAP pattern
   h += `<h2>Where the team says the CRAP is</h2><div class="card">
     <p style="margin-top:0">From the CRAP self-assessment in the courses. Each person rates statements about how the team works from 1 (rarely true) to 5 (almost always true). <strong>Lower is healthier.</strong> These are discussion guides, not scientific cutoffs.</p>`;
@@ -138,6 +174,8 @@ function render(r, debrief) {
     const showFinal = !fin.hidden && fin.n >= mg;
     h += bars(Object.entries(LETTERS).map(([k, n]) => ({ label: `${k} · ${n}`, start: base[k], now: showFinal ? fin[k] : null })));
     h += `<div class="legend"><span><i style="background:var(--gold)"></i>At the start (${base.n} people)</span>${showFinal ? `<span><i style="background:var(--camel-dark)"></i>At the end (${fin.n} people)</span>` : `<span>End-of-course results appear once ${mg} people finish.</span>`}</div>`;
+    h += how(`Each person scored 12 statements, three for each letter, from 1 to 5. We add up the group's answers for a letter and divide by the number of answers. “N/O” (not observed) is left out. ${showFinal ? (detail.same_people ? `The start and the end compare the same ${ppl(base.n)}, so the change is a fair one.` : 'The start and the end may not be the same people, so read the change with care.') : 'The start uses each person’s first assessment.'} Under 2 is low observed obstruction, 2 to 2.9 is an emerging concern, 3 to 3.9 needs attention, and 4 or more needs an urgent review.`);
+    h += statements(detail, showFinal);
     if (r.crap_items?.length) h += `<h3 style="margin-top:22px">The three statements the group rated highest</h3><ol>${r.crap_items.slice(0, 3).map(i => `<li>“${esc(ITEMS[i.item] || i.item)}” <span class="muted">(${LETTERS[i.item[0]]}, average ${Number(i.avg).toFixed(1)})</span></li>`).join('')}</ol>`;
   }
   h += `</div>`;
@@ -145,20 +183,23 @@ function render(r, debrief) {
   // 2. learning by theme
   h += `<h2>What is sticking</h2><div class="card"><p style="margin-top:0">How often people answered the check-in questions right on the first try, by module. A lower number points to an idea worth discussing together, not a person who is behind.</p>`;
   const mods = (r.modules || []).filter(m => m.checkin_first_try_pct != null);
-  h += mods.length ? `<table><thead><tr><th>Course and module</th><th>Learners</th><th>Check-ins right first try</th><th>Module quiz passed first try</th></tr></thead><tbody>${mods.map(m => `<tr><td>${esc(m.course.split(':')[0])} · Module ${m.module}: ${esc(m.title)}</td><td>${m.learners}</td><td>${m.checkin_first_try_pct}%</td><td>${m.quiz_first_try_pass_pct == null ? '<span class="muted">Not enough yet</span>' : m.quiz_first_try_pass_pct + '%'}</td></tr>`).join('')}</tbody></table>`
+  const cnt = (m) => (detail.modules || []).find(x => x.course === m.course && x.module === m.module) || {};
+  const cell = (p, ok, n, what) => `<div class="cell-box"><span class="cell-bar" style="width:${p}%"></span></div>${p}%${n ? `<br><span class="muted" style="font-size:13px">${ok} of ${n} ${what}</span>` : ''}`;
+  h += mods.length ? `<table><thead><tr><th>Course and module</th><th>Learners</th><th>Check-ins right first try</th><th>Module quiz passed first try</th></tr></thead><tbody>${mods.map(m => `<tr><td>${esc(m.course.split(':')[0])} · Module ${m.module}: ${esc(m.title)}</td><td>${m.learners}</td><td>${cell(m.checkin_first_try_pct, cnt(m).checkins_right, cnt(m).checkins, 'first answers')}</td><td>${m.quiz_first_try_pass_pct == null ? '<span class="muted">Not enough yet</span>' : cell(m.quiz_first_try_pass_pct, cnt(m).quizzes_passed, cnt(m).quizzes, 'first tries')}</td></tr>`).join('')}</tbody></table>`
     : `<p class="hidden-note">Not enough people yet. Results show for a module once ${mg} people have answered its check-ins.</p>`;
+  if (mods.length) h += how('We count only each person’s first answer to each check-in question, and only their first try at each module quiz. Right answers divided by all first answers gives the percentage.');
   h += `</div>`;
 
   // 3. reflections (counts only)
   h += `<h2>What leaders committed to</h2><div class="card"><p style="margin-top:0">Before each certificate, every learner writes the one thing they will do differently. We never show what anyone wrote. This counts how many commitments touch each theme.</p>`;
   if (!themeOk) h += `<p class="hidden-note">Not enough commitments yet. ${r.reflection_count || 0} of ${mg} needed.</p>`;
   else { const t = Object.entries(r.reflection_themes).map(([k, v]) => ({ label: THEMES[k], value: v, text: `${v} of ${r.reflection_count}` })).sort((a, b) => b.value - a.value);
-    h += hbars(t, r.reflection_count) + `<p class="scale">One commitment can touch more than one theme.</p>`; }
+    h += hbars(t, r.reflection_count) + how('A computer counts how many commitments contain words tied to each theme. “Approval,” “paperwork” and “process,” for example, count toward cutting red tape. It is a rough guide, because it matches words and does not read for meaning. One commitment can touch more than one theme.'); }
   h += `</div>`;
 
   // 4. engagement trend
   const allMo = r.monthly || [], firstIdx = allMo.findIndex(m => m.lessons_completed > 0), mo = firstIdx < 0 ? allMo.slice(-3) : allMo.slice(Math.min(firstIdx, Math.max(0, allMo.length - 3))), maxL = Math.max(1, ...mo.map(m => m.lessons_completed));
-  h += `<h2>Learning month by month</h2><div class="card"><p style="margin-top:0">Lessons completed each month across the group, from the first month of activity (up to 12 months).</p>${hbars(mo.map(m => ({ label: new Date(m.month + '-01T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }), value: m.lessons_completed, text: `${m.lessons_completed} lessons · ${m.active_learners} active` })), maxL)}</div>`;
+  h += `<h2>Learning month by month</h2><div class="card"><p style="margin-top:0">Lessons completed each month across the group, from the first month of activity (up to 12 months).</p>${hbars(mo.map(m => ({ label: new Date(m.month + '-01T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }), value: m.lessons_completed, text: `${m.lessons_completed} lessons · ${m.active_learners} active` })), maxL)}${how('Every lesson someone finished counts once, in the month they finished it. “Active” counts people whose latest visit to at least one lesson was in that month.')}</div>`;
 
   // 5. suggested next steps
   const steps = [];

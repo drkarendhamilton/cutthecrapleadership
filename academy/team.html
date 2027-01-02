@@ -7,6 +7,21 @@
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="assets/brand.css?v=20270102">
 <script src="config.js"></script>
+<style>
+  .tm-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  .tm-charts h2, .tm-side h2 { font-size: 24px; margin: 0 0 4px; } .tm-charts .sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .tm-row { display: grid; grid-template-columns: minmax(90px, 150px) 1fr; gap: 12px; align-items: center; font-size: 14px; margin-bottom: 10px; }
+  .tm-bar { display: flex; align-items: center; gap: 8px; } .tm-bar i { display: block; height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--camel); flex: 0 0 auto; }
+  .tm-bar span { white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tm-weeks { display: flex; align-items: flex-end; gap: 6px; height: 170px; border-bottom: 1px solid var(--line, #e8ded2); }
+  .tm-weeks div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 12px; }
+  .tm-weeks i { display: block; width: 100%; max-width: 28px; border-radius: 4px 4px 0 0; background: var(--camel); }
+  .tm-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  #tbl { overflow-x: auto; } .shell > div { min-width: 0; }
+  @media (max-width: 560px) { .tm-row { grid-template-columns: 1fr; gap: 3px; } }
+  @media (max-width: 860px) { .tm-charts { grid-template-columns: minmax(0, 1fr); } }
+  @media print { .tm-bar i, .tm-weeks i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .tm-charts .card, .tm-side { break-inside: avoid; } .no-print { display: none !important; } }
+</style>
 </head>
 <body>
 <div class="shell branded">
@@ -35,6 +50,7 @@
       <div class="row" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:10px"><div style="flex:0 1 360px"><label for="team">Team</label><select id="team"></select></div>
         <button class="btn ghost" id="csv" type="button">Download CSV</button><button class="btn ghost" type="button" onclick="window.print()">Print or Save as PDF</button></div>
       <div class="grid k4" id="kpis" style="margin-top:18px"></div>
+      <div id="charts"></div>
       <div class="card" style="margin-top:20px"><div id="tbl"><p class="muted">Loading…</p></div></div>
       <p class="muted" style="font-size:13px;margin-top:18px">Hours count only the time each person spent with the lesson open and active. Final reflections stay private to each learner.</p>
     <p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; <span data-year>2026</span><script>document.currentScript.previousElementSibling.textContent=Math.max(2026,new Date().getFullYear())</script> Dr. Karen Hamilton. Cut the CRAP Leadership&trade; is a trademark of Dr. Karen Hamilton. <a href="../disclaimer.html" style="color:inherit">Disclaimer</a></p>
@@ -51,19 +67,51 @@ if (!connected) notConnected($('#tbl')); else {
   if (!teams?.length) $('#tbl').innerHTML = '<p>This page is for team managers. If your organization enrolled your team, ask them to contact info@cutthecrapleadership.com to set you up as the manager.</p>';
   else {
     $('#team').innerHTML = teams.map(t => `<option value="${t.team_id}">${esc(t.org_name)} · ${esc(t.team_name)}</option>`).join('');
-    sb.rpc('my_team_report').then(({ data, error }) => {
+    sb.rpc('my_team_report_schedule').then(({ data, error }) => {
       if (error) return;
-      $('#tbl').insertAdjacentHTML('beforebegin', `<label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;margin:0 0 14px;cursor:pointer"><input type="checkbox" id="trOn" style="width:auto"${data !== false ? ' checked' : ''}> Email me my team's progress every two weeks (progress and time only)</label>`);
-      $('#trOn').onchange = async (e) => { const { error: err } = await sb.rpc('set_my_team_report', { p_on: e.target.checked }); if (err) e.target.checked = !e.target.checked; };
+      const r = data?.[0] || {}; let cur = r.off ? '0' : String(r.every_days || 14);
+      const opts = [['1', 'Every day'], ['7', 'Every week, on Monday'], ['14', 'Every two weeks, on Monday'], ['0', 'No emails']];
+      if (!opts.some(([v]) => v === cur)) opts.splice(3, 0, [cur, `Every ${cur} days`]);
+      $('#kpis').insertAdjacentHTML('beforebegin', `<div class="no-print" style="max-width:360px;margin:16px 0 0"><label for="trEvery">Email me my team's progress</label><select id="trEvery">${opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select><p class="muted" id="trSaid" role="status" style="font-size:13px;margin:6px 0 0">Progress and time only. Never anyone's answers.</p></div>`);
+      const sel = $('#trEvery'); sel.value = cur;
+      sel.onchange = async () => { sel.disabled = true; const { error: err } = await sb.rpc('set_my_team_report_schedule', { p_days: Number(sel.value) }); sel.disabled = false;
+        if (err) { sel.value = cur; $('#trSaid').textContent = 'That did not save. Please try again.'; } else { cur = sel.value; $('#trSaid').textContent = cur === '0' ? 'Saved. We will not email you team reports.' : 'Saved. Progress and time only. Never anyone\u2019s answers.'; } };
     });
-    let rows = [];
+    let rows = [], turn = 0;
+    // One line per person, adding up every course they are in.
+    const people = () => { const m = new Map(), now = Date.now();
+      for (const r of rows) { const p = m.get(r.user_id) || { name: r.full_name || r.email, done: 0, total: 0, min: 0, last: 0, fin: 0, n: 0 };
+        p.done += r.lessons_done; p.total += r.lessons_total; p.min += Number(r.active_minutes || 0); p.last = Math.max(p.last, r.last_activity ? +new Date(r.last_activity) : 0); p.fin += r.completed_at ? 1 : 0; p.n++; m.set(r.user_id, p); }
+      return [...m.values()].map(p => ({ ...p, pct: p.total ? Math.round(100 * p.done / p.total) : 0, away: p.last ? Math.floor((now - p.last) / 864e5) : null,
+        state: p.fin === p.n ? 'Finished' : !p.last && !p.done ? 'Not started' : p.last && now - p.last >= 14 * 864e5 ? 'Away two weeks or more' : 'In progress' })); };
+    const bar = (label, pct, text) => `<div class="tm-row"><div>${esc(label)}</div><div class="tm-bar" title="${esc(label)}: ${esc(text)}"><i style="width:calc((100% - 120px) * ${Math.max(0, Math.min(100, pct)) / 100})"></i><span>${esc(text)}</span></div></div>`;
+    const drawCharts = (ppl, weeks) => {
+      if (!ppl.length) { $('#charts').innerHTML = ''; return; }
+      const states = ['Finished', 'In progress', 'Away two weeks or more', 'Not started'], maxH = Math.max(...ppl.map(p => p.min), 1);
+      const wk = weeks || [], maxW = Math.max(...wk.map(w => w.lessons), 1), day = (d) => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const check = ppl.filter(p => p.state.startsWith('Away') || p.state === 'Not started');
+      $('#charts').innerHTML = `<div class="tm-charts">
+        <div class="card"><h2>Progress by person</h2><p class="sub">Lessons finished, across every course they are in</p>${[...ppl].sort((a, b) => b.pct - a.pct).map(p => bar(p.name, p.pct, `${p.pct}% (${p.done} of ${p.total})`)).join('')}</div>
+        <div class="card"><h2>Where the team stands</h2><p class="sub">${ppl.length} ${ppl.length === 1 ? 'person' : 'people'}</p>${states.map(s => { const n = ppl.filter(p => p.state === s).length; return bar(s, 100 * n / ppl.length, `${n} ${n === 1 ? 'person' : 'people'}`); }).join('')}</div>
+        <div class="card"><h2>Lessons finished each week</h2><p class="sub">The whole team, last ${wk.length || 12} weeks</p>${wk.length ? `<div class="tm-weeks" role="img" aria-label="${esc(wk.map(w => `Week of ${day(w.week)}: ${w.lessons}`).join('. '))}">${wk.map(w => `<div title="Week of ${day(w.week)}: ${w.lessons} lessons">${w.lessons || ''}<i style="height:${w.lessons ? Math.max(3, Math.round(140 * w.lessons / maxW)) : 0}px"></i></div>`).join('')}</div><div class="tm-axis"><span>Week of ${day(wk[0].week)}</span><span>This week</span></div>` : '<p class="muted">This chart could not load. Please refresh the page.</p>'}</div>
+        <div class="card"><h2>Learning time by person</h2><p class="sub">Hours with a lesson open and active</p>${[...ppl].sort((a, b) => b.min - a.min).map(p => bar(p.name, 100 * p.min / maxH, `${(p.min / 60).toFixed(1)} hours`)).join('')}</div></div>
+        <div class="card tm-side" style="margin-top:20px"><h2>Worth a check-in</h2>${check.length ? `<p>${check.map(p => `<strong>${esc(p.name)}</strong> ${p.state === 'Not started' ? 'has not started yet' : `was last active ${p.away} days ago`}`).join('. ')}.</p><p class="muted" style="margin-bottom:0">Ask what is in the way, not why they are behind.</p>` : '<p style="margin-bottom:0">Everyone has been active in the last two weeks or has finished. Thank someone by name today.</p>'}
+          </div>
+        <div class="card tm-side" style="margin-top:20px"><h2>How you can use this report</h2><ul style="margin:10px 0 0;padding-left:20px;line-height:1.7"><li>In one-on-ones, ask what each person is trying out from the last lesson they finished.</li><li>If several people are stalled, protect an hour a week on the calendar for the whole team.</li><li>Print it for your leadership meeting to show where the training stands.</li></ul><p class="muted" style="font-size:14px">This shows training progress. Please don’t use it to rate anyone’s job performance.</p>
+          <p class="no-print" style="margin:16px 0 0"><a class="btn small ghost" href="org-health.html">See Group Scores and Next Steps</a></p></div>`;
+    };
     const draw = async () => {
+      const mine = ++turn;
       const { data, error } = await sb.rpc('learning_report', { p_org: null, p_team: $('#team').value });
-      if (error) { $('#tbl').innerHTML = `<div class="notice error">${esc(error.message)}</div>`; return; }
+      if (mine !== turn) return;
+      if (error) { $('#kpis').innerHTML = $('#charts').innerHTML = ''; $('#tbl').innerHTML = `<div class="notice error">${esc(error.message)}</div>`; return; }
       rows = data || [];
-      const ppl = new Set(rows.map(r => r.user_id)).size, done = rows.filter(r => r.completed_at).length, hrs = rows.reduce((a, r) => a + Number(r.active_minutes || 0), 0) / 60;
-      $('#kpis').innerHTML = [['People', ppl], ['Course enrollments', rows.length], ['Completed', done], ['Hours of learning', hrs.toFixed(1)]]
+      const ppl = people(), hrs = ppl.reduce((a, p) => a + p.min, 0) / 60, act = ppl.filter(p => p.away !== null && p.away < 14).length;
+      $('#kpis').innerHTML = [['Average progress', ppl.length ? Math.round(ppl.reduce((a, p) => a + p.pct, 0) / ppl.length) + '%' : '0%'], ['Active in two weeks', `${act} of ${ppl.length}`], ['Courses completed', rows.filter(r => r.completed_at).length], ['Hours of learning', hrs.toFixed(1)]]
         .map(([k, v]) => `<div class="card kpi"><div class="value">${v}</div><div class="label">${k}</div></div>`).join('');
+      const { data: weeks } = await sb.rpc('team_weekly_lessons', { p_team: $('#team').value, p_weeks: 12 });
+      if (mine !== turn) return;
+      drawCharts(ppl, weeks);
       $('#tbl').innerHTML = rows.length ? `<table><thead><tr><th>Name</th><th>Course</th><th>Progress</th><th>Hours</th><th>Quizzes passed</th><th>Last active</th><th>Completed</th></tr></thead><tbody>${rows.map(r => `<tr>
         <td>${esc(r.full_name || r.email)}</td><td>${esc(r.course_title)}</td>
         <td><div class="progress" style="max-width:120px"><span style="width:${Math.round(100 * r.lessons_done / Math.max(r.lessons_total, 1))}%"></span></div><span class="muted" style="font-size:13px">${r.lessons_done} of ${r.lessons_total}</span></td>
@@ -80,5 +128,6 @@ if (!connected) notConnected($('#tbl')); else {
   }
 }
 </script>
+<script src="/chat.js?v=8" defer></script>
 </body>
 </html>
