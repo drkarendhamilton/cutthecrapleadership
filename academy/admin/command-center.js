@@ -2,7 +2,7 @@
    socials, content approvals, deadlines, tool costs, tips & news, and a chat with Claude.
    Everything is read from the signed-in admin's database rows; nothing here sends email or posts. */
 import { sb, fnUrl, money, date, esc, $ } from '../assets/app.js?v=20261204';
-import { salesCounts } from './sales.js?v=20261221a';
+import { salesCounts } from './sales.js?v=20270102c';
 
 const TZ = 'America/Chicago';
 const METRICS = [

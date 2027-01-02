@@ -7,6 +7,7 @@
 //   send         admin   – sends a newsletter to the list in batches (call until remaining = 0)
 //   order        server  – "your course is ready" email (with set-password link for new buyers), called by stripe-webhook;
 //                          book buyers get Karen's personal thank-you letter instead (same email carries their access)
+//   deal_email   server  – client pages: the proposal link, the signed copy and the payment receipt (client and stripe-webhook functions)
 //   order_problem server – alerts Karen when a paid order fails or its email can't send
 //   mission_decision admin – approve (emails a 15% code) or decline a mission discount request
 //   course_reminders cron  - daily 'come back' reminders (settings course_reminders); reminders_off public (token link)
@@ -365,6 +366,47 @@ async function academyTeamsSection(s: Svc, row: Record<string, any>) {
   if (s.note) out.push(`*${s.note}*`);
   return out;
 }
+const usd = (cents: number) => "$" + (cents / 100).toLocaleString("en-US", cents % 100 ? { minimumFractionDigits: 2 } : {});
+// deno-lint-ignore no-explicit-any
+export function priceLines(v: any, group: string): [string, string, string][] {
+  // deno-lint-ignore no-explicit-any
+  return (v?.items ?? []).filter((i: any) => i.group === group && i.active !== false && i.price_cents > 0)
+    // deno-lint-ignore no-explicit-any
+    .map((i: any) => [i.label, `${i.starting_at ? "Starting at " : ""}${usd(i.price_cents)}${i.per ? " " + i.per : ""}`, i.note ?? ""]);
+}
+// Emails for the private client pages: the link (Karen presses Send), the signed copy, and the payment receipt.
+async function dealEmail(id: string, type: string, amount?: number) {
+  const { data: d } = await db.from("client_deals").select("*").eq("id", id).maybeSingle();
+  if (!d) return { ok: false };
+  const c = await cfg(), url = `${SITE}/client.html?t=${d.token}`, first = String(d.client_name).trim().split(/\s+/)[0], who = d.organization || d.client_name;
+  const day = (x: string) => new Date(x + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  const what = d.items.map((i: { label: string }) => `- ${i.label}`).join("\n");
+  const left = d.total_cents - d.paid_cents;
+  let subject: string, body: string;
+  if (type === "sent") {
+    subject = `Your proposal from Dr. Karen Hamilton`;
+    body = [`# Hello, ${first}.`, "Your proposal is ready. Here is what it covers:", what,
+      `You can read it, sign the agreement and pay by card, all on one private page. It's good through **${day(d.valid_until)}**.`, `[[Open My Proposal|${url}]]`,
+      "Please keep this link to yourself, because anyone who has it can see your proposal.", "Questions first? Just reply to this email."].join("\n\n");
+  } else if (type === "signed") {
+    subject = "Your signed agreement | Cut the CRAP Leadership";
+    body = [`# Thank you, ${first}.`, `Your agreement is signed. You can open, print or save your copy any time.`, `[[View My Agreement|${url}]]`,
+      `The next step is your ${d.deposit_cents < d.total_cents ? "deposit" : "payment"} of **${usd(d.deposit_cents)}**, which holds your date. You can pay it on the same page.`].join("\n\n");
+  } else {
+    subject = "Payment received | Cut the CRAP Leadership";
+    body = [`# Thank you, ${first}.`, `We received your payment of **${usd(amount ?? 0)}** on ${day(new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" }))}.`, what,
+      left > 0 ? `Your balance is **${usd(left)}**, due on or before the day of your first session. You can pay it on the same page.` : "You're paid in full.",
+      `[[View My Agreement and Payments|${url}]]`, "I'll be in touch within two business days to plan the details with you."].join("\n\n");
+  }
+  const ok = await send(c, { to: d.client_email, subject, kind: "client_" + type,
+    html: layout(c, bodyToHtml(body), { plain: true, reason: "You are receiving this because you are working with Dr. Karen Hamilton." }), text: bodyToText(body) + SIGN_TXT });
+  if (type !== "sent") {
+    const head = type === "signed" ? `${who} signed the agreement` : `${who} paid ${usd(amount ?? 0)}`;
+    const inner = `<h2 style="margin:0 0 16px;font-family:${SERIF};font-size:28px;font-weight:500;color:${C.head}">${esc(head)}</h2><table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 22px">${rows({ name: d.client_name, email: d.client_email, organization: d.organization, services: d.items.map((i: { label: string }) => i.label).join(", "), total: usd(d.total_cents), paid_so_far: usd(d.paid_cents), date: d.event_on })}</table>${bodyToHtml(`[[Open in Business Portal|${SITE}/academy/admin/proposal.html?id=${d.id}]]`)}`;
+    await send(c, { to: c.alert_to, subject: head, kind: "alert", replyTo: d.client_email, html: layout(c, inner, { closing: false }), text: head });
+  }
+  return { ok };
+}
 async function inquiryReply(c: Cfg, row: Record<string, any>) {
   const { data } = await db.from("settings").select("value").eq("key", "inquiry_replies").maybeSingle();
   const r = data?.value;
@@ -386,6 +428,12 @@ async function inquiryReply(c: Cfg, row: Record<string, any>) {
     if (/speak|keynote/.test(all)) keys.push("speaking");
     if (/workshop|retreat|audit|30-day|series/.test(all)) keys.push("workshops");
     if (/coach/.test(all)) keys.push("coaching");
+  }
+  // Prices come from the one price list (Portal > Sales > Prices), so this email always matches the proposals.
+  const { data: pl } = await db.from("settings").select("value").eq("key", "service_prices").maybeSingle();
+  for (const k of ["speaking", "workshops", "coaching"]) {
+    const list = priceLines(pl?.value, k);
+    if (r[k] && list.length) r[k] = { ...r[k], items: list };
   }
   const svcs = keys.map((k) => r[k] as Svc).filter(Boolean);
   if (!svcs.length) return;
@@ -1162,6 +1210,10 @@ Deno.serve(async (req) => {
       case "order":
         if (!isServer(req)) return json({ error: "forbidden" }, 403);
         return json(await orderEmail(b.order_id));
+      case "deal_email":
+        if (!isServer(req)) return json({ error: "forbidden" }, 403);
+        if (!["sent", "signed", "paid"].includes(b.type)) return json({ error: "bad request" }, 400);
+        return json(await dealEmail(b.deal_id, b.type, b.amount_cents));
       case "order_problem":
         if (!isServer(req)) return json({ error: "forbidden" }, 403);
         return json({ ok: await orderProblem(b.detail ?? {}) });
