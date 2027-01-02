@@ -5,7 +5,7 @@
 <title>Course | Cut the CRAP Leadership™ Academy</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="assets/brand.css?v=20261231">
+<link rel="stylesheet" href="assets/brand.css?v=20270102">
 <script src="config.js"></script>
 <style>
   .player { display: grid; grid-template-columns: 300px 1fr; gap: 34px; align-items: start; }
@@ -14,8 +14,10 @@
   .outline h3 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--camel); margin: 18px 0 6px; font-family: Jost, sans-serif; font-weight: 600; }
   .outline h3:first-of-type { margin-top: 0; }
   .outline a { display: flex; gap: 10px; align-items: flex-start; padding: 7px 8px; color: var(--text); text-decoration: none; font-size: 14px; line-height: 1.35; border-left: 2px solid transparent; }
-  .outline a:hover { background: var(--satin); }
-  .outline a.on { border-left-color: var(--camel); background: var(--satin); font-weight: 500; }
+  .outline a:hover { background: var(--surface-2); }
+  .outline a.on { border-left-color: var(--camel); background: var(--surface-2); font-weight: 500; }
+  :root:not([data-theme="dark"]) :is(.outline a.on, .outline a:hover, .lesson-body blockquote, .lesson-body th, .coachfb) { background: var(--blush); --muted: #6b5d52; }
+  :root:not([data-theme="dark"]) .outline .locked:hover { background: none; }
   .outline .dot { flex: 0 0 16px; height: 16px; border: 1.5px solid var(--sand); border-radius: 50%; margin-top: 1px; font-size: 10px; display: grid; place-items: center; color: #fff; }
   .outline .done .dot { background: var(--camel); border-color: var(--camel); }
   .outline .locked { opacity: .55; cursor: not-allowed; }
@@ -28,7 +30,7 @@
   .needs { font-size: 13px; color: var(--muted); align-self: center; }
   .btn[disabled] { opacity: .5; cursor: not-allowed; }
   .coach { margin-top: 22px; border-left: 3px solid var(--gold, #c49a5e); }
-  .coachfb { margin-top: 14px; padding: 14px 18px; background: var(--satin); }
+  .coachfb { margin-top: 14px; padding: 14px 18px; background: var(--surface-2); }
   .coachfb p:first-child { font-size: 16.5px; line-height: 1.65; }
   .ahint { font-size: 13px !important; color: var(--danger, #9b3b2a); margin: 4px 0 0 !important; }
   .idle { position: fixed; inset: 0; background: rgba(42,33,27,.55); display: grid; place-items: center; z-index: 50; padding: 20px; }
@@ -41,10 +43,10 @@
   .lesson-body li { margin: 0 0 .45em; }
   .lesson-body ul, .lesson-body ol { margin: 0 0 1.1em; }
   .lesson-body .card p:last-child, .lesson-body .q p:last-child { margin-bottom: 0; }
-  .lesson-body blockquote { margin: 18px 0; padding: 14px 20px; border-left: 3px solid var(--camel); background: var(--satin); font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; }
+  .lesson-body blockquote { margin: 18px 0; padding: 14px 20px; border-left: 3px solid var(--camel); background: var(--surface-2); font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; }
   .lesson-body table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
   .lesson-body th, .lesson-body td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
-  .lesson-body th { background: var(--champagne, #EAD9C4); }
+  .lesson-body th { background: var(--surface-2); }
   .video { aspect-ratio: 16/9; background: linear-gradient(135deg, var(--satin), var(--ivory)); border: 1px solid var(--line); display: grid; place-items: center; text-align: center; margin: 8px 0 22px; }
   .video video, .video iframe { width: 100%; height: 100%; border: 0; }
   /* Protected player: the student's own name/email drifts faintly along the top of the video (also in full screen). */
@@ -80,7 +82,7 @@
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="shell branded">
   <aside class="side" aria-label="Academy menu">
     <a class="brand" href="../"><img src="../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
     <a class="side-home" href="../"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span class="txt">Back to Website Home</span></a>
@@ -91,11 +93,13 @@
   <div>
     <header class="topbar">
       <button class="iconbtn" id="toggleSide" aria-label="Toggle menu">☰</button>
-      <span class="eyebrow" id="courseName">The Academy</span>
+      <a class="tb-brand" href="../"><img src="../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
+      <span class="eyebrow">The Academy</span>
       <button class="iconbtn" id="theme" aria-label="Switch light or dark mode">◐</button>
     </header>
     <main class="main" id="main">
       <div id="flash"></div>
+      <div class="coursebar" id="coursebar" hidden><p class="eyebrow">Cut the CRAP Leadership™ Academy</p><p class="t" id="courseTitle"></p><div class="cutline" aria-hidden="true"><img src="assets/scissors-gold.png" alt=""></div></div>
       <div class="player">
         <nav class="card outline" id="outline" aria-label="Course outline"></nav>
         <article class="lesson-body" id="lesson"><p class="muted">Loading…</p></article>
@@ -134,13 +138,13 @@ async function load() {
   flat = course.modules.flatMap(m => m.lessons.map(l => ({ ...l, module: m })));
   const { data: prog } = await sb.from('lesson_progress').select('lesson_id');
   done = new Set((prog || []).map(p => p.lesson_id));
-  $('#courseName').textContent = course.title; document.title = course.title + ' | Cut the CRAP Leadership™ Academy';
+  $('#courseTitle').textContent = course.title; $('#coursebar').hidden = false; document.title = course.title + ' | Cut the CRAP Leadership™ Academy';
   return true;
 }
 
 function drawOutline(current) {
   const total = flat.length, n = flat.filter(l => done.has(l.id)).length, pct = total ? Math.round(100 * n / total) : 0;
-  $('#outline').innerHTML = `<p style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.2;margin:0 0 10px">${esc(course.title)}</p>
+  $('#outline').innerHTML = `<p style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.2;margin:0 0 10px">Your progress</p>
     <div class="progress" aria-label="${pct}% complete"><span style="width:${pct}%"></span></div><p class="muted" style="font-size:13px;margin:6px 0 16px">${n} of ${total} lessons · ${pct}%</p>` +
     (adminPreview ? `<p class="notice" style="font-size:13px">Admin preview: every lesson is unlocked for you. Students must go in order.</p>` : '') +
     course.modules.map(m => `<h3>Module ${m.position}: ${esc(m.title)}</h3>` + (m.lessons.length ? m.lessons.map(l => {
