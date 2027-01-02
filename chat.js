@@ -73,7 +73,7 @@
         var links = bookLinks();
         return '<p><strong>Cut the CRAP Leadership: Cut Complacency, Red Tape, Assumptions &amp; Politics, Then Lead with Clarity</strong> by Dr. Karen Hamilton, DSL. Most leadership books tell you what to add; this one shows you what to eliminate.</p>' +
           (links.length ? '<p>Get your copy: ' + links.join(' &middot; ') + '</p>'
-            : '<p>It is out now in paperback and e-book. ' + a('index.html#buy', 'See where to buy') + '.</p>') +
+            : '<p>It is out now in paperback and e-book. ' + a('book.html#buy', 'See where to buy') + '.</p>') +
           '<p>Paperback ISBN 9798145453454. Buying 10 or more? Ask me about <strong>bulk orders</strong>.</p>';
       } },
     { id: 'crap', k: ['crap stand', 'what does crap', 'stand for', 'acronym', 'meaning', 'framework', 'complacency', 'red tape', 'assumptions', 'politics'],
@@ -141,9 +141,9 @@
         '<li>Reports never show anyone&rsquo;s individual answers or written reflections.</li>' +
         '<li>Reports show where the group says Complacency, Red Tape, Assumptions and Politics show up, which lessons are sticking, what leaders committed to, learning month by month, suggested next steps and a professional development record. They can be saved as a PDF.</li>' +
         '<li>Dr. K can walk your leaders through the results in a <strong>debrief</strong>, then follow up with workshops or coaching if you want more.</li></ul>' +
-        '<p>Organization Health is included with team enrollments. ' + a('workshops.html#academy-teams', 'Learn more &rarr;') + '</p>' },
+        '<p>Organization Health is included with team enrollments. ' + a('team-training.html', 'Learn more &rarr;') + '</p>' },
     { id: 'myteam', label: 'My Team page', k: ['my team page', 'my team', 'manager view', 'for managers', 'manager dashboard', 'team progress', 'track progress', 'see progress', 'who finished', 'who completed'],
-      a: '<p>When your organization enrolls a team, each manager gets a <strong>My Team</strong> page in the Academy. It shows each team member&rsquo;s course progress, hours, quizzes passed, when they were last active and when they finished, so managers can encourage people and plan follow-up conversations.</p><p>Managers are set up by Dr. K&rsquo;s team when the enrollment starts, and each one gets a welcome email explaining what they can see. ' + a('workshops.html#academy-teams', 'Team enrollments &rarr;') + '</p>' },
+      a: '<p>When your organization enrolls a team, each manager gets a <strong>My Team</strong> page in the Academy. It shows each team member&rsquo;s course progress, hours, quizzes passed, when they were last active and when they finished, so managers can encourage people and plan follow-up conversations.</p><p>Managers are set up by Dr. K&rsquo;s team when the enrollment starts, and each one gets a welcome email explaining what they can see. ' + a('team-training.html', 'Team enrollments &rarr;') + '</p>' },
     { id: 'protect', label: 'Account and content rules', k: ['share my login', 'share login', 'share my account', 'share account', 'sharing', 'two devices', 'second device', 'another device', 'one device', 'signed out', 'logged out', 'kicked out', 'download the video', 'download videos', 'save the video', 'screen record', 'record the videos', 'watermark', 'terms of use', 'terms'],
       a: '<p>To keep the Academy fair for everyone who pays for it:</p><ul>' +
         '<li><strong>One person, one login:</strong> each seat is for one person, signed in on <strong>one device at a time</strong>. If you sign in somewhere new, the other device is signed out. Just sign in again on the device you want to use.</li>' +

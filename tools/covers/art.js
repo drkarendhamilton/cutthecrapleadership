@@ -1,0 +1,34 @@
+// Line art, 300x300 each. g = gold, e = espresso, w = white fill
+const G='stroke="#b07c42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"',E='stroke="#2a211b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const t=(x,y,s,txt,c='#2a211b',i='')=>`<text x="${x}" y="${y}" font-family="Cormorant Garamond" font-size="${s}" font-weight="500" text-anchor="middle" fill="${c}" ${i}>${txt}</text>`;
+const check=(x,y)=>`<path d="M${x} ${y}l8 9 16-20" fill="none" ${G} style="stroke-width:4"/>`;
+const ART={
+assessment:(()=>{let s='';['C','R','A','P'].forEach((l,r)=>{const y=52+r*62;s+=t(46,y+15,46,l,'#a8703f','font-style="italic"');const on=[4,2,5,3][r];for(let k=0;k<5;k++)s+=`<circle cx="${100+k*40}" cy="${y}" r="13" fill="${k<on?'#c49a5e':'#fff'}" ${G}/>`});return s})(),
+checklist:(()=>{let s=`<rect x="62" y="34" width="176" height="236" rx="8" fill="#fff" ${E}/><rect x="112" y="20" width="76" height="28" rx="8" fill="#f9ebe8" ${G}/>`;for(let k=0;k<4;k++){const y=86+k*46;s+=`<rect x="84" y="${y-12}" width="26" height="26" rx="4" fill="#fbf7f1" ${G}/>`+(k<3?check(86,y-2):'')+`<path d="M128 ${y}h${[84,68,84,58][k]}" ${E} opacity=".55"/>`}return s})(),
+conversation:`<path d="M118 116h146a14 14 0 0 1 14 14v84a14 14 0 0 1-14 14h-12v34l-34-34H118a14 14 0 0 1-14-14v-84a14 14 0 0 1 14-14z" fill="#f4dfd0" ${G}/><path d="M150 190h98M196 164h52" ${G}/><path d="M36 48h146a14 14 0 0 1 14 14v72a14 14 0 0 1-14 14H92l-32 32v-32H36a14 14 0 0 1-14-14V62a14 14 0 0 1 14-14z" fill="#fff" ${E}/><path d="M50 82h116M50 110h76" ${G}/>`,
+kind:`<path d="M52 40h196a18 18 0 0 1 18 18v130a18 18 0 0 1-18 18H152l-52 52v-52H52a18 18 0 0 1-18-18V58a18 18 0 0 1 18-18z" fill="#fff" ${E}/><path d="M150 172c-34-24-52-42-52-64 0-16 12-27 26-27 11 0 20 6 26 17 6-11 15-17 26-17 14 0 26 11 26 27 0 22-18 40-52 64z" fill="#f4dfd0" ${G}/>`,
+workbook:`<path d="M150 74c-28-18-70-22-112-16v172c42-6 84-2 112 16 28-18 70-22 112-16V58c-42-6-84-2-112 16z" fill="#fff" ${E}/><path d="M150 74v172" ${E}/><path d="M60 98c24-2 46 1 66 8M60 128c24-2 46 1 66 8M60 158c24-2 46 1 66 8M60 188c24-2 46 1 66 8" fill="none" ${G}/><path d="M176 196l10-34 70-84 22 18-70 84z" fill="#f9ebe8" ${G}/><path d="M176 196l10-34 22 18z" fill="#c49a5e" ${G}/>`,
+toolkit:(()=>{let s='';[['C',28,30],['R',156,30],['A',28,158],['P',156,158]].forEach(([l,x,y])=>{s+=`<rect x="${x}" y="${y}" width="116" height="116" rx="6" fill="#fff" ${E}/>`+t(x+58,y+84,88,l,'#a8703f','font-style="italic"')});return s+`<circle cx="150" cy="152" r="25" fill="#f9ebe8" ${G}/><path d="M140 152l8 8 14-17" fill="none" ${G} style="stroke-width:4"/>`})(),
+essentials:`<path d="M196 150h88" ${E} stroke-dasharray="2 10"/><image href="scissors-gold.png" x="28" y="82" width="222" height="136"/>`,
+teach:`<circle cx="82" cy="98" r="34" fill="#fff" ${E}/><path d="M24 236c0-50 24-80 58-80s58 30 58 80" fill="#fff" ${E}/><circle cx="218" cy="98" r="34" fill="#f9ebe8" ${G}/><path d="M160 236c0-50 24-80 58-80s58 30 58 80" fill="#f9ebe8" ${G}/><path d="M112 42c24-18 52-18 76 0m0 0l-3-17m3 17l-17 2" fill="none" ${G}/><path d="M188 262c-24 16-52 16-76 0m0 0l3 17m-3-17l17-2" fill="none" ${E}/>`,
+scale:`<path d="M150 46v196M98 250h104M58 82h184" ${E}/><circle cx="150" cy="44" r="10" fill="#c49a5e" ${G}/><path d="M58 82l-36 88h72z" fill="none" ${G}/><path d="M242 82l-36 88h72z" fill="none" ${G}/><path d="M18 170h80c-4 26-20 36-40 36s-36-10-40-36zM202 170h80c-4 26-20 36-40 36s-36-10-40-36z" fill="#fff" ${E}/>`,
+carry:`<path d="M96 120V92a30 30 0 0 1 30-30h48a30 30 0 0 1 30 30v28" fill="none" ${G} style="stroke-width:5"/><rect x="46" y="120" width="208" height="122" rx="12" fill="#fff" ${E}/><path d="M46 172h208" ${E}/><rect x="134" y="158" width="32" height="28" rx="5" fill="#c49a5e" ${G}/><path d="M22 262h256" ${E} opacity=".45"/>`,
+clarity:(()=>{let s='';for(let k=0;k<8;k++){const a=Math.PI*(k/4)-Math.PI/8;const c=Math.cos(a),q=Math.sin(a);s+=`<path d="M${150+74*c} ${150+74*q}L${150+118*c} ${150+118*q}" ${k%2?E:G}/>`}return `<circle cx="150" cy="150" r="130" fill="none" ${G} opacity=".5"/>`+s+`<circle cx="150" cy="150" r="56" fill="#fff" ${E}/><path d="M150 108l15 42-15 42-15-42z" fill="#c49a5e" ${G}/><path d="M135 150h30" ${E}/>`})(),
+thirty:(()=>{let s=`<rect x="30" y="44" width="240" height="216" rx="10" fill="#fff" ${E}/><path d="M30 88h240" ${E}/><path d="M88 28v32M212 28v32" ${G} style="stroke-width:5"/>`;for(let k=0;k<30;k++){const x=56+(k%6)*37.6,y=110+Math.floor(k/6)*33;s+=`<circle cx="${x}" cy="${y}" r="9" fill="${k<17?'#c49a5e':'#fbf7f1'}" ${G} style="stroke-width:2"/>`}return s})(),
+ninety:`<path d="M18 262h264" ${E} opacity=".45"/><path d="M34 262v-58h72v-62h76v-64h76v184z" fill="#fff" ${E}/>${t(70,246,36,'30','#a8703f')}${t(144,246,36,'60','#a8703f')}${t(220,246,36,'90','#a8703f')}<path d="M220 78V24l38 14-38 15" fill="#c49a5e" ${G}/>`,
+};
+const C={ // key: [eyebrow,title,sub,art,kind]
+'crap-leadership-self-assessment':['Self-Assessment','The CRAP Leadership Self-Assessment','Find where Complacency, Red Tape, Assumptions and Politics are costing your team','assessment','tool'],
+'leadership-accountability-checklist':['Leader&rsquo;s Checklist','The Leadership Accountability Checklist','A standard for following through on what you say','checklist','tool'],
+'difficult-conversation-field-guide':['Field Guide','The Difficult Conversation Field Guide','Say the real thing, clearly and kindly','conversation','tool'],
+'digital-companion-workbook':['Companion Workbook','The Digital Companion Workbook','Every tool and worksheet from <i>Cut the CRAP Leadership</i>, ready to fill in','workbook','tool'],
+'executive-leadership-toolkit':['Leadership Toolkit','The Executive Leadership Toolkit','The audits, checks, guides and scripts from <i>Cut the CRAP Leadership</i> in one kit','toolkit','tool'],
+'introductory-leadership-course':['Course Workbook','Cut the CRAP Essentials','The Job Is Subtraction','essentials','wb'],
+'say-the-real-thing-course':['Course Workbook','Say the Real Thing','Clear, Kind, Difficult Conversations','kind','wb'],
+'coach-down-learn-up-course':['Course Workbook','Ask, Then Let Them Teach You','Coach Down, Learn Up','teach','wb'],
+'fair-by-design-course':['Course Workbook','Fair by Design','Cutting Politics from Decisions','scale','wb'],
+'stop-carrying-course':['Course Workbook','Stop Carrying What Isn&rsquo;t Yours','Boundaries and Delegation','carry','wb'],
+'art-of-leading-with-clarity':['Course Workbook','The Art of Leading with Clarity','The complete signature course','clarity','wb'],
+'30-day-leadership-challenge':['Program Workbook','The 30-Day Leadership Challenge','One genuine obstruction, one measurable improvement, thirty short daily prompts','thirty','wb'],
+'90-day-transformation-program':['Program Guide','The 90-Day Transformation Program','Baseline your team, make one cut at a time, and prove it at Day 30, 60 and 90','ninety','wb']};
+module.exports={ART,C};
