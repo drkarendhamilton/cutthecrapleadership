@@ -61,6 +61,41 @@ LESSONS.append(dict(title="Practice: The New Tool Nobody Wants", kind="scenario"
     close="<p><strong>The lesson:</strong> let each person bring a different strength. Experience and being current both matter.</p>",
 )))
 
+LESSONS.append(dict(title="Lesson 3.4: Coach the Whole Team in Fifteen Minutes", kind="reading", minutes=4, body=dict(
+    summary="Turn the team meeting where everyone reports to you into one where they coach each other.",
+    html=P(
+        "So far you've practiced coaching one person at a time. But look at your team meeting. If everybody talks to you and nobody talks to each other, you're still the one doing the thinking for the room.",
+        "You don't need another meeting to change that. You need fifteen minutes of one you already have, and one real problem.")
+      + "<h3>The fifteen-minute team huddle</h3><table><thead><tr><th>Minutes</th><th>What happens</th><th>What you do</th></tr></thead><tbody>"
+      + "<tr><td>0 to 2</td><td>One person names a problem they own, in two sentences</td><td>Ask, “What have you tried already?”</td></tr>"
+      + "<tr><td>2 to 6</td><td>The team asks questions only. No advice yet</td><td>Stop advice kindly: “Hold that one. What could you ask instead?”</td></tr>"
+      + "<tr><td>6 to 11</td><td>The team offers ideas from their own work</td><td>Stay quiet, and call on the person who hasn't spoken</td></tr>"
+      + "<tr><td>11 to 14</td><td>The owner picks one idea to try</td><td>Ask, “What do you need from us?”</td></tr>"
+      + "<tr><td>14 to 15</td><td>The owner says what they'll do and when they'll report back</td><td>Write it down</td></tr>"
+      + "</tbody></table>"
+      + P("The hard part is minute two through minute eleven, because you'll probably know an answer. Hold it. If you speak first, the room will wait for you again next week.",
+          "You still carry the responsibility. If the plan would break a policy, hurt someone or cost money the owner can't approve, say so. Coaching the team doesn't mean letting the team walk into a wall."),
+    after="<h3>What belongs in a huddle</h3><ul><li><strong>Good fit:</strong> a stuck project, a handoff that keeps slipping, a customer or student problem that keeps coming back.</li><li><strong>Not here:</strong> someone's performance, pay, health, or a complaint about a person. Those need a private conversation or a formal process.</li></ul>",
+    check=[dict(q="It's minute four of the huddle, and a team member starts to give advice. What do you do?",
+                options=["Let it run, because any advice will save the team some time", "Give your own advice first, so that they hear the best answer", "Ask them to hold it, and turn the idea into a question for now", "Close the huddle, and talk to the owner by yourself afterward"],
+                answer=2, right="Right. Questions come first, so the owner keeps thinking.", wrong="Not quite. Look at what minutes two through six are for.")],
+)))
+
+LESSONS.append(dict(title="Your Turn: My Team Huddle Card", kind="activity", minutes=8, body=dict(
+    summary="Plan your first fifteen-minute huddle, and decide how you'll stay quiet.",
+    intro=P("Pick a meeting that's already on the calendar in the next two weeks. Use initials or no names. Your card is saved and prints as a single page."),
+    fields=[
+        dict(id="when", label="The meeting I'll use, and the date"),
+        dict(id="owner", label="Who will bring the first problem (initials only)"),
+        dict(id="problem", label="The problem, in two sentences"),
+        dict(id="fit", label="Is it about the work, not about a person's performance or a complaint?", choices=["Yes, it belongs in a huddle", "No, I'll handle it privately and choose another"]),
+        dict(id="questions", label="Two questions I can ask if the room goes quiet"),
+        dict(id="hold", label="What I'll do with my own answer when I feel it coming"),
+        dict(id="quiet", label="Who usually doesn't speak, and how I'll invite them in"),
+        dict(id="report", label="When the owner will report back, and where I'll write it down"),
+    ],
+)))
+
 LESSONS.append(dict(title="Capstone: My Coach Down, Learn Up Plan", kind="activity", minutes=15, body=dict(
     summary="One person to coach, one person to learn from, and a way to keep both going.",
     intro=P("Use initials or no names. Your plan is saved and prints as a single page."),

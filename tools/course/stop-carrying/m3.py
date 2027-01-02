@@ -62,6 +62,41 @@ LESSONS.append(dict(title="Practice: Stay or Go?", kind="scenario", minutes=4, b
     close="<p><strong>The lesson:</strong> leadership doesn't require you to stay in every room. It requires you to act responsibly in the rooms you enter, and when it's time to leave.</p>",
 )))
 
+LESSONS.append(dict(title="Lesson 3.3: When Your Own Boss Hands You One More Thing", kind="reading", minutes=4, body=dict(
+    summary="You can't always say no up the ladder. You can always show the trade-off.",
+    html=P(
+        "Handing work back to your team is one skill. What do you do when the work comes from above you?",
+        "Many leaders say yes, say nothing, and drop something later. Your boss finds out about the trade-off after it's already happened. That isn't loyalty. It's a surprise with a delay on it.",
+        "You don't have to refuse, and you don't have to complain. Put the choice where it belongs. Your boss decides what matters most, and your job is to show what it costs.")
+      + "<h3>The trade-off conversation</h3><ol>"
+      + "<li><strong>Say what you heard.</strong> “You'd like the report redone by Friday. Is that right?”</li>"
+      + "<li><strong>Show what's on the table.</strong> “This week I'm also finishing the budget and two interviews.”</li>"
+      + "<li><strong>Name the trade.</strong> “I can do the report by Friday if the budget moves to Tuesday.”</li>"
+      + "<li><strong>Offer a choice.</strong> “Or I can give you a one-page version on Friday and the full report next week.”</li>"
+      + "<li><strong>Ask for the decision.</strong> “Which would you rather have first?”</li>"
+      + "<li><strong>Write it down.</strong> Send two lines that day, so both of you remember the same thing.</li></ol>"
+      + P("Look at what's missing. There's no apology, no long story about how tired you are, and no “I'll figure it out.” There's only the truth about time, and a real choice."),
+    after="<h3>If the answer is “all of it”</h3><p>Ask once more, and be specific: “I can do all three, but the interviews won't be prepared well. Are you comfortable with that?” If it's still yes, do your best work, and keep the note. Then look for the pattern. One heavy week is work. Every week is a staffing problem, and that's a different conversation.</p><p>Some things aren't a trade-off. If you're asked to skip a safety step, sign something that isn't true or break a policy, use the proper channel.</p>",
+    check=[dict(q="Your boss adds a project, and your week is already full. What does this lesson ask you to do first?",
+                options=["Say yes, and decide on your own which other work can wait", "Explain how tired you are, and ask for a lighter week", "Say no, and remind your boss that boundaries matter", "Show what will move if you take it, and ask them to choose"],
+                answer=3, right="Right. The trade-off is now visible, and the right person is deciding.", wrong="Not quite. Who should decide which work matters most?")],
+)))
+
+LESSONS.append(dict(title="Your Turn: My Trade-Off Sheet", kind="activity", minutes=10, body=dict(
+    summary="Get ready for the next “one more thing” before it arrives.",
+    intro=P("Use a request you have now, or one you know is coming. Use initials or no names. Your sheet is saved and prints as a single page."),
+    fields=[
+        dict(id="request", label="The request, in one sentence"),
+        dict(id="plate", label="What's already on my plate this week, with honest hours"),
+        dict(id="move", label="What would have to move if I say yes"),
+        dict(id="optiona", label="Option A: I can do it by (date) if (this) moves"),
+        dict(id="optionb", label="Option B: a smaller version I can do without moving anything"),
+        dict(id="ask", label="The sentence I'll use to ask for the decision"),
+        dict(id="note", label="The two-line note I'll send afterward"),
+        dict(id="pattern", label="How often does this happen?", choices=["This is rare", "About once a month", "Almost every week, so we need a bigger conversation"]),
+    ],
+)))
+
 LESSONS.append(dict(title="Capstone: My Boundaries Plan", kind="activity", minutes=15, body=dict(
     summary="Pull the course together: what you'll decide, oversee, hand back and protect.",
     intro=P("Your plan is saved and prints as a single page. Use initials or no names."),

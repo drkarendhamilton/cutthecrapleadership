@@ -79,6 +79,40 @@ LESSONS.append(dict(title="Practice 3: “You Change Priorities Without Telling 
     close="<p><strong>The lesson:</strong> the fastest way to stop hearing the truth is to make telling it expensive. The fastest way to keep hearing it is to act on it.</p>",
 )))
 
+LESSONS.append(dict(title="Lesson 3.4: When the Conversation Goes Sideways", kind="reading", minutes=4, body=dict(
+    summary="Silence, tears, anger or excuses. How to stay kind without letting go of the point.",
+    html=P(
+        "You can prepare well and still watch the conversation leave the road. The person goes quiet. They cry. They get loud. They hand you a reason for everything. None of that means you did it wrong. It means the news landed.",
+        "Most leaders do one of two things here. They back out of what they came to say, or they push harder. Both lose the truth. Backing out teaches people that a big reaction ends the conversation. Pushing harder teaches them that you weren't listening.",
+        "There's a third way. Pause. Name what you see without judging it. Then go back to the one fact you came to talk about.")
+      + "<h3>Four reactions, four reset lines</h3><table><thead><tr><th>What happens</th><th>What it may mean</th><th>What you can say</th></tr></thead><tbody>"
+      + "<tr><td><strong>Silence</strong></td><td>They're surprised, thinking, or afraid to answer</td><td>“Take a minute. I'm not in a hurry. What's going through your mind?”</td></tr>"
+      + "<tr><td><strong>Tears</strong></td><td>This matters to them, or they're already worn out</td><td>“I can see this is hard. Do you want a few minutes, or would you like to keep going?”</td></tr>"
+      + "<tr><td><strong>Anger</strong></td><td>They feel blamed, or something feels unfair</td><td>“I want to hear what feels unfair. Let's take it one piece at a time.”</td></tr>"
+      + "<tr><td><strong>Excuses</strong></td><td>They're protecting themselves, or there's a real barrier</td><td>“Some of that may be real, and I want to fix what I can. What part of this is yours to change?”</td></tr>"
+      + "</tbody></table>"
+      + P("Notice what the lines have in common. They're short. They don't argue with the feeling. And not one of them takes the truth back."),
+    after="<h3>When to stop</h3><p>Sometimes the kind thing is to pause and finish later. Stop if either of you can't listen, if voices keep rising, or if something new comes up that needs a formal process. Before you leave the room, set the time to finish: “Let's stop here and finish tomorrow at ten.” A pause with a time on it is care. A pause without one is avoidance.</p><p>If you hear about harassment, a safety risk or someone in danger, the coaching conversation is over. Use your organization's reporting process right away.</p>",
+    check=[dict(q="A team member starts to cry while you're naming a missed standard. What fits this lesson?",
+                options=["Take the concern back, and tell them it isn't a big deal", "Name what you see, offer a few minutes, then return to the fact", "Keep talking at the same pace until you've said everything", "End the meeting, and send the rest of it in an email"],
+                answer=1, right="Right. You made room for the feeling and kept the truth.", wrong="Not quite. Look for the choice that keeps both the care and the truth.")],
+)))
+
+LESSONS.append(dict(title="Your Turn: My Reset-Line Card", kind="activity", minutes=8, body=dict(
+    summary="Write your own words now, so you don't have to find them in the moment.",
+    intro=P("Use the lines in the lesson as a start, then make them sound like you. Save your card, print it, and read it before your next hard conversation. Use initials or no names."),
+    fields=[
+        dict(id="mine", label="Which reaction throws me off the most?", choices=["Silence", "Tears", "Anger", "Excuses"]),
+        dict(id="habit", label="What I usually do when it happens (back out, push harder, or something else)"),
+        dict(id="silence", label="My reset line for silence"),
+        dict(id="tears", label="My reset line for tears"),
+        dict(id="anger", label="My reset line for anger"),
+        dict(id="excuses", label="My reset line for excuses"),
+        dict(id="fact", label="The one fact I'll come back to in my next hard conversation"),
+        dict(id="pause", label="If we need to pause, the sentence I'll use to set the time to finish"),
+    ],
+)))
+
 LESSONS.append(dict(title="Capstone: My 30-Day Clarity Plan", kind="activity", minutes=15, body=dict(
     summary="Put the whole course to work on one real conversation and one habit.",
     intro=P("Pick a real conversation you'll have in the next two weeks, and one habit you'll change. Use initials or no names. Your plan is saved and prints as a single page."),
