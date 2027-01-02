@@ -371,6 +371,10 @@ async function inquiryReply(c: Cfg, row: Record<string, any>) {
   if (!r?.enabled) return;
   // Podcast guest requests never get the priced reply, whatever words the topic idea uses.
   if (/podcast guest/i.test(String(row.kind ?? ""))) return;
+  // Forms save answers under their labels ("Format", "Team size"); read them as format, team_size.
+  row = { ...row, details: Object.fromEntries(Object.entries(row.details ?? {}).map(([k, v]) => [k.trim().toLowerCase().replace(/\s+/g, "_"), v])) };
+  // Free pilot requests never get prices or a discovery call: the page says nothing is for sale.
+  if (/pilot/i.test(`${row.kind ?? ""} ${row.details.format ?? ""}`)) return;
   const all = [row.kind, ...Object.values(row.details ?? {})].join(" ").toLowerCase();
   const fmt = String(row.details?.format ?? "").toLowerCase();
   const keys: string[] = [];
