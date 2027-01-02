@@ -25,6 +25,8 @@ create table if not exists public.pilots (
   constraint pilots_listed_needs_yes check (listed_on is null or listing_ok_on is not null),
   constraint pilots_active_needs_start check (status not in ('active','finished') or start_on is not null)
 );
+-- the day the welcome letters went to the team
+alter table public.pilots add column if not exists welcomed_on date;
 create unique index if not exists pilots_org on public.pilots (org_id) where org_id is not null;
 alter table public.pilots enable row level security;
 drop policy if exists "admin pilots" on public.pilots;

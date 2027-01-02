@@ -333,7 +333,7 @@
         <div class="card" style="margin-top:20px"><div id="rpTable"></div></div>
         <div class="card" style="margin-top:20px" id="rpDetailCard" hidden><h3 id="rpDetailH">Lesson-by-lesson record</h3><div id="rpDetail"></div><button class="btn small ghost" id="rpDetailCsv" type="button" style="margin-top:10px">Download this record (CSV)</button></div>
         <div class="card" style="margin-top:24px" id="pilotCard"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Free pilot organizations</h3><div style="flex:0 0 auto"><button class="btn small" id="ptAdd" type="button">Add Pilot Organization</button></div></div>
-          <p class="muted">Track each organization invited to the free 90-Day Team Program: where it stands, its dates and its written permissions. Nothing here sends an email or changes the website.</p>
+          <p class="muted">Track each organization invited to the free 90-Day Team Program: where it stands, its dates and its written permissions. Open the welcome kit to sign up a team and send its letters. Nothing is sent until you press the button there.</p>
           <div class="grid k4" id="ptKpis"></div>
           <p class="notice" id="ptFull" hidden style="margin-top:14px">All five free spots are taken.</p>
           <div id="ptTable" style="margin-top:16px;overflow-x:auto"></div></div>
@@ -1077,6 +1077,24 @@
   <p id="ptErr" role="alert" style="color:#a33a2a;margin:10px 0 0"></p>
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn danger" type="button" id="ptDel" hidden>Remove</button> <button class="btn ghost" type="button" id="ptCancel">Cancel</button> <button class="btn" type="button" id="ptSave">Save</button></div>
 </form></dialog>
+<dialog id="pwDlg" style="width:min(820px,94vw)"><form method="dialog">
+  <h2 id="pwH">Welcome kit</h2><input type="hidden" id="pwId">
+  <h3 style="margin:16px 0 0">1. Sign up the team</h3>
+  <p class="muted" style="font-size:13px;margin:4px 0 0">This creates each person's account and free seat, puts them on the team and emails each one a welcome letter with sign-in steps. People already on the team are skipped.</p>
+  <div class="row"><div><label for="pwMgrName">Manager name</label><input id="pwMgrName"></div><div><label for="pwMgrEmail">Manager email</label><input id="pwMgrEmail" type="email"></div></div>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;text-transform:none;letter-spacing:0"><input type="checkbox" id="pwMgrLearn" checked style="width:auto"> The manager is taking the training too</label>
+  <label for="pwLeaders">The other leaders, one per line: name, email</label><textarea id="pwLeaders" rows="6" placeholder="Jane Lee, jane@example.org"></textarea>
+  <p class="muted" id="pwCount" style="font-size:13px;margin:6px 0 0"></p>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;text-transform:none;letter-spacing:0"><input type="checkbox" id="pwResend" style="width:auto"> Send the letter again to people already on the team</label>
+  <p id="pwErr" role="alert" style="color:#a33a2a;margin:10px 0 0"></p><div id="pwOut"></div>
+  <div class="row" style="margin-top:12px"><button class="btn small ghost" type="button" data-pwprev="leader">Preview Leader Letter</button> <button class="btn small ghost" type="button" data-pwprev="manager">Preview Manager Letter</button> <button class="btn small" type="button" id="pwSend">Sign Up and Send Letters</button></div>
+  <iframe id="pwFrame" title="Letter preview" sandbox hidden style="width:100%;height:520px;border:1px solid #efd3ce;margin-top:14px;background:#fff"></iframe>
+  <h3 style="margin:28px 0 0">2. Messages to copy</h3>
+  <p class="muted" style="font-size:13px;margin:4px 0 0">Nothing here is sent for you. Copy it into LinkedIn or your email.</p>
+  <label for="pwMsg">Message</label><select id="pwMsg"></select>
+  <textarea id="pwText" rows="12" readonly style="margin-top:8px" aria-label="Message text"></textarea>
+  <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn small ghost" type="button" id="pwCopy">Copy Message</button> <button class="btn small ghost" type="button" id="pwClose">Close</button></div>
+</form></dialog>
 
 <script type="module">
 import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, $ } from '../assets/app.js?v=20261204';
@@ -1085,7 +1103,7 @@ import { initStudio } from './studio.js?v=20261217a';
 import { initAmazon } from './amazon-marketing.js?v=20261219b';
 import { initAmazonTracking } from './amazon-tracking.js?v=20261222b';
 import { initCampaign } from './campaign-2027.js?v=20261219c';
-import { initPilots } from './pilots.js?v=20270102';
+import { initPilots } from './pilots.js?v=20270102b';
 import { initSales } from './sales.js?v=20270102';
 import { initMarketing } from './marketing-results.js?v=20261226a';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
@@ -2279,7 +2297,7 @@ $('#ywDel').onclick = async () => {
 loaders.campaign = initCampaign({ flash });
 loaders.marketing = initMarketing({ flash });
 loaders.sales = initSales({ flash });
-{ const reports = loaders.reports, pilots = initPilots({ flash }); loaders.reports = async () => { await reports(); await pilots(); }; }
+{ const reports = loaders.reports, pilots = initPilots({ flash, callEmail: (b) => callEmail(b) }); loaders.reports = async () => { await reports(); await pilots(); }; }
 if (location.hash === '#sales') document.querySelector('[data-tab="sales"]').click();
 if (location.hash === '#marketing') document.querySelector('[data-tab="marketing"]').click();
 if (location.hash === '#campaign') document.querySelector('[data-tab="campaign"]').click();

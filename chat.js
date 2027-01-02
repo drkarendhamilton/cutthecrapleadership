@@ -105,7 +105,7 @@
     { id: 'tools', k: ['workbook', 'toolkit', 'checklist', 'field guide', 'downloads', 'tools', 'worksheet', 'template'],
       a: function () { return listOf(function (p) { return /checklist|field-guide|workbook|toolkit/.test(p.slug); }, '<p>Digital tools and workbooks:</p>'); } },
     { id: 'login', chip: 'Sign-in help', k: ['login', 'log in', 'sign in', 'signin', 'password', 'forgot', 'reset', 'account', 'cant get in', "can't get in", 'locked'],
-      a: '<p>Sign in at ' + a('academy/login.html', 'the Academy sign-in page') + ' with the email you used at checkout.</p><p>Forgot your password? Choose <strong>Forgot password</strong> on that page and we&rsquo;ll email you a reset link. Check your spam folder if it doesn&rsquo;t arrive within a few minutes.</p><p>Still stuck? Type <strong>talk to a person</strong>.</p>' },
+      a: '<p>Sign in at ' + a('academy/login.html', 'the Academy sign-in page') + ' with the email you used at checkout, or the one your welcome letter came to.</p><p>Forgot your password? Choose <strong>Forgot password</strong> on that page and we&rsquo;ll email you a reset link. Check your spam folder if it doesn&rsquo;t arrive within a few minutes.</p><p>Still stuck? Type <strong>talk to a person</strong>.</p>' },
     { id: 'mystuff', k: ['my downloads', 'where is my', 'find my', 'purchased', 'bought', 'my order', 'cant find', "can't find", 'missing'],
       a: '<p>Everything you&rsquo;ve bought is in your ' + a('academy/dashboard.html', 'Academy dashboard') + ': your courses, <strong>My downloads</strong>, your certificates and your transcript.</p><p>Your receipt was emailed when you checked out. Can&rsquo;t find something? Type <strong>talk to a person</strong>.</p>' },
     { id: 'access', label: 'Course access', k: ['lifetime', 'how long do i have', 'how long do i keep', 'keep access', 'access expire', 'expire', 'expires', 'forever', 'lose access', 'access last'],
@@ -121,6 +121,19 @@
         '<li>5 to 9 people: <strong>10% off</strong> every course</li><li>10 to 24 people: <strong>15% off</strong></li><li>25 to 49 people: <strong>20% off</strong></li><li>50 to 99 people: <strong>25% off</strong></li><li>100 or more: a custom quote</li></ul>' +
         '<p>Every team enrollment includes a sign-in for each learner, full lessons with check-ins and module quizzes, certificates with LinkedIn badges, a professional development transcript, a <strong>My Team</strong> page for managers, <strong>Organization Health</strong> reports for your leaders (group results only), and a results debrief, plus workshops and coaching when you want more.</p>' +
         '<p>We prepare a quote and you pay by secure invoice. ' + a('workshops.html#inquire', 'Request team pricing &rarr;') + ' You&rsquo;ll get an email right away with what&rsquo;s included. Churches and ministries, nonprofits, and schools and educators can also ask about the verified <strong>mission discount</strong>. For copies of the book, ask about <strong>bulk orders</strong>.</p>' },
+    { id: 'pilot', label: 'Free pilot', topic: 'Free pilot', k: ['pilot', 'free pilot', 'free program', 'free training', 'welcome letter', 'welcome guide', 'set my password', 'day 1', 'day 30', 'day 60', 'day 90', 'day one', 'pilot team', 'invited', 'invitation'],
+      a: '<p>The <strong>free 90-Day Team Program pilot</strong> is online leadership training for 5 to 10 leaders in one organization. There&rsquo;s nothing to buy.</p><ul>' +
+        '<li><strong>Signing in:</strong> open your welcome letter, press <strong>Set My Password</strong> and choose a password. The button works for 14 days. After that, use <strong>Forgot password?</strong> on the ' + a('academy/login.html', 'sign-in page') + '.</li>' +
+        '<li><strong>Time:</strong> about 8 hours over 90 days, at your own pace. Nothing is live.</li>' +
+        '<li><strong>Managers:</strong> use ' + a('academy/login.html?for=manager', 'Manager Sign In') + ' to follow your team and choose daily, weekly, every two weeks or no emails.</li>' +
+        '<li><strong>The one thing we ask:</strong> written permission to use your organization&rsquo;s name and logo.</li></ul>' +
+        '<p>' + a('pilot-guide.html', 'Open the Welcome Guide &rarr;') + '</p>' },
+    { id: 'whosees', label: 'Who sees my answers', k: ['who can see', 'who sees', 'see my answers', 'see my scores', 'see my score', 'my boss see', 'boss see', 'manager see', 'my answers private', 'are my answers', 'anonymous', 'confidential', 'performance review', 'publish our results', 'share our results'],
+      a: '<p>If your organization enrolled you, <strong>nobody there can see your self-assessment answers or your written reflections</strong>.</p><ul>' +
+        '<li>Your manager can see progress, hours, quizzes passed and completion.</li>' +
+        '<li>Scores are shown for the group only, and only when at least five people have answered.</li>' +
+        '<li>Reports are for organizational health, never for judging or disciplining one person.</li></ul>' +
+        '<p>We don&rsquo;t publish an organization&rsquo;s results unless it chooses to share one.</p>' },
     { id: 'orghealth', label: 'Organization Health reports', k: ['organization health', 'org health', 'organizational health', 'health report', 'health reports', 'team report', 'team reports', 'reports', 'analytics', 'results for leaders', 'debrief', 'see my employees', 'track my employees', 'employee results'],
       a: '<p><strong>Organization Health reports</strong> help leaders see how the organization is doing, not judge individuals. They&rsquo;re for organizational health and growth, never for discipline or firing.</p><ul>' +
         '<li>Leaders see <strong>group results only</strong>, and only when at least 5 people are in the group.</li>' +
@@ -208,7 +221,7 @@
   var STOP = 'a an the i me my we our you your is are am be do does did can could would will to of for in on at it this that and or with how what when where who why there any about please hi hello hey thanks thank'.split(' ');
   function norm(s) { return ' ' + s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9:'\- ]+/g, ' ').replace(/\s+/g, ' ') + ' '; }
   // Specific topics outrank broad ones ("Christian book" is about faith, not the book).
-  var SPECIFIC = ['disclaimer', 'faith', 'gift', 'ceu', 'audio', 'privacy', 'discount', 'refundpolicy', 'access', 'team', 'bulk', 'clubs', 'orghealth', 'myteam', 'protect', 'cert'];
+  var SPECIFIC = ['pilot', 'whosees', 'disclaimer', 'faith', 'gift', 'ceu', 'audio', 'privacy', 'discount', 'refundpolicy', 'access', 'team', 'bulk', 'clubs', 'orghealth', 'myteam', 'protect', 'cert'];
   function match(q) {
     var t = norm(q), best = null, bestScore = 0;
     FAQ.forEach(function (f) {
