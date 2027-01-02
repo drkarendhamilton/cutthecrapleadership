@@ -35,6 +35,7 @@
     else if (/youtube\.com|youtu\.be/i.test(u)) t = 'youtube';
     else if (/linkedin\.com/i.test(u)) t = 'linkedin';
     else if (/\/academy\/store/i.test(u)) t = 'store';
+    else if (/fourthwall\.com/i.test(u)) t = 'shop_' + (l.dataset.shop || 'merch');
     else if (/\/downloads\//i.test(u)) t = 'download_' + u.split('/').pop().split(/[?#]/)[0];
     else if (/barnesandnoble|bookshop\.org|play\.google|books\.apple|books2read/i.test(u)) t = 'other_bookstore';
     if (t) send('click', t);
