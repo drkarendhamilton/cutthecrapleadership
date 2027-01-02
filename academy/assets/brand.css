@@ -145,3 +145,31 @@ td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle
   .topbar > span:last-child .btn.small { padding: 8px 10px; font-size: 10px; letter-spacing: .12em; }
   .auth { padding-top: 76px; }
 }
+
+/* Branded student pages (Jan 2027): blush menu and top bar, her logo always in view, gold scissors. Light mode uses the one blush, #f9ebe8. */
+.branded .side .brand { padding: 4px 12px 0; }
+.branded .side .brand:hover { background: none; }
+.branded .side .brand img { height: auto; width: 100%; max-width: 200px; margin: 0 0 24px; }
+.branded .tb-brand { display: none; }
+.branded .tb-brand img { height: 36px; width: auto; }
+.branded.collapsed .tb-brand { display: block; }
+:root:not([data-theme="dark"]) .branded .side, :root:not([data-theme="dark"]) .branded .topbar { background: var(--blush); border-color: var(--blush-line); --muted: #6b5d52; --accent: var(--camel-dark); }
+@media (max-width: 820px) {
+  .branded .tb-brand { display: block; }
+  .branded .topbar .eyebrow { display: none; }
+}
+/* The logo has dark lettering, so it sits on an ivory plate in dark mode. */
+[data-theme="dark"] .branded .brand img, [data-theme="dark"] .branded .tb-brand img { background: var(--ivory); padding: 6px 8px; border-radius: var(--radius); }
+
+/* Course banner with the cut line */
+.coursebar { position: relative; margin: 0 0 34px; padding: 26px 30px 36px; background: var(--surface-2); border: 1px solid var(--line); }
+:root:not([data-theme="dark"]) .coursebar { background: var(--blush); border-color: var(--blush-line); --accent: var(--camel-dark); }
+.coursebar .eyebrow { letter-spacing: .2em; }
+.coursebar .t { font-family: var(--font-display); font-weight: 500; font-size: clamp(27px, 3.4vw, 38px); line-height: 1.12; color: var(--heading); margin-top: 8px; }
+.cutline { display: flex; align-items: center; gap: 10px; }
+.cutline::before, .cutline::after { content: ""; flex: 1; border-top: 1.5px dashed var(--gold); }
+.cutline img { width: 64px; height: auto; }
+.coursebar .cutline { position: absolute; left: 0; right: 0; bottom: -21px; }
+.coursebar .cutline::before { flex: 0 0 30px; }
+@media (max-width: 820px) { .coursebar { padding: 20px 20px 32px; margin-bottom: 36px; } }
+@media print { .coursebar .cutline { display: none; } }
