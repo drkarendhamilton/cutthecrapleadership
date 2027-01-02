@@ -903,6 +903,13 @@
 (function(){var to={'#buy':'book.html#buy','#review':'book.html#review','#praise':'book.html#praise','#podcast':'podcast.html','#author':'about.html','#watch':'academy/store.html#peek'}[location.hash];if(to){var i=to.indexOf('#'),p=i<0?to:to.slice(0,i),a=i<0?'':to.slice(i);location.replace(p+location.search+a);}})();
 </script>
 <link rel="stylesheet" href="photos.css?v=1">
+<style>/* small trailer button in the hero */
+  .cc-link { margin: 14px 0 0; }
+  .cc-link a { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 18px; background: #fff; border: 1px solid var(--gold); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--espresso); text-decoration: none; transition: background .2s; }
+  .cc-link a:hover { background: var(--blush); }
+  .cc-link svg { color: var(--camel-dark); flex: none; }
+  .cc-link .cc-l2 { font-weight: 400; color: var(--blush-ink); }
+</style>
 </head>
 <body>
 
@@ -935,6 +942,7 @@
         <a href="speaking.html" class="btn ghost">Book Dr. K to Speak</a>
       </div>
       <p class="also-on">Also on <a data-also="appleBooks" href="book.html#buy">Apple Books</a><span class="also-and"> and </span><a data-also="nook" href="book.html#buy">Barnes &amp; Noble</a></p>
+      <p class="cc-link"><a href="podcast.html#clean-cut"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6 4l14 8-14 8z"/></svg>Watch the trailer<span class="cc-l2">The Clean Cut with Dr. K</span></a></p>
       <p class="byline">By <strong>Dr. Karen Hamilton, DSL</strong></p>
     </div>
     <div class="cover-wrap">
