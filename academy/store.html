@@ -153,7 +153,7 @@ const ART = new Set(['30-day-leadership-challenge', '90-day-transformation-progr
 const card = (p) => {
   const soon = p.status !== 'published' && p.slug !== 'crap-leadership-self-assessment';
   return `<article class="card lift" style="display:flex;flex-direction:column">
-    ${ART.has(p.slug) ? `<img class="art" src="../media/store/${p.slug}.jpg" alt="" width="1080" height="720" loading="lazy">` : ''}
+    ${ART.has(p.slug) ? `<img class="art" src="../media/store/${p.slug}.jpg?v=2" alt="" width="1080" height="720" loading="lazy">` : ''}
     <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge">${esc(p.kind === 'digital' ? 'tool' : p.kind === 'book' ? 'eBook' : p.kind)}</span>${soon ? '<span class="badge draft">Coming soon</span>' : ''}${p.hours ? `<span class="badge">${p.hours} hrs</span>` : ''}</div>
     <h3 style="margin-top:12px">${esc(p.title)}</h3>
     <p class="muted" style="margin:8px 0 12px">${esc(p.subtitle || '')}</p>
