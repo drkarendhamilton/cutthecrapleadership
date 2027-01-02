@@ -15,6 +15,7 @@
     <a href="../"><img class="logo" src="../logo-flat.png" alt="Cut the CRAP Leadership™"></a>
     <p class="eyebrow" style="text-align:center">The Academy</p>
     <h1 style="text-align:center;font-size:34px;margin-top:6px" id="title">Welcome back</h1>
+    <p class="muted" id="mgrNote" hidden style="text-align:center;font-size:14px">See your team's progress and choose how often we email you. Use the email your organization gave us.</p>
     <div id="msg"></div>
     <form id="form" novalidate>
       <div id="nameRow" hidden><label for="name">Full name (as it should appear on certificates)</label><input id="name" autocomplete="name"></div>
@@ -26,6 +27,7 @@
     <p style="text-align:center;margin-top:18px;font-size:14px">
       <a href="#" id="swap">New here? Create an account</a> &nbsp;·&nbsp; <a href="#" id="reset">Forgot password?</a>
     </p>
+    <p style="text-align:center;margin-top:6px;font-size:14px"><a href="login.html?for=manager" id="roleSwap">Manage a team? Manager Sign In</a></p>
   </div>
 <p class="tm-note" style="margin:56px 0 24px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--muted)">&copy; <span data-year>2026</span><script>document.currentScript.previousElementSibling.textContent=Math.max(2026,new Date().getFullYear())</script> Dr. Karen Hamilton. Cut the CRAP Leadership&trade; is a trademark of Dr. Karen Hamilton. <a href="../disclaimer.html" style="color:inherit">Disclaimer</a></p>
 </main>
@@ -36,11 +38,15 @@ const msg = (t, cls = '') => $('#msg').innerHTML = `<div class="notice ${cls}">$
 if (!connected) { msg('Sign-in opens once the Academy database is connected.'); $('#submit').disabled = true; }
 let mode = 'in';
 const next = new URLSearchParams(location.search).get('next');
+// Same accounts as students: managers just land on My Team. That page checks who really manages a team.
+const manager = new URLSearchParams(location.search).get('for') === 'manager';
+const home = manager ? 'team.html' : 'dashboard.html', hello = manager ? 'Manager Sign In' : 'Welcome back';
+if (manager) { document.title = 'Manager Sign In | Cut the CRAP Leadership\u2122 Academy'; $('#title').textContent = hello; $('#mgrNote').hidden = false; $('#roleSwap').textContent = 'Taking a course? Student Sign In'; $('#roleSwap').href = 'login.html'; }
 if (new URLSearchParams(location.search).get('bumped')) msg('You were signed out because your account was opened on another device. Academy accounts work on one device at a time. Sign in to continue here.');
 
 $('#swap').onclick = (e) => {
   e.preventDefault(); mode = mode === 'in' ? 'up' : 'in';
-  $('#title').textContent = mode === 'in' ? 'Welcome back' : 'Create your account';
+  $('#title').textContent = mode === 'in' ? hello : 'Create your account';
   $('#submit').textContent = mode === 'in' ? 'Sign In' : 'Create Account';
   $('#nameRow').hidden = mode === 'in'; $('#termsRow').hidden = mode === 'in';
   $('#pw').autocomplete = mode === 'in' ? 'current-password' : 'new-password';
@@ -60,12 +66,12 @@ $('#form').onsubmit = async (e) => {
   $('#submit').disabled = true;
   const r = mode === 'in'
     ? await sb.auth.signInWithPassword({ email, password })
-    : await sb.auth.signUp({ email, password, options: { data: { full_name: $('#name').value.trim(), academy_terms: TERMS_VERSION, academy_terms_at: new Date().toISOString() }, emailRedirectTo: location.origin + location.pathname.replace('login.html', 'dashboard.html') } });
+    : await sb.auth.signUp({ email, password, options: { data: { full_name: $('#name').value.trim(), academy_terms: TERMS_VERSION, academy_terms_at: new Date().toISOString() }, emailRedirectTo: location.origin + location.pathname.replace('login.html', home) } });
   $('#submit').disabled = false;
   if (r.error) return msg(r.error.message, 'error');
   if (mode === 'up' && !r.data.session) return msg('Check your email to confirm your account, then sign in.', 'ok');
   // Student Sign In always opens the student dashboard, for admins too. Portal pages send their own ?next=.
-  location.href = next && /^\/(?![\/\\])/.test(next) ? next : 'dashboard.html';
+  location.href = next && /^\/(?![\/\\])/.test(next) ? next : home;
 };
 </script>
 <script src="/chat.js?v=8" defer></script>

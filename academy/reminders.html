@@ -29,7 +29,7 @@
   if (team) {
     document.title = 'Team Progress Reports | Cut the CRAP Leadership\u2122 Academy';
     h.textContent = 'Team progress reports';
-    msg.textContent = 'Every two weeks, managers get a short email showing their team\u2019s course progress and time (never anyone\u2019s answers). Turn these reports off below. You can still see your team any time on My Team.';
+    msg.textContent = 'Managers get a short email showing their team\u2019s course progress and time (never anyone\u2019s answers). Turn these reports off below, or sign in to My Team to choose daily, weekly or every two weeks.';
     go.textContent = 'Stop Team Reports';
   }
   if (!t) { go.hidden = true; msg.textContent = 'You can turn course reminders on or off on My Dashboard, or use the link at the bottom of any reminder email.'; }
@@ -42,7 +42,7 @@
       .then(function (j) {
         if (!j.ok) throw 0;
         go.disabled = false;
-        if (team) { h.textContent = want ? 'Team reports are back on' : 'Team reports are off'; msg.textContent = want ? 'You\u2019ll get your team\u2019s progress every two weeks.' : 'You won\u2019t get team progress emails anymore. You can still see your team on My Team. Changed your mind?'; go.textContent = want ? 'Stop Team Reports' : 'Turn Team Reports Back On'; on = !want; }
+        if (team) { h.textContent = want ? 'Team reports are back on' : 'Team reports are off'; msg.textContent = want ? 'You\u2019ll get your team\u2019s progress on the schedule you chose on My Team.' : 'You won\u2019t get team progress emails anymore. You can still see your team on My Team. Changed your mind?'; go.textContent = want ? 'Stop Team Reports' : 'Turn Team Reports Back On'; on = !want; }
         else if (want) { h.textContent = 'Reminders are back on'; msg.textContent = 'Thank you. You’ll get a short note if you’ve been away from your course for a while.'; go.textContent = 'Turn Off Course Reminders'; on = false; }
         else { h.textContent = 'Reminders are off'; msg.textContent = 'You won’t get any more course reminders. Your course, receipts and certificates aren’t affected. Changed your mind?'; go.textContent = 'Turn Reminders Back On'; on = true; }
       })

@@ -735,7 +735,8 @@ async function courseReminders() {
   return { ok: true, sent, reset };
 }
 
-// Team progress report: one email per manager (every_days in settings team_reports), a section per team.
+// Team progress report: one email per manager, a section per team. The manager picks
+// how often on My Team (1, 7 or 14 days); until then every_days in settings team_reports applies. Runs daily.
 // Progress and time only. Never answers, check-ins or reflections.
 type Digest = { full_name: string | null; email: string; course_title: string | null; lessons_done: number; lessons_total: number;
   active_minutes: number; last_activity: string | null; completed_at: string | null };
@@ -762,8 +763,8 @@ async function teamReportEmail(c: Cfg, st: Record<string, any>, mgr: { full_name
   const inner = `<h2 style="margin:0 0 14px;font-family:${SERIF};font-size:30px;font-weight:500;line-height:1.2;color:${C.head}">Your team's progress</h2>
 <p style="${P}">Hi ${esc(firstName(mgr.full_name))},</p>${bodyToHtml(String(st.intro ?? ""))}
 ${parts.map(({ t, x }) => `<h3 style="margin:26px 0 4px;font-family:${SERIF};font-size:22px;font-weight:600;color:${C.head}">${esc(t.team_name)} &middot; ${esc(t.org_name)}</h3><p style="margin:0 0 10px;font-family:${SANS};font-size:13px;color:${C.muted}">${esc(x.summary)}</p>${x.html}`).join("")}
-${bodyToHtml(`[[See My Team|${SITE}/academy/team.html]]`)}${bodyToHtml(String(st.closing ?? ""))}`;
-  const text = `Your team's progress\n\nHi ${firstName(mgr.full_name)},\n\n${bodyToText(String(st.intro ?? ""))}\n\n${parts.map(({ t, x }) => `${t.team_name} (${t.org_name})\n${x.summary}\n${x.text}`).join("\n\n")}\n\nSee My Team: ${SITE}/academy/team.html\n\n${bodyToText(String(st.closing ?? ""))}${SIGN_TXT}\n\n--\n${c.address}\nStop these reports: ${off}`;
+${bodyToHtml(`[[See My Team|${SITE}/academy/login.html?for=manager]]`)}<p style="margin:0 0 18px;font-family:${SANS};font-size:13px;color:${C.muted}">You can choose daily, weekly or every two weeks on My Team.</p>${bodyToHtml(String(st.closing ?? ""))}`;
+  const text = `Your team's progress\n\nHi ${firstName(mgr.full_name)},\n\n${bodyToText(String(st.intro ?? ""))}\n\n${parts.map(({ t, x }) => `${t.team_name} (${t.org_name})\n${x.summary}\n${x.text}`).join("\n\n")}\n\nSee My Team: ${SITE}/academy/team.html\n\n${bodyToText(String(st.closing ?? ""))}${SIGN_TXT}\n\n--\n${c.address}\nChange how often you get this: ${SITE}/academy/login.html?for=manager\nStop these reports: ${off}`;
   return {
     subject: teams.length === 1 ? `Team progress: ${teams[0].team_name}` : "Your teams' progress",
     html: layout(c, inner, { preheader: parts.map(({ t, x }) => `${t.team_name}: ${x.summary}`).join(" | "), unsubscribeUrl: off, unsubscribeLabel: "Stop these team reports",
@@ -781,12 +782,14 @@ async function teamReports(force = false) {
   if (!st.enabled && !force) return { ok: true, off: true };
   const { data: rec, error } = await db.rpc("team_report_recipients");
   if (error) throw error;
-  const every = Math.max(1, Number(st.every_days) || 14), now = Date.now(); const c = await cfg();
+  const usual = Math.max(1, Number(st.every_days) || 14), now = Date.now(); const c = await cfg();
+  const monday = new Date().toLocaleDateString("en-US", { weekday: "short", timeZone: "America/Chicago" }) === "Mon";
   const byMgr = new Map<string, any[]>();
   for (const r of rec ?? []) byMgr.set(r.user_id, [...(byMgr.get(r.user_id) ?? []), r]);
   let sent = 0;
   for (const [uid, list] of byMgr) {
-    const m0 = list[0];
+    const m0 = list[0], every = Number(m0.every_days) || usual;
+    if (every > 1 && !monday && !force) continue;   // only daily reports go out on other days
     if (m0.last_at && now - new Date(m0.last_at).getTime() < every * 86400_000 - 12 * 3600_000) continue;
     if (sent >= 40) break;
     const teams = [];

@@ -237,9 +237,9 @@
         </div>
         <div class="card" style="margin-top:30px;max-width:860px" id="trCard">
           <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Team progress reports</h3><span id="trBadge"></span></div>
-          <p class="muted" style="font-size:14px">An email to each team manager with every team member's course progress, time in lessons and status. Never answers, check-ins, quiz answers or reflections. Sent on Mondays at 8:30 AM Central, every number of days below. Managers can stop them from the email or on My Team.</p>
+          <p class="muted" style="font-size:14px">An email to each team manager with every team member's course progress, time in lessons and status. Never answers, check-ins, quiz answers or reflections. Each manager chooses daily, weekly, every two weeks or no emails on My Team. Daily reports go out at 8:30 AM Central, and the others on Mondays. The number below is used until a manager chooses.</p>
           <label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="trOnA" style="width:auto"> Send team progress reports to managers</label>
-          <div class="row" style="margin-top:10px"><div style="flex:0 0 220px"><label>Every (days)</label><input type="number" min="7" step="7" id="trEvery"></div></div>
+          <div class="row" style="margin-top:10px"><div style="flex:0 0 220px"><label for="trEvery">Every (days), if not chosen</label><input type="number" min="7" step="7" id="trEvery"></div></div>
           <label>Opening line</label><textarea id="trIntro" rows="3"></textarea>
           <label>Closing line</label><textarea id="trClose" rows="3"></textarea>
           <div class="row" style="margin-top:10px;gap:10px"><button class="btn small" id="trSave">Save</button><button class="btn small ghost" id="trTest">Send Me a Test</button><button class="btn small ghost" id="trPrev">Preview</button></div>
@@ -332,6 +332,11 @@
         <div class="grid k4" id="rpKpis"></div>
         <div class="card" style="margin-top:20px"><div id="rpTable"></div></div>
         <div class="card" style="margin-top:20px" id="rpDetailCard" hidden><h3 id="rpDetailH">Lesson-by-lesson record</h3><div id="rpDetail"></div><button class="btn small ghost" id="rpDetailCsv" type="button" style="margin-top:10px">Download this record (CSV)</button></div>
+        <div class="card" style="margin-top:24px" id="pilotCard"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Free pilot organizations</h3><div style="flex:0 0 auto"><button class="btn small" id="ptAdd" type="button">Add Pilot Organization</button></div></div>
+          <p class="muted">Track each organization invited to the free 90-Day Team Program: where it stands, its dates and its written permissions. Nothing here sends an email or changes the website.</p>
+          <div class="grid k4" id="ptKpis"></div>
+          <p class="notice" id="ptFull" hidden style="margin-top:14px">All five free spots are taken.</p>
+          <div id="ptTable" style="margin-top:16px;overflow-x:auto"></div></div>
         <div class="card" style="margin-top:24px"><h3>Organizations &amp; teams</h3>
           <p class="muted" style="margin-top:0">Group students by organization and team. A team <strong>manager</strong> sees their own team's progress on the My Team page in the Academy. Members must have an Academy account first.</p>
           <div class="row"><div><label for="orgName">New organization</label><input id="orgName" placeholder="Organization name"></div><div style="flex:0 0 auto"><button class="btn small" id="orgAdd" type="button">Add Organization</button></div></div>
@@ -1055,6 +1060,24 @@
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" type="button" data-stclose>Cancel</button> <button class="btn" type="button" id="stAssetSave">Save</button></div>
 </form></dialog>
 
+<dialog id="ptDlg"><form method="dialog">
+  <h2 id="ptH">Pilot organization</h2><input type="hidden" id="ptId">
+  <div class="row"><div><label for="ptOrg">Organization</label><input id="ptOrg"></div><div><label for="ptType">Type</label><select id="ptType"><option value="higher_ed">College or university</option><option value="nonprofit">Nonprofit</option><option value="ministry">Ministry</option><option value="other">Other</option></select></div></div>
+  <div class="row"><div><label for="ptContact">Contact name</label><input id="ptContact"></div><div><label for="ptEmail">Contact email</label><input id="ptEmail" type="email"></div></div>
+  <div class="row"><div><label for="ptStatus">Status</label><select id="ptStatus"><option value="invited">Invited</option><option value="interested">Interested</option><option value="accepted">Accepted</option><option value="active">In the 90 days</option><option value="finished">Finished</option><option value="declined">Declined</option></select></div><div><label for="ptLeaders">Number of leaders</label><input id="ptLeaders" type="number" min="1" max="500" step="1"></div></div>
+  <div class="row"><div><label for="ptInvited">Invited on</label><input id="ptInvited" type="date"></div><div><label for="ptStart">Start date (Day 1)</label><input id="ptStart" type="date"></div></div>
+  <p class="muted" id="ptDay90" style="font-size:13px;margin:6px 0 0"></p>
+  <label for="ptLink">Academy organization</label><select id="ptLink"></select>
+  <p class="muted" style="font-size:13px;margin:6px 0 0">Add the organization under Organizations &amp; teams first, then link it here to see its progress.</p>
+  <h3 style="margin:22px 0 0">Permissions</h3><p class="muted" style="font-size:13px;margin:4px 0 0">Enter the date they said yes in writing. Leave it blank until they do. The name and logo are the only thing we ask for. If they agree to share one particular result, write which one in Notes.</p>
+  <div class="row"><div><label for="ptListOk">Name and logo</label><input id="ptListOk" type="date"></div><div><label for="ptResOk">A result (optional)</label><input id="ptResOk" type="date"></div><div><label for="ptQuoteOk">Testimonial (optional)</label><input id="ptQuoteOk" type="date"></div></div>
+  <label for="ptQuote">Their testimonial, in their exact words (optional)</label><textarea id="ptQuote" rows="3"></textarea>
+  <label for="ptListed">Went on the website on</label><input id="ptListed" type="date">
+  <label for="ptNotes">Notes</label><textarea id="ptNotes" rows="2"></textarea>
+  <p id="ptErr" role="alert" style="color:#a33a2a;margin:10px 0 0"></p>
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn danger" type="button" id="ptDel" hidden>Remove</button> <button class="btn ghost" type="button" id="ptCancel">Cancel</button> <button class="btn" type="button" id="ptSave">Save</button></div>
+</form></dialog>
+
 <script type="module">
 import { sb, connected, requireUser, signOut, initTheme, initShell, notConnected, money, date, esc, $ } from '../assets/app.js?v=20261204';
 import { initCommandCenter } from './command-center.js?v=20261221a';
@@ -1062,6 +1085,7 @@ import { initStudio } from './studio.js?v=20261217a';
 import { initAmazon } from './amazon-marketing.js?v=20261219b';
 import { initAmazonTracking } from './amazon-tracking.js?v=20261222b';
 import { initCampaign } from './campaign-2027.js?v=20261219c';
+import { initPilots } from './pilots.js?v=20270102';
 import { initSales } from './sales.js?v=20270102';
 import { initMarketing } from './marketing-results.js?v=20261226a';
 initTheme($('#theme')); initShell(); $('#out').onclick = signOut;
@@ -2255,6 +2279,7 @@ $('#ywDel').onclick = async () => {
 loaders.campaign = initCampaign({ flash });
 loaders.marketing = initMarketing({ flash });
 loaders.sales = initSales({ flash });
+{ const reports = loaders.reports, pilots = initPilots({ flash }); loaders.reports = async () => { await reports(); await pilots(); }; }
 if (location.hash === '#sales') document.querySelector('[data-tab="sales"]').click();
 if (location.hash === '#marketing') document.querySelector('[data-tab="marketing"]').click();
 if (location.hash === '#campaign') document.querySelector('[data-tab="campaign"]').click();

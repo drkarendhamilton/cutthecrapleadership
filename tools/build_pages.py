@@ -36,7 +36,7 @@ def nav(current, home='index.html'):
       {items}
       <li><a href="academy/store.html?view=store">Store</a></li>
       <li><a href="academy/store.html">Academy</a></li>
-      <li><a href="academy/login.html">Student Sign In</a></li>
+      <li class="has-sub sign-in"><a href="academy/login.html" aria-haspopup="true">Sign In</a><ul class="nav-sub" aria-label="Sign in"><li><a href="academy/login.html">Student Sign In</a></li><li><a href="academy/login.html?for=manager">Manager Sign In</a></li></ul></li>
       <li class="has-sub"><a href="book-now.html" class="nav-cta" aria-haspopup="true">Work With Me</a><ul class="nav-sub" aria-label="Work with Dr. K">{subs}</ul></li>
     </ul>
   </div>
