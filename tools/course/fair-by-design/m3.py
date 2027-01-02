@@ -75,6 +75,41 @@ LESSONS.append(dict(title="Practice: The Friend and the Contract", kind="scenari
     close="<p><strong>The lesson:</strong> cutting politics isn't refusing relationships. It's refusing to trade away the mission for one.</p>",
 )))
 
+LESSONS.append(dict(title="Lesson 3.4: Who Gets the Good Work", kind="reading", minutes=4, body=dict(
+    summary="Promotions get a process. The assignments that lead to them often don't.",
+    html=P(
+        "Most organizations have rules for a promotion. Very few have rules for what happens before it. Who gets the visible project? Who sits in on the meeting with senior leaders? Who gets sent to the conference? Who covers the phones while everyone else goes?",
+        "Those choices are small, and we make them fast. We give the good work to the person who comes to mind first. That's usually the person we talk to most, the person who's most like us, or the person who never says no. Nobody meant to be unfair. But by the time the promotion opens, one person has five chances on their record and another has none.",
+        "That's politics without a villain. And you can't see it in one decision. You see it in the pattern.")
+      + "<h3>Keep an opportunity log</h3>"
+      + P("Write down each opportunity when you give it out. Four columns are enough, and so is one line each.")
+      + "<table><thead><tr><th>The opportunity</th><th>Who got it</th><th>Who else could have done it</th><th>Why I chose them</th></tr></thead><tbody>"
+      + "<tr><td>Lead the budget presentation</td><td>Person A</td><td>Persons B and D</td><td>“They've done it before”</td></tr>"
+      + "<tr><td>Train the new hire</td><td>Person A</td><td>Person C</td><td>“They were nearby”</td></tr>"
+      + "<tr><td>Cover the front desk</td><td>Person C</td><td>Anyone</td><td>“They never complain”</td></tr>"
+      + "</tbody></table>"
+      + P("This is a made-up example, but read the last column again. “They've done it before” keeps the door closed to everyone who hasn't. “They were nearby” isn't a reason. And “they never complain” is how the person with the best attitude ends up with the worst work."),
+    after="<h3>Three questions to ask once a month</h3><ul><li>Whose name shows up the most, and whose never does?</li><li>Who keeps getting the work that nobody notices?</li><li>Which opportunity next month could go to someone ready to learn, with support?</li></ul><p>Fair doesn't mean everyone gets the same thing. Some work needs skill, a license or experience, and that's a reason you can explain. The test is whether you could say your reason out loud to the person who wasn't chosen.</p><p>Keep the log about work, not about anyone's age, health, family or background. If the pattern raises a concern about discrimination, take it to HR or the proper process.</p>",
+    check=[dict(q="Your log shows the same person got the last four visible projects because “they've done it before.” What's the fair next step?",
+                options=["Give them the next one too, because their record shows they can do it", "Offer the next one to someone ready to learn, and give them support", "Stop giving out visible projects, so that nobody feels left out again", "Draw names for the next one, so that no one can question the choice"],
+                answer=1, right="Right. You opened the door and kept the standard.", wrong="Not quite. Look for the choice that widens the door without dropping the standard.")],
+)))
+
+LESSONS.append(dict(title="Your Turn: My Opportunity Log", kind="activity", minutes=10, body=dict(
+    summary="Look back at 90 days of assignments, and choose where the next one goes.",
+    intro=P("Think about the last 90 days. Use initials only, and write about the work, not the person. Your log is saved and prints as a single page."),
+    fields=[
+        dict(id="list", label="The last five opportunities I gave out: what it was, and who got it (initials)"),
+        dict(id="why", label="Why I chose each person, in my honest words"),
+        dict(id="most", label="Whose initials show up the most?"),
+        dict(id="none", label="Who isn't on the list at all, and what have they not been offered?"),
+        dict(id="unseen", label="Who keeps getting the work that nobody notices?"),
+        dict(id="next", label="The next opportunity I'll offer to someone new, and the support I'll give"),
+        dict(id="reason", label="The reason I could say out loud to the person who wasn't chosen"),
+        dict(id="date", label="The date I'll look at this log again"),
+    ],
+)))
+
 LESSONS.append(dict(title="Capstone: Make One Decision Fair by Design", kind="activity", minutes=15, body=dict(
     summary="The Politics and Fairness Check from the book, applied to a real upcoming decision.",
     intro=P("Choose an upcoming decision about people, money or opportunity. Don't record names, allegations or confidential matters. Your plan is saved and prints as a single page."),
